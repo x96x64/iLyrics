@@ -12,11 +12,40 @@ English automatic synchronization is supported. Japanese plain lyrics are aligne
 
 ## Plain Text
 
-Write UTF-8 text with one sung lead line per line, blank lines between sections, and the complete sung sequence in order. Repeat refrains in full. `[Verse]` and `[Chorus]` labels are ignored. Lines containing neither letters nor digits are ignored; supported numeric lyrics such as `1, 2, 3, 4` are retained. See the [README](../README.md#plain-text) for numbers, songwriter credits, and duet markers.
+Write UTF-8 text with one sung lead line per line, blank lines between sections, and the complete sung sequence in order. Repeat refrains in full. `[Verse]` and `[Chorus]` labels are ignored. Lines containing neither letters nor digits are ignored; supported numeric lyrics such as `1, 2, 3, 4` are retained. See the [README](../input-formats.md#plain-text) for numbers, songwriter credits, and duet markers.
 
 Backing choruses remain experimental, unverified, and unsupported. Exclude both parenthesized backing phrases and standalone backing-only lines. Ordinary lead-sung refrains and vocables remain permitted. The existing syntax remains accepted; the [support policy](commands.md#backing-choruses-and-vocables) describes its interpretation, warnings, and limitations.
 
 Normalization splits sections into balanced groups of at most four lines and fewer than 500 UTF-16 code units. A single line that exceeds the text or display limits must be shortened by the user. The normalized text is limited to 64 KiB and 256 paragraphs. Alignment also limits the complete text to 12,000 CTC labels, including word separators and expanded numeric forms. Adding blank lines does not reduce this whole-song limit.
+
+### Detailed Rules
+
+Plain lyrics are UTF-8 text with one sung line per line and blank lines between sections, as they appear in most lyrics sources.
+
+The following is an original non-chorus example:
+
+```text
+[Verse 1]
+A compass rests beside the window
+Morning gathers on the road
+
+[Bridge]
+Footsteps cross the empty station
+Daylight reaches every stone
+```
+
+- Section labels in brackets, such as `[Chorus]`, are ignored.
+- Do not include backing choruses in `lyrics.txt`, either as parenthesized phrases or as standalone chorus-only lines, even when written as ordinary lines. This functionality is experimental, unverified, and unsupported. Existing parenthesized input remains accepted: phrases are interpreted as backing vocals beneath their associated lead, and a parentheses-only line attaches to the preceding line. Interpretation and export are unchanged; this is a support restriction, not removal of input syntax.
+- Lines containing neither letters nor digits, such as `...`, are ignored. Supported numeric lines such as `1, 2, 3, 4` are retained.
+- Numbers are aligned as they are usually sung and displayed as written: 40 (forty), 1,000 (one thousand), 1999 (nineteen ninety-nine), 2005 (two thousand five), 3:00 (three o'clock), 3:15 (three fifteen), 21st (twenty-first), and '90s (nineties). Write a number in words if it is sung differently. Other forms, such as 3.5, are reported with their line and character.
+- In a duet, a line beginning with `>` belongs to the second singer and is right-aligned, as the Music app shows it. TTML lyrics mark such paragraphs with `ttm:agent="v2"`.
+- A line beginning with `Written by:` lists the songwriters. It is not sung; it is shown as "Written By: …" below the last line, as the Music app does.
+- Sections longer than four lines are split into balanced groups; a six-line verse becomes two groups of three.
+- Vocable-only lines, such as "ooh" or "na-na", remain usable. They may be omitted when reliable timing is unavailable. `--keep-ad-libs` retains them without guaranteeing accurate timing.
+
+The lyrics must match the lead singer's sung sequence, in order. Ordinary lead-sung refrains remain permitted and should be repeated in full when sung again. A `[Chorus]` section label is also permitted and is ignored; neither a lead-sung refrain nor that label is a prohibited backing chorus.
+
+See [Backing Choruses and Vocables](commands.md#backing-choruses-and-vocables) for the observed issues, warning behavior, and the limited vocable evaluation. These restrictions do not remove the existing input syntax or change its interpretation and export.
 
 ## LRC
 
@@ -75,6 +104,10 @@ The importer accepts a bounded content-and-timing subset, not arbitrary TTML pre
 | TTML lead spans | 128 per paragraph; 1,536 per file |
 | TTML XML structure | At most 4,096 elements and six levels |
 | TTML backing text | One nonempty line, fewer than 300 UTF-16 code units |
-| Audio | Mono or stereo; at most twenty minutes and 2 GiB; see [Audio](../README.md#audio) |
+| Audio | Mono or stereo; at most twenty minutes and 2 GiB; see [Audio](#audio) |
 
 All event starts must precede the decoded audio endpoint; explicit interval ends may equal it but cannot exceed it. Automatic alignment needs at least one second of non-silent audio. Supplied timing skips model installation and automatic alignment. See [Reviewing and Correcting an Alignment](reviewing-alignment.md) for manual timing changes.
+
+## Audio
+
+Any unprotected audio file that AVFoundation can decode is accepted, including AAC, MP3, WAV, AIFF, and Apple Lossless, also at high resolution such as 176.4 or 192 kHz (8 to 384 kHz). Recordings must be mono or stereo, at most twenty minutes long, and at most 2 GiB. The video's sound is AAC at 48 kHz, 256 kbps for stereo and 128 kbps for mono, converted once from the source; stereo sources keep stereo audio.
