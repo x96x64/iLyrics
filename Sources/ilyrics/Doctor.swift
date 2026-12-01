@@ -91,8 +91,6 @@ enum Doctor {
     /// The channel that installed the executable, judged from its resolved path, and its update command.
     static func installation(_ executable: URL) -> (name: String, update: String) {
         let path = executable.path
-        if path.contains("/Cellar/") { return ("Homebrew", "brew update && brew upgrade ilyrics") }
-        if path.contains("/node_modules/") { return ("npm", "npm install -g ilyrics@latest") }
         if path.contains("/pipx/venvs/") { return ("pipx", "pipx upgrade ilyrics") }
         let lib = executable.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("lib")
         let pythons = (try? FileManager.default.contentsOfDirectory(atPath: lib.path)) ?? []
@@ -104,6 +102,6 @@ enum Doctor {
             return ("pip", "pip install --upgrade ilyrics")
         }
         if path.contains("/.build/") { return ("a source build", "git pull, then rebuild") }
-        return ("an unknown channel", "see Updating in the README")
+        return ("an unknown channel", "see Installation in the README")
     }
 }

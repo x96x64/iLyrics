@@ -1,5 +1,5 @@
 #!/bin/sh
-# Stage a built ilyrics and produce the release archive, npm package, and wheel (docs/distribution.md).
+# Stage a built ilyrics and produce the macOS arm64 platform wheel (docs/releasing.md).
 # Usage: packaging/package.sh VERSION BINARY OUTDIR
 set -eu
 version=$1 binary=$2 out=$3
@@ -13,15 +13,5 @@ install -m 755 "$binary" "$stage/bin/ilyrics"
 strip -x "$stage/bin/ilyrics"
 codesign --force --sign - "$stage/bin/ilyrics"
 cp -R "$root/share/ilyrics/templates" "$stage/share/ilyrics/"
-cp "$root/LICENSE" "$stage/"
-# The package README uses absolute links, unlike the repository README.
-cp "$root/packaging/README.md" "$stage/README.md"
-# Release archive.
-tar -C "$stage" -czf "$out/ilyrics-$version-macos-arm64.tar.gz" bin share LICENSE README.md
-# npm package: the same files; npm marks the bin target executable.
-sed "s/__VERSION__/$version/" "$root/packaging/npm/package.json" > "$stage/package.json"
-(cd "$stage" && npm pack --silent --pack-destination "$out" >/dev/null)
-# Platform wheel.
 python3 "$root/packaging/build_wheel.py" "$stage" "$version" "$out" >/dev/null
-(cd "$out" && shasum -a 256 ilyrics-* > SHA256SUMS)
 ls "$out"

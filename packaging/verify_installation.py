@@ -10,7 +10,6 @@ import shutil
 import struct
 import subprocess
 import sys
-import tarfile
 import tempfile
 import wave
 import zipfile
@@ -27,21 +26,7 @@ def verify(packages):
     version = re.search(r'static let version = "([^"]+)"',
                         (Path(__file__).resolve().parents[1] / 'Sources/ilyrics/main.swift').read_text())[1]
     root = Path(tempfile.mkdtemp(prefix='ilyrics-install-check-')).resolve()
-    archive = packages / f'ilyrics-{version}-macos-arm64.tar.gz'
-    npm = packages / f'ilyrics-{version}.tgz'
     wheel = packages / f'ilyrics-{version}-py3-none-macosx_14_0_arm64.whl'
-    checksums = packages.joinpath('SHA256SUMS').read_text()
-    for package in [archive, npm, wheel]:
-        digest = hashlib.sha256(package.read_bytes()).hexdigest()
-        assert f'{digest}  {package.name}' in checksums, package.name
-    prefix = root / 'archive'
-    prefix.mkdir()
-    with tarfile.open(archive) as tf:
-        for member in tf.getmembers():
-            target = prefix / member.name
-            assert target.resolve().is_relative_to(prefix.resolve())
-            assert not member.issym() and not member.islnk()
-        tf.extractall(prefix)
     with zipfile.ZipFile(wheel) as z:
         names = z.namelist()
         assert any(n.endswith('.dist-info/LICENSE') for n in names)
@@ -49,9 +34,6 @@ def verify(packages):
         assert f'Version: {version}\n' in metadata
     run([sys.executable, '-m', 'venv', root / 'pip'])
     run([root / 'pip/bin/python', '-m', 'pip', 'install', '--no-index', '--no-deps', wheel])
-    env = dict(os.environ, npm_config_cache=str(root / 'npm-cache'))
-    run(['npm', 'install', '--global', '--prefix', root / 'npm', '--offline', '--ignore-scripts',
-         '--no-audit', '--no-fund', npm], env)
     rate = 48000
     tone = b''.join(struct.pack('<h', int(3000 * math.sin(2 * math.pi * 330 * i / rate)))
                     for i in range(rate))
@@ -63,8 +45,7 @@ def verify(packages):
     run(['swiftc', '-parse-as-library', Path(__file__).with_name('verify_video.swift'), '-o', video_verifier])
     baseline = None
     rows = []
-    for channel, binpath in [('archive', prefix / 'bin'), ('npm', root / 'npm/bin'),
-                             ('pip', root / 'pip/bin')]:
+    for channel, binpath in [('pip', root / 'pip/bin')]:
         env = dict(os.environ, PATH=str(binpath) + os.pathsep + os.environ['PATH'],
                    ILYRICS_MODELS=str(root / 'empty-model-cache'))
         env.pop('ILYRICS_TEMPLATES', None)
