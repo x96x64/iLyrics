@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.th binary
+*.zlib binary
+*.mlmodel binary
