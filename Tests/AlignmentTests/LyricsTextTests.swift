@@ -2,7 +2,7 @@ import Testing
 import Foundation
 @testable import AlignmentCore
 
-/// Normalization of untimed lyrics as people write them (docs/command-line-interface.md, Lyrics Input). Synthetic text.
+/// Normalization of untimed lyrics as people write them (docs/commands.md, Lyrics Input). Synthetic text.
 struct LyricsTextTests {
     @Test func dropsLabelsAndAttachesBackgroundVocals() throws {
         let raw =

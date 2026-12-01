@@ -81,4 +81,4 @@ This uses your supplied timing without realignment. Listen and inspect again; th
 
 A render report contains `frames`, `jobs`, and an `export` object. Export metrics include `width`, `height`, `frames`, elapsed processing `seconds`, `effectiveFPS`, and the measured `rasterSeconds`, `appendSeconds`, `backpressureSeconds`, and `finishSeconds`. Processing time is not video duration; at 60 fps, video duration is `frames / 60`. The timing components may overlap and should not be added as an elapsed-time total.
 
-Reports can contain lyric text, backing text, discarded input lines, and the audio basename. Before attaching a report to an issue, remove material you cannot share while retaining the fields needed to explain the problem. See [Getting Help](../SUPPORT.md#getting-help).
+Reports can contain lyric text, backing text, discarded input lines, and the audio basename. Before attaching a report to an issue, remove material you cannot share while retaining the fields needed to explain the problem. See [Reporting Problems](../CONTRIBUTING.md#reporting-problems).

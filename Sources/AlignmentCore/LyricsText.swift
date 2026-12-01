@@ -1,6 +1,6 @@
 import Foundation
 
-/// Untimed lyrics as people write them, normalized for alignment (docs/command-line-interface.md): section labels
+/// Untimed lyrics as people write them, normalized for alignment (docs/commands.md): section labels
 /// are dropped, parenthesized phrases become background vocals, lines without letters are dropped, whitespace is
 /// collapsed, apostrophe variants become ’, and paragraphs are split evenly into at most four lines and fewer than
 /// 500 UTF-16 units.

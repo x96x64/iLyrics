@@ -2,7 +2,7 @@
 
 ## Current Status as of October 16, 2026
 
-The experimental source release, public preview, and stable release have been published. The current published release is v1.3.2, dated October 16, 2026. See the [changelog](../CHANGELOG.md) and [distribution record](distribution.md#publication). The dated plan below preserves the sequence of decisions and confirmation points. Earlier statements about pending work and version targets are retained as dated records; they do not by themselves establish the current completion status of each task. Apple Developer ID signing and notarization remain pending as described in the distribution record.
+The experimental source release, public preview, and stable release have been published. The current published release is v1.3.2, dated October 16, 2026. See the [changelog](../CHANGELOG.md) and [release procedure](releasing.md). The dated plan below preserves the sequence of decisions and confirmation points. Earlier statements about pending work and version targets are retained as dated records; they do not by themselves establish the current completion status of each task. Apple Developer ID signing and notarization remain pending as described in the distribution record.
 
 The following summarizes the existing decisions without changing their objectives or approval requirements:
 
@@ -13,7 +13,7 @@ The following summarizes the existing decisions without changing their objective
 - Apache-2.0 remains the software license. Model weights are obtained from their publishers, verified, and rebuilt locally; the repository and packages contain weightless templates.
 - Releases, tags, and publication still require the maintainer's explicit approval. Follow the current conversation's authorization boundaries, including any requirement for review before a push. Historical confirmation points below are not standing authorization to publish.
 
-Use the [README](../README.md), [Support](../SUPPORT.md), [CLI reference](command-line-interface.md), and [input formats](input-formats.md) for the released command. Historical stage descriptions remain below as records; later dated decisions supersede earlier ones where stated.
+Use the [README](../README.md), [command reference](commands.md), and [input formats](input-formats.md) for the released command. Historical stage descriptions remain below as records; later dated decisions supersede earlier ones where stated.
 
 ## Purpose and Status
 
@@ -37,7 +37,7 @@ October 11, 2026. This roadmap carries the project from the current state to the
 7. The HTDemucs checkpoint is never redistributed. iLyrics downloads it from Meta's host on first use, verifies its SHA-256, and rebuilds the Core ML weights locally. The wav2vec2 weights (Apache-2.0) are installed the same way from Hugging Face.
 8. The maintainer does not perform manual annotation; evaluation uses public human-annotated data, cross-validation, and isolated scoring.
 9. Commits carry the Claude co-author trailer when Claude contributes; history is not rewritten.
-10. (Added October 11, 2026.) The command design in [Command-Line Interface](command-line-interface.md) is approved. Control icons are always SF Symbols, resolved at runtime, with no option to disable them; the original icon set remains internal for tests and public media.
+10. (Added October 11, 2026.) The command design in [Commands](commands.md) is approved. Control icons are always SF Symbols, resolved at runtime, with no option to disable them; the original icon set remains internal for tests and public media.
 11. (Added October 11, 2026.) The public preview is distributed through Homebrew, npm, and pip; the npm and pip packages are thin installers for the native macOS binary.
 12. (Added October 12, 2026.) The product is renamed from iLyric to iLyrics, the command from `ilyric` to `ilyrics`, and the repository to `x96x64/ilyrics`, before any package is published. Version 0.1.0 and historical records keep the former name.
 13. (Added October 12, 2026.) The maintainer approved the public preview on the [third qualification](reports/third-preview-qualification-results.md): every pooled criterion was met and only the per-recording criterion was not, by three of 80 recordings, one of them a since-fixed text defect. Publication of each channel still requires the maintainer's confirmation.
@@ -77,7 +77,7 @@ Cloud sessions run on Linux. Swift targets that import Apple frameworks cannot b
 3. **Performance.** Reduce export and alignment time where measurements show a clear bottleneck; GPU inference remains opt-in until it is reproducible.
 4. **Packaging.** A signed command-line distribution through Homebrew, npm, and pip, the latter two as thin installers of the native macOS binary; first-run model installation with progress reporting; and failure messages that state the exact recovery step.
 
-**Progress (October 11, 2026).** Version 0.1.0 was released as the experimental source release with packaged assets, the distribution channels are prepared ([Distribution](distribution.md)), and the first unseen qualification was run: synchronization does not yet qualify, because 16.5% of lines remain unresolved and one long recording failed, although only 0.9% were misplaced ([Preview Qualification Results](reports/preview-qualification-results.md)). The next gate revises the acceptance rules and bounds long-recording alignment on development data, then requires a new unseen set.
+**Progress (October 11, 2026).** Version 0.1.0 was released as the experimental source release with packaged assets, the distribution channels are prepared ([Releasing](releasing.md)), and the first unseen qualification was run: synchronization does not yet qualify, because 16.5% of lines remain unresolved and one long recording failed, although only 0.9% were misplaced ([Preview Qualification Results](reports/preview-qualification-results.md)). The next gate revises the acceptance rules and bounds long-recording alignment on development data, then requires a new unseen set.
 
 **Confirmation point 2:** the maintainer approves the unseen recording set and any downloads before scoring, approves the qualification report, and approves the preview release.
 
@@ -87,7 +87,7 @@ Cloud sessions run on Linux. Swift targets that import Apple frameworks cannot b
 2. **Japanese planning.** Prepare the Japanese alignment track for the following release without delaying the stable English release.
 3. **Release engineering.** Versioning, changelog, reproducible builds, and a support statement.
 
-**Progress (October 12, 2026).** The visual qualification is complete ([Visual Qualification Results](reports/visual-qualification-results.md)): the controls meet the approved thresholds and the other properties are recorded with their known differences, as decision 14 provides. The paired comparison exposed three defects, which are fixed: paragraph spacing, a limit of 64 paragraphs, and paragraphs wrapping beyond four lines. Version 1.0.0 is prepared on the branch `release/1.0.0` with its changelog and a [support statement](../SUPPORT.md); Japanese planning remains for the following release. No tag, release, or package has been created.
+**Progress (October 12, 2026).** The visual qualification is complete ([Visual Qualification Results](reports/visual-qualification-results.md)): the controls meet the approved thresholds and the other properties are recorded with their known differences, as decision 14 provides. The paired comparison exposed three defects, which are fixed: paragraph spacing, a limit of 64 paragraphs, and paragraphs wrapping beyond four lines. Version 1.0.0 is prepared on the branch `release/1.0.0` with its changelog and a [support statement](../README.md#limitations); Japanese planning remains for the following release. No tag, release, or package has been created.
 
 **Confirmation point 3:** the maintainer approves the visual qualification results and the stable release.
 

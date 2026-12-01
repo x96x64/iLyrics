@@ -2,7 +2,7 @@
 
 ## Current Implementation Context
 
-Documentation clarification, October 15, 2026. The assessment and dated amendment below remain preserved. Subsequent approved implementation decisions are recorded in the [roadmap](roadmap-to-stable.md) and [CLI reference](command-line-interface.md#rights): the command always resolves SF Symbols at runtime, provides no icon-set option, and does not repeat the rights notice on every invocation. These decisions supersede the original Engineering Policy items 3 and 4 only as to the icon selector and per-invocation diagnostic; the user-facing rights notice remains.
+Documentation clarification, October 15, 2026. The assessment and dated amendment below remain preserved. Subsequent approved implementation decisions are recorded in the [roadmap](roadmap-to-stable.md) and [CLI reference](commands.md#rights): the command always resolves SF Symbols at runtime, provides no icon-set option, and does not repeat the rights notice on every invocation. These decisions supersede the original Engineering Policy items 3 and 4 only as to the icon selector and per-invocation diagnostic; the user-facing rights notice remains.
 
 The October 11 amendment permits the single README demonstration image to show the command's runtime-resolved symbols. The original icon set remains required for public fixtures, golden images, and test outputs. This clarification authorizes no additional public media and makes no new legal assessment or claim of permission. The unresolved rights status below is unchanged.
 
