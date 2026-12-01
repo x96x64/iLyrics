@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the platform wheel for pip from a staged release tree (docs/distribution.md).
+"""Build the platform wheel for pip from a staged release tree (docs/releasing.md).
 
   build_wheel.py STAGE VERSION OUTDIR
 
@@ -32,11 +32,11 @@ def main(stage, version, out):
     for path in sorted((stage / 'share').rglob('*')):
         if path.is_file():
             entries.append((f'{data}/data/{path.relative_to(stage).as_posix()}', path, 0o644))
-    readme = (Path(__file__).resolve().parent / 'README.md').read_text()
+    readme = (Path(__file__).resolve().parents[1] / 'README.md').read_text()
     metadata = '\n'.join([
         'Metadata-Version: 2.1', 'Name: ilyrics', f'Version: {version}',
         'Summary: Lyrics videos of the iPhone Music Lyrics screen, with on-device synchronization',
-        'Home-page: https://github.com/x96x64/ilyrics', 'License: Apache-2.0',
+        'Home-page: https://github.com/x96x64/iLyrics', 'License: Apache-2.0',
         'Classifier: Operating System :: MacOS', 'Classifier: Environment :: Console',
         'Requires-Python: >=3.8', 'Description-Content-Type: text/markdown', '', readme])
     wheel = f'Wheel-Version: 1.0\nGenerator: ilyrics build_wheel.py\nRoot-Is-Purelib: false\nTag: {TAG}\n'
