@@ -2,7 +2,7 @@ import Foundation
 import AlignmentCore
 import VideoExport
 
-/// The user-facing iLyrics command (docs/command-line-interface.md).
+/// The user-facing iLyrics command (docs/commands.md).
 enum CLI {
     static let version = "1.3.2"
     static let usage = """

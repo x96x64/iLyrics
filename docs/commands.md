@@ -1,8 +1,8 @@
-# Command-Line Interface
+# Commands
 
 ## Status
 
-Current reference for iLyrics 1.3.2. `render`, `align`, `models`, and `doctor` are implemented, and the weightless model templates are distributed under `share/ilyrics/templates`. The command design was approved on October 11, 2026. The interface follows established tools such as ripgrep, fd, bat, GitHub CLI, Git, FFmpeg, and yt-dlp: one executable, verb subcommands, positional inputs, `-o` for the output, progress on standard error, and quiet machine-readable results on request.
+Current reference for iLyrics 1.3.2. The command is installed from PyPI, the only distribution channel (see the README), or built from source. `render`, `align`, `models`, and `doctor` are implemented, and the weightless model templates are distributed under `share/ilyrics/templates`. The command design was approved on October 11, 2026. The interface follows established tools such as ripgrep, fd, bat, GitHub CLI, Git, FFmpeg, and yt-dlp: one executable, verb subcommands, positional inputs, `-o` for the output, progress on standard error, and quiet machine-readable results on request.
 
 The October 11 design initially recorded template distribution as pending; completion was documented on October 13. See [Model Template Distribution](reports/model-template-distribution.md) and the [roadmap's Stage 1 completion record](roadmap-to-stable.md#stage-1-experimental-source-release) for that history.
 
@@ -20,7 +20,7 @@ ilyrics --help | --version
 - `render` produces a Lyrics video. Untimed lyrics (`.txt`) are aligned automatically first; timed lyrics (`.ttml`, `.lrc`, Enhanced LRC) are used as supplied.
 - `align` produces word-timed TTML from untimed lyrics without rendering.
 - `models` installs, reports, or removes the alignment models in the user's model cache. `models install --force` reinstalls them even when they are present. `render` and `align` install missing models automatically on first use, after the inputs have been checked.
-- `doctor` reports the installed version, the executable's location, the channel that installed it with its update command, and each requirement.
+- `doctor` reports the installed version, the executable's location, how it was installed (`pipx`, `pip`, or a source build) with its update command, and each requirement.
 - `doctor` reports the macOS version, available compute units, SF Symbols availability, the model cache, and the toolchain, and states the recovery step for each problem.
 
 Control icons are always SF Symbols, resolved at runtime; there is no icon option. If a symbol cannot be resolved, rendering stops with an error and `doctor` reports the cause. The original icon set remains internal for tests and public media, except for the single README demonstration image authorized by the [documentation-image amendment](sf-symbols-rights-assessment.md#amendment-of-october-11-2026-documentation-image).
