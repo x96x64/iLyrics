@@ -1,47 +1,113 @@
-# iLyrics Engineering Constraints
+# AGENTS.md
 
-## Project Identity and Documentation
+## Project Overview
 
-Use `iLyrics` as the canonical product name and `ilyrics` for the executable, repository, and suitable lowercase technical identifiers. The project was renamed from iLyric (`ilyric`) on October 12, 2026; historical reports, earlier commits and releases, and the data-format identifiers of historical research scripts and their outputs keep the former name. Work in this repository; do not create a nested project directory. Preserve the planning-baseline commit.
+`ilyrics` is a command-line tool for macOS that aligns lyrics to a recording and renders them as video in the style of
+native Music on iPhone. The product is named iLyrics, and the command, the repository and the PyPI package are named
+`ilyrics`. The project was renamed from iLyric on October 12, 2026; historical reports and the data-format identifiers
+of historical research scripts keep the former name. Work in this repository and do not create a nested project
+directory. The documentation is in `README.md` and `docs/`.
 
-Use MLA headline-style title case permanently for all English documentation titles, section headings, and subsection headings, including README, contributor guidance, architecture documents, command references, and future documentation. Preserve literal capitalization of iLyrics, Apple product names, APIs, frameworks, languages, commands, filenames, options, packages, and code identifiers.
+## Setup
 
-Model the README and command-line interface on established, widely used tools such as ripgrep, fd, bat, GitHub CLI, Git, FFmpeg, and yt-dlp. Keep commits atomic and conventional so that history remains reviewable; perform broad cleanup through ordinary commits in a dedicated milestone.
+```sh
+swift build
+.build/debug/ilyrics --help
+```
 
-## Evidence and Architecture
+The project needs Swift 6 and macOS 14 or later, and it has no package dependencies. Core ML, AVFoundation and Core
+Text exist only on macOS, so nothing can be built or tested on Linux. Read `docs/planning-study.md` before an
+architectural change; it is a historical baseline, not an instruction to implement its whole roadmap.
 
-Read `docs/planning-study.md` before architectural changes. Preserve its evidence classifications, qualifications, measurements, requirements, and go/no-go criteria. The supplied study is a historical baseline, not an instruction to implement its entire roadmap. Its placeholder name is superseded by `ilyrics`. Validate architectural recommendations with working evidence.
+## Build and Test Commands
 
-The canonical visual target is native Music on iPhone running iOS 27. Apple Music on the web, macOS Music, previous iOS releases, and third-party replicas are not canonical references. Never represent unmeasured iOS 27 behavior as measured fact. Label synthetic constants and fixtures explicitly.
+```sh
+swift build -c release
+swift test
+swift format lint --strict --recursive Sources Tests Package.swift
+swift format --in-place --recursive Sources Tests Package.swift
+python3 -m unittest discover -s Tests/reference_validation
+python3 scripts/release_notes.py X.Y.Z
+```
 
-The production renderer must support deterministic arbitrary-timestamp evaluation. Keep domain and timeline logic independent from macOS backends. Evaluate explicit rational timestamps into immutable presentation snapshots. Wall-clock-driven animation, previous-frame dependence, live SwiftUI state, and Core Animation presentation state must never own the canonical offline timeline. Define simultaneous event ordering and half-open intervals.
+## Code Style
 
-## Scope and Rights
+- Follow `.swift-format` (4 spaces, lines of at most 120 characters); `swift format lint --strict` must pass.
+- Keep domain and timeline logic independent from macOS backends, and keep changes inside the approved task scope
+  without speculative abstractions.
+- Use Core Text, ordinary Apple raster facilities or Core Image first. Add Metal only for a demonstrated requirement or
+  a measured bottleneck.
+- Resolve SF Symbols and system fonts only at runtime through public APIs, as recorded in
+  `docs/sf-symbols-rights-assessment.md`. Do not add proprietary Apple Music assets, extracted icons, private
+  frameworks, redistributed font files, commercial media or credentials.
 
-The initial spike excluded production parsers, stabilized schemas, device presets, broad CLI surfaces, and release packaging. That scope restriction applied to the initial spike; the subsequent approved release stages introduced the current product features. Continue to keep changes within the approved task scope and avoid speculative abstractions. Use Core Text and ordinary Apple raster facilities or Core Image first; add Metal only for a demonstrated requirement or measured bottleneck.
+## Rendering and Evidence
 
-Resolve SF Symbols and system fonts only at runtime through public APIs, as recorded in `docs/sf-symbols-rights-assessment.md`. Public fixtures, golden images, and test outputs must use the original icon set; the README demonstration image alone shows runtime-resolved SF Symbols, as amended in that assessment. Do not incorporate proprietary Apple Music assets, extracted icons, private frameworks, redistributed proprietary font files, commercial media, credentials, or private reference captures. Use original fixtures. Do not select a software license without a separate explicit decision.
+- The production renderer evaluates explicit rational timestamps into immutable presentation snapshots, so any
+  timestamp can be rendered deterministically. Wall-clock time, previous-frame state, live SwiftUI state and Core
+  Animation presentation state never own the canonical timeline. Define simultaneous event ordering and half-open
+  intervals.
+- The visual target is native Music on iPhone running iOS 27. Apple Music on the web, macOS Music, earlier iOS
+  releases and third-party replicas are not references. Never present unmeasured iOS 27 behavior as measured; label
+  synthetic constants and fixtures as synthetic.
+- Preserve the evidence classifications and measurements of `docs/planning-study.md` and validate architectural claims
+  with working evidence.
 
-## Verification and History
+## Testing Instructions
 
-Test rational scheduling, timeline boundaries, event ordering, interrupted motion, random-access determinism, and layout. Validate decoded media dimensions, cadence, duration, audio timing, representative pixels, and memory/performance on an optimized build. Encoded-file byte equality is not required. Pin or report environment limitations for raw raster equality.
+- Test rational scheduling, timeline boundaries, event ordering, interrupted motion, random-access determinism and
+  layout. Add or update tests for every change and run the suite before committing.
+- Validate decoded media dimensions, cadence, duration, audio timing and representative pixels, and measure memory and
+  performance on an optimized build. Encoded-file byte equality is not required.
+- The public suite uses original synthetic fixtures and needs neither the network, a private corpus nor an Apple Music
+  subscription. Reference validation reports unavailable inputs explicitly.
 
-Keep generated outputs and machine-specific logs out of Git. Record sanitized benchmark hardware and toolchain context without hostnames, serial numbers, device identifiers, or personal paths. Review staged changes before concise conventional commits. Review all history, ignored files, and untracked files before publication. Publish only under the established repository name `ilyrics`.
+## Private Data and Generated Output
 
-## Archival Writing and Reference Validation
+Keep original captures, extracted frames, reference text and audio, crops, overlays and other copyright-bearing
+material under the ignored `reference-private/` directory, and confirm that Git ignores a path before processing
+files there. Public profiles may hold sanitized measurements, provenance, uncertainty and fitted parameters only. Keep
+generated outputs and machine-specific logs out of Git, and record benchmark hardware and toolchain without hostnames,
+serial numbers, device identifiers or personal paths.
 
-All project documentation, engineering reports, commit messages, and completion reports must use precise, grammatical, formal English suitable for an archival engineering record. Describe technical changes, evidence, uncertainty, and consequences without conversational framing, promotional language, agent-centric narration, or unsupported claims. Keep conventional commit subjects specific and intelligible independently of the development conversation.
+## Commits and Attribution
 
-Preserve completed planning and architecture reports as historical records. Record subsequent findings in new reports. The empirical reference device for the next validation gate is iPhone 16 running reported iOS 27.0.1; its exact build is Unknown until verified on that device. Do not substitute externally researched build metadata or treat the earlier provisional iPhone 16 Pro canvas as measured geometry.
+Commits follow Conventional Commits, enforced by commitlint (`commitlint.config.mjs`), with a specific subject that
+reads independently of the conversation. Every commit is authored and committed by `Claude <noreply@anthropic.com>`,
+except the commits Dependabot makes itself. The maintainer never appears as author, committer or co-author, and
+commits carry no trailers. Commit with the environment variables and check the result:
 
-Keep original captures, extracted frames, reference text/audio, crops, overlays, and copyright-bearing derivatives under ignored `reference-private/`. Confirm ignore behavior before processing and audit every staged change before committing or pushing. Public profiles may contain sanitized numerical measurements, provenance, uncertainty, fitted parameters, and evidence classifications, but no private paths or protected source content. Reference validation must explicitly report unavailable inputs; the public synthetic suite must work without the private corpus, network access, or an Apple Music subscription.
+```sh
+GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com \
+GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com \
+git commit -m "type(scope): subject"
+git log --format='%an <%ae> | %cn <%ce>'
+```
 
-## Commit Attribution
+Merge by rebasing the branch onto `main` and fast-forwarding `main` (`git push origin <branch>:main`), never with a
+GitHub merge button. A stray commit is rewritten, and `main` and the tags are then force-pushed with a lease. No
+automation may commit as `github-actions[bot]`. Review every staged change, and all history, ignored files and
+untracked files before publishing.
 
-When Codex materially contributes to a commit, append `Co-authored-by: Codex <codex@openai.com>` after a blank line in the commit message. Apply this convention only when the contribution is supported by the work performed; do not add it automatically to unrelated or unassisted commits. Preserve the human author and committer identities.
+## Releases
 
-GitHub recognizes this co-author identity as [@codex](https://github.com/codex), as verified on an [OpenAI repository commit](https://github.com/openai/codex/commit/db22c91e61cc80defa5bbafc22bd8a8c7672e5e1). Follow GitHub's [co-author trailer format](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors). Commit-level co-author recognition does not guarantee inclusion in the repository Contributors listing. Do not replace human authorship or create artificial commits to influence contributor statistics.
+A release title is exactly `vX.Y.Z`. Its body is the `CHANGELOG.md` section verbatim, followed by
+`**Full Changelog**: <compare URL>`, and `scripts/release_notes.py` generates it. Tags are annotated
+(`git tag -a vX.Y.Z -m "vX.Y.Z"`). Never edit a released section or its notes afterward. PyPI is the only distribution
+channel; `docs/releasing.md` describes the procedure and the one-time setup.
 
-When Claude materially contributes to a commit, append `Co-Authored-By: Claude <noreply@anthropic.com>` under the same conditions; a model-specific display name such as `Claude Opus 5.5` may precede the address. That address resolves to the GitHub account [@claude](https://github.com/claude), as verified on October 9, 2026. Include both trailers when both agents contributed materially.
+## Documentation
 
-Historical attribution changes require explicit approval, a verified recoverable backup, preservation of original authors, committers, dates, messages, change sequence, and repository contents except for the approved attribution metadata, and an explicitly approved lease-protected remote update. Retain the original backup until its removal is authorized.
+Write all documentation, reports, commit messages and completion reports in precise, formal English suitable for an
+engineering record, with ASCII quotes. Give titles and headings MLA headline-style title case, keeping the literal
+capitalization of iLyrics, Apple product names, APIs, commands, filenames, options and code identifiers. Every section
+has at least three lines, about 300 characters of prose. Preserve completed reports in `docs/reports/` and record later
+findings in new reports; the planning study and `docs/*-data` directories are historical too. Do not select a software
+license without a separate explicit decision.
+
+## Conventions
+
+These conventions are deliberately flexible: change one in a `docs:` commit when a better form is found, and keep
+`AGENTS.md` and `CONTRIBUTING.md` consistent with each other. The empirical reference device for the next validation
+gate is an iPhone 16 reported to run iOS 27.0.1; its exact build is Unknown until verified on that device, and
+externally researched build metadata or the provisional iPhone 16 Pro canvas is not measured geometry.

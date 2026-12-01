@@ -47,9 +47,9 @@ ci: pin the checkout action
 feat(cli)!: rename the report option
 ```
 
-CI checks the messages of every pull request with commitlint. Commit under your own name and add no trailers. Only the
-maintainer's own work done with Claude is committed with Claude as both the author and the committer; `AGENTS.md`
-describes that rule.
+CI checks the messages of every pull request with commitlint, and commits carry no trailers. In this repository every
+commit is authored and committed by `Claude <noreply@anthropic.com>`, and the maintainer never appears as author,
+committer or co-author; `AGENTS.md` shows the commit command and the rules for merging.
 
 ## Branches and Pull Requests
 
