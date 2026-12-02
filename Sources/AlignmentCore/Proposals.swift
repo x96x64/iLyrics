@@ -164,10 +164,17 @@ func wordProposals(_ line: SourceLine, indices: [Int], spans: [[Int]], duration:
     }
 }
 
+/// Sung length of one estimated syllable of a Latin word in a Japanese line: 450 ms. English words in Japanese songs
+/// are sung far slower than the kana around them (about 500 ms for "Up beat" and 400 ms for "I love you" in a screen
+/// recording of native Music), so the line's own kana pace squeezed them. The value is a heuristic fitted to that
+/// recording, not a measured property of native Music; the separated-vocal activity was tried and rejected, because
+/// backing vocals keep it active through the words.
+let japaneseLatinSyllableMicroseconds = 450_000
+
 /// Japanese unit timing. Aligned units take the span of their labels and extend to the next unit's start, so that the
 /// fill sweeps continuously instead of flashing character by character. A Latin unit, which the Japanese model cannot
-/// hear, lasts its estimated syllables at the line's own pace; leading Latin words therefore start before the first
-/// aligned character, within `bounds`, and trailing ones end after the last.
+/// hear, lasts its estimated syllables at `japaneseLatinSyllableMicroseconds`; leading Latin words therefore start
+/// before the first aligned character, within `bounds`, and trailing ones end after the last.
 func japaneseWordProposals(
     _ units: [JapaneseUnit], labelUnits: [Int], indices: [Int], spans: [[Int]], duration: Int,
     bounds: [Int]? = nil, text: String = ""
@@ -179,9 +186,6 @@ func japaneseWordProposals(
         intervals[u] = intervals[u].map { [min($0[0], interval[0]), max($0[1], interval[1])] } ?? interval
     }
     let aligned = intervals.keys.sorted()
-    // The line's pace: median duration of an aligned unit, bounded to plausible sung syllables.
-    let lengths = aligned.map { intervals[$0]![1] - intervals[$0]![0] }.sorted()
-    let pace = min(400_000, max(120_000, lengths.isEmpty ? 200_000 : lengths[lengths.count / 2]))
     func syllables(_ u: Int) -> Int {
         let utf16 = Array(text.utf16)
         guard units[u].startUTF16 + units[u].lengthUTF16 <= utf16.count else { return 1 }
@@ -193,6 +197,11 @@ func japaneseWordProposals(
             let v = "aeiouy".contains(c)
             if v && !vowel { count += 1 }
             vowel = v
+        }
+        // A final "e" after a consonant is usually silent ("love", "time").
+        let letters = Array(word.lowercased())
+        if count > 1, letters.count > 2, letters.last == "e", !"aeiouy".contains(letters[letters.count - 2]) {
+            count -= 1
         }
         return max(1, count)
     }
@@ -208,7 +217,7 @@ func japaneseWordProposals(
     let first = aligned.first ?? units.count
     var cursor = first < units.count ? result[first][0] : (bounds?[0] ?? 0)
     for u in stride(from: first - 1, through: 0, by: -1) where units[u].labels.isEmpty {
-        let start = max(bounds?[0] ?? 0, cursor - syllables(u) * pace)
+        let start = max(bounds?[0] ?? 0, cursor - syllables(u) * japaneseLatinSyllableMicroseconds)
         result[u] = [start, cursor]
         cursor = start
     }
@@ -218,7 +227,7 @@ func japaneseWordProposals(
         if let next = aligned.first(where: { $0 > u }) {
             result[u] = [before, max(before, intervals[next]![0])]
         } else {
-            let end = min(bounds?[1] ?? duration, before + syllables(u) * pace)
+            let end = min(bounds?[1] ?? duration, before + syllables(u) * japaneseLatinSyllableMicroseconds)
             result[u] = [before, max(before, end)]
         }
     }
