@@ -54,6 +54,17 @@ def statistics_median(values):
     return statistics.median(values)
 
 
+class SyncTests(unittest.TestCase):
+    def test_tap_offset_and_shift(self):
+        self.assertEqual(ev.tap_offset({'tap_play_to_pause_recording_time': {'first_change': 2.0}}), 2.0)
+        self.assertIsNone(ev.tap_offset({}))
+        lines = [{'text': 'ab', 'chars': [{'char': 'a', 'onset': 1.0, 'full': 1.2}], 'start': 1.0, 'end': 1.2}]
+        shifted = ev.shift_reference(lines, -0.25)
+        self.assertAlmostEqual(shifted[0]['start'], 0.75)
+        self.assertAlmostEqual(shifted[0]['chars'][0]['full'], 0.95)
+        self.assertEqual(lines[0]['start'], 1.0)
+
+
 class MatchingTests(unittest.TestCase):
     def test_constant_bias_and_debiasing(self):
         refs = [ref_line('alpha beta', 1.0), ref_line('gamma', 5.0)]

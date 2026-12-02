@@ -218,6 +218,29 @@ def load_offset(directory):
     return json.loads(path.read_text(encoding='utf-8')).get('offset_seconds')
 
 
+def tap_offset(sync):
+    """Recording time of the play-to-pause button change, an alternative recording-to-song offset, or None.
+
+    The extractor's label offset assumes the elapsed label shows floor(song time) without latency. In the recordings
+    examined so far it places song time zero about 0.3 s before the play tap, which is impossible, so the tap is a
+    tighter bound on playback start. It is still a lower bound: the delay from tap to audible output is unknown.
+    """
+    tap = sync.get('tap_play_to_pause_recording_time') or {}
+    return tap.get('first_change')
+
+
+def shift_reference(lines, delta):
+    """Reference lines with every time moved by `delta` seconds."""
+    def moved(value):
+        return None if value is None else value + delta
+
+    shifted = []
+    for line in lines:
+        chars = [dict(c, onset=moved(c.get('onset')), full=moved(c.get('full'))) for c in line['chars']]
+        shifted.append(dict(line, chars=chars, start=moved(line['start']), end=moved(line['end'])))
+    return shifted
+
+
 def format_metrics(name, m):
     if not m.get('n'):
         return f'{name}: n=0'
@@ -253,9 +276,24 @@ def main(argv=None):
     parser.add_argument('baseline', help='ilyrics alignment report (.json) or TTML (.ttml)')
     parser.add_argument('extract_dir', help='output directory of scripts/extract_music_reference.swift')
     parser.add_argument('--json', action='store_true', help='print the result as JSON')
+    parser.add_argument(
+        '--sync',
+        choices=['label', 'tap'],
+        default='label',
+        help='recording-to-song offset: the elapsed label (default) or the play tap (see tap_offset)',
+    )
     args = parser.parse_args(argv)
-    result = build_result(load_baseline(args.baseline), load_reference(args.extract_dir))
+    reference = load_reference(args.extract_dir)
     offset = load_offset(args.extract_dir)
+    if args.sync == 'tap':
+        sync_path = Path(args.extract_dir) / 'sync.json'
+        tap = tap_offset(json.loads(sync_path.read_text(encoding='utf-8'))) if sync_path.exists() else None
+        if tap is None or offset is None:
+            parser.error('--sync tap needs sync.json with the label offset and the play tap time')
+        reference = shift_reference(reference, offset - tap)
+        offset = tap
+    result = build_result(load_baseline(args.baseline), reference)
+    result['sync'] = args.sync
     if offset is not None:
         result['recording_offset_s'] = offset
     print(json.dumps(result, indent=2, sort_keys=True) if args.json else format_text(result))
