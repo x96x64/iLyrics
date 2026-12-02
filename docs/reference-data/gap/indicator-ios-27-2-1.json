@@ -1,0 +1,11 @@
+{
+ "evidence": "Private iPhone recordings (reported iOS 27.2.1, exact build Unknown) of six songs; 13 non-opening interludes and 4 opening interludes measured per frame from decoded crops around the dot row. Only numbers are recorded here; frames stay under the ignored reference-private directory.",
+ "classification": "measured unless a parameter is listed under synthetic",
+ "geometry_native_px": {"dot_diameter": 43.4, "spacing_max": 68.5, "spacing_min": 55.75, "middle_center_x": 174.0, "focused_center_y": 761.0, "slot_to_next_paragraph": 226, "note": "diameter and spacing vary with the pulse; the middle dot stays fixed"},
+ "fill_model": {"form": "dot k ramps linearly over a fraction ramp of the k-th third of [delay, duration - lead)", "lead_s": 1.6, "ramp": 0.69, "unlit_ratio": 0.14, "lead_note": "2.2 s when measured against the instant the dots vanish; 1.6 s against the next lines.csv start, which carries a per-song offset"},
+ "entry_exit_s": {"delay_after_gap_start": 2.4, "fade_in_linear": 0.8, "fade_out_linear": 0.15, "exit_scale": 0.75},
+ "pulse_model": {"form": "group scale 1 - 2A + 2A * (1 + sin(2 pi (t - fade_in/2) / P + phi)) / 2 about the middle dot, t from the end of the delay", "amplitude": 0.125, "period_s": 4.85, "period_range_s": [4.3, 5.7], "phase_rad": -0.25, "scale_range": [0.75, 1.0]},
+ "synthetic": {"delay_cap": "delay is limited to a quarter of the gap for short gaps", "lead_floor": "interval is at least half of the time after the delay", "opening_phase_rad": 1.5707963, "exit_shrink_on_spacing": "the exit shrink is applied to the spacing as well as the diameter", "opening_behavior": "an opening gap shows full-size unlit dots until the delay"},
+ "uncertainty": "Times relative to lines.csv carry a per-song offset of a few tenths of a second; the pulse period varies between songs; n is small and per-parameter standard deviations are not reported here.",
+ "unresolved": ["whether the next line moves at the exit", "cause of the pulse period variation, possibly tempo", "behavior while paused", "behavior for gaps under 9.5 s", "intro fill timing inconsistencies across songs"]
+}

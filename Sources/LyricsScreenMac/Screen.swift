@@ -484,13 +484,12 @@ public final class ScreenRenderer {
         return lift
     }
 
-    /// Three white dots scaled as a group about the middle dot; native coordinates, top-left origin.
+    /// Three white dots about the fixed middle dot; native coordinates, top-left origin.
     static func drawGap(_ s: GapIndicatorState, centerY: Double, canvasHeight: Double = 2556, into c: CGContext) {
-        let middle = GapIndicator.firstCenterX + GapIndicator.spacing
-        let d = GapIndicator.diameter * s.scale
+        let d = s.diameter
         let y = canvasHeight - centerY
         for (k, opacity) in s.opacities.enumerated() {
-            let x = middle + (Double(k) - 1) * GapIndicator.spacing * s.scale
+            let x = GapIndicator.middleCenterX + (Double(k) - 1) * s.spacing
             c.setFillColor(CGColor(gray: 1, alpha: opacity * s.visibility))
             c.fillEllipse(in: CGRect(x: x - d / 2, y: y - d / 2, width: d, height: d))
         }

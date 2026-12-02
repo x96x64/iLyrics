@@ -57,7 +57,9 @@ extension AudioSceneTests {
                 try r.lyricLayer(s).dataProvider!.data! as Data == r.lyricLayer(noMarker).dataProvider!.data! as Data)
         }
         #expect(c.evaluate(Time(3)).gaps[0].state!.visibility == 1)
-        #expect(c.evaluate(Time(3)).gaps[0].state == GapIndicator.fitted.evaluate(elapsed: 3, duration: 6))
+        #expect(
+            c.evaluate(Time(3)).gaps[0].state
+                == GapIndicator.fitted.evaluate(elapsed: 3, duration: 6, opening: true))
         #expect(c.evaluate(Time(6)).paragraphs[0].active)
         #expect(!c.evaluate(Time(5999, 1000)).paragraphs[0].active)
     }

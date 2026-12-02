@@ -7,6 +7,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 ### Changed
 
 - The research-script format identifiers, the annotator storage keys, and the temporary directory prefix now use the `ilyrics` prefix; readers still accept the former `ilyric` identifiers, and the annotator migrates saved annotations from the former storage keys.
+- The interlude indicator follows a remeasurement on iOS 27.2.1: it fades in about 2.4 s into a gap over 0.8 s, pulses between 0.75 and 1.0 scale over about 4.85 s, and leaves with a 0.15 s fade and shrink, with measured dot size and spacing.
 
 ### Fixed
 
