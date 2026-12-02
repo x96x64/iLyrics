@@ -42,27 +42,35 @@ ilyrics render song.m4a lyrics.txt -o video.mp4
 
 iLyrics is published on [PyPI](https://pypi.org/project/ilyrics/), the only distribution channel. The wheel contains a prebuilt native binary and the model templates.
 
+Install with `pipx`, which keeps the tool and its environment separate from other Python projects (recommended):
+
 ```bash
 pipx install ilyrics
-# or
+```
+
+Or with `pip`, into the Python environment of your choice:
+
+```bash
 pip install ilyrics
 ```
 
-Update with `pipx upgrade ilyrics` or `pip install --upgrade ilyrics`; `ilyrics doctor` shows the installed version and the update command. Remove the models first, because they are stored outside the package, then uninstall:
-
-```bash
-ilyrics models remove
-pipx uninstall ilyrics       # or: pip uninstall ilyrics
-```
-
-To build from source instead, which needs Swift 6:
+To work on the code, build from a clone of the repository, which needs Swift 6:
 
 ```bash
 git clone https://github.com/x96x64/iLyrics.git
 cd iLyrics
 swift build -c release
-.build/release/ilyrics --help
+.build/release/ilyrics --version
 ```
+
+All three ways provide the same command, `ilyrics`. Update with `pipx upgrade ilyrics` or `pip install --upgrade ilyrics`; `ilyrics doctor` shows the installed version and the update command. Remove the models first, because they are stored outside the package, then uninstall:
+
+```bash
+ilyrics models remove
+pipx uninstall ilyrics
+```
+
+With `pip`, run `pip uninstall ilyrics` instead of the second command.
 
 ### Alignment Models
 
