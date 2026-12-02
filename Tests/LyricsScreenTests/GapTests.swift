@@ -18,16 +18,49 @@ struct GapTests {
             let s = g.evaluate(elapsed: Double(i) * 0.1, duration: 8)!
             #expect(
                 zip(s.fills, previous).allSatisfy { $0 >= $1 } && s.fills[0] >= s.fills[1] && s.fills[1] >= s.fills[2])
-            #expect(abs(s.scale - 1) <= g.amplitude + 1e-12)
+            #expect(s.scale >= 1 - 2 * g.amplitude - 1e-12 && s.scale <= 1 + 1e-12)
             previous = s.fills
         }
         #expect(g.evaluate(elapsed: 8 - g.lead, duration: 8)!.fills == [1, 1, 1])
         #expect(g.evaluate(elapsed: 7.999, duration: 8)!.visibility < 0.01)
     }
     @Test func shortGapsKeepHalfTheirDurationForFilling() throws {
-        let s = GapIndicator.fitted.evaluate(elapsed: 0.5, duration: 2)!
-        #expect(s.fills[0] > 0 && s.fills[2] == 0)
-        #expect(GapIndicator.fitted.evaluate(elapsed: 1.0, duration: 2)!.fills == [1, 1, 1])
+        // The delay is capped at a quarter of the gap (0.5 s), so the fill runs over [0.5, 1.25).
+        let s = GapIndicator.fitted.evaluate(elapsed: 0.9, duration: 2)!
+        #expect(s.fills[0] == 1 && s.fills[1] > 0 && s.fills[2] == 0)
+        #expect(GapIndicator.fitted.evaluate(elapsed: 1.3, duration: 2)!.fills == [1, 1, 1])
+    }
+    @Test func dotsAppearAfterTheDelayWithALinearFadeAndPulseFromItsMidpoint() throws {
+        let g = GapIndicator.fitted
+        #expect(g.evaluate(elapsed: g.delay - 1e-9, duration: 16)!.visibility < 1e-6)
+        #expect(abs(g.evaluate(elapsed: g.delay + g.fadeIn / 2, duration: 16)!.visibility - 0.5) < 1e-9)
+        #expect(g.evaluate(elapsed: g.delay + g.fadeIn, duration: 16)!.visibility == 1)
+        #expect(g.evaluate(elapsed: g.delay, duration: 16)!.fills == [0, 0, 0])
+        // Measured extrema: diameter 43.4 and spacing 68.5 at the largest size, 32.5 and 55.75 at the smallest.
+        let samples = (0..<500).map { g.evaluate(elapsed: g.delay + 0.4 + Double($0) * 0.02, duration: 16)! }
+        #expect(abs(samples.map(\.diameter).max()! - GapIndicator.diameter) < 0.05)
+        #expect(abs(samples.map(\.diameter).min()! - 0.75 * GapIndicator.diameter) < 0.05)
+        #expect(abs(samples.map(\.spacing).max()! - GapIndicator.maxSpacing) < 0.1)
+        #expect(abs(samples.map(\.spacing).min()! - GapIndicator.minSpacing) < 0.1)
+    }
+    @Test func exitFadesLinearlyAndShrinksWithinTheFadeOut() throws {
+        let g = GapIndicator.fitted
+        let half = g.evaluate(elapsed: 16 - g.fadeOut / 2, duration: 16)!
+        #expect(abs(half.visibility - 0.5) < 1e-9)
+        let before = g.evaluate(elapsed: 16 - g.fadeOut, duration: 16)!
+        let end = g.evaluate(elapsed: 16 - 1e-9, duration: 16)!
+        #expect(end.diameter < before.diameter * (GapIndicator.exitScale + 0.01))
+    }
+    @Test func openingGapShowsUnlitFullSizeDotsUntilTheDelay() throws {
+        let g = GapIndicator.fitted
+        let first = g.evaluate(elapsed: 0, duration: 20, opening: true)!
+        #expect(first.visibility == 1 && first.fills == [0, 0, 0] && first.scale == 1)
+        #expect(g.evaluate(elapsed: g.delay - 1e-9, duration: 20, opening: true)!.scale == 1)
+        let later = g.evaluate(elapsed: g.delay + g.period / 2, duration: 20, opening: true)!
+        #expect(abs(later.scale - (1 - 2 * g.amplitude)) < 1e-9)
+        #expect(g.evaluate(elapsed: 20, duration: 20, opening: true) == nil)
+        #expect(
+            g.evaluate(elapsed: 7, duration: 20, opening: true) == g.evaluate(elapsed: 7, duration: 20, opening: true))
     }
     @Test func invalidParametersAreRejected() {
         #expect(throws: ScreenError.self) {
@@ -85,11 +118,9 @@ struct GapTests {
         }
         // During the gap the first dot is lit; its center pixel at the focused row is bright.
         let row = Int(GapIndicator.focusedCenterY)
-        let x = Int(GapIndicator.firstCenterX)
+        let x = Int(GapIndicator.middleCenterX - GapIndicator.minSpacing)
         let w = c.canvasWidth
         #expect(first[0][(row * w + x) * 4 + 3] > 200)
-        #expect(
-            [UInt8](try renderer.lyricLayer(c.evaluate(Time(1))).dataProvider!.data! as Data)[(row * w + x) * 4 + 3]
-                != first[0][(row * w + x) * 4 + 3])
+        #expect(first[1][(row * w + x) * 4 + 3] != first[0][(row * w + x) * 4 + 3])
     }
 }

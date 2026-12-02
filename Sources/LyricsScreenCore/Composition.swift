@@ -228,7 +228,9 @@ public struct LyricsComposition: Sendable {
                 index: i, translationY: g.position - shift(g.position) - scroll(at: time, below: g.position - target),
                 state: t >= gapWindows[i].close
                     ? nil
-                    : g.indicator.evaluate(elapsed: (media - g.begin).seconds, duration: (g.end - g.begin).seconds))
+                    : g.indicator.evaluate(
+                        elapsed: (media - g.begin).seconds, duration: (g.end - g.begin).seconds,
+                        opening: g.begin == Time(0)))
         }
         return CompositionSnapshot(
             output: time, media: media, focus: focus, scroll: movement.position, velocity: movement.velocity,
