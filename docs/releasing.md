@@ -7,7 +7,9 @@ This document is for maintainers. A release publishes the package `ilyrics` to P
 1. PyPI Trusted Publishing: on pypi.org, open the project (or "Publishing" in the account settings for a new
    project) and add a GitHub publisher with owner `x96x64`, repository `iLyrics`, workflow `release.yml` and
    environment `pypi`.
-2. GitHub environment: in the repository settings, create the environment `pypi`. Optionally require a reviewer.
+2. GitHub environment: in the repository settings, create the environment `pypi`. Under "Deployment branches and
+   tags", choose "Selected branches and tags" and add a tag rule `v*`; without it, the publishing job of a tag is
+   rejected by the environment protection rules. Optionally require a reviewer.
 
 ## Procedure
 
@@ -25,10 +27,16 @@ This document is for maintainers. A release publishes the package `ilyrics` to P
    swift format lint --strict --recursive Sources Tests Package.swift
    swift test
    sh packaging/package.sh X.Y.Z .build/release/ilyrics dist
+   python3 packaging/verify_installation.py dist
    ```
 
-6. Commit with `chore(release): X.Y.Z`, then tag and push (see Commit and Pull Request Guidelines in `AGENTS.md`
-   for how commits reach `main`):
+   CI does not install the wheel, and no hosted runner verifies the minimum supported macOS 14, so the last command
+   is the only installation check before publication. To confirm the minimum version, run it in a macOS 14 virtual
+   machine on Apple silicon (for example with tart or UTM) as well, especially when a release changes the binary's
+   use of system frameworks.
+
+6. Commit with `chore(release): X.Y.Z`, then tag and push (see Commits and Attribution in `AGENTS.md` for how
+   commits reach `main`):
 
    ```sh
    git tag -a vX.Y.Z -m "vX.Y.Z"
