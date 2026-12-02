@@ -109,6 +109,18 @@ class MatchingTests(unittest.TestCase):
         self.assertEqual(ev.utf16_prefix('a\U0001f600b', 3), 'a\U0001f600')
         self.assertEqual(ev.utf16_prefix('ab', 1), 'a')
 
+    def test_background_vocals_are_not_part_of_the_reference_text(self):
+        self.assertEqual(ev.strip_background('Remember the time? (Do you, do you?)'), 'Remember the time?')
+        self.assertEqual(ev.strip_background('Plain line'), 'Plain line')
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'lines.csv').write_text(
+                'start_time,end_time,lyrics_line\n1.0,2.0,"Lead line (background, words)"\n', encoding='utf-8'
+            )
+            lines = ev.load_reference(tmp)
+        self.assertEqual(lines[0]['text'], 'Lead line')
+        report = [{'text': 'Lead line', 'status': 'aligned', 'interval_us': [1_000_000, 2_000_000]}]
+        self.assertEqual(len(ev.match_lines(report, lines)), 1)
+
     def test_ttml_loading(self):
         ttml = (
             '<tt xmlns="http://www.w3.org/ns/ttml"><body><div>'
