@@ -181,6 +181,11 @@ def load_baseline(path):
     return load_ttml(path) if str(path).endswith('.ttml') else load_report(path)
 
 
+def strip_background(text):
+    """The lead text of an extracted line: parenthesized background vocals removed, as `ilyrics align` does."""
+    return re.sub(r'\s*\([^()]*\)', '', text).strip()
+
+
 def load_reference(directory):
     """Reference lines from chars.json, or from lines.csv (line timing only) when chars.json is absent."""
     directory = Path(directory)
@@ -201,7 +206,8 @@ def load_reference(directory):
     with open(directory / 'lines.csv', encoding='utf-8', newline='') as handle:
         return [
             {
-                'text': row['lyrics_line'],
+                # Background vocals are written in parentheses after the lead text; the report line holds the lead only.
+                'text': strip_background(row['lyrics_line']),
                 'chars': [],
                 'start': float(row['start_time']),
                 'end': float(row['end_time']),

@@ -335,11 +335,29 @@ struct CharBox {
     var estimated: Bool
 }
 
+/// Advance width of a character in em for a bold proportional sans-serif face (approximate, Latin); CJK is 1.
+func nominalAdvance(_ ch: String) -> Double {
+    guard let c = ch.first else { return 1 }
+    if isCJK(c) { return 1 }
+    switch c {
+    case "i", "j", "l", ".", ",", ":", ";", "'", "’", "!", "|": return 0.28
+    case "f", "t", "r", "I", "(", ")", "-", "\"", "“", "”": return 0.37
+    case "m": return 0.9
+    case "w", "W", "M": return 0.82
+    case "?", "？": return 0.56
+    case "a", "b", "c", "d", "e", "g", "h", "k", "n", "o", "p", "q", "s", "u", "v", "x", "y", "z": return 0.58
+    default: return c.isUppercase ? 0.68 : (c.isNumber ? 0.6 : 0.58)
+    }
+}
+
 struct Row {
     var text: String
     var confidence: Double
     var box: Rect
     var chars: [CharBox]  // non-whitespace graphemes only
+    /// Median of box width over the nominal advance width of the character: an estimate of the font size in pixels
+    /// that does not depend on whether the row happens to hold narrow letters such as i and t.
+    var fontSize: Double { median(chars.map { $0.box.width / nominalAdvance($0.ch) }) }
 }
 
 func recognize(_ cg: CGImage, languages: [String], fast: Bool = false) -> [VNRecognizedTextObservation] {
@@ -429,11 +447,31 @@ func artworkSignature(_ pb: CVPixelBuffer) -> [Double] {
     }
 }
 
+/// Fewest characters on each side for a font-size comparison. The width-based estimate of a short row, such as the
+/// last word of a wrapped line, is unreliable, so a wrapped continuation never counts as a different font.
+let minCharsForSize = 8
+
+/// True when `small` is set in a clearly smaller font than `large`. Sizes are medians over all characters of the
+/// rows (see `Row.fontSize`); background vocals are about 0.7 of the lead size, and rows of one lead line differ by
+/// far less. Both sides need `minCharsForSize` characters, otherwise the evidence is too weak and the answer is no.
+func isSmallerFont(_ small: [Row], than large: [Row]) -> Bool {
+    let a = small.flatMap { $0.chars }
+    let b = large.flatMap { $0.chars }
+    guard a.count >= minCharsForSize, b.count >= minCharsForSize else { return false }
+    func size(_ chars: [CharBox]) -> Double { median(chars.map { $0.box.width / nominalAdvance($0.ch) }) }
+    return size(a) < 0.8 * size(b)
+}
+
+/// A block of visual rows is a lead line, optionally with the smaller background vocals shown next to it.
 struct ActiveLine {
     var time: Double
     var rows: [Row]
     var score: Double
+    /// Rows of the background vocals shown with this lead line, in reading order; empty when there are none.
+    var background: [Row] = []
     var text: String { joinRows(rows.map { $0.text }) }
+    var backgroundText: String { joinRows(background.map { $0.text }) }
+    var backgroundChars: [CharBox] { background.flatMap { $0.chars } }
     var confidence: Double { rows.map { $0.confidence }.reduce(0, +) / Double(max(1, rows.count)) }
     var top: Double { rows[0].box.y0 }
     var chars: [CharBox] { rows.flatMap { $0.chars } }
@@ -468,38 +506,72 @@ func detectActiveLine(_ pb: CVPixelBuffer, time: Double, controlsVisible: Bool, 
             return percentile(h, 0.97) - percentile(h, 0.10)
         }
     }
-    // Group visual rows into lyric lines: small vertical gap, the same left edge and a similar contrast.
+    // Group visual rows into lyric lines: small vertical gap, the same left edge, a similar contrast and the same
+    // font size. The gap is compared with the font size rather than the row height, which depends on the glyphs of the
+    // row: a wrapped row with tall glyphs would otherwise join the next line.
     var groups: [[Int]] = []
     for i in rows.indices {
         if let last = groups.last, let p = last.last,
-            rows[i].box.y0 - rows[p].box.y1 < 0.55 * max(rows[p].box.height, rows[i].box.height),
+            rows[i].box.y0 - rows[p].box.y1 < 0.5 * max(rows[p].fontSize, rows[i].fontSize),
             abs(rows[i].box.x0 - rows[p].box.x0) < 60,
-            min(rowScores[i], rowScores[p]) >= 0.3 * max(rowScores[i], rowScores[p])
+            min(rowScores[i], rowScores[p]) >= 0.3 * max(rowScores[i], rowScores[p]),
+            !isSmallerFont([rows[i]], than: last.map { rows[$0] }),
+            !isSmallerFont(last.map { rows[$0] }, than: [rows[i]])
         {
             groups[groups.count - 1].append(i)
         } else {
             groups.append([i])
         }
     }
-    let scored: [(Double, [Row])] = groups.map { g in
-        (g.map { rowScores[$0] }.reduce(0, +) / Double(g.count), g.map { rows[$0] })
+    // A group in a smaller font right next to a group in a larger font is the background vocals of the larger one
+    // (the nearer one when both neighbors qualify). Its contrast is not compared: it may be lit while the lead is not.
+    var backgroundOf = [Int: [[Int]]]()
+    var isBackground = Set<Int>()
+    func lead(of k: Int, step: Int) -> Int? {
+        let n = k + step
+        guard groups.indices.contains(n) else { return nil }
+        let (above, below) = step < 0 ? (groups[n], groups[k]) : (groups[k], groups[n])
+        let gap = rows[below[0]].box.y0 - rows[above.last!].box.y1
+        let tight = 0.8 * min(rows[above.last!].box.height, rows[below[0]].box.height)
+        guard gap < tight, abs(rows[groups[n][0]].box.x0 - rows[groups[k][0]].box.x0) < 60,
+            isSmallerFont(groups[k].map { rows[$0] }, than: groups[n].map { rows[$0] })
+        else { return nil }
+        return n
+    }
+    func gapBetween(_ a: Int, _ b: Int) -> Double {
+        let (u, d) = a < b ? (a, b) : (b, a)
+        return rows[groups[d][0]].box.y0 - rows[groups[u].last!].box.y1
+    }
+    for k in groups.indices {
+        let candidates = [lead(of: k, step: -1), lead(of: k, step: 1)].compactMap { $0 }
+        guard let n = candidates.min(by: { gapBetween(k, $0) < gapBetween(k, $1) }) else { continue }
+        isBackground.insert(k)
+        backgroundOf[n, default: []].append(groups[k])
+    }
+    // A group that is itself a background of a neighbor never takes background groups of its own.
+    for k in isBackground { backgroundOf[k] = nil }
+    let scored: [(Double, [Row], [Row])] = groups.indices.compactMap { k in
+        guard !isBackground.contains(k) else { return nil }
+        let g = groups[k]
+        let bg = (backgroundOf[k] ?? []).flatMap { $0 }.sorted { $0 < $1 }.map { rows[$0] }
+        return (g.map { rowScores[$0] }.reduce(0, +) / Double(g.count), g.map { rows[$0] }, bg)
     }
     if verbose {
-        for (score, g) in scored {
-            for r in g {
+        for (score, g, bg) in scored {
+            for r in g + bg {
                 print(
                     String(
-                        format: "  score %.0f conf %.2f y %.0f-%.0f x %.0f-%.0f %@", score, r.confidence, r.box.y0,
-                        r.box.y1, r.box.x0, r.box.x1, r.text))
+                        format: "  score %.0f conf %.2f y %.0f-%.0f x %.0f-%.0f size %.0f %@", score, r.confidence,
+                        r.box.y0, r.box.y1, r.box.x0, r.box.x1, r.fontSize, r.text))
             }
         }
     }
-    let all = scored.map { ActiveLine(time: time, rows: $0.1, score: $0.0) }
+    let all = scored.map { ActiveLine(time: time, rows: $0.1, score: $0.0, background: $0.2) }
     guard let best = scored.max(by: { $0.0 < $1.0 }) else { return (nil, all) }
     // The active line is sharp and bright; the other lines are blurred and dimmed.
     let others = scored.filter { $0.0 != best.0 || $0.1[0].box.y0 != best.1[0].box.y0 }.map { $0.0 }
     guard best.0 >= 70, best.0 >= 1.8 * (others.max() ?? 0) else { return (nil, all) }
-    return (ActiveLine(time: time, rows: best.1, score: best.0), all)
+    return (ActiveLine(time: time, rows: best.1, score: best.0, background: best.2), all)
 }
 
 struct Segment {
@@ -518,7 +590,11 @@ struct Segment {
         let bestText = counts.max { a, b in
             a.value.0 != b.value.0 ? a.value.0 < b.value.0 : a.value.1 < b.value.1
         }!.key
-        return samples.filter { $0.text == bestText }.max { $0.confidence < $1.confidence }!
+        // Background vocals may be missed in single samples: prefer samples that show them when most of them do.
+        let sameText = samples.filter { $0.text == bestText }
+        let withBackground = sameText.filter { !$0.background.isEmpty }
+        let pool = withBackground.count * 2 >= sameText.count ? withBackground : sameText.filter { $0.background.isEmpty }
+        return pool.max { $0.confidence < $1.confidence }!
     }
 }
 
@@ -557,7 +633,22 @@ func buildSegments(_ samples: [(Double, ActiveLine?)]) -> [Segment] {
         }
     }
     close()
-    return segments
+    // A short fragment followed shortly by the same text at the same position belongs to one line whose active
+    // detection dropped out for a moment (for example while the wipe passes a bold word).
+    var merged: [Segment] = []
+    for seg in segments {
+        if var prev = merged.last, prev.endTime - prev.startTime < 1.0,
+            seg.startTime - prev.endTime <= 1.5,
+            abs(seg.samples[0].top - prev.samples[0].top) < 20,
+            similarity(seg.representative.text, prev.representative.text) >= 0.5
+        {
+            prev.samples += seg.samples
+            merged[merged.count - 1] = prev
+        } else {
+            merged.append(seg)
+        }
+    }
+    return merged
 }
 
 // MARK: - Sync from the player controls
@@ -679,6 +770,33 @@ struct LineResult {
     var timings: [CharTiming]
     var confidence: Double
     var flags: [String]
+    var backgroundText = ""
+    var backgroundChars: [CharBox] = []
+    var backgroundTimings: [CharTiming] = []
+}
+
+/// Timings of the background characters of one line. Characters without a measurable wipe take the interpolation of
+/// their neighbors; when none is measurable the result is empty and the background gets no timing.
+func backgroundTimings(times: [Double], traces: [[Double]]) -> [CharTiming] {
+    var timings: [CharTiming] = []
+    var ranges: [Double] = []
+    for trace in traces {
+        let r = charTiming(times: times, values: trace)
+        timings.append(r.timing)
+        ranges.append(r.range)
+    }
+    let typical = median(ranges)
+    for c in timings.indices where !timings[c].valid || ranges[c] < 0.4 * typical { timings[c].valid = false }
+    let validIdx = timings.indices.filter { timings[$0].valid }
+    guard !validIdx.isEmpty else { return [] }
+    for c in timings.indices where !timings[c].valid {
+        let a = validIdx.last { $0 < c }.map { timings[$0] }
+        let b = validIdx.first { $0 > c }.map { timings[$0] }
+        let onset = [a?.full, b?.onset].compactMap { $0 }
+        timings[c].onset = onset.reduce(0, +) / Double(onset.count)
+        timings[c].full = onset.reduce(0, +) / Double(onset.count)
+    }
+    return timings
 }
 
 func main() async throws {
@@ -800,12 +918,18 @@ func main() async throws {
     let reps = segments.map { $0.representative }
     var traceTimes = [[Double]](repeating: [], count: segments.count)
     var traces = segments.indices.map { i in [[Double]](repeating: [], count: reps[i].chars.count) }
+    var backgroundTraces = segments.indices.map { i in
+        [[Double]](repeating: [], count: reps[i].backgroundChars.count)
+    }
     let windows = segments.map { ($0.startTime, $0.endTime + sampleSpacing * 0.9) }
     try await forEachFrame(url: videoURL, startTime: startTime, endTime: endTime) { _, t, pb in
         for (i, w) in windows.enumerated() where t >= w.0 && t <= w.1 {
             withPixels(pb) { px in
                 for (c, cb) in reps[i].chars.enumerated() {
                     traces[i][c].append(brightMean(px.histogram(cb.box, whiteness: true), fraction: 0.05))
+                }
+                for (c, cb) in reps[i].backgroundChars.enumerated() {
+                    backgroundTraces[i][c].append(brightMean(px.histogram(cb.box, whiteness: true), fraction: 0.05))
                 }
             }
             traceTimes[i].append(t)
@@ -823,6 +947,9 @@ func main() async throws {
         if keep < lead.count {
             traceTimes[i].removeLast(lead.count - keep)
             for c in traces[i].indices { traces[i][c].removeLast(traces[i][c].count - keep) }
+            for c in backgroundTraces[i].indices {
+                backgroundTraces[i][c].removeLast(max(0, backgroundTraces[i][c].count - keep))
+            }
         }
     }
     if debug {
@@ -873,10 +1000,21 @@ func main() async throws {
         if timings.first?.censoredOnset == true { flags.append("onset before window (censored)") }
         if rep.confidence < 0.5 { flags.append(String(format: "low OCR confidence %.2f", rep.confidence)) }
         if rep.chars.contains(where: { $0.estimated }) { flags.append("char boxes estimated") }
-        lines.append(
-            LineResult(
-                segment: seg, text: rep.text, chars: rep.chars, timings: timings, confidence: rep.confidence,
-                flags: flags))
+        var result = LineResult(
+            segment: seg, text: rep.text, chars: rep.chars, timings: timings, confidence: rep.confidence,
+            flags: flags)
+        if !rep.background.isEmpty {
+            let bgTimings = backgroundTimings(times: traceTimes[i], traces: backgroundTraces[i])
+            if bgTimings.count == rep.backgroundChars.count {
+                result.backgroundText = rep.backgroundText
+                result.backgroundChars = rep.backgroundChars
+                result.backgroundTimings = bgTimings
+            } else {
+                result.flags.append("background vocals without a measurable wipe")
+                result.backgroundText = rep.backgroundText
+            }
+        }
+        lines.append(result)
     }
 
     // Monotonicity checks and outputs (song time = recording time - offset).
@@ -901,8 +1039,10 @@ func main() async throws {
         if start < previousStart - 0.034 || end < start - 0.034 { monotonic = false }
         if !monotonic { nonMonotonic += 1 }
         previousStart = start
-        lyricsOut += line.text + "\n"
-        linesCSV += "\(fmt(start)),\(fmt(end)),\(csvEscape(line.text))\n"
+        // Background vocals follow the lead text in parentheses, the syntax of `ilyrics align` input.
+        let written = line.backgroundText.isEmpty ? line.text : "\(line.text) (\(line.backgroundText))"
+        lyricsOut += written + "\n"
+        linesCSV += "\(fmt(start)),\(fmt(end)),\(csvEscape(written))\n"
         for r in wordRanges(text: line.text) where r.upperBound <= onsets.count {
             wordsCSV += "\(fmt(onsets[r.lowerBound])),\(fmt(fulls[r.upperBound - 1]))\n"
             wordTotal += 1
@@ -913,10 +1053,19 @@ func main() async throws {
                 "char": cb.ch, "onset": onsets[c], "full": fulls[c], "interpolated": !line.timings[c].valid,
             ])
         }
-        charsJSON.append([
+        var entry: [String: Any] = [
             "line": n + 1, "text": line.text, "ocr_confidence": line.confidence, "monotonic": monotonic,
             "flags": line.flags, "chars": charEntries,
-        ])
+        ]
+        if !line.backgroundText.isEmpty {
+            var bgEntries: [[String: Any]] = []
+            for (c, cb) in line.backgroundChars.enumerated() {
+                let t = line.backgroundTimings[c]
+                bgEntries.append(["char": cb.ch, "onset": t.onset - offset, "full": t.full - offset])
+            }
+            entry["background"] = ["text": line.backgroundText, "chars": bgEntries]
+        }
+        charsJSON.append(entry)
     }
     try lyricsOut.write(to: outDir.appendingPathComponent("lyrics.txt"), atomically: true, encoding: .utf8)
     try linesCSV.write(to: outDir.appendingPathComponent("lines.csv"), atomically: true, encoding: .utf8)
