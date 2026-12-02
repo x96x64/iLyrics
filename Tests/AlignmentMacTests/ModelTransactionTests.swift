@@ -2,6 +2,9 @@ import Foundation
 import Testing
 @testable import AlignmentMac
 
+/// Serialized because one test spawns an `ilyrics` subprocess while others hold advisory locks; running them in
+/// parallel let a lock outlive its scope and made the exclusive-lock checks fail intermittently in CI.
+@Suite(.serialized)
 struct ModelTransactionTests {
     @Test func interruptedPublicationsRestoreAtEveryMoveBoundary() throws {
         let fm = FileManager.default
