@@ -11,6 +11,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 ### Fixed
 
 - `ilyrics align` no longer compresses lines before a stretch of singing that the lyrics omit, such as an unlisted rap or ad-lib, and then stretches one line over it; line boundaries may absorb such material at a fixed cost per frame.
+- A line that alignment could not place between two aligned lines no longer spans a long instrumental or unlisted passage; it takes at most 2.5 s on the side with more vocal activity, so the interlude indicator appears in the rest of the gap.
 
 ## [1.4.0] - 2026-12-02
 

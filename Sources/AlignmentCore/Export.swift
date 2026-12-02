@@ -132,6 +132,46 @@ public enum TTMLExport {
         return result
     }
 
+    /// Shorten an interior run whose even spread would exceed `perLine` microseconds per line, so a long instrumental
+    /// or unlisted passage stays an interlude instead of one placed line. The run keeps `perLine` per line and sits
+    /// against the neighbour whose side of the gap has the larger share of vocal activity; the following neighbour
+    /// wins ties. Boundary runs and protected lines keep their placements.
+    public static func compactInteriorFallbacks(
+        _ rows: [LineAlignment], fills: [Int: [Int]], level: [Double], reference: Double,
+        perLine: Int = 2_500_000, protectedLines: Set<Int> = []
+    ) -> [Int: [Int]] {
+        let threshold = reference - VocalRules.onsetActivityDB
+        let frame = VocalRules.frameMicroseconds
+        func activity(_ a: Int, _ b: Int) -> Double {
+            let lo = max(0, a / frame)
+            let hi = min(level.count, b / frame)
+            guard hi > lo, reference.isFinite, reference > -120 else { return 0 }
+            return Double(level[lo..<hi].filter { $0 > threshold }.count) / Double(hi - lo)
+        }
+        var result = fills
+        var i = 0
+        while i < rows.count {
+            if rows[i].estimate != nil {
+                i += 1
+                continue
+            }
+            var j = i + 1
+            while j < rows.count && rows[j].estimate == nil { j += 1 }
+            defer { i = j }
+            guard i > 0, j < rows.count, !rows[i..<j].contains(where: { protectedLines.contains($0.id) }) else {
+                continue
+            }
+            let a = rows[i - 1].estimate![1]
+            let b = rows[j].estimate![0]
+            let n = j - i
+            let span = n * perLine
+            guard b - a > span else { continue }
+            let start = activity(a, a + span) > activity(b - span, b) ? a : b - span
+            for k in 0..<n { result[rows[i + k].id] = [start + k * perLine + 1, start + (k + 1) * perLine] }
+        }
+        return result
+    }
+
     /// Word-granularity TTML: one paragraph per line; untimed vocable-only lines are omitted.
     /// Lines in `secondVoice` carry `ttm:agent="v2"`, a duet's second singer.
     public static func ttml(

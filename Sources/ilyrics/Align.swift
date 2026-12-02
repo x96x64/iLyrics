@@ -130,10 +130,13 @@ enum Align {
         console.detail("  Aligned in \(elapsed(alignedAt.timeIntervalSince(separatedAt)))")
         let omitted = keepAdLibs ? [] : rows.filter { $0.estimate == nil && TTMLExport.nonlexical($0.text) }.map(\.id)
         let activity = try VocalRules.activity(vocals)
-        let fills = TTMLExport.relocateBoundaryFallbacks(
-            rows, fills: TTMLExport.fillUnresolved(rows, duration: duration),
-            duration: duration, level: activity.level, reference: activity.reference,
-            protectedLines: Set(omitted).union(normalized.background.keys))
+        let protected = Set(omitted).union(normalized.background.keys)
+        let fills = TTMLExport.compactInteriorFallbacks(
+            rows,
+            fills: TTMLExport.relocateBoundaryFallbacks(
+                rows, fills: TTMLExport.fillUnresolved(rows, duration: duration),
+                duration: duration, level: activity.level, reference: activity.reference, protectedLines: protected),
+            level: activity.level, reference: activity.reference, protectedLines: protected)
         let ttml = try TTMLExport.ttml(
             rows, fills: fills, background: normalized.background, dropNonlexical: !keepAdLibs,
             secondVoice: normalized.secondVoice)
