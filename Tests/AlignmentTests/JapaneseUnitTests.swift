@@ -51,8 +51,9 @@ struct JapaneseUnitTests {
         let words = japaneseWordProposals(
             units, labelUnits: [2, 3], indices: [0, 1], spans: [[100, 110], [115, 125]], duration: 10_000_000,
             bounds: [1_000_000, 9_000_000], text: text)
-        // Each aligned character lasts 200 ms, so "I" (one vowel group) and "love" (two) take 200 and 400 ms before 2 s.
-        #expect(words[0].interval == [1_400_000, 1_600_000] && words[1].interval == [1_600_000, 2_000_000])
+        // "I" and "love" (its final "e" silent) are one estimated syllable each, 450 ms apiece before 2 s, whatever
+        // the pace of the aligned characters.
+        #expect(words[0].interval == [1_100_000, 1_550_000] && words[1].interval == [1_550_000, 2_000_000])
         // The first character's fill continues until the next character begins.
         #expect(words[2].interval == [2_000_000, 2_300_000] && words[3].interval == [2_300_000, 2_500_000])
     }
