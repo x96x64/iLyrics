@@ -116,6 +116,9 @@ public func alignLyrics(
             }
             rows[i].wordEstimates = valid ? words : nil
         }
+        for i in rows.indices {
+            VocalRules.refineJapanese(&rows[i])
+        }
     }
     return rows
 }
