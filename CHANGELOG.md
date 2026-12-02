@@ -8,6 +8,10 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 - The research-script format identifiers, the annotator storage keys, and the temporary directory prefix now use the `ilyrics` prefix; readers still accept the former `ilyric` identifiers, and the annotator migrates saved annotations from the former storage keys.
 
+### Fixed
+
+- `ilyrics align` no longer compresses lines before a stretch of singing that the lyrics omit, such as an unlisted rap or ad-lib, and then stretches one line over it; line boundaries may absorb such material at a fixed cost per frame.
+
 ## [1.4.0] - 2026-12-02
 
 ### Added

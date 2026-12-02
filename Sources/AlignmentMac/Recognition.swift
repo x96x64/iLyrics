@@ -84,9 +84,12 @@ public final class RecognitionModel {
 
 /// Complete native line and word alignment of separated vocals against untimed lyrics.
 /// `neighbourAcceptance` selects the version 3 acceptance rules; the default reproduces the Python reference (version 2).
+/// `boundaryPenalty`, when set, lets the blanks at line boundaries absorb sung material missing from the lyrics at
+/// that cost per frame (see `ctcPath`); nil keeps the closed reference path.
 public func alignLyrics(
     _ lyrics: Data, vocals: [Float], durationMicroseconds: Int, model: RecognitionModel,
-    neighbourAcceptance: Bool = false, language: LyricLanguage = .english
+    neighbourAcceptance: Bool = false, language: LyricLanguage = .english,
+    boundaryPenalty: Double? = nil
 ) throws -> [LineAlignment] {
     let source = try LyricSource(lyrics)
     let targets =
@@ -97,7 +100,9 @@ public func alignLyrics(
         throw AlignmentError.invalid("Text cannot be represented by the recognition model")
     }
     let emissions = try model.emissions(vocals)
-    let spans = try ctcPath(emissions, targets: targets.tokens.map { model.vocabulary[$0]! }, blank: model.blank)
+    let spans = try ctcPath(
+        emissions, targets: targets.tokens.map { model.vocabulary[$0]! }, blank: model.blank,
+        openBlanks: boundaryPenalty == nil ? [] : lineBoundaryBlanks(targets), openPenalty: boundaryPenalty ?? 0)
     var rows = try proposals(
         source, duration: durationMicroseconds, emissions: emissions, targets: targets, spans: spans,
         vocabulary: model.vocabulary, blank: model.blank)
