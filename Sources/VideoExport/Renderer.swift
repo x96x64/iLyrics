@@ -111,7 +111,7 @@ public final class Renderer {
         fit = Fit(width: Double(width), height: Double(height))
         latin = try TextLayout(text: Timeline.text, scale: fit.scale)
         japanese = try TextLayout(text: Timeline.japanese, scale: fit.scale)
-        label = try TextLayout(text: "iLyric / SYNTHETIC STUDY", size: 13, scale: fit.scale)
+        label = try TextLayout(text: "iLyrics / SYNTHETIC STUDY", size: 13, scale: fit.scale)
         // One static backdrop, blurred before foreground composition. No per-frame GPU readback.
         let ctx = try context(width: 402, height: 874)
         ctx.setFillColor(CGColor(srgbRed: 0.07, green: 0.12, blue: 0.20, alpha: 1))

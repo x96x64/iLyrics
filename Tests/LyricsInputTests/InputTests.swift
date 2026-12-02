@@ -77,7 +77,7 @@ struct InputTests {
     }
     @Test func sourceErrors() async throws {
         await #expect(throws: InputError.self) {
-            try await LocalAudio.decode(URL(fileURLWithPath: "/nonexistent-ilyric-fixture.wav"))
+            try await LocalAudio.decode(URL(fileURLWithPath: "/nonexistent-ilyrics-fixture.wav"))
         }
     }
 }
