@@ -1,4 +1,4 @@
-# iLyric State-Controlled Japanese Typography Refinement
+# iLyrics State-Controlled Japanese Typography Refinement
 
 ## Disposition
 

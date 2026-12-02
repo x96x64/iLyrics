@@ -1,10 +1,10 @@
-# iLyric Native-Space Typography Calibration
+# iLyrics Native-Space Typography Calibration
 
 ## Disposition
 
 **A shared typography model suitable for the first measured Lyrics fidelity vertical slice is not yet established.** A small public-system-font model substantially explains ordinary Latin ink geometry, but wrapping remains sensitive to an underidentified paragraph width. Two Japanese cases require different effective sizes under the tested model. The mixed-script case does not establish a general alignment or fallback rule.
 
-The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture remains **retained with qualifications**. This experiment does not contradict deterministic arbitrary-time rendering or justify Metal. Production typography, motion, materials, output transforms, and the `ilyric` executable are unchanged. No native iOS 27 Music fidelity claim follows from these results.
+The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture remains **retained with qualifications**. This experiment does not contradict deterministic arbitrary-time rendering or justify Metal. Production typography, motion, materials, output transforms, and the `ilyrics` executable are unchanged. No native iOS 27 Music fidelity claim follows from these results.
 
 ## Starting Evidence and Provenance
 

@@ -1,4 +1,4 @@
-# iLyric Inactive-Appearance Commands
+# iLyrics Inactive-Appearance Commands
 
 ## Experimental Rendering
 

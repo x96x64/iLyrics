@@ -2,7 +2,7 @@
 
 ## Scope and Inputs
 
-This isolated personal-use experiment produces review-required English line timing for complete 25-ms–600-second recordings. It is not a stable public CLI or an unattended singing aligner. The [engineering report](review-first-full-song.md) documents poor coverage and correspondence failures. Production `ilyric`, the existing excerpt commands, and versioned renderer projects are unchanged.
+This isolated personal-use experiment produces review-required English line timing for complete 25-ms–600-second recordings. It is not a stable public CLI or an unattended singing aligner. The [engineering report](review-first-full-song.md) documents poor coverage and correspondence failures. Production `ilyrics`, the existing excerpt commands, and versioned renderer projects are unchanged.
 
 Supply a local audio file of at most 256 MiB, complete UTF-8 lyrics of at most 64 KiB, and the already provisioned pinned English wav2vec2 model. No network access or model download occurs. The isolated environment requires the existing Torch, Transformers, NumPy, SciPy, SoundFile, and FFmpeg dependencies. Missing assets return exit 3; invalid input or failed processing returns exit 2; structural preparation returns exit 0 without acoustic acceptance. Diagnostics use standard error and the result summary uses standard output. Output files must be new, in an existing ignored directory.
 

@@ -1,4 +1,4 @@
-# iLyric Experimental Project Format
+# iLyrics Experimental Project Format
 
 ## Status and Format Selection
 

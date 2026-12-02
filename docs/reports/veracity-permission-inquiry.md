@@ -10,7 +10,7 @@ Subject: Permission Scope for the veracity Singing-Detection Checkpoint
 
 Dear CPJKU veracity Maintainers,
 
-The iLyric project is preparing a bounded, isolated, noncommercial evaluation of the singing-voice detector accompanying your ISMIR 2021 publication. The proposed checkpoint is `dataset/jamendo/models/model_log_0mean/model.pt` at repository revision `0983900f136173015f3c5d0b116be014edd33905`, Git blob `6d8a4434482615b142e45b8220ff5a0462a9fee6` (7,433,173 bytes).
+The iLyrics project is preparing a bounded, isolated, noncommercial evaluation of the singing-voice detector accompanying your ISMIR 2021 publication. The proposed checkpoint is `dataset/jamendo/models/model_log_0mean/model.pt` at repository revision `0983900f136173015f3c5d0b116be014edd33905`, Git blob `6d8a4434482615b142e45b8220ff5a0462a9fee6` (7,433,173 bytes).
 
 The repository contains an MIT license and instructions for reproducing predictions with this checkpoint. Could you confirm whether that license covers the pretrained checkpoint, or identify any separate terms and the appropriate rights holder?
 

@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **Aligning the complete supplied lyrics to separated vocals is the strongest synchronization result recorded by iLyric, but it does not pass M1 under the frozen criteria.** Replacing the mixture with the pinned Demucs vocal stem as the CTC input doubled retained line estimates from 53 to 106 of 140 occurrences and reduced unresolved occurrences from 87 to 34. EN-F01 and EN-F03 satisfied every M1 condition. EN-F02 failed one condition: a single retained estimate did not overlap its reference and was not flagged as a displacement.
+October 9, 2026. **Aligning the complete supplied lyrics to separated vocals is the strongest synchronization result recorded by iLyrics, but it does not pass M1 under the frozen criteria.** Replacing the mixture with the pinned Demucs vocal stem as the CTC input doubled retained line estimates from 53 to 106 of 140 occurrences and reduced unresolved occurrences from 87 to 34. EN-F01 and EN-F03 satisfied every M1 condition. EN-F02 failed one condition: a single retained estimate did not overlap its reference and was not flagged as a displacement.
 
 This experiment follows the [vocal-separation recognition report](vocal-separation-recognition.md), which identified it as the next single step. No new model or package was downloaded. The production CLI, Swift renderer, project schemas, importers, exporter, and correction format are unchanged.
 

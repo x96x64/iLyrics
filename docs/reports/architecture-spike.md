@@ -1,8 +1,8 @@
-# iLyric Architecture Spike
+# iLyrics Architecture Spike
 
 ## Scope and Evidence
 
-This experiment evaluates the architectural baseline in [the preserved planning study](../planning-study.md), not visual fidelity to native Music. The study is byte-for-byte unchanged (SHA-256 `efb317f976fb34ff729f82c3b911fee8381b70a9f74b3f56d4856c89f387f142`). Its historical placeholder command is superseded by `ilyric`.
+This experiment evaluates the architectural baseline in [the preserved planning study](../planning-study.md), not visual fidelity to native Music. The study is byte-for-byte unchanged (SHA-256 `efb317f976fb34ff729f82c3b911fee8381b70a9f74b3f56d4856c89f387f142`). Its historical placeholder command is superseded by `ilyrics`.
 
 The authored fixture is four seconds rather than the study’s proposed 12–15 seconds. This deliberately smaller scene exercises the relevant timeline, typography, raster, audio, and export boundaries. All appearance and motion constants are synthetic. No physical iPhone captures or measurements were available. The 402×874 logical canvas is provisional geometry from the study, fitted uniformly into portrait output; it is not a measured device preset.
 
@@ -24,7 +24,7 @@ The writer supplies H.264 at a requested 12 Mb/s and AAC at 128 kb/s. Both sourc
 
 The complete `scripts/test.sh` suite passed all nine tests using Swift Testing. Tests cover rational reduction and fractional-frame schedules, large rational comparisons, simultaneous event ordering, half-open boundaries, seeks, interrupted-motion continuity, all 240 timeline states in a fixed permutation, pure geometry, Core Text layout/source coverage, raw raster equality, and PCM determinism. The optimized package builds successfully. Remaining linker warnings concern nonexistent search directories supplied by the installed Command Line Tools, not unresolved symbols.
 
-Full-resolution `ilyric determinism` runs compared seven timestamps in sequential, shuffled, repeated, and fresh-renderer orders. SHA-256 results were identical across two separate processes. This is observed byte equality for CPU-rendered BGRA output on the recorded environment. It is not a promise of equality after OS, font, toolchain, or architecture changes. No cross-environment raster tolerance has been qualified.
+Full-resolution `ilyrics determinism` runs compared seven timestamps in sequential, shuffled, repeated, and fresh-renderer orders. SHA-256 results were identical across two separate processes. This is observed byte equality for CPU-rendered BGRA output on the recorded environment. It is not a promise of equality after OS, font, toolchain, or architecture changes. No cross-environment raster tolerance has been qualified.
 
 ## Media Validation
 

@@ -1,4 +1,4 @@
-# iLyric Physical-Reference Validation
+# iLyrics Physical-Reference Validation
 
 ## Disposition
 
@@ -28,7 +28,7 @@ Ten original screenshots, identified locally as S01–S10, and four original rec
 
 All originals, transcribed reference text, extracted frames, masks, contact sheets, diagnostic images, and intermediate arrays remain under ignored `reference-private/`. Git ignore checks cover both inputs and diagnostic outputs; no reference file is tracked. The public data contains numerical observations, fitted parameters, sanitized stream metadata, and locally resolved font names. It contains no commercial lyrics, artwork, audio, source images, font files, private paths, or extracted Apple assets.
 
-The [internal profile](../reference-data/v1/profile.json) is version 1 of a validation representation, not a finalized iLyric project schema. Each profile value records an evidence status; relevant values also include units, source IDs, method, and uncertainty. `reported`, `measured`, `fitted`, `inferred`, `engineering_inference`, `calculated`, `provisional`, `definition`, and `unknown` are intentionally distinct. [Numerical results](../reference-data/v1/results.json) accompany [540 measured trajectory observations](../reference-data/v1/trajectories.csv). Measurements are preserved separately from model parameters.
+The [internal profile](../reference-data/v1/profile.json) is version 1 of a validation representation, not a finalized iLyrics project schema. Each profile value records an evidence status; relevant values also include units, source IDs, method, and uncertainty. `reported`, `measured`, `fitted`, `inferred`, `engineering_inference`, `calculated`, `provisional`, `definition`, and `unknown` are intentionally distinct. [Numerical results](../reference-data/v1/results.json) accompany [540 measured trajectory observations](../reference-data/v1/trajectories.csv). Measurements are preserved separately from model parameters.
 
 ## Verified Capture Properties
 
@@ -150,7 +150,7 @@ An edge-to-edge 9:16 layout that reflows text or moves surrounding UI is an `ada
 
 ## Implementation and Verification
 
-The internal `ReferenceProbe` target reads explicit text/layout parameters and a rational timestamp, shapes a whole paragraph with Core Text, emits font/run and line metrics, and optionally places it on a 1179×2556 transparent canvas using an analytic fitted trajectory. It has no wall-clock or previous-frame animation state. The public `ilyric` executable is unchanged.
+The internal `ReferenceProbe` target reads explicit text/layout parameters and a rational timestamp, shapes a whole paragraph with Core Text, emits font/run and line metrics, and optionally places it on a 1179×2556 transparent canvas using an analytic fitted trajectory. It has no wall-clock or previous-frame animation state. The public `ilyrics` executable is unchanged.
 
 Python validation provides exact timestamp statistics, uniform transforms, bounded local-mask registration, deterministic model fitting/evaluation, private-input guards, metadata inspection, native ink measurements, motion/repeatability diagnostics, and appearance proxies. All reference-dependent output stays private. The absence of references produces an explicit `unavailable` result without requiring NumPy, Pillow, an Apple Music subscription, or network access. See [reference-validation commands](reference-validation-commands.md).
 

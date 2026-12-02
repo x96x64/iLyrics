@@ -1,4 +1,4 @@
-# iLyric Motion and Composition Commands
+# iLyrics Motion and Composition Commands
 
 ## Experimental Output
 
@@ -11,7 +11,7 @@ mkdir -p artifacts/composition-example
 .build/release/LyricsCompositionProbe video artifacts/composition-example/lyrics.mp4
 ```
 
-The still uses an explicit rational timestamp. The video contains the fixed six-second original fixture at 1080×1920 and exactly 60 fps, with synthetic audio. Both use uniform `contain` from a 1179×2556 native-coordinate composition. This invocation is an internal experiment, not a stable CLI or public project schema. It does not load commercial text, media, or an external project file. `ilyric` and all previous slice invocations remain available unchanged.
+The still uses an explicit rational timestamp. The video contains the fixed six-second original fixture at 1080×1920 and exactly 60 fps, with synthetic audio. Both use uniform `contain` from a 1179×2556 native-coordinate composition. This invocation is an internal experiment, not a stable CLI or public project schema. It does not load commercial text, media, or an external project file. `ilyrics` and all previous slice invocations remain available unchanged.
 
 The fixture has three paragraphs, two focus transitions, static Latin appearance, and the existing Japanese softened appearance. Focus timing, clipping, paragraph spacing, inactive opacity, and background are synthetic. The critical-response time constant is a qualified fitted reconstruction parameter. No native Music fidelity is implied.
 

@@ -12,7 +12,7 @@ mkdir -p artifacts/screen-example
 /usr/bin/time -l .build/release/LyricsScreenProbe video artifacts/screen-example/lyrics.mp4
 ```
 
-`native` renders the 1179×2556 synthetic fixture without a delivery transform. `still` renders 1080×1920 using uniform `contain`. Numerator and denominator supply an explicit rational timestamp. `video` exports six seconds at exactly 60 fps with synthetic audio. This is an experimental developer target, not a stable public command or input schema. Existing `ilyric` and slice/composition invocations remain unchanged.
+`native` renders the 1179×2556 synthetic fixture without a delivery transform. `still` renders 1080×1920 using uniform `contain`. Numerator and denominator supply an explicit rational timestamp. `video` exports six seconds at exactly 60 fps with synthetic audio. This is an experimental developer target, not a stable public command or input schema. Existing `ilyrics` and slice/composition invocations remain unchanged.
 
 The fixture uses original artwork, metadata, and lyrics, measured component positions, inherited experimental typography and motion, a provisional fade, and a static original background. Optional-control events exercise visibility only; they do not reproduce Sing behavior. A diagnostic audiovisual flash is separate from native UI content.
 

@@ -1,10 +1,10 @@
-# iLyric Singing-Alignment Refinement
+# iLyrics Singing-Alignment Refinement
 
 ## Decision and Scope
 
 **Go for explicit Japanese pronunciation overrides and source-ownership diagnostics; no-go for automatic full-song segmentation or unattended synchronization.** The two previously unresolved Japanese examples now produce usable outer line estimates under supplied pronunciation hypotheses. Accepted-case acoustic accuracy is essentially unchanged. English endpoint accuracy does not improve, and held-out negative controls defeat both fitted score gates. The mandatory product requirement remains incomplete.
 
-This gate changes only the optional Python preparation and diagnostic layer. Swift rendering, typography, focus motion, appearance, project versions 1–3, TTML validation, audio encoding, and production `ilyric` behavior remain unchanged. Timing review remains mandatory. No inference runs during frame evaluation or export. The iPhone 16 reference remains reported iOS 27.0.1, build **Unknown**, with no new physical measurement or native-fidelity claim.
+This gate changes only the optional Python preparation and diagnostic layer. Swift rendering, typography, focus motion, appearance, project versions 1–3, TTML validation, audio encoding, and production `ilyrics` behavior remain unchanged. Timing review remains mandatory. No inference runs during frame evaluation or export. The iPhone 16 reference remains reported iOS 27.0.1, build **Unknown**, with no new physical measurement or native-fidelity claim.
 
 ## Baseline, Assets, and Protocol
 

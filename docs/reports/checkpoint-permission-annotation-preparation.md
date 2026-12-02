@@ -1,4 +1,4 @@
-# iLyric Checkpoint Permission and Annotation Preparation
+# iLyrics Checkpoint Permission and Annotation Preparation
 
 ## Readiness Update
 

@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 11, 2026. **Automatic English synchronization does not yet qualify for the public preview.** The released `ilyric` 0.1.0 was evaluated once, as locked in the [Preview Qualification Procedure](preview-qualification-procedure.md), on 45 never-processed MUSDB18 test recordings (Set B) and three never-processed polyphonic JamendoLyrics recordings (Set A). Lines that the command aligns are almost always placed correctly, but the acceptance rules leave too many lines unresolved, and one long recording failed outright.
+October 11, 2026. **Automatic English synchronization does not yet qualify for the public preview.** The released `ilyrics` 0.1.0 was evaluated once, as locked in the [Preview Qualification Procedure](preview-qualification-procedure.md), on 45 never-processed MUSDB18 test recordings (Set B) and three never-processed polyphonic JamendoLyrics recordings (Set A). Lines that the command aligns are almost always placed correctly, but the acceptance rules leave too many lines unresolved, and one long recording failed outright.
 
 ## Set B: Qualification Measures
 

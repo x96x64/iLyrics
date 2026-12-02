@@ -1,4 +1,4 @@
-# Running the iLyric Architecture Spike
+# Running the iLyrics Architecture Spike
 
 These are experimental developer commands for the synthetic fixture, not a production CLI or installation guide. The package uses Apple frameworks and has no third-party dependencies. It declares macOS 14 as its deployment floor; only the environment recorded in the [spike report](architecture-spike.md) has been exercised.
 

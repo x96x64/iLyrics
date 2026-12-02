@@ -1,4 +1,4 @@
-# iLyric Lyrics Acquisition Feasibility Study
+# iLyrics Lyrics Acquisition Feasibility Study
 
 ## Decision and Scope
 
@@ -43,15 +43,15 @@ The documented data surfaces distinguish:
 | Surface | Verified Structure or Purpose | Qualification |
 | --- | --- | --- |
 | [Lyrics](https://docs.musixmatch.com/api-reference/lyrics-catalog/track-lyrics-get) | Plain lyric body and rights/display metadata | Text availability is not synchronization |
-| [Subtitles](https://docs.musixmatch.com/api-reference/lyrics-catalog/track-subtitle-get) | `subtitle_body`, duration/language/copyright/tracking fields; selectable `lrc`, `dfxp`, or `mxm` representation | Line synchronization; returned DFXP is not automatically within iLyric's TTML subset |
+| [Subtitles](https://docs.musixmatch.com/api-reference/lyrics-catalog/track-subtitle-get) | `subtitle_body`, duration/language/copyright/tracking fields; selectable `lrc`, `dfxp`, or `mxm` representation | Line synchronization; returned DFXP is not automatically within iLyrics's TTML subset |
 | [Rich synchronization](https://docs.musixmatch.com/api-reference/lyrics-catalog/track-richsync-get) | `richsync_body` contains JSON with line `ts`, `te`, text `x`, and `l` entries containing text `c` and offset `o` | Fine-grained text offsets; examples contain words, spaces, and punctuation, not a guaranteed one-character or syllable clock |
 | [Matching](https://docs.musixmatch.com/api-reference/lyrics-catalog/matcher-track-get) | Track identifiers and metadata; subtitle/richsync retrieval accepts provider IDs or ISRC and duration filters | Capability and entitlement depend on the supplied key/agreement |
 
 Richsync examples express subordinate offsets within line timing, but do not supply independent end values for every text unit. Inferring those ends would be a documented conversion policy, not additional provider precision. Decimal tokens must be parsed exactly; availability flags do not guarantee unrestricted bodies.
 
-[Implementation guidance](https://docs.musixmatch.com/implementation-guidelines) prefers ISRC, then metadata and duration. [Content restrictions](https://docs.musixmatch.com/content-restrictions) can suppress bodies by artist, track, or territory. [Display tracking](https://docs.musixmatch.com/lyrics-views-tracking) and the [launch checklist](https://docs.musixmatch.com/checklist) impose obligations including attribution and usage reporting. These mechanisms require a separately agreed solution for an offline video. Account call limits must be checked before integration. No applicable numeric quota, price, or entitlement for iLyric was verified; the pricing link returned unavailable during this review.
+[Implementation guidance](https://docs.musixmatch.com/implementation-guidelines) prefers ISRC, then metadata and duration. [Content restrictions](https://docs.musixmatch.com/content-restrictions) can suppress bodies by artist, track, or territory. [Display tracking](https://docs.musixmatch.com/lyrics-views-tracking) and the [launch checklist](https://docs.musixmatch.com/checklist) impose obligations including attribution and usage reporting. These mechanisms require a separately agreed solution for an offline video. Account call limits must be checked before integration. No applicable numeric quota, price, or entitlement for iLyrics was verified; the pricing link returned unavailable during this review.
 
-The [public API terms, updated 24 June 2025](https://about.musixmatch.com/apiterms), establish the decisive restriction: section 2.2.12 prohibits fixing the data into new audio or audiovisual works. Default use is noncommercial unless otherwise agreed; section 2.2.14 also requires prior written approval for specified AI/ML processing. Section 7.2 requires deletion on termination. Therefore conversion, caching, a user-owned API key, or an alignment tool cannot make the default service suitable for iLyric video generation. A written agreement expressly covering the proposed use is necessary. [Enterprise catalog feeds](https://docs.musixmatch.com/enterprises/catalog-feed/overview) document offline data access under contract; their existence does not authorize a self-serve application to reproduce it.
+The [public API terms, updated 24 June 2025](https://about.musixmatch.com/apiterms), establish the decisive restriction: section 2.2.12 prohibits fixing the data into new audio or audiovisual works. Default use is noncommercial unless otherwise agreed; section 2.2.14 also requires prior written approval for specified AI/ML processing. Section 7.2 requires deletion on termination. Therefore conversion, caching, a user-owned API key, or an alignment tool cannot make the default service suitable for iLyrics video generation. A written agreement expressly covering the proposed use is necessary. [Enterprise catalog feeds](https://docs.musixmatch.com/enterprises/catalog-feed/overview) document offline data access under contract; their existence does not authorize a self-serve application to reproduce it.
 
 ### Apple Music and MusicKit
 
@@ -63,9 +63,9 @@ Reviewed public [Apple Music API resources](https://developer.apple.com/document
 
 ### LyricFind
 
-[Lyric Display](https://www.lyricfind.com/products/lyric-display) advertises static, line-synchronized, and word-synchronized products. It directs prospective integrations to commercial contact. No sufficiently detailed public response schema, credential procedure, matching contract, quota, or iLyric-compatible storage/export grant was established. These remain questions for the provider, not inferred features.
+[Lyric Display](https://www.lyricfind.com/products/lyric-display) advertises static, line-synchronized, and word-synchronized products. It directs prospective integrations to commercial contact. No sufficiently detailed public response schema, credential procedure, matching contract, quota, or iLyrics-compatible storage/export grant was established. These remain questions for the provider, not inferred features.
 
-The separate [Videos product](https://www.lyricfind.com/products/videos) offers artist-facing lyric-video creation and business solutions. This establishes a relevant commercial discussion route, not authorization to export generic API results through iLyric. [Website terms](https://www.lyricfind.com/terms-and-conditions) govern that site and are not an API-content license. No integration is implementation-ready without delivery specifications and an applicable agreement.
+The separate [Videos product](https://www.lyricfind.com/products/videos) offers artist-facing lyric-video creation and business solutions. This establishes a relevant commercial discussion route, not authorization to export generic API results through iLyrics. [Website terms](https://www.lyricfind.com/terms-and-conditions) govern that site and are not an API-content license. No integration is implementation-ready without delivery specifications and an applicable agreement.
 
 Across these providers, the reviewed sources do not establish consistently available syllable timing or complete character-level timestamps. A short text segment or a character-offset representation is not evidence of that coverage. Granularity must be assessed from each authorized payload, separately from the provider's product label.
 
@@ -91,14 +91,14 @@ Before a commercial provider gate, obtain written answers covering local retenti
 
 ## Open-Source Reuse and Maintenance
 
-The following are observed repository snapshots, not endorsements or evidence of lyric rights. Dates are GitHub repository `pushed_at` dates in UTC, not release guarantees. All listed repositories were unarchived when checked. No code or dependency was adopted. iLyric has no selected software license; compatibility must be decided before copying or linking code, separately from content and model licensing.
+The following are observed repository snapshots, not endorsements or evidence of lyric rights. Dates are GitHub repository `pushed_at` dates in UTC, not release guarantees. All listed repositories were unarchived when checked. No code or dependency was adopted. iLyrics has no selected software license; compatibility must be decided before copying or linking code, separately from content and model licensing.
 
 | Project and Inspected Revision | Push Date; Code License | Reuse Assessment |
 | --- | --- | --- |
 | [LRCLIB](https://github.com/tranxuanthang/lrclib/tree/05ad8590f6fc4d47a2d74e70f4915273df20f63c) | 2026-08-07; MIT | Documented server behavior and revision/caching concepts; deployment may differ from source |
 | [LRCGET](https://github.com/tranxuanthang/lrcget/tree/7538998f264e068c748280ac7b61262d2827fa8f) | 2026-09-05; MIT | Official client uses documented LRCLIB search/get operations; useful metadata-review and local-library precedent; do not inherit automatic selections or assume older format notes are normative |
 | [syncedlyrics](https://github.com/moehmeni/syncedlyrics/tree/3c8a318d9a8df26855bdc3a5d23f7fd2b99ade2e) | 2024-07-28; MIT | LRCLIB adapter uses public endpoints; Musixmatch adapter instead uses a consumer desktop host/token flow. Do not adopt that route. README lists broken providers; first-result selection and implicit fallback are unsuitable defaults |
-| [AMLL TTML Tool](https://github.com/amll-dev/amll-ttml-tool/tree/d4953b351ae073c1447464790fff17aa9bc1d807) | 2026-09-19; GPL-3.0 license file | Local timing/editing and format-conversion reference, not a license to acquire lyrics. Background vocals, duets, metadata, and extension formats exceed iLyric's subset; validate exported files. Prefer evaluating a separately installed editor over embedding its web/Tauri dependency stack |
+| [AMLL TTML Tool](https://github.com/amll-dev/amll-ttml-tool/tree/d4953b351ae073c1447464790fff17aa9bc1d807) | 2026-09-19; GPL-3.0 license file | Local timing/editing and format-conversion reference, not a license to acquire lyrics. Background vocals, duets, metadata, and extension formats exceed iLyrics's subset; validate exported files. Prefer evaluating a separately installed editor over embedding its web/Tauri dependency stack |
 
 Public interfaces and unofficial clients must be classified per adapter, not per project's popularity or software license. No unofficial route is recommended as a reliability fallback. Reuse the existing parsers and validators for conversion acceptance. Network libraries, YAML parsing, caches, and editor integrations should be added only for a bounded demonstrated need, with pinned dependencies and synthetic contract tests.
 
@@ -114,7 +114,7 @@ The proposed procedure separates **identity confidence**, **alignment confidence
 4. Require explicit selection when ambiguous; in noninteractive operation require a previously selected record and content hash or return an ambiguity diagnostic. Never silently use the provider's first result or substitute unsynchronized text.
 5. Record the selected response revision/hash and the actual local audio identity. A file hash establishes byte identity, not musical identity; a separately versioned decoded-audio hash can support reproducibility across preparation runs but does not establish rights.
 
-[IFPI's ISRC guidance](https://isrc.ifpi.org/faqs) distinguishes recordings from compositions and permits retention of ISRC across many remasters. The [ISRC Handbook, Annex A](https://isrc.ifpi.org/images/downloads/ISRC_Handbook.pdf), also distinguishes creative changes from certain silence, speed, and fade modifications. Consequently an ISRC is valuable matching evidence but not a sample-exact synchronization guarantee. LRCLIB's ±2-second tolerance is a provider search rule, not an iLyric acceptance threshold. No audio fingerprinting is required for the initial gate.
+[IFPI's ISRC guidance](https://isrc.ifpi.org/faqs) distinguishes recordings from compositions and permits retention of ISRC across many remasters. The [ISRC Handbook, Annex A](https://isrc.ifpi.org/images/downloads/ISRC_Handbook.pdf), also distinguishes creative changes from certain silence, speed, and fade modifications. Consequently an ISRC is valuable matching evidence but not a sample-exact synchronization guarantee. LRCLIB's ±2-second tolerance is a provider search rule, not an iLyrics acceptance threshold. No audio fingerprinting is required for the initial gate.
 
 ### Timing Review and Correction
 
@@ -130,7 +130,7 @@ Fallback order is: a better permitted record; a supplied compatible synchronized
 
 | Tool | Documented Scope and Licensing | Japanese, Runtime, and Limitations |
 | --- | --- | --- |
-| [WhisperX](https://github.com/m-bain/whisperX/tree/771b4a14a9486f8fd5aef18ef49e35d639523dd3) | Speech transcription plus language-specific forced alignment; BSD-2-Clause code; pushed 2026-09-26 | Documents CPU operation including macOS and CUDA acceleration. Dependencies/models are substantial; no iLyric throughput measurement. Speech overlap and dictionary coverage are limitations, not solved singing behavior |
+| [WhisperX](https://github.com/m-bain/whisperX/tree/771b4a14a9486f8fd5aef18ef49e35d639523dd3) | Speech transcription plus language-specific forced alignment; BSD-2-Clause code; pushed 2026-09-26 | Documents CPU operation including macOS and CUDA acceleration. Dependencies/models are substantial; no iLyrics throughput measurement. Speech overlap and dictionary coverage are limitations, not solved singing behavior |
 | [Montreal Forced Aligner](https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner/tree/d2dc283bd79667e086b1f93050a1855349f63f1f) | Supplied transcript/dictionary/acoustic-model alignment, word/phone annotations; MIT code; pushed 2026-10-07 | Japanese model/dictionary available; separate Python/Conda/Kaldi-oriented environment. Local CPU workflow is feasible in principle, not benchmarked here; singing pronunciation, sustained vowels, accompaniment, and segmentation require validation |
 | [SOFA](https://github.com/qiuqiao/SOFA/tree/9549c6a86d16019c817eefe4bb8183405da524cc) | Singing-oriented forced alignment, text-to-phoneme mapping, confidence and boundary evaluation; MIT code; pushed 2026-09-02 | Python/PyTorch and optional ONNX workflow; supplied checkpoints and dictionaries required. Default documented phoneme example is Mandarin-oriented. A ready, licensed Japanese checkpoint and validated mixed-song performance were not established |
 
@@ -144,7 +144,7 @@ The smallest later alignment experiment should use original sung Latin/Japanese 
 
 ## Interoperability With Existing Inputs
 
-The [W3C TTML2 Recommendation](https://www.w3.org/TR/2018/REC-ttml2-20181108/) is broader than iLyric's [strict subset](ttml-subset.md). An extension-bearing editor export or Musixmatch DFXP result cannot simply be relabeled compatible TTML. Current [enhanced-LRC rules](enhanced-lrc-subset.md) also require explicit terminal boundaries; generic enhanced LRC is not universally interchangeable.
+The [W3C TTML2 Recommendation](https://www.w3.org/TR/2018/REC-ttml2-20181108/) is broader than iLyrics's [strict subset](ttml-subset.md). An extension-bearing editor export or Musixmatch DFXP result cannot simply be relabeled compatible TTML. Current [enhanced-LRC rules](enhanced-lrc-subset.md) also require explicit terminal boundaries; generic enhanced LRC is not universally interchangeable.
 
 | Acquired Form | Preparation Requirement | Current Limitation |
 | --- | --- | --- |

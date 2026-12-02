@@ -1,6 +1,6 @@
-# iLyric Reference-Validation Commands
+# iLyrics Reference-Validation Commands
 
-These commands operate the internal validation experiment. They do not define a production CLI, project schema, installation procedure, or fidelity guarantee. The `ilyric` executable and architecture-spike commands remain unchanged.
+These commands operate the internal validation experiment. They do not define a production CLI, project schema, installation procedure, or fidelity guarantee. The `ilyrics` executable and architecture-spike commands remain unchanged.
 
 ## Public Checks
 

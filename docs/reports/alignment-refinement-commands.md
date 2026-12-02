@@ -1,4 +1,4 @@
-# iLyric Alignment Refinement Commands
+# iLyrics Alignment Refinement Commands
 
 ## Status and Compatibility
 

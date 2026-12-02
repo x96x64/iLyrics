@@ -1,4 +1,4 @@
-# iLyric First Measured Full-Screen Lyrics Composition
+# iLyrics First Measured Full-Screen Lyrics Composition
 
 ## Disposition
 
@@ -22,7 +22,7 @@ Private comparisons inspect S02, S03, S04, S05, S07, and S09. Original 1179×255
 
 Output time schedules frames and interface visibility. The existing explicit playback-anchor mapping supplies media time for lyric appearance, synthetic tone phase, progress, and elapsed/remaining labels. Running state comes from the selected playback anchor. Focus events remain separate interface events. Tests cover a media pause without freezing the independently supplied focus sequence. No native pause or seek semantics are inferred.
 
-Visibility events are ordered by rational timestamp and unique order; the last event at a shared timestamp applies. Intervals are half-open. Every frame is independently evaluated; there is no wall clock, previous-frame state, SwiftUI presentation state, or simulation loop. The unvalidated Latin relative-line diagnostic is not integrated. The inherited 0.081-second critical-response parameter remains a qualified iLyric reconstruction choice.
+Visibility events are ordered by rational timestamp and unique order; the last event at a shared timestamp applies. Intervals are half-open. Every frame is independently evaluated; there is no wall clock, previous-frame state, SwiftUI presentation state, or simulation loop. The unvalidated Latin relative-line diagnostic is not integrated. The inherited 0.081-second critical-response parameter remains a qualified iLyrics reconstruction choice.
 
 ## Native Geometry and Component Findings
 
@@ -71,7 +71,7 @@ Delivery uses uniform `contain` into 1080×1920: scale **0.751173709**, horizont
 
 ## Export Validation and Performance
 
-`LyricsScreenProbe` is a separate experimental target with native still, delivery still, and six-second video invocations. Production `ilyric`, the previous slice/composition commands, and the AVFoundation export backend are unchanged. The writer continues to schedule 360 frames at exact `n/60`, with 800 synthetic 48-kHz PCM samples per frame and the established diagnostic clicks.
+`LyricsScreenProbe` is a separate experimental target with native still, delivery still, and six-second video invocations. Production `ilyrics`, the previous slice/composition commands, and the AVFoundation export backend are unchanged. The writer continues to schedule 360 frames at exact `n/60`, with 800 synthetic 48-kHz PCM samples per frame and the established diagnostic clicks.
 
 Decoded output is **1080×1920 H.264, 60/1 fps, 360 frames, six seconds, Rec.709**, with mono 48-kHz AAC starting at zero and lasting six seconds. Every video timestamp passes the existing tolerance. All seven audio markers have zero error at the validator's millisecond resolution; all expected visual flashes pass. Endpoint trimming yields 288,000 audio samples, with the existing 2,112 priming samples and 704 trailing decoded padding samples handled separately. Encoded-file byte identity is not required.
 

@@ -1,4 +1,4 @@
-# iLyric Acoustic Coverage Diagnostic Commands
+# iLyrics Acoustic Coverage Diagnostic Commands
 
 ## Status and Inputs
 

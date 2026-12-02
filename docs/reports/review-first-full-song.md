@@ -2,7 +2,7 @@
 
 ## Outcome and Personal Scope
 
-October 9, 2026. The pending resource-policy and optional annotation-intake work was verified and published first as `f7fdbbd`, with local and remote `main` agreement. This separate implementation adds bounded full-song preparation using the already installed English CTC model. It does not change production `ilyric`, the Swift renderer, audio export, TTML parsing, project schemas, TIFA, pronunciation overrides, veracity, or historical reports.
+October 9, 2026. The pending resource-policy and optional annotation-intake work was verified and published first as `f7fdbbd`, with local and remote `main` agreement. This separate implementation adds bounded full-song preparation using the already installed English CTC model. It does not change production `ilyrics`, the Swift renderer, audio export, TTML parsing, project schemas, TIFA, pronunciation overrides, veracity, or historical reports.
 
 The governing product scope is one developer’s private, personal, noncommercial use. Multiple annotators, additional singers, and publication-grade statistics remain optional research methods, not prerequisites for personal development. They cannot be claimed when unavailable. Automatic timing and manageable single-user correction remain mandatory; transcription and acquisition are unnecessary when complete text is supplied. No new dependency, model, recording, network acquisition, developer contact, or permission inquiry was introduced. The obsolete unsent inquiries remain scheduled for later cleanup.
 

@@ -1,8 +1,8 @@
-# iLyric Bounded TTML Timing Integration
+# iLyrics Bounded TTML Timing Integration
 
 ## Disposition and Starting Evidence
 
-Retain the bounded experimental importer with qualifications. Standard namespace-qualified TTML paragraph/span timing now feeds the existing exact timeline and cluster-aware appearance path. Explicit paragraph ends bound focus; no timed fragment is independently shaped. Version 3 selects TTML without changing versions 1 or 2. Production `ilyric`, typography, appearance primitives, focus motion, full-screen geometry, audio conversion, and the writer remain unchanged. This is local interchange support, not a complete TTML processor or native Music fidelity result.
+Retain the bounded experimental importer with qualifications. Standard namespace-qualified TTML paragraph/span timing now feeds the existing exact timeline and cluster-aware appearance path. Explicit paragraph ends bound focus; no timed fragment is independently shaped. Version 3 selects TTML without changing versions 1 or 2. Production `ilyrics`, typography, appearance primitives, focus motion, full-screen geometry, audio conversion, and the writer remain unchanged. This is local interchange support, not a complete TTML processor or native Music fidelity result.
 
 The empirical reference remains reported iPhone 16/iOS 27.0.1, exact build **Unknown**, Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text/Reduce Motion/Reduce Transparency/Increase Contrast off, Light appearance, and English system/Music languages. No new physical measurement or private Apple lyric format was inferred.
 

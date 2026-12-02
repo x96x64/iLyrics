@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **The native Lyrics screen moves focus about 0.30 seconds before iLyric's estimated line onsets, and lower lines follow the focused line with a distance-dependent delay.** Both behaviors were measured from a complete reference capture of the recording used for the [first real-song video](first-real-song-video.md). iLyric now offers a focus lead and staggered motion as opt-in presentation options; existing scenes are unchanged.
+October 10, 2026. **The native Lyrics screen moves focus about 0.30 seconds before iLyrics's estimated line onsets, and lower lines follow the focused line with a distance-dependent delay.** Both behaviors were measured from a complete reference capture of the recording used for the [first real-song video](first-real-song-video.md). iLyrics now offers a focus lead and staggered motion as opt-in presentation options; existing scenes are unchanged.
 
 ## Reference Capture
 
@@ -12,9 +12,9 @@ The maintainer captured the complete song on the reference iPhone 16, reported i
 
 Vertical scroll was tracked over all 19,033 frames by matching row-luminance profiles of the lyric column between consecutive frames. Eighty-seven motion events were detected.
 
-- **Focus lead.** Sixty-six scroll onsets matched an iLyric line onset within 1.5 s. The native scroll begins a median 0.30 s before iLyric's estimate (interquartile range 0.15–0.57 s). This combines native anticipation and any lateness in iLyric's estimates; the two cannot be separated without audio. The lead is applied to focus only; highlighting keeps the estimated word and line times.
+- **Focus lead.** Sixty-six scroll onsets matched an iLyrics line onset within 1.5 s. The native scroll begins a median 0.30 s before iLyrics's estimate (interquartile range 0.15–0.57 s). This combines native anticipation and any lateness in iLyrics's estimates; the two cannot be separated without audio. The lead is applied to focus only; highlighting keeps the estimated word and line times.
 - **Aggregate motion.** Normalized aggregate displacement reaches 50% at 0.167 s and 90% at 0.333 s. A critically damped response with time constant 0.090 s fits within 0.022 RMS, close to the existing 0.081-s focus motion.
-- **Stagger.** In 24 large scroll events, five 340-pixel bands reached half displacement 0, 17, 67, 117, and 167 ms after the band containing the focused line. iLyric models the delay as 0.147 ms per layout pixel below the focus target, minus 33 ms, bounded to 0–0.3 s.
+- **Stagger.** In 24 large scroll events, five 340-pixel bands reached half displacement 0, 17, 67, 117, and 167 ms after the band containing the focused line. iLyrics models the delay as 0.147 ms per layout pixel below the focus target, minus 33 ms, bounded to 0–0.3 s.
 
 ## Implementation
 
