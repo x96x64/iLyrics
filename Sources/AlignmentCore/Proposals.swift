@@ -341,6 +341,43 @@ public enum VocalRules {
         }
     }
 
+    /// Shortest gap between the starts of two consecutive units of a Japanese line that splits the line: 5 s. Sung units
+    /// last well under this, so a later unit is taken to sit on another sound. The value is a heuristic fitted to
+    /// screen recordings of native Music, not a measured property of it. A vocal-activity criterion was rejected: the
+    /// separated vocals stay above the offset threshold through the interlude that strands the units.
+    public static let japaneseSplitGap = 5_000_000
+    /// Bounds of the pace, in microseconds per unit, given to units moved across a split.
+    public static let japanesePace = 120_000...400_000
+
+    /// Japanese unit repair. The Japanese model can leave a line's last units on a later sound across an interlude, so
+    /// that the line stays active through it. Where the starts of two consecutive units are at least `japaneseSplitGap`
+    /// apart, the side with fewer units is moved next to the other at the median unit length of the kept side, and the
+    /// line interval becomes the span of its units. A row without word timing is left unchanged.
+    public static func refineJapanese(_ row: inout LineAlignment) {
+        guard row.estimate != nil, var words = row.wordEstimates, words.count > 1 else { return }
+        let splits = (1..<words.count).filter { words[$0].interval[0] - words[$0 - 1].interval[0] >= japaneseSplitGap }
+        guard !splits.isEmpty else { return }
+        // Keep the largest group of units between splits; ties keep the earlier group.
+        let bounds = [0] + splits + [words.count]
+        var keep = 0
+        for g in 0..<(bounds.count - 1) where bounds[g + 1] - bounds[g] > bounds[keep + 1] - bounds[keep] { keep = g }
+        let first = bounds[keep]
+        let last = bounds[keep + 1]
+        let lengths = words[first..<last].map { $0.interval[1] - $0.interval[0] }.sorted()
+        let pace = min(japanesePace.upperBound, max(japanesePace.lowerBound, lengths[lengths.count / 2]))
+        for k in stride(from: first - 1, through: 0, by: -1) {
+            let end = words[k + 1].interval[0]
+            words[k].interval = [max(0, end - pace), end]
+        }
+        for k in last..<words.count {
+            let start = words[k - 1].interval[1]
+            words[k].interval = [start, start + pace]
+        }
+        row.flags.append("japanese_split_units")
+        row.wordEstimates = words
+        row.estimate = [words[0].interval[0], words[words.count - 1].interval[1]]
+    }
+
     /// Clamp forced word spans into the refined line interval (Python `word_estimates`).
     public static func wordEstimates(_ words: [WordSpan]?, onset: Int, offset: Int) -> [WordSpan]? {
         guard let words, !words.isEmpty else { return nil }
