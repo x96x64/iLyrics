@@ -88,9 +88,29 @@ public func textTargets(_ source: LyricSource) throws -> TextTargets {
     return TextTargets(tokens: tokens, owners: owners)
 }
 
+/// Blank states at line boundaries, by the index of the target that follows them: the song's two ends, the blank
+/// before each separator between English lines, and the blank where the owning line changes in Japanese, which has
+/// no separators.
+public func lineBoundaryBlanks(_ targets: TextTargets) -> Set<Int> {
+    var boundaries: Set<Int> = [0, targets.tokens.count]
+    for k in targets.owners.indices.dropFirst() {
+        let owner = targets.owners[k]
+        let prior = targets.owners[k - 1]
+        if owner == nil || (prior != nil && owner != prior) { boundaries.insert(k) }
+    }
+    return boundaries
+}
+
 /// Global monotonic CTC Viterbi path; returns half-open frame spans per target, or nil without a complete path
 /// (Python `path`). Comparisons and accumulation order match the reference exactly.
-public func ctcPath(_ emissions: [[Double]], targets: [Int], blank: Int = 0) throws -> [[Int]]? {
+///
+/// `openBlanks` names blank states, by the index of the target that follows them (`targets.count` for the final
+/// blank), that also absorb any frame at its best label score less `openPenalty` per frame. Placed at line
+/// boundaries, they let sung material missing from the lyrics (an unlisted rap or ad-lib) pass between lines instead
+/// of stretching a neighbouring line over it. The default, no open blanks, reproduces the Python reference.
+public func ctcPath(
+    _ emissions: [[Double]], targets: [Int], blank: Int = 0, openBlanks: Set<Int> = [], openPenalty: Double = 0
+) throws -> [[Int]]? {
     let frames = emissions.count
     guard !targets.isEmpty, targets.count <= 12000, frames > 0, frames <= 60000 else {
         throw AlignmentError.invalid("Full-song frame or target limit")
@@ -111,6 +131,8 @@ public func ctcPath(_ emissions: [[Double]], targets: [Int], blank: Int = 0) thr
     var scores = [Double](repeating: -.infinity, count: count)
     scores[0] = 0
     let skip = labels.enumerated().map { j, v in j > 1 && v != blank && v != labels[j - 2] }
+    let open = (0..<count).map { j in j % 2 == 0 && openBlanks.contains(j / 2) }
+    let anyOpen = open.contains(true)
     var trace = [UInt8](repeating: 0, count: (cells + 3) / 4)
     var next = [Double](repeating: -.infinity, count: count)
     for (f, emission) in emissions.enumerated() {
@@ -118,6 +140,7 @@ public func ctcPath(_ emissions: [[Double]], targets: [Int], blank: Int = 0) thr
             throw AlignmentError.invalid("Nonfinite or inconsistent acoustic scores")
         }
         let base = f * count
+        let wildcard = anyOpen ? emission.max()! - openPenalty : -.infinity
         for j in 0..<count {
             var value = scores[j]
             var choice: UInt8 = 0
@@ -129,7 +152,7 @@ public func ctcPath(_ emissions: [[Double]], targets: [Int], blank: Int = 0) thr
                 value = scores[j - 2]
                 choice = 2
             }
-            next[j] = value + emission[labels[j]]
+            next[j] = value + (open[j] ? max(emission[labels[j]], wildcard) : emission[labels[j]])
             if choice != 0 {
                 let cell = base + j
                 trace[cell >> 2] |= choice << UInt8((cell & 3) * 2)

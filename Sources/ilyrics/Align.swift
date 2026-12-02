@@ -123,7 +123,8 @@ enum Align {
         do {
             rows = try alignLyrics(
                 Data(normalized.text.utf8), vocals: vocals, durationMicroseconds: duration, model: model,
-                neighbourAcceptance: true, language: language)
+                neighbourAcceptance: true, language: language,
+                boundaryPenalty: 1)
         } catch AlignmentError.invalid(let reason) { throw Failure(message: "alignment failed: \(reason)") }
         let alignedAt = Date()
         console.detail("  Aligned in \(elapsed(alignedAt.timeIntervalSince(separatedAt)))")
