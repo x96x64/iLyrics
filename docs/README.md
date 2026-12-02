@@ -9,6 +9,7 @@ Start with the [README](../README.md) for installation, a quick start, and the k
 - [Reviewing and Correcting an Alignment](reviewing-alignment.md): JSON fields, units, and manual TTML correction
 - [How It Works](how-it-works.md): the alignment and rendering pipeline and its measured performance
 - [Rendering a Supplied-Timing Example](rendering-example.md): a local check using generated audio
+- [Music Reference Extraction and Evaluation](reference-extraction.md): extracting lyric timing from a screen recording and scoring an alignment against it
 - [Releasing](releasing.md): the procedure for publishing a version to PyPI and GitHub
 - [SF Symbols and System Font Rights Assessment](sf-symbols-rights-assessment.md): the runtime-only symbol policy
 - [Roadmap to the Stable Release](roadmap-to-stable.md): the preserved release-stage record and its decisions
