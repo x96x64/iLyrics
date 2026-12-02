@@ -82,9 +82,9 @@ function parse(text) {
 }
 const sung = () => lines.filter(l => !l.skip);
 const fmt = s => s == null ? "—" : s.toFixed(2);
-function save() { try { localStorage.setItem("ilyric-annotator:" + lyricsName, JSON.stringify({lines, current})); } catch {} }
+function save() { try { localStorage.setItem("ilyrics-annotator:" + lyricsName, JSON.stringify({lines, current})); } catch {} }
 function restore() {
-  try { const v = JSON.parse(localStorage.getItem("ilyric-annotator:" + lyricsName)); if (v && v.lines?.length) { lines = v.lines; current = v.current || 0; return true; } } catch {}
+  try { const v = JSON.parse(localStorage.getItem("ilyrics-annotator:" + lyricsName) ?? localStorage.getItem("ilyric-annotator:" + lyricsName)); if (v && v.lines?.length) { lines = v.lines; current = v.current || 0; return true; } } catch {}
   return false;
 }
 
@@ -233,7 +233,7 @@ $("export").onclick = () => {
   const corrected = paras.map(p => p.join("\n")).join("\n\n") + "\n";
   const base = lyricsName.replace(/\.[^.]+$/, "") || "lyrics";
   const us = s => Math.round(s * 1e6);
-  const reference = {format: "ilyric-line-reference-2", audio_file: audioName, lyrics_file: base + ".sung.txt", source_lyrics_file: lyricsName,
+  const reference = {format: "ilyrics-line-reference-2", audio_file: audioName, lyrics_file: base + ".sung.txt", source_lyrics_file: lyricsName,
     convention: "first to last sung sound per sung line; tapped then refined on a waveform", annotated_at: new Date().toISOString(),
     edits: {lines: lines.length, not_sung: lines.filter(l => l.skip).length, source_changed: lines.map(l => l.text).join("\n") !== parse(originalText).map(l => l.text).join("\n")},
     reference: keep.map(l => ({text: l.text.trim(), interval_us: [us(l.start), us(l.end)], uncertain: l.uncertain}))};

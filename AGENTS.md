@@ -4,9 +4,9 @@
 
 `ilyrics` is a command-line tool for macOS that aligns lyrics to a recording and renders them as video in the style of
 native Music on iPhone. The product is named iLyrics, and the command, the repository and the PyPI package are named
-`ilyrics`. The project was renamed from iLyric on October 12, 2026; only the data-format identifiers of historical
-research scripts keep the former name. Work in this repository and do not create a nested project directory. The
-documentation is in `README.md` and `docs/`.
+`ilyrics`. The project was renamed from iLyric on October 12, 2026; data-format identifiers now use the `ilyrics`
+prefix, and readers keep accepting the former `ilyric` identifiers as legacy aliases. Work in this repository and do
+not create a nested project directory. The documentation is in `README.md` and `docs/`.
 
 ## Setup
 

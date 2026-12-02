@@ -4,6 +4,10 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- The research-script format identifiers, the annotator storage keys, and the temporary directory prefix now use the `ilyrics` prefix; readers still accept the former `ilyric` identifiers, and the annotator migrates saved annotations from the former storage keys.
+
 ## [1.4.0] - 2026-12-02
 
 ### Added

@@ -56,7 +56,7 @@ def main():
             from alignment.worker import infer
             from alignment.pronunciation import read_overrides
             pronunciation = read_overrides(args.pronunciations, src) if args.pronunciations else None
-            with tempfile.TemporaryDirectory(prefix='ilyric-alignment-', dir=output.parent) as work:
+            with tempfile.TemporaryDirectory(prefix='ilyrics-alignment-', dir=output.parent) as work:
                 result = infer(args.audio, src, args.engine, args.model, args.tifa_source,
                                args.language, pathlib.Path(work), pronunciation)
             validate(result)

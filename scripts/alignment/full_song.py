@@ -251,7 +251,7 @@ def fingerprint(result):
 
 
 def artifact(src, audio_hash, duration, engine, windows_, rows):
-    result=dict(format='ilyric-full-song-experiment-1',source=src,
+    result=dict(format='ilyrics-full-song-experiment-1',source=src,
                 audio=dict(sha256=audio_hash,duration_us=duration),engine=engine,
                 windows=windows_,lines=rows,history=[],automatic_acceptance=False)
     result['proposal_sha256']=fingerprint(result)
@@ -264,7 +264,7 @@ def interval(row):
 
 def validate(result, ready=False):
     try:
-        if result['format']!='ilyric-full-song-experiment-1' or result['automatic_acceptance'] is not False:
+        if result['format'] not in ('ilyrics-full-song-experiment-1','ilyric-full-song-experiment-1') or result['automatic_acceptance'] is not False:
             raise AlignmentError('Unsupported full-song artifact')
         src=source(result['source']['text'].encode())
         if src!=result['source']:raise AlignmentError('Source identity or structure changed')

@@ -1,5 +1,5 @@
 {
-  "format": "ilyric-audio-anchors-1",
+  "format": "ilyrics-audio-anchors-1",
   "audio": {
     "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "duration_us": 10003000
