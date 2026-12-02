@@ -1,5 +1,5 @@
 {
- "format": "ilyric-word-timing-evaluation-1",
+ "format": "ilyrics-word-timing-evaluation-1",
  "status": "development estimate",
  "pipeline": "separated-vocal CTC with version 2 vocal rules; word intervals from forced character spans clamped to the line estimate",
  "reference": "JamendoLyrics human word annotations, revision de188c963fd4539bc769b3feb83582e5a9595e36",

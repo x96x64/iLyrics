@@ -8,7 +8,7 @@ The recognized lexical content was identical under both representations in all 2
 
 ## Implemented Comparison
 
-`scripts/alignment/segment_anchors.py` defines the experimental `ilyric-segment-evidence-1` record. The only decoding change is `whisper.cpp` `-ml 0` instead of `-ml 1`; the pinned multilingual `small` checkpoint, automatic 30-second windows at 26-second strides, greedy decoding, explicit English, and disabled context are unchanged. `prepare_audio_correspondence.py --anchor-mode segment` selects the representation; the default remains the frozen word mode.
+`scripts/alignment/segment_anchors.py` defines the experimental `ilyrics-segment-evidence-1` record. The only decoding change is `whisper.cpp` `-ml 0` instead of `-ml 1`; the pinned multilingual `small` checkpoint, automatic 30-second windows at 26-second strides, greedy decoding, explicit English, and disabled context are unchanged. `prepare_audio_correspondence.py --anchor-mode segment` selects the representation; the default remains the frozen word mode.
 
 Each segment retains its exact recognized text and raw offsets. Segment support is classified as `valid`, `missing`, `invalid`, `out_of_window`, or `ambiguous` (nonchronological within a window) without rounding, clamping, or interpolation. Token-level timing problems are counted separately and never used as boundaries. A valid segment projects its lexical tokens onto the unchanged anchor format with the same parent interval; this is explicitly not word timing. The frozen matcher, thresholds, midpoint window ownership, chronological frontier, ambiguity rule, and bounded CTC refinement are unchanged.
 

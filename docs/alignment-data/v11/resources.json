@@ -22,39 +22,39 @@
       "bytes": 987422720
     },
     {
-      "root": "ilyric-alignment-public-20261008",
+      "root": "ilyrics-alignment-public-20261008",
       "bytes": 487297024
     },
     {
-      "root": "ilyric-coverage-public-20261008",
+      "root": "ilyrics-coverage-public-20261008",
       "bytes": 472731648
     },
     {
-      "root": "ilyric-passage-public-20261009",
+      "root": "ilyrics-passage-public-20261009",
       "bytes": 688562176
     },
     {
-      "root": "ilyric-personal-public-20261009",
+      "root": "ilyrics-personal-public-20261009",
       "bytes": 637083648
     },
     {
-      "root": "ilyric-public-check",
+      "root": "ilyrics-public-check",
       "bytes": 307220480
     },
     {
-      "root": "ilyric-refinement-public-20261008",
+      "root": "ilyrics-refinement-public-20261008",
       "bytes": 472436736
     },
     {
-      "root": "ilyric-typography-public-check",
+      "root": "ilyrics-typography-public-check",
       "bytes": 320745472
     },
     {
-      "root": "ilyric-vad-public-20261008",
+      "root": "ilyrics-vad-public-20261008",
       "bytes": 472702976
     },
     {
-      "root": "ilyric-veracity-public-20261009",
+      "root": "ilyrics-veracity-public-20261009",
       "bytes": 488386560
     }
   ]
