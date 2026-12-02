@@ -7,7 +7,8 @@ from .core import AlignmentError, digest, source
 from .full_song import text_targets, windows, artifact
 from .passage_search import best_path, overlap
 
-FORMAT = 'ilyric-audio-anchors-1'
+FORMAT = 'ilyrics-audio-anchors-1'
+LEGACY_FORMATS = ('ilyric-audio-anchors-1',)
 POLICY = dict(version=1, minimum_matches=2, maximum_edit_percent=30,
               maximum_line_us=25000000, maximum_internal_gap_us=3000000,
               ambiguity_margin=10, maximum_tokens=10000, maximum_candidates=4000,
@@ -46,7 +47,7 @@ def validate(record):
     """Strict experimental schema. Raw overlaps remain evidence, not silently repaired timing."""
     try:
         fields(record, 'format audio language timebase_hz resolution_ticks provenance observations')
-        if record['format'] != FORMAT or record['language'] != 'en':
+        if record['format'] not in (FORMAT, *LEGACY_FORMATS) or record['language'] != 'en':
             raise AlignmentError('Only experimental English audio anchors are supported')
         audio = record['audio']; fields(audio, 'sha256 duration_us')
         sha(audio['sha256']); integer(audio['duration_us'], 25000, 600000000)
@@ -210,7 +211,7 @@ def match(src, record):
                         'competing_occurrence_paths' if decision['state']=='ambiguous' else
                         'chronological_conflict' if decision['state']=='skipped' else 'missing_candidate_coverage')
         decisions.append(decision)
-    result=dict(format='ilyric-audio-correspondence-1',source=copy.deepcopy(src),anchors=copy.deepcopy(record),
+    result=dict(format='ilyrics-audio-correspondence-1',source=copy.deepcopy(src),anchors=copy.deepcopy(record),
                 anchor_sha256=fingerprint(record),policy=POLICY.copy(),tokens=tokens,
                 rejected_observations=rejected,source_tokens=targets,groups=groups,decisions=decisions,
                 selected_path=list(best[2]),objective=best[1],automatic_acceptance=False,

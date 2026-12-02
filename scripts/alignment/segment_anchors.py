@@ -8,7 +8,8 @@ from .audio_anchors import fields, sha, integer, fingerprint
 from .whisper_anchors import DECODING, anchors
 from .full_song import windows
 
-FORMAT = 'ilyric-segment-evidence-1'
+FORMAT = 'ilyrics-segment-evidence-1'
+LEGACY_FORMATS = ('ilyric-segment-evidence-1',)
 SEGMENT_DECODING = list(DECODING)
 SEGMENT_DECODING[SEGMENT_DECODING.index('-ml')+1] = '0'
 
@@ -74,7 +75,7 @@ def project(record):
     """
     try:
         fields(record,'format audio language timebase_hz resolution_ticks granularity provenance windows')
-        if (record['format'],record['language'],record['timebase_hz'],record['resolution_ticks'],record['granularity'])!=(FORMAT,'en',100,1,'segment'):
+        if (record['format'] in (FORMAT,*LEGACY_FORMATS),record['language'],record['timebase_hz'],record['resolution_ticks'],record['granularity'])!=(True,'en',100,1,'segment'):
             raise AlignmentError('Unsupported segment evidence version or granularity')
         audio=record['audio'];base=anchors(audio['sha256'],audio['duration_us'],[])
         base['provenance']=copy.deepcopy(record['provenance'])

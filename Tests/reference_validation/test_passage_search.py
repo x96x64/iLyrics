@@ -8,7 +8,7 @@ import tempfile
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts'))
 from alignment.core import AlignmentError,source
-from alignment.full_song import review,to_ttml,validate,unassigned_audio
+from alignment.full_song import review,to_ttml,validate,unassigned_audio,fingerprint
 from alignment.passage_search import POLICY,search_windows,assess,reconcile,prepare,central_lines
 
 
@@ -62,7 +62,7 @@ class PassageSearchTests(unittest.TestCase):
         src=source(b'Bright wind\nSoft river\n\nBright wind\nSoft river\n')
         a=candidate('a',1000000,2000000);a['lines'].append([2500000,3500000])
         b=candidate('b',41000000,42000000);b['lines'].append([42500000,43500000])
-        return dict(format='ilyric-tifa-candidates-1',source=src,audio=dict(sha256='a'*64,duration_us=60000000),
+        return dict(format='ilyrics-tifa-candidates-1',source=src,audio=dict(sha256='a'*64,duration_us=60000000),
                     provenance=dict(model='synthetic-TIFA-output-not-inference'),windows=search_windows(60000000),groups=[[a,b],[a,b]])
 
     def test_review_correction_and_ttml_reuse(self):
@@ -76,6 +76,17 @@ class PassageSearchTests(unittest.TestCase):
         self.assertIn('1.000123s',to_ttml(out));self.assertIn('Bright wind<br/>Soft river',to_ttml(out))
         self.assertEqual(unassigned_audio(out)[-1],[43500000,60000000])
         self.assertEqual(validate(json.loads(json.dumps(out)))['proposal_sha256'],out['proposal_sha256'])
+
+    def test_legacy_candidate_format_is_accepted_and_unknown_is_rejected(self):
+        raw=self.raw();raw['format']='ilyric-tifa-candidates-1'
+        self.assertEqual(prepare(raw)['lines'],prepare(self.raw())['lines'])
+        raw['format']='other-tifa-candidates-1'
+        with self.assertRaises(AlignmentError):prepare(raw)
+
+    def test_legacy_full_song_format_is_accepted(self):
+        result=prepare(self.raw());self.assertEqual(result['format'],'ilyrics-full-song-experiment-1')
+        legacy=copy.deepcopy(result);legacy['format']='ilyric-full-song-experiment-1';legacy['proposal_sha256']=fingerprint(legacy)
+        self.assertEqual(validate(legacy)['format'],'ilyric-full-song-experiment-1')
 
     def test_ambiguous_export_requires_explicit_resolution(self):
         raw=self.raw();raw['source']=source(b'Bright wind\nSoft river\n');raw['groups']=raw['groups'][:1]

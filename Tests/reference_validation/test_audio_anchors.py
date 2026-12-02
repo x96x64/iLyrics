@@ -21,6 +21,14 @@ def anchors(phrases, duration=60000000):
 
 
 class AudioAnchorTests(unittest.TestCase):
+    def test_legacy_format_identifier_is_accepted(self):
+        a=anchors([('Bright wind',101,299)])
+        self.assertEqual(a['format'],'ilyrics-audio-anchors-1')
+        a['format']='ilyric-audio-anchors-1'
+        validate(a)
+        a['format']='unknown-audio-anchors-1'
+        with self.assertRaises(AlignmentError):validate(a)
+
     def test_exact_grid_and_boundary_validation(self):
         self.assertEqual(ticks_us(123,100),1230000)
         self.assertEqual(ticks_us(123,1000000),123)

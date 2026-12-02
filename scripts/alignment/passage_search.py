@@ -109,7 +109,7 @@ def prepare(raw):
     from .core import digest,source
     import json
     src=source(raw['source']['text'].encode())
-    if src!=raw['source'] or raw['format']!='ilyric-tifa-candidates-1':raise AlignmentError('Candidate source identity changed')
+    if src!=raw['source'] or raw['format'] not in ('ilyrics-tifa-candidates-1','ilyric-tifa-candidates-1'):raise AlignmentError('Candidate source identity changed')
     if len(raw['groups'])!=len(src['paragraphs']):raise AlignmentError('Candidate occurrence coverage differs')
     selected=reconcile(raw['groups'],raw['audio']['duration_us'])
     rows=text_targets(src)[0]

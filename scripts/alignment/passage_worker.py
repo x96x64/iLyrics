@@ -110,7 +110,7 @@ def _search(audio,src,model,vendor,work):
     groups_=[records[unique.index(('\n\n'.join(src['paragraphs'][a:b]),i-a))] for a,b,i in contexts]
     selection=reconcile(groups_,duration);reconciliation=time.perf_counter()-tick
     if file_hash(audio)!=audio_hash:raise AlignmentError('Original audio changed')
-    return dict(format='ilyric-tifa-candidates-1',source=src,audio=dict(sha256=audio_hash,duration_us=duration),windows=plan,
+    return dict(format='ilyrics-tifa-candidates-1',source=src,audio=dict(sha256=audio_hash,duration_us=duration),windows=plan,
         groups=groups_,selection=selection,provenance=dict(model='TIFA-1.0-ST',revision='614a277d2580efe5e4b84faf4c34753dbc5a062c',
         weights_sha256=file_hash(model/'model.pt'),config_sha256=file_hash(model/'config.yaml'),source_fingerprint=identity.hexdigest(),
         model_grid_us=10000,context_policy='one preceding and one following supplied paragraph; central timing only',source_samples_48000=len(signal),dependencies={k:importlib.metadata.version(k) for k in ['torch','numpy','lightning','g2pflow','onnxruntime']},
