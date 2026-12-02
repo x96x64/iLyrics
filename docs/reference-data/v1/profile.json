@@ -1,6 +1,6 @@
 {
   "profile_version": 1,
-  "scope": "Internal physical-reference validation; not the public iLyric project schema",
+  "scope": "Internal physical-reference validation; not the public iLyrics project schema",
   "provenance": {
     "source_ids": "S01–S10 and V01–V04 map to original files only in the ignored private manifest",
     "screenshots": 10,
@@ -476,7 +476,7 @@
       "status": "definition"
     },
     "native_implementation": {
-      "value": "Unknown; analytic models are iLyric reconstructions",
+      "value": "Unknown; analytic models are iLyrics reconstructions",
       "status": "unknown"
     }
   },

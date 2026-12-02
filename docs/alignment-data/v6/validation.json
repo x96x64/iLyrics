@@ -162,23 +162,23 @@
         "allocated_bytes": 3375104
       },
       {
-        "category": "ilyric-alignment-public-20261008",
+        "category": "ilyrics-alignment-public-20261008",
         "allocated_bytes": 487297024
       },
       {
-        "category": "ilyric-refinement-public-20261008",
+        "category": "ilyrics-refinement-public-20261008",
         "allocated_bytes": 472436736
       },
       {
-        "category": "ilyric-coverage-public-20261008",
+        "category": "ilyrics-coverage-public-20261008",
         "allocated_bytes": 473423872
       },
       {
-        "category": "ilyric-vad-public-20261008",
+        "category": "ilyrics-vad-public-20261008",
         "allocated_bytes": 473370624
       },
       {
-        "category": "ilyric-veracity-public-20261009",
+        "category": "ilyrics-veracity-public-20261009",
         "allocated_bytes": 488386560
       }
     ],

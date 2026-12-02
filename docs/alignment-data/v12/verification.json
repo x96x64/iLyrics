@@ -97,39 +97,39 @@
           "bytes": 987422720
         },
         {
-          "root": "verification-checkout:ilyric-alignment-public-20261008",
+          "root": "verification-checkout:ilyrics-alignment-public-20261008",
           "bytes": 487297024
         },
         {
-          "root": "verification-checkout:ilyric-coverage-public-20261008",
+          "root": "verification-checkout:ilyrics-coverage-public-20261008",
           "bytes": 472731648
         },
         {
-          "root": "verification-checkout:ilyric-passage-public-20261009",
+          "root": "verification-checkout:ilyrics-passage-public-20261009",
           "bytes": 688562176
         },
         {
-          "root": "verification-checkout:ilyric-personal-public-20261009",
+          "root": "verification-checkout:ilyrics-personal-public-20261009",
           "bytes": 637083648
         },
         {
-          "root": "verification-checkout:ilyric-public-check",
+          "root": "verification-checkout:ilyrics-public-check",
           "bytes": 307220480
         },
         {
-          "root": "verification-checkout:ilyric-refinement-public-20261008",
+          "root": "verification-checkout:ilyrics-refinement-public-20261008",
           "bytes": 472436736
         },
         {
-          "root": "verification-checkout:ilyric-typography-public-check",
+          "root": "verification-checkout:ilyrics-typography-public-check",
           "bytes": 320745472
         },
         {
-          "root": "verification-checkout:ilyric-vad-public-20261008",
+          "root": "verification-checkout:ilyrics-vad-public-20261008",
           "bytes": 472702976
         },
         {
-          "root": "verification-checkout:ilyric-veracity-public-20261009",
+          "root": "verification-checkout:ilyrics-veracity-public-20261009",
           "bytes": 488386560
         }
       ]
