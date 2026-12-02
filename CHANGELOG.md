@@ -4,7 +4,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
-## [1.4.0] - 2026-12-01
+## [1.4.0] - 2026-12-02
 
 ### Added
 

@@ -1,8 +1,8 @@
-# iLyric Progressive Appearance Calibration
+# iLyrics Progressive Appearance Calibration
 
 ## Disposition
 
-**Retain a bounded spatially softened appearance model in the experimental Japanese slice.** It improves both reverse-recording holdouts without altering shaped coverage, line metrics, or the frozen vertical treatment. Native Music fidelity, exact compositing behavior, and native lyric timing remain unvalidated. Production `ilyric`, export, focus motion, materials, and delivery policies are unchanged.
+**Retain a bounded spatially softened appearance model in the experimental Japanese slice.** It improves both reverse-recording holdouts without altering shaped coverage, line metrics, or the frozen vertical treatment. Native Music fidelity, exact compositing behavior, and native lyric timing remain unvalidated. Production `ilyrics`, export, focus motion, materials, and delivery policies are unchanged.
 
 The next narrow gate should address Latin typography integration, beginning with the existing S05 wrap-boundary ambiguity and held-out S02–S05 layout checks. The Japanese candidate can remain a qualified experimental baseline. No additional physical recording is required for that immediate work.
 

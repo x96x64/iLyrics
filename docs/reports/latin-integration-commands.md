@@ -1,4 +1,4 @@
-# iLyric Latin Typography Integration Commands
+# iLyrics Latin Typography Integration Commands
 
 ## Experimental Rendering
 
@@ -7,7 +7,7 @@ swift build -c release
 .build/release/LyricsSliceProbe synthetic-latin 7 3 artifacts/latin-example
 ```
 
-The command renders an original static Latin paragraph at the specified rational timestamp. It remains an internal experiment, not a stable public CLI. `synthetic` and `synthetic-soft` preserve the Japanese fixtures; `ilyric` is unchanged.
+The command renders an original static Latin paragraph at the specified rational timestamp. It remains an internal experiment, not a stable public CLI. `synthetic` and `synthetic-soft` preserve the Japanese fixtures; `ilyrics` is unchanged.
 
 Explicit internal inputs may set `paragraphStyle` to `latinStatic`. This style accepts one to four rendered lines, explicit newlines or automatic wrapping, empty appearance events, zero vertical amplitude, and no progressive-appearance configuration. Whole-paragraph Core Text shaping precedes line rasterization. Source ranges and `breakKind` distinguish `observed-explicit`, `automatic`, and `end`. Observed newlines do not establish native source-authored structure.
 

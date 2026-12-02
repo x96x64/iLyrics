@@ -1,4 +1,4 @@
-# iLyric Measured Latin Typography Integration
+# iLyrics Measured Latin Typography Integration
 
 ## Disposition
 

@@ -1,4 +1,4 @@
-# iLyric First Measured Lyrics Motion and Composition Slice
+# iLyrics First Measured Lyrics Motion and Composition Slice
 
 ## Disposition
 
@@ -91,7 +91,7 @@ Delivery uses uniform `contain` into 1080×1920: scale 0.751173709 and horizonta
 
 ## Export Integration and Performance
 
-A small shared `Exporter.video` overload accepts deterministic drawing and PCM callbacks. The previous renderer-specific entry point wraps this overload with its original four-second timeline and audio behavior. H.264/AAC settings, buffer pooling, explicit timestamps, backpressure, endpoint trimming, and atomic publication remain unchanged. This adapter avoids duplicating the AVFoundation writer. `ilyric` command behavior and production scene code remain unchanged.
+A small shared `Exporter.video` overload accepts deterministic drawing and PCM callbacks. The previous renderer-specific entry point wraps this overload with its original four-second timeline and audio behavior. H.264/AAC settings, buffer pooling, explicit timestamps, backpressure, endpoint trimming, and atomic publication remain unchanged. This adapter avoids duplicating the AVFoundation writer. `ilyrics` command behavior and production scene code remain unchanged.
 
 The new fixture uses synthetic media-clock tones and output-clock synchronization clicks. It exports 360 frames at exact `n/60` timestamps over six seconds. The qualified run took **14.231 seconds**, or **25.298 effective fps**, on Apple M4/macOS 27.0.1 in a release build. Raster work accounted for 14.065 seconds. Wait metrics overlap between the independent audio/video producers and must not be added to wall time.
 

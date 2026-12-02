@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **iLyric now separates vocals and aligns lyrics natively on macOS, without Python, and reproduces the Python reference exactly on a complete recording.** The separated-vocal CTC pipeline described in [Separated-Vocal Acceptance](separated-vocal-acceptance.md) and [Word-Level Alignment](word-level-alignment.md) was ported to Swift with Core ML, following the plan in [Core ML Port Feasibility](core-ml-port-feasibility.md). On the separated vocals of a five-minute recording, all 72 line estimates and flags and all 501 word boundaries equal the Python pipeline's. The HTDemucs weights are rebuilt on the user's Mac from the official checkpoint and are never redistributed.
+October 11, 2026. **iLyrics now separates vocals and aligns lyrics natively on macOS, without Python, and reproduces the Python reference exactly on a complete recording.** The separated-vocal CTC pipeline described in [Separated-Vocal Acceptance](separated-vocal-acceptance.md) and [Word-Level Alignment](word-level-alignment.md) was ported to Swift with Core ML, following the plan in [Core ML Port Feasibility](core-ml-port-feasibility.md). On the separated vocals of a five-minute recording, all 72 line estimates and flags and all 501 word boundaries equal the Python pipeline's. The HTDemucs weights are rebuilt on the user's Mac from the official checkpoint and are never redistributed.
 
 Measurements: Apple M4, macOS 27.0.1, Core ML on the CPU unless stated.
 
@@ -26,6 +26,6 @@ With CPU separation and CPU recognition, every line estimate, flag, and word bou
 
 ## Limitations
 
-The parity results come from one recording, decoded by FFmpeg exactly as the Python pipeline decodes it; decoding with AVFoundation has not been compared. The recognition model is not yet installed from the published Hugging Face files, and the converted packages are not distributed. Neither the single `ilyric` command nor packaging is implemented.
+The parity results come from one recording, decoded by FFmpeg exactly as the Python pipeline decodes it; decoding with AVFoundation has not been compared. The recognition model is not yet installed from the published Hugging Face files, and the converted packages are not distributed. Neither the single `ilyrics` command nor packaging is implemented.
 
 Neither release readiness nor native iOS 27 Music fidelity is established.

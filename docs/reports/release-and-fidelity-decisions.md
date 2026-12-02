@@ -6,7 +6,7 @@ October 9, 2026. This record documents maintainer decisions made after the [segm
 
 ## Product Objectives
 
-iLyric has two primary objectives of equal weight:
+iLyrics has two primary objectives of equal weight:
 
 1. **Automatic synchronization** of user-supplied lyric text with the corresponding singing recording.
 2. **Faithful reproduction of the native Music Lyrics screen** on iPhone running iOS 27, including the artwork-derived dynamic background, lyric blur and appearance, interface materials, controls and symbols, typography, and motion.
@@ -25,7 +25,7 @@ The maintainer selected all three stages defined by the release plan, in order:
 
 ## Software License
 
-The maintainer selected **Apache-2.0** for iLyric source code. This resolves the license decision in milestone M0. Third-party model, dependency, and content rights remain separate obligations.
+The maintainer selected **Apache-2.0** for iLyrics source code. This resolves the license decision in milestone M0. Third-party model, dependency, and content rights remain separate obligations.
 
 ## Track A: Synchronization
 
@@ -49,7 +49,7 @@ Model provisioning, downloads, and storage beyond the current ceilings require e
 | B6 | Apple Music Sing presentation with supplied fine timing |
 | B7 | System-chrome approximations, edge-to-edge `adapt`, Lyrics Translation display, and customization |
 
-Each gate freezes reference states, comparison regions, and acceptance thresholds before fitting, reserves held-out captures, and keeps the public suite independent of private media. Pixel identity is not a criterion; geometry, appearance, and motion are qualified separately against measured device repeatability. Reconstructed materials are iLyric models, not Apple's private implementation. Metal remains subject to a measured requirement.
+Each gate freezes reference states, comparison regions, and acceptance thresholds before fitting, reserves held-out captures, and keeps the public suite independent of private media. Pixel identity is not a criterion; geometry, appearance, and motion are qualified separately against measured device repeatability. Reconstructed materials are iLyrics models, not Apple's private implementation. Metal remains subject to a measured requirement.
 
 The maintainer can supply additional captures from the reference iPhone 16 under the recorded settings. Each gate specifies its required captures beforehand. The exact iOS build remains Unknown until read on that device.
 

@@ -1,4 +1,4 @@
-# iLyric First Measured Japanese Lyrics Slice
+# iLyrics First Measured Japanese Lyrics Slice
 
 ## Disposition
 
@@ -18,7 +18,7 @@ The [v6 profile](../reference-data/v6/profile.json), [comparison results](../ref
 
 ## Experimental Implementation
 
-`LyricsSliceCore` evaluates immutable source-range presentation state using the existing rational `Time` type. `LyricsSliceMac` shapes the entire attributed paragraph through one Core Text typesetter, retains the observed two-line structure, and caches masks drawn from the existing shaped glyph runs. `LyricsSliceProbe` provides a separate developer invocation; it does not change the `ilyric` command.
+`LyricsSliceCore` evaluates immutable source-range presentation state using the existing rational `Time` type. `LyricsSliceMac` shapes the entire attributed paragraph through one Core Text typesetter, retains the observed two-line structure, and caches masks drawn from the existing shaped glyph runs. `LyricsSliceProbe` provides a separate developer invocation; it does not change the `ilyrics` command.
 
 Timed ranges use UTF-16 source indices and must align with shaped cluster boundaries. They do not initiate new shaping. Cross-line ranges, partial clusters, incomplete coverage, invalid intervals, and unintended wrapping are rejected. Recombining the shaped masks reproduces the unchanged whole-paragraph `ReferenceProbe` alpha raster exactly for the public synthetic integration fixture.
 
@@ -32,7 +32,7 @@ The public synthetic defaults use origin (98, 686), advance 123, amplitude 6, an
 
 Continuous presentation values are evaluated at arbitrary rational times. The raster backend rounds the final vertical mask placement to native integer pixels, matching the preceding diagnostic convention. This quantization is explicit and remains a limitation for eventual smooth temporal reproduction. Horizontal advances and wrapping do not change with state.
 
-Output consists of transparent sRGB appearance and coverage PNGs plus state/metric JSON. Coverage deliberately excludes opacity and highlight clipping while retaining vertical treatment. No artwork, background material, controls, export backend, scene graph, or production parser was added. Existing `SpikeCore`, `RenderMac`, `ReferenceProbe`, and `ilyric` sources remain unchanged.
+Output consists of transparent sRGB appearance and coverage PNGs plus state/metric JSON. Coverage deliberately excludes opacity and highlight clipping while retaining vertical treatment. No artwork, background material, controls, export backend, scene graph, or production parser was added. Existing `SpikeCore`, `RenderMac`, `ReferenceProbe`, and `ilyrics` sources remain unchanged.
 
 ## Synthetic Fixture and Determinism
 

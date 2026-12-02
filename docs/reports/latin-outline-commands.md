@@ -1,6 +1,6 @@
 # Latin Outline Diagnostic Commands
 
-These developer diagnostics are experimental and do not change the `ilyric` CLI. Run from the repository root. Existing [composition commands](motion-composition-commands.md) remain valid.
+These developer diagnostics are experimental and do not change the `ilyrics` CLI. Run from the repository root. Existing [composition commands](motion-composition-commands.md) remain valid.
 
 ## Public Checks
 

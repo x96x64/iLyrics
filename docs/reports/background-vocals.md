@@ -18,6 +18,6 @@ Tests cover the mapping, export, parsing, rejection of other roles, layout reser
 
 ## Limitations
 
-Background vocals overlapping the lead vocal are not aligned, so their fill follows the main line rather than the backing singers. The native screen expands space for a background line only while it is focused; iLyric reserves the space permanently. The reserved height for wrapped background lines is estimated from character count. The offset and size come from a single phrase.
+Background vocals overlapping the lead vocal are not aligned, so their fill follows the main line rather than the backing singers. The native screen expands space for a background line only while it is focused; iLyrics reserves the space permanently. The reserved height for wrapped background lines is estimated from character count. The offset and size come from a single phrase.
 
 Neither release readiness nor native iOS 27 Music fidelity is established.

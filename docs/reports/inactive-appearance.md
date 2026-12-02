@@ -1,4 +1,4 @@
-# iLyric State-Controlled Inactive-Lyric Appearance
+# iLyrics State-Controlled Inactive-Lyric Appearance
 
 ## Disposition
 

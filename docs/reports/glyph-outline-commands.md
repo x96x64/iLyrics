@@ -1,4 +1,4 @@
-# iLyric Glyph-Outline Validation Commands
+# iLyrics Glyph-Outline Validation Commands
 
 ## Public Checks
 

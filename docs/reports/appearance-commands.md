@@ -1,4 +1,4 @@
-# iLyric Progressive Appearance Commands
+# iLyrics Progressive Appearance Commands
 
 ## Experimental Rendering
 
@@ -9,7 +9,7 @@ swift build -c release
 .build/release/LyricsSliceProbe synthetic-soft 7 4 artifacts/appearance-example
 ```
 
-`synthetic` retains the prior hard-wipe behavior. Both invocations retain the same typography, explicit break, cluster mapping, native canvas, and vertical treatment. `ilyric` is unchanged. Output remains transparent sRGB appearance/coverage PNGs and state JSON; composite appearance over a neutral background for inspection.
+`synthetic` retains the prior hard-wipe behavior. Both invocations retain the same typography, explicit break, cluster mapping, native canvas, and vertical treatment. `ilyrics` is unchanged. Output remains transparent sRGB appearance/coverage PNGs and state JSON; composite appearance over a neutral background for inspection.
 
 Explicit experimental JSON inputs may add `appearance` with `intervalScale`, `phaseOffset`, `softness`, and `completedOpacity`. Omission preserves the old behavior. The synthetic example uses 3, 0, 1, and 0.981, with dim opacity 0.438. These are provisional reconstruction choices. Source intervals remain explicit rational inputs; they are not inferred native lyric timestamps. A missing event stays upcoming.
 

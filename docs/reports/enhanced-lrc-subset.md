@@ -1,4 +1,4 @@
-# iLyric Experimental Enhanced-LRC Subset
+# iLyrics Experimental Enhanced-LRC Subset
 
 ## Dialect and Compatibility
 
@@ -21,7 +21,7 @@ Each timed physical line starts immediately with an inline boundary and ends wit
 
 Timestamps use the ordinary subset's two-or-more minute digits, two second digits below 60, and optional one-to-three decimal digits. Boundaries are absolute media times, not relative offsets or durations. Every segment has a positive half-open interval between adjacent boundaries. They must increase strictly within each physical line. A continuation's first boundary must be at or after the preceding terminal boundary; this permits an explicitly supplied interval between lines. No durations are inferred. All boundaries receive the same exact LRC and project offsets as paragraph focus.
 
-The existing local `|` continuation supplies a newline inside one paragraph. This is an iLyric extension, not an enhanced-LRC standard. A timed paragraph must time every physical line; mixed timed and untimed continuations are rejected. Newlines have no ink or independent timing. Concatenating segment text with the supplied newline separators reproduces the complete displayed paragraph. Adjacent timestamped entries remain separate paragraphs.
+The existing local `|` continuation supplies a newline inside one paragraph. This is an iLyrics extension, not an enhanced-LRC standard. A timed paragraph must time every physical line; mixed timed and untimed continuations are rejected. Newlines have no ink or independent timing. Concatenating segment text with the supplied newline separators reproduces the complete displayed paragraph. Adjacent timestamped entries remain separate paragraphs.
 
 Segment starts cannot precede paragraph focus. Ends cannot exceed the next paragraph or gap event, or the audio endpoint for the final paragraph. Completion exactly at the next event/audio endpoint is accepted. Duplicate paragraph entries require byte-identical text and identical segment ranges/times; conflicting duplicates fail. Ordinary repeated-timestamp entries remain supported; repeated paragraph timestamps with inline timing are rejected as ambiguous. Unsorted paragraph events retain ordinary chronological sorting. Fine-grained boundaries themselves are never sorted or repaired.
 

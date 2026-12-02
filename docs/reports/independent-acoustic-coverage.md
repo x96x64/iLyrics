@@ -1,4 +1,4 @@
-# iLyric Independent Acoustic Coverage Validation
+# iLyrics Independent Acoustic Coverage Validation
 
 ## Decision and Scope
 

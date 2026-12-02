@@ -1,4 +1,4 @@
-# iLyric veracity Evaluation Readiness
+# iLyrics veracity Evaluation Readiness
 
 ## Decision and Scope
 

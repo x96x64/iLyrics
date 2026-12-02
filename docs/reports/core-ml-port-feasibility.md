@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **Both neural models of the alignment pipeline convert to Core ML with output matching PyTorch, and run two to four times faster; the separation weights can be supplied at first launch without redistribution.** The maintainer decided that iLyric should run natively on macOS without a Python setup step, and that the htdemucs separation weights, which carry no license statement and were trained partly on non-public recordings, must not be bundled but obtained on first use. This report establishes feasibility; the Swift implementation of the pipeline is not yet written.
+October 11, 2026. **Both neural models of the alignment pipeline convert to Core ML with output matching PyTorch, and run two to four times faster; the separation weights can be supplied at first launch without redistribution.** The maintainer decided that iLyrics should run natively on macOS without a Python setup step, and that the htdemucs separation weights, which carry no license statement and were trained partly on non-public recordings, must not be bundled but obtained on first use. This report establishes feasibility; the Swift implementation of the pipeline is not yet written.
 
 Environment: Apple M4, macOS 27.0.1, coremltools 9.0 (about 16 MB of wheels, installed offline without upgrading NumPy 2.5.3), PyTorch 2.8.0. Converted packages remain under the ignored `artifacts/coreml/`.
 
@@ -24,7 +24,7 @@ PyTorch on the CPU took 0.58 s. Float32 with all compute units is used; float16 
 
 ## Weights at First Launch
 
-The converted weight file holds 522 entries. 499 are byte-identical to checkpoint tensors, directly or after a transpose or a split of attention projections. Of the remaining entries, the sinusoidal positional tables and a zero block depend only on tensor shapes and contain no checkpoint values, so they may be shipped. The others are deterministic functions of checkpoint tensors, consistent with the frequency embedding expanded over time and with attention weights and biases scaled at conversion. A manifest of these transforms, containing no weights, would let iLyric download the official checkpoint, verify its SHA-256, rebuild the weight file, and compile the model on the user's Mac.
+The converted weight file holds 522 entries. 499 are byte-identical to checkpoint tensors, directly or after a transpose or a split of attention projections. Of the remaining entries, the sinusoidal positional tables and a zero block depend only on tensor shapes and contain no checkpoint values, so they may be shipped. The others are deterministic functions of checkpoint tensors, consistent with the frequency embedding expanded over time and with attention weights and biases scaled at conversion. A manifest of these transforms, containing no weights, would let iLyrics download the official checkpoint, verify its SHA-256, rebuild the weight file, and compile the model on the user's Mac.
 
 ## Remaining Work
 

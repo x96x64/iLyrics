@@ -1,4 +1,4 @@
-# iLyric Experimental Lyrics Slice Commands
+# iLyrics Experimental Lyrics Slice Commands
 
 ## Scope
 

@@ -2,11 +2,11 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **A frame-by-frame comparison of iLyric's second complete video with the native V17 capture found three visible defects: word fill trailing native by 0.22 seconds, scrolling that stepped in whole pixels, and controls that vanished instantly. All three are corrected.** The comparison scanned both videos with the same procedure on the clock established in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md). The maintainer reported the same three defects independently after viewing the video.
+October 11, 2026. **A frame-by-frame comparison of iLyrics's second complete video with the native V17 capture found three visible defects: word fill trailing native by 0.22 seconds, scrolling that stepped in whole pixels, and controls that vanished instantly. All three are corrected.** The comparison scanned both videos with the same procedure on the clock established in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md). The maintainer reported the same three defects independently after viewing the video.
 
 ## Fill Lead
 
-For each line with word estimates, the time at which the columns of the first word crossed half brightness was measured in both videos. The native screen crosses a median 0.18 s before iLyric's estimated onset; iLyric crossed 0.05 s after it. Over 35 lines measurable in both videos, iLyric trailed native by a median 0.22 s (interquartile range 0.16–0.26 s). Scroll starts already agreed (median difference −0.01 s over 61 lines), and the exported audio was confirmed to be sample-aligned with the source. Because iLyric's word onsets are a median 31 ms late relative to human annotations ([Word-Level Alignment](word-level-alignment.md)), the native fill evidently begins slightly before the sung onset.
+For each line with word estimates, the time at which the columns of the first word crossed half brightness was measured in both videos. The native screen crosses a median 0.18 s before iLyrics's estimated onset; iLyrics crossed 0.05 s after it. Over 35 lines measurable in both videos, iLyrics trailed native by a median 0.22 s (interquartile range 0.16–0.26 s). Scroll starts already agreed (median difference −0.01 s over 61 lines), and the exported audio was confirmed to be sample-aligned with the source. Because iLyrics's word onsets are a median 31 ms late relative to human annotations ([Word-Level Alignment](word-level-alignment.md)), the native fill evidently begins slightly before the sung onset.
 
 `LocalPresentation.fillLead` moves supplied word intervals earlier for appearance only, clamped at zero; focus timing and layout are unchanged. `measuredFillLead` is 0.22 s, and `LyricsInputProbe --motion measured` applies it.
 

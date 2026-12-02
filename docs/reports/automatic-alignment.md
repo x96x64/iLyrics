@@ -1,4 +1,4 @@
-# iLyric Automatic Singing Alignment Experiment
+# iLyrics Automatic Singing Alignment Experiment
 
 ## Decision and Scope
 

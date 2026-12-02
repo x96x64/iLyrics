@@ -1,8 +1,8 @@
-# iLyric Experimental Local Input Contract
+# iLyrics Experimental Local Input Contract
 
 ## Scope and Invocation
 
-This contract defines the first bounded local-input experiment. It is not a finalized project schema or stable public CLI. `LyricsInputProbe render --lyrics FILE.lrc --audio FILE --output FILE.mp4` renders the experimental full-screen scene without network access. The production `ilyric` commands remain unchanged. Existing output files are refused; the parent directory must exist. Diagnostics go to stderr, one JSON result goes to stdout. Exit statuses are 0 for completion/help, 2 for input/usage errors, and 1 for rendering/export failure.
+This contract defines the first bounded local-input experiment. It is not a finalized project schema or stable public CLI. `LyricsInputProbe render --lyrics FILE.lrc --audio FILE --output FILE.mp4` renders the experimental full-screen scene without network access. The production `ilyrics` commands remain unchanged. Existing output files are refused; the parent directory must exist. Diagnostics go to stderr, one JSON result goes to stdout. Exit statuses are 0 for completion/help, 2 for input/usage errors, and 1 for rendering/export failure.
 
 ## Supported LRC Subset
 

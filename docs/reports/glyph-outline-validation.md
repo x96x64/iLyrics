@@ -1,4 +1,4 @@
-# iLyric Common-Origin Glyph-Outline Validation
+# iLyrics Common-Origin Glyph-Outline Validation
 
 ## Disposition
 
@@ -51,7 +51,7 @@ y = 686 + b + line × (123 + d) + A × (1 + u) × exp(−u)
 u = max(0, elapsedSinceObservedBrightnessCrossing) / tau
 ```
 
-The response is the upcoming limit before the crossing or when the crossing is absent. Its four shared fitted parameters are origin correction `b`, advance correction `d`, amplitude `A`, and time constant `tau`. The time-constant grid spans 0.08–0.40 seconds in 0.01-second steps; linear least squares determines the other parameters, with amplitude bounded to 0–10 pixels. A threshold-195 crossing of mean supported interior intensity supplies the explicit event variable. This analytic form is an iLyric reconstruction candidate, not identification of an Apple spring or animation implementation.
+The response is the upcoming limit before the crossing or when the crossing is absent. Its four shared fitted parameters are origin correction `b`, advance correction `d`, amplitude `A`, and time constant `tau`. The time-constant grid spans 0.08–0.40 seconds in 0.01-second steps; linear least squares determines the other parameters, with amplitude bounded to 0–10 pixels. A threshold-195 crossing of mean supported interior intensity supplies the explicit event variable. This analytic form is an iLyrics reconstruction candidate, not identification of an Apple spring or animation implementation.
 
 Parameters are fitted on one recording and evaluated on the other without geometric retuning, then reversed. The held-out recording supplies its own measured appearance events. These are conditional geometry predictions, not predictions of lyric timing from audio or text. Both repetitions informed exploratory protocol inspection; the reverse holdouts are not a blinded independent corpus experiment.
 

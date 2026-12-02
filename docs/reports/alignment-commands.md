@@ -1,4 +1,4 @@
-# iLyric Experimental Alignment Preparation
+# iLyrics Experimental Alignment Preparation
 
 ## Status and Input Contract
 
@@ -10,7 +10,7 @@ The input limits are 64 KiB, 64 paragraphs, at most four supplied display lines 
 
 ## Optional Environment and Assets
 
-Public tests use the Python standard library. Inference additionally requires a separately prepared Python 3.12 environment and FFmpeg. Do not install into the system Python. The evaluated package versions are in [evaluation-requirements.txt](../alignment-data/v1/evaluation-requirements.txt); this is an environment record, not a guarantee for other operating systems or architectures. Review its dependency licenses before redistribution, including GPLv3 Praat-Parselmouth. iLyric does not bundle these dependencies or select a project license.
+Public tests use the Python standard library. Inference additionally requires a separately prepared Python 3.12 environment and FFmpeg. Do not install into the system Python. The evaluated package versions are in [evaluation-requirements.txt](../alignment-data/v1/evaluation-requirements.txt); this is an environment record, not a guarantee for other operating systems or architectures. Review its dependency licenses before redistribution, including GPLv3 Praat-Parselmouth. iLyrics does not bundle these dependencies or select a project license.
 
 Provision assets explicitly after reviewing sizes and terms:
 

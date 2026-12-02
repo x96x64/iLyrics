@@ -1,10 +1,10 @@
-# iLyric Experimental Local Input Integration
+# iLyrics Experimental Local Input Integration
 
 ## Disposition
 
 **Retain the bounded local-input workflow with qualifications.** Supplied UTF-8 LRC and unprotected local audio now drive the existing experimental full-screen scene through its complete audio duration. Exact event timing, random-access state, whole-paragraph shaping, and the established AVFoundation writer are preserved. This is a practical developer experiment, not a stable public CLI, finalized project format, or native Music fidelity claim.
 
-Historical reports, reference profiles, production `ilyric`, and the export backend remain unchanged. The empirical reference remains reported iPhone 16/iOS 27.0.1, build **Unknown**, with Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text/Reduce Motion/Reduce Transparency/Increase Contrast off, Light appearance, and English system and Music languages. No new native measurement or font identity is inferred from this integration.
+Historical reports, reference profiles, production `ilyrics`, and the export backend remain unchanged. The empirical reference remains reported iPhone 16/iOS 27.0.1, build **Unknown**, with Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text/Reduce Motion/Reduce Transparency/Increase Contrast off, Light appearance, and English system and Music languages. No new native measurement or font identity is inferred from this integration.
 
 ## Input Contract and Timing
 

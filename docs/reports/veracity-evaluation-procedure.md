@@ -1,4 +1,4 @@
-# iLyric veracity Evaluation Procedure
+# iLyrics veracity Evaluation Procedure
 
 ## Status and Preconditions
 

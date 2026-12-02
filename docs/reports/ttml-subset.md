@@ -1,4 +1,4 @@
-# iLyric Experimental TTML Subset
+# iLyrics Experimental TTML Subset
 
 ## Specification and Selection
 
@@ -46,4 +46,4 @@ python3 scripts/generate_ttml_example.py artifacts/ttml-example
 python3 scripts/check_ttml_input.py
 ```
 
-The example generator uses original text, artwork, and audio. Output remains 1080×1920, 60 fps, H.264/AAC, uniform `contain`. Production `ilyric`, audio decoding, writer behavior, ordinary LRC, enhanced-LRC, and historical scenes remain unchanged. No stable schema or comprehensive TTML compatibility is promised.
+The example generator uses original text, artwork, and audio. Output remains 1080×1920, 60 fps, H.264/AAC, uniform `contain`. Production `ilyrics`, audio decoding, writer behavior, ordinary LRC, enhanced-LRC, and historical scenes remain unchanged. No stable schema or comprehensive TTML compatibility is promised.

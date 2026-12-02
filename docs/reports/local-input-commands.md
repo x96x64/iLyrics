@@ -1,4 +1,4 @@
-# iLyric Local Input Experiment Commands
+# iLyrics Local Input Experiment Commands
 
 ## Original Fixture and Render
 

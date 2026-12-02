@@ -12,7 +12,7 @@ English automatic synchronization is supported. Japanese plain lyrics are aligne
 
 ## Plain Text
 
-Write UTF-8 text with one sung lead line per line, blank lines between sections, and the complete sung sequence in order. Repeat refrains in full. `[Verse]` and `[Chorus]` labels are ignored. Lines containing neither letters nor digits are ignored; supported numeric lyrics such as `1, 2, 3, 4` are retained. See the [README](../input-formats.md#plain-text) for numbers, songwriter credits, and duet markers.
+Write UTF-8 text with one sung lead line per line, blank lines between sections, and the complete sung sequence in order. Repeat refrains in full. `[Verse]` and `[Chorus]` labels are ignored. Lines containing neither letters nor digits are ignored; supported numeric lyrics such as `1, 2, 3, 4` are retained. See the [Detailed Rules](#detailed-rules) for numbers, songwriter credits, and duet markers.
 
 Backing choruses remain experimental, unverified, and unsupported. Exclude both parenthesized backing phrases and standalone backing-only lines. Ordinary lead-sung refrains and vocables remain permitted. The existing syntax remains accepted; the [support policy](commands.md#backing-choruses-and-vocables) describes its interpretation, warnings, and limitations.
 

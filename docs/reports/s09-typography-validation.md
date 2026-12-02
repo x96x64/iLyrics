@@ -1,4 +1,4 @@
-# iLyric S09 State-Controlled Typography Validation
+# iLyrics S09 State-Controlled Typography Validation
 
 ## Disposition
 

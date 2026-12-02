@@ -1,4 +1,4 @@
-# iLyric Singing-Aware Vocal Activity Evaluation
+# iLyrics Singing-Aware Vocal Activity Evaluation
 
 ## Decision and Scope
 

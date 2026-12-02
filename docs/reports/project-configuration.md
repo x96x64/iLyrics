@@ -1,8 +1,8 @@
-# iLyric Versioned Experimental Project Configuration
+# iLyrics Versioned Experimental Project Configuration
 
 ## Disposition and Evidence
 
-**Retain experimental version 1 with qualifications.** A strict project file now prepares the existing local LRC/audio workflow with supplied metadata, optional artwork, exact additional lyric offsets, bounded output settings, and independent component visibility. Parsing remains separate from media decoding and rasterization. Historical scenes, production `ilyric`, the writer, typography, motion, and measured appearance parameters remain unchanged.
+**Retain experimental version 1 with qualifications.** A strict project file now prepares the existing local LRC/audio workflow with supplied metadata, optional artwork, exact additional lyric offsets, bounded output settings, and independent component visibility. Parsing remains separate from media decoding and rasterization. Historical scenes, production `ilyrics`, the writer, typography, motion, and measured appearance parameters remain unchanged.
 
 The empirical baseline remains reported iPhone 16/iOS 27.0.1, build **Unknown**: Default Display Zoom; Text Size 4/7 counting the smallest as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; English system and Music languages. This integration adds no native measurements or fidelity claim. Source integrity and prior typography results were checked only for nonregression.
 
