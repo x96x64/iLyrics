@@ -10,7 +10,7 @@ import LyricsScreenCore
 import LyricsScreenMac
 
 struct ProjectTests {
-    let base = URL(fileURLWithPath: "/tmp/ilyric-fixture/project.json")
+    let base = URL(fileURLWithPath: "/tmp/ilyrics-fixture/project.json")
     func parse(_ extra: String = "") throws -> ProjectSettings {
         try ProjectSettings.parse(
             Data(("{\"version\":1,\"inputs\":{\"audio\":\"source.wav\",\"lyrics\":\"lines.lrc\"}" + extra + "}").utf8),
@@ -51,7 +51,7 @@ struct ProjectTests {
         let p = try parse(
             ",\"metadata\":{\"title\":\"e\\u0301・青\",\"artist\":\"Original Artist\"},\"timing\":{\"offsetMilliseconds\":-25}"
         )
-        #expect(p.audio.path == "/tmp/ilyric-fixture/source.wav" && p.lyrics.path == "/tmp/ilyric-fixture/lines.lrc")
+        #expect(p.audio.path == "/tmp/ilyrics-fixture/source.wav" && p.lyrics.path == "/tmp/ilyrics-fixture/lines.lrc")
         #expect(p.title.utf8.elementsEqual("e\u{301}・青".utf8))
         #expect(try parse() == parse())
         let absolute = try ProjectSettings.parse(

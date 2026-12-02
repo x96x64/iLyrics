@@ -129,7 +129,7 @@ struct CheckpointTests {
 
 struct ModelStoreTests {
     @Test func downloadsVerifiesAndReuses() async throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ilyric-store-\(UUID().uuidString)")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("ilyrics-store-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: dir) }
         let source = Bundle.module.url(forResource: "Fixtures", withExtension: nil)!.appendingPathComponent(
             "checkpoint.json")
@@ -148,7 +148,7 @@ struct ModelStoreTests {
     }
     @Test func installedModelsRequireMatchingManifest() throws {
         let fm = FileManager.default
-        let root = fm.temporaryDirectory.appendingPathComponent("ilyric-models-\(UUID().uuidString)")
+        let root = fm.temporaryDirectory.appendingPathComponent("ilyrics-models-\(UUID().uuidString)")
         defer { try? fm.removeItem(at: root) }
         let templates = root.appendingPathComponent("templates")
         let cache = root.appendingPathComponent("cache")

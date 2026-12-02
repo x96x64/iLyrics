@@ -2,7 +2,7 @@
 
 Requires ffmpeg, NumPy, Pillow, and SciPy. Inputs are the ignored reference-private
 recordings and screenshot artwork crops; every output stays under reference-private/analysis.
-The fitted model is an iLyric reconstruction matched to phase-independent statistics, not
+The fitted model is an iLyrics reconstruction matched to phase-independent statistics, not
 Apple's implementation. Commands: targets | fit MODE EVALUATIONS | motion MODE EVALUATIONS |
 appearance MODE EVALUATIONS
 """
