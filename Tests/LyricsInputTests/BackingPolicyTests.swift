@@ -148,7 +148,7 @@ extension AudioSceneTests {
             let without = try r.native(state).dataProvider!.data! as Data
             r.secondary = saved
             let a = InactiveTreatment.evaluate(time, paragraph: 0, events: r.screen.composition.events)
-            if state.lyrics.focus != 0 || a.blur == 8 { #expect(with == without) } else { #expect(with != without) }
+            if state.lyrics.focus != 0 || a.focus == 0 { #expect(with == without) } else { #expect(with != without) }
         }
     }
     @Test func explicitBackingFillsItsOwnIntervalWithExactEndpoints() throws {
@@ -182,7 +182,7 @@ extension AudioSceneTests {
             }
             if opening {
                 #expect(r.screen.composition.evaluate(Time(0)).gaps[0].state != nil)
-                #expect(r.screen.composition.evaluate(Time(51, 10)).gaps[0].state == nil)
+                #expect(r.screen.composition.evaluate(Time(53, 10)).gaps[0].state == nil)
             }
         }
     }

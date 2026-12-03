@@ -137,11 +137,11 @@ public final class ScreenRenderer {
         }
         if calibratedInactive && !boundedCache {
             for (i, p) in screen.composition.paragraphs.enumerated()
-            where (p.input.paragraphStyle == .latinStatic || p.input.paragraphStyle == .latinTimed) {
+            where p.input.paragraphStyle != nil {
                 _ = try tileCache.tiles(i) {
                     InactiveTiles(
                         try lyrics.paragraphs[i].render(
-                            p.input.evaluate(Time(0)), coverage: p.input.paragraphStyle == .latinTimed))
+                            p.input.evaluate(Time(0)), coverage: p.input.paragraphStyle?.timed == true))
                 }
             }
         }
@@ -413,17 +413,17 @@ public final class ScreenRenderer {
             }
             let style = lyrics.paragraphs[p.index].input.paragraphStyle
             let tiles =
-                calibratedInactive && (style == .latinStatic || style == .latinTimed)
+                calibratedInactive && style != nil
                 ? try tileCache.tiles(p.index) {
                     InactiveTiles(
                         try lyrics.paragraphs[p.index].render(
-                            lyrics.paragraphs[p.index].input.evaluate(Time(0)), coverage: style == .latinTimed))
+                            lyrics.paragraphs[p.index].input.evaluate(Time(0)), coverage: style?.timed == true))
                 } : nil
             if let tiles {
                 let a = InactiveTreatment.evaluate(state.output, paragraph: p.index, events: screen.composition.events)
-                if lyrics.paragraphs[p.index].input.paragraphStyle == .latinTimed {
+                if style?.timed == true {
                     // A bounded synthetic blend separates supplied highlighting from cached inactive support.
-                    let weight = 1 - a.blur / 8
+                    let weight = a.focus
                     let image = weight > 0 ? try lyrics.paragraphs[p.index].render(p.appearance) : nil
                     let banded = image.map { band($0, paragraph: p.index, translation: p.translationY) }
                     // Bound the isolated layer to the paragraph's band and its blurred tile instead of the canvas.
@@ -441,9 +441,9 @@ public final class ScreenRenderer {
                     tiles.draw(a.blur, opacity: a.opacity, translation: p.translationY, into: c)
                 }
                 drawSecondary(
-                    p.index, translation: p.translationY, weight: a.opacity * max(0, 1 - a.blur / 8),
+                    p.index, translation: p.translationY, weight: a.opacity * a.focus,
                     focused: state.focus == p.index, time: state.output, into: c)
-                drawCredits(p.index, translation: p.translationY, weight: a.opacity * max(0, 1 - a.blur / 8), into: c)
+                drawCredits(p.index, translation: p.translationY, weight: a.opacity * a.focus, into: c)
                 continue
             }
             let image = try lyrics.paragraphs[p.index].render(p.appearance)

@@ -204,7 +204,7 @@ enum Render {
 
         var presentation = LocalPresentation(
             background: background == "artwork" ? .fitted : nil, icons: .systemSymbols,
-            minimumGap: options.has("no-gaps") ? nil : Time(4),
+            minimumGap: options.has("no-gaps") ? nil : Time(Int64(GapIndicator.minimumGap)),
             focusLead: LocalPresentation.measuredMotion.focusLead, stagger: LocalPresentation.measuredMotion.stagger,
             marquee: options.has("no-marquee") ? nil : .measured, wordMotion: .measured,
             fillLead: LocalPresentation.measuredFillLead,

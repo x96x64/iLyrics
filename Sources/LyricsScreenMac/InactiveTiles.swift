@@ -5,6 +5,8 @@ import CoreImage
 /// Finite isolated paragraph tiles. No control or background pixels enter blur.
 /// All integer-radius kernels are evaluated once, outside frame evaluation.
 final class InactiveTiles {
+    /// Largest integer sigma of the precomputed kernels, in layout pixels (the farthest inactive blur is 11.1).
+    static let maximumRadius = 12
     let images: [CGImage]
     let bounds: CGRect
     init(_ source: CGImage) {
@@ -30,14 +32,15 @@ final class InactiveTiles {
         let cropped = source.cropping(to: CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0))!
         bounds = CGRect(x: x0, y: h - y1, width: x1 - x0, height: y1 - y0)
         let image = CIImage(cgImage: cropped)
-        images = (0...8).map { radius in
+        images = (0...Self.maximumRadius).map { radius in
             if radius == 0 { return cropped }
             return CoreImageRaster.image(image.applyingGaussianBlur(sigma: Double(radius)), from: image.extent)
         }
     }
     func draw(_ blur: Double, opacity: Double, translation: Double, into c: CGContext) {
+        let blur = min(blur, Double(Self.maximumRadius))
         let low = Int(floor(blur))
-        let high = min(8, low + 1)
+        let high = min(Self.maximumRadius, low + 1)
         let fraction = blur - Double(low)
         let r = bounds.offsetBy(dx: 0, dy: -translation)
         // Additive accumulation preserves a convex interpolation of premultiplied

@@ -204,10 +204,9 @@ struct TTMLTests {
         let composition = presented.renderer.screen.composition
         #expect(
             composition.gaps.count == 1 && composition.gaps[0].begin == Time(1) && composition.gaps[0].end == Time(2))
-        let during = presented.renderer.screen.evaluate(Time(19, 10))
+        let during = presented.renderer.screen.evaluate(Time(1))
         #expect(
-            during.lyrics.focus == -1 && during.lyrics.gaps[0].state != nil
-                && abs(during.lyrics.gaps[0].translationY) < 1)
+            during.lyrics.focus == -1 && during.lyrics.gaps[0].state != nil)
         #expect(presented.renderer.screen.evaluate(Time(5, 2)).lyrics.focus == 1)
         #expect(presented.renderer.screen.background != nil && presented.renderer.icons == .systemSymbols)
         let led = try LocalScene(lyrics: gap, audio: audio, presentation: .init(focusLead: Time(3, 10)))

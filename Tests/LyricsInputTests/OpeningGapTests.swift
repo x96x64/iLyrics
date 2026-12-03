@@ -43,10 +43,14 @@ extension AudioSceneTests {
         let scene = try Self.scene()
         let r = scene.renderer
         let c = r.screen.composition
-        let lead = Time(51, 10)
+        // The first line takes focus 0.68 s before its onset; the dots are gone 0.09 s earlier (5.23 s).
+        let lead = Time(532, 100)
+        let gone = Time(523, 100)
+        #expect(c.evaluate(gone - Time(1, 1_000_000)).focus == -1)
+        #expect(c.evaluate(gone - Time(1, 1_000_000)).gaps[0].state != nil)
+        #expect(c.evaluate(gone).gaps[0].state == nil)
         #expect(c.evaluate(lead - Time(1, 1_000_000)).focus == -1)
-        #expect(c.evaluate(lead - Time(1, 1_000_000)).gaps[0].state != nil)
-        #expect(c.evaluate(lead - Time(1, 60)).gaps[0].state != nil)
+        #expect(c.evaluate(lead - Time(1, 1_000_000)).gaps[0].state == nil)
         for time in [lead, lead + Time(1, 60), Time(28, 5), Time(5999, 1000), Time(6)] {
             let s = c.evaluate(time)
             #expect(s.focus == 0 && s.gaps[0].state == nil)
