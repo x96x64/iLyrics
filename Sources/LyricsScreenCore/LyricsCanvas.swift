@@ -31,6 +31,25 @@ public enum LyricsCanvas: Sendable, Equatable {
         }
     }
 
+    /// The canvas of the shipped command: the full-width 9:16 video (1440 layout pixels wide).
+    public static let product: Self = .video
+
+    /// Name of the environment variable that only measurement tooling sets to `native` to render at the 1179-wide
+    /// device canvas, so a render compares with a native recording at equal scale. It is undocumented in the help
+    /// on purpose: the product keeps `product`, and `native` is allowed for tests and measurement only.
+    public static let measurementVariable = "ILYRICS_MEASUREMENT_CANVAS"
+
+    /// The canvas a render uses: `product` (or `.reels` for the Reels safe area), unless `environment` selects the
+    /// measurement canvas, in which case `.native` is used.
+    public static func selected(reelsSafeArea: Bool, environment: [String: String]) -> Self {
+        if environment[measurementVariable] == "native" { return .native }
+        return reelsSafeArea ? .reels : product
+    }
+
+    /// Encoded frame size of a render on this canvas: 1080 x 1920 for the video layouts, and the 1180 x 2556 pixels
+    /// of a native recording (the even-width encoding of the 1179-wide canvas) for `.native`.
+    public var exportSize: (width: Int, height: Int) { self == .native ? (1180, 2556) : (1080, 1920) }
+
     /// The same anchors position component rectangles and runtime symbol ink centers.
     public func offset(for part: ScreenPart) -> (x: Double, y: Double) {
         let x: Double
