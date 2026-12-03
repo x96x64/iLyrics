@@ -42,7 +42,7 @@ python3 scripts/align_full_song.py review artifacts/personal-song/estimated.json
   --output artifacts/personal-song/reviewed-1.json
 ```
 
-Batch decisions require 1–256 distinct IDs and preserve all original proposals, source text, and model evidence. Corrections carry `manually_corrected` provenance and review history. Use the previous reviewed artifact for subsequent decisions. No model is imported during review. A null estimate cannot be accepted without explicit bounds. Invalid overlap, out-of-order timing, or bounds outside the original duration are rejected rather than repaired. Decimal display precision does not improve the model’s 20-ms effective resolution.
+Batch decisions require 1–256 distinct IDs and preserve all original proposals, source text, and model evidence. Corrections carry `manually_corrected` provenance and review history. Use the previous reviewed artifact for subsequent decisions. No model is imported during review. A null estimate cannot be accepted without explicit bounds. Invalid overlap, out-of-order timing, or bounds outside the original duration are rejected rather than repaired. Decimal display precision does not improve the model's 20-ms effective resolution.
 
 ## Prepare and Render
 

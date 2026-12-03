@@ -71,7 +71,7 @@ Velocity is evaluated analytically. At interruption, the previous segment's posi
 
 Output time schedules video and audio. Interface focus events use output time. Media time is an explicit piecewise mapping from output anchors with rates zero or one; media time drives paragraph appearance and synthetic tone phase. Pause and seek tests exercise this mapping while leaving interface events explicit. The exported fixture uses identity mapping. It does not demonstrate native pause/seek semantics or a generalized audio-edit engine.
 
-Paragraph translation equals the composition anchor minus its local baseline, plus paragraph position minus evaluated scroll. Positive scroll therefore moves text upward. Media-interval membership is retained as an explicit active-state flag; interface focus determines the fixture’s opacity and scroll, so a synthetic seek does not silently invent a focus event.
+Paragraph translation equals the composition anchor minus its local baseline, plus paragraph position minus evaluated scroll. Positive scroll therefore moves text upward. Media-interval membership is retained as an explicit active-state flag; interface focus determines the fixture's opacity and scroll, so a synthetic seek does not silently invent a focus event.
 
 The synthetic fixture contains three original paragraphs: two-line Latin, two-line Japanese, and a four-line automatically wrapped Latin paragraph. Focus changes at output seconds 1 and 3; paragraph positions are 0, 325, and 650 native pixels. Those spacings reuse the order of magnitude of the inspected displacement but are synthetic composition inputs, not a universal native rule. Paragraph media intervals are 0–1, 1–3, and 3–6 seconds.
 
