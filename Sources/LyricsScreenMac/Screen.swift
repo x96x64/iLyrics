@@ -14,6 +14,8 @@ public final class ScreenRenderer {
     private let backdrop, artwork, fadeMask, expandedFadeMask: CGImage
     private let tileCache: TileCache
     private let dynamicBackdrop: ArtworkBackdrop?
+    /// Constant soft lyric shadow; nil disables it. Provisional constants live in `LyricShadow`.
+    public let lyricShadow: LyricShadow?
     public let icons: ScreenIconSet
     private let symbols = SystemSymbols()
     private let diagnosticMarkers, calibratedInactive, boundedCache: Bool
@@ -26,8 +28,10 @@ public final class ScreenRenderer {
     public init(
         _ screen: LyricsScreen, calibratedInactive: Bool = false, diagnosticMarkers: Bool = true,
         boundedCache: Bool = false, suppliedArtwork: CGImage? = nil, icons: ScreenIconSet = .original,
-        marquee: TitleMarquee? = nil, sharing: ScreenRenderer? = nil, placeholderArtwork: Bool = false
+        marquee: TitleMarquee? = nil, sharing: ScreenRenderer? = nil, placeholderArtwork: Bool = false,
+        lyricShadow: LyricShadow? = .provisional
     ) throws {
+        self.lyricShadow = lyricShadow
         let marquee = marquee?.adapted(to: screen.canvas)
         let canvasHeight = Double(screen.canvas.height)
         self.icons = icons
@@ -375,6 +379,20 @@ public final class ScreenRenderer {
         try drawLyrics(state, viewport: v ?? screen.canvas.viewport, reveal: reveal, into: c)
         return c.makeImage()!
     }
+    /// Draws only the soft shadow of a white-on-alpha image: the image lands outside the canvas and the shadow is
+    /// offset back, as the emphasis glow does. `opacity` is the paragraph opacity; the shadow's own opacity is `LyricShadow.opacity`.
+    private func drawShadow(
+        _ image: CGImage, in rect: CGRect, opacity: Double, shadow: LyricShadow, into c: CGContext
+    ) {
+        guard opacity > 0.002 else { return }
+        let away = Double(screen.composition.canvasWidth) * 4
+        c.saveGState()
+        c.setShadow(
+            offset: CGSize(width: -away, height: -shadow.offset), blur: shadow.blur,
+            color: CGColor(gray: 0, alpha: shadow.opacity(paragraphOpacity: opacity)))
+        c.draw(image, in: rect.offsetBy(dx: away, dy: 0))
+        c.restoreGState()
+    }
     /// Draws the lyric layer into any native-sized context, clipped and faded; used directly by the screen
     /// composite to avoid a full-canvas intermediate image per frame.
     func drawLyrics(_ state: CompositionSnapshot, viewport v: ScreenBounds, reveal: Double, into c: CGContext) throws {
@@ -429,6 +447,14 @@ public final class ScreenRenderer {
                     // Bound the isolated layer to the paragraph's band and its blurred tile instead of the canvas.
                     let region = (banded?.1 ?? .null).union(tiles.bounds.offsetBy(dx: 0, dy: -p.translationY)).insetBy(
                         dx: 0, dy: -4)
+                    if let shadow = lyricShadow {
+                        tiles.drawShadow(
+                            a.blur, opacity: a.opacity * (1 - weight), translation: p.translationY,
+                            shadow: shadow, into: c)
+                        if let (part, frame) = banded {
+                            drawShadow(part, in: frame, opacity: a.opacity * weight, shadow: shadow, into: c)
+                        }
+                    }
                     c.saveGState()
                     c.beginTransparencyLayer(in: region, auxiliaryInfo: nil)
                     c.setBlendMode(.plusLighter)
@@ -438,6 +464,11 @@ public final class ScreenRenderer {
                     c.endTransparencyLayer()
                     c.restoreGState()
                 } else {
+                    if let shadow = lyricShadow {
+                        tiles.drawShadow(
+                            a.blur, opacity: a.opacity, translation: p.translationY, shadow: shadow,
+                            into: c)
+                    }
                     tiles.draw(a.blur, opacity: a.opacity, translation: p.translationY, into: c)
                 }
                 drawSecondary(
@@ -448,6 +479,11 @@ public final class ScreenRenderer {
             }
             let image = try lyrics.paragraphs[p.index].render(p.appearance)
             let (part, frame) = band(image, paragraph: p.index, translation: p.translationY)
+            if let shadow = lyricShadow {
+                drawShadow(
+                    part, in: frame, opacity: p.opacity,
+                    shadow: shadow, into: c)
+            }
             c.drawSubpixel(part, in: frame, alpha: p.opacity)
             drawSecondary(
                 p.index, translation: p.translationY, weight: state.focus == p.index ? p.opacity : 0,

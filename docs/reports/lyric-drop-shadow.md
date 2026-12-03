@@ -1,0 +1,25 @@
+# Lyric Drop Shadow
+
+## Purpose and Status
+
+The maintainer observes that native Music on iPhone (reported iOS 27.2.1, exact build Unknown) draws a soft dark drop shadow behind white lyrics on essentially all backgrounds, clearly on light and warm artwork. This report records how the renderer now draws such a shadow and why every constant is provisional. A first design made the shadow depend on the contrast of the backdrop under each line; the maintainer replaced it with a constant shadow, so the adaptive rule is not part of the renderer.
+
+## Rule and Constants
+
+All lyric paragraphs, active and inactive, receive a black Gaussian shadow drawn beneath the glyphs through Core Graphics, separately from the white emphasis glow, which is unchanged. The shadow opacity is the constant 0.2 multiplied by the paragraph's own opacity, so an inactive line (opacity 0.4, blurred) has a shadow of 0.08 and follows its blurred tile. The blur parameter is 18 layout pixels (about 6 pt) and the downward offset is 3 layout pixels (about 1 pt). The constants are grouped in `LyricShadow` in `Sources/LyricsScreenCore/LyricShadow.swift`; they are synthetic, conservative, just-visible values, not measured native values. The shadow depends only on the presentation snapshot, so random-access determinism is kept.
+
+## Measurements on the Mid-Gray Recording
+
+The earlier near-field measurement (reference-private/measure-shadow/summary.md) found no darkening above about 1 percent within 30 px of the glyphs. A broad shadow of large sigma would escape a plane fit, so a second measurement used 18 frames (1 fps) of the en-bad recording (1180 by 2556). For each row of the lyric region, the mean luma of non-glyph pixels between x = 60 and x = 1120 was compared with the mean of the side margins, and the difference was binned by the vertical distance to the nearest text row. The difference is +10.5 levels at 1 px, +8.8 at 4 px, +6.8 at 12 px, +5.7 at 24 px, and +6.7 and +7.7 at 32 and 48 px. A dark shadow would lower the values near the text; the values rise toward the text instead, which is the halo of the blurred translucent lines, and the small dip of about 1 level at 24 px is within the noise of that confound. No broad darkening above about 1 to 2 encoded levels (about 1 to 2 percent opacity) is measurable on this gray background, where a black shadow of 0.2 would also be only a few levels. The measurement is therefore uninformative about native strength, sigma and offset, not evidence that none exists.
+
+## Calibration on the Warm Recording
+
+The native calibration recording of another song (iOS 27.2.1, 1180x2556, 60 fps, warm ochre and brown background, private and not committed) was analyzed with two models on 57 frames sampled every 3 s from 10 s, with the en-bad recording (18 frames) rechecked by the same methods. The narrow model masks active glyphs at luma 235 or above, fits a robust quadratic background from pixels at least 70 px from any glyph, and bins alpha = -residual / background by distance and by direction (below versus above the glyph). It returned a flat alpha of about 0.05 at every distance from 3 to 20 px, falling only to 0.036 at 95 px, with below-glyph and above-glyph values equal and a per-frame 10th to 90th percentile spread of -0.011 to 0.129 at 5 px.
+
+A shadow offset downward must be stronger below the glyphs than above them and must decay with distance by its sigma. Neither property appears, so the flat 0.05 is attributed to background-fit bias and halo contamination from the blurred inactive lines, not to a shadow. The broad model, which compares the mean of non-glyph pixels in each text row with the side margins as a function of vertical distance from the nearest text row, gave inner minus margin of +6.4 gray levels at 1 px falling to about +2 to +3 beyond 8 px on the warm recording, and +10.5 falling to about +6 on en-bad. These values are positive, so the text block is brighter than the margins, which is consistent with the white glow and artwork gradient and the opposite of a shadow.
+
+## Resulting Status
+
+No darkening attributable to a shadow could be measured on either native recording, so no opacity, sigma or offset is measured, and the constants (opacity 0.2, blur 18 layout px or 6 pt at 3 px/pt, offset 3 px or 1 pt downward) remain PROVISIONAL, chosen to be just visible. Dependence on background luminance could not be assessed for the same reason. A shadow of opacity 0.2 would have produced about 0.2 alpha at the glyph edge in the narrow model, far above the measured spread, so the true native opacity, if any, is likely below that of the provisional value; the maintainer should treat 0.2 as an upper bound and lower it if the result looks heavier than native.
+
+Renders of the 1080x1920 test composition on four artworks (the mid-gray artwork, synthetic white, synthetic ochre and a dark one) completed in 36 s for 20 s of video on a loaded machine (about 380 percent CPU) and are saved under reference-private/measure-shadow/adaptive/. Output remains a pure function of time and inputs, which the unit tests verify.

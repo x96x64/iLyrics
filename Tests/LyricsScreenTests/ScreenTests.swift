@@ -116,7 +116,7 @@ struct ScreenTests {
             #expect(r.lyrics.paragraphs[i].lines == independent.lines)
             #expect(try r.lyrics.paragraphs[i].raw(Time(3, 2)) == independent.raw(Time(3, 2)))
         }
-        let layer = try r.lyricLayer(states[2].lyrics)
+        let layer = try ScreenRenderer(s, lyricShadow: nil).lyricLayer(states[2].lyrics)
         let old = try r.lyrics.native(states[2].lyrics, transparent: true)
         let a = layer.dataProvider!.data! as Data
         let b = old.dataProvider!.data! as Data
