@@ -91,6 +91,18 @@ public func alignLyrics(
     neighbourAcceptance: Bool = false, language: LyricLanguage = .english,
     boundaryPenalty: Double? = nil
 ) throws -> [LineAlignment] {
+    try alignLyricsWithEvidence(
+        lyrics, vocals: vocals, durationMicroseconds: durationMicroseconds, model: model,
+        neighbourAcceptance: neighbourAcceptance, language: language, boundaryPenalty: boundaryPenalty
+    ).rows
+}
+
+/// `alignLyrics` that also returns the acoustic evidence behind the rows, for the lyric checks of `LyricChecks`.
+public func alignLyricsWithEvidence(
+    _ lyrics: Data, vocals: [Float], durationMicroseconds: Int, model: RecognitionModel,
+    neighbourAcceptance: Bool = false, language: LyricLanguage = .english,
+    boundaryPenalty: Double? = nil
+) throws -> (rows: [LineAlignment], evidence: AlignmentEvidence) {
     let source = try LyricSource(lyrics)
     let targets =
         language == .japanese
@@ -130,7 +142,12 @@ public func alignLyrics(
             VocalRules.refineJapanese(&rows[i])
         }
     }
-    return rows
+    return (
+        rows,
+        AlignmentEvidence(
+            emissions: emissions, level: activity.level, reference: activity.reference,
+            vocabulary: model.vocabulary, blank: model.blank, japanese: language == .japanese)
+    )
 }
 
 /// Stereo 44.1-kHz Float samples for separation, decoded and resampled with AVFoundation at mastering quality;

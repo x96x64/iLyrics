@@ -120,8 +120,9 @@ enum Align {
         let model = try RecognitionModel(
             modelURL: recognizer.model, vocabularyURL: recognizer.vocabulary, computeUnits: units)
         let rows: [LineAlignment]
+        let evidence: AlignmentEvidence
         do {
-            rows = try alignLyrics(
+            (rows, evidence) = try alignLyricsWithEvidence(
                 Data(normalized.text.utf8), vocals: vocals, durationMicroseconds: duration, model: model,
                 neighbourAcceptance: true, language: language,
                 boundaryPenalty: 1)
@@ -137,6 +138,29 @@ enum Align {
                 rows, fills: TTMLExport.fillUnresolved(rows, duration: duration),
                 duration: duration, level: activity.level, reference: activity.reference, protectedLines: protected),
             level: activity.level, reference: activity.reference, protectedLines: protected)
+        // Suspected lyric errors are reported only; they never change the output or the exit status.
+        var intervals = [Int: [Int]]()
+        for r in rows { if let iv = r.estimate ?? fills[r.id] { intervals[r.id] = iv } }
+        let suspects = LyricChecks.detect(
+            rows: rows, intervals: intervals, evidence: evidence, skipped: protected)
+        var suspectReport = [[String: Any]]()
+        for w in suspects {
+            let span = "\(LyricChecks.formatTime(w.interval[0]))-\(LyricChecks.formatTime(w.interval[1]))"
+            var entry: [String: Any] = ["kind": w.kind.rawValue, "interval_us": w.interval]
+            switch w.kind {
+            case .extraLine:
+                let number = w.line.map { $0 < normalized.sourceLines.count ? normalized.sourceLines[$0] : $0 + 1 } ?? 0
+                entry["line"] = number
+                console.warning(
+                    "line \(number) of \(lyrics.lastPathComponent) (\(span)) may be extra or duplicated: "
+                        + "the recording does not support it")
+            case .missingLine:
+                console.warning(
+                    "singing at \(span) is not covered by any line; a line may be missing from "
+                        + "\(lyrics.lastPathComponent)")
+            }
+            suspectReport.append(entry)
+        }
         let ttml = try TTMLExport.ttml(
             rows, fills: fills, background: normalized.background, dropNonlexical: !keepAdLibs,
             secondVoice: normalized.secondVoice)
@@ -201,6 +225,7 @@ enum Align {
         var report: [String: Any] = [
             "format": "ilyrics-alignment-report-1", "audio": audio.lastPathComponent, "duration_us": duration,
             "compute_units": fast ? "all" : "cpu", "ignored_input_lines": normalized.dropped, "lines": lines,
+            "lyric_warnings": suspectReport,
             "seconds": [
                 "decode": decodedAt.timeIntervalSince(started), "separation": separatedAt.timeIntervalSince(separating),
                 "alignment": alignedAt.timeIntervalSince(separatedAt),
