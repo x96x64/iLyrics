@@ -2,7 +2,7 @@
 
 ## Scope and Evidence
 
-This report records the macOS follow-up to `fill-boundary-counterexample-review.md` and supersedes its unresolved schedule, late-segment, and raster-endpoint findings for the synthetic cases described below. The earlier reports remain historical records. The source baseline is `17752d93e29d0a6fcff2a83985ee5b546567ff7e`. Verification used Apple silicon, macOS 27.0.1, and Apple Swift 6.4 with Command Line Tools. These are native macOS execution results, not measurements of the reference iPhone or a claim of visual equivalence to native Music.
+This report is the macOS follow-up to `fill-boundary-counterexample-review.md` and supersedes its unresolved schedule, late-segment, and raster-endpoint findings for the synthetic cases described below. The earlier reports remain historical records. The source baseline is `17752d93e29d0a6fcff2a83985ee5b546567ff7e`. Verification used Apple silicon, macOS 27.0.1, and Apple Swift 6.4 with Command Line Tools. These are native macOS execution results, not measurements of the reference iPhone or a claim of visual equivalence to native Music.
 
 All new fixtures contain original identifiers and generated silent PCM. The native frame fixtures use the original icon set. Generated verification files, raw logs, and isolated installation environments remain outside the committed source tree. No private recording or reference image was published.
 

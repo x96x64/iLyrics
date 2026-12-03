@@ -21,7 +21,7 @@ Fresh audio-only inference on all nine retained passages reproduced every semant
 | JA04 | 0.876 / 0.984 | 27.4% | 1.000 / 0.145 | 0% |
 | JA05 | 0.898 / 0.981 | 53.1% | 0.993 / 0.156 | 0.5% |
 
-These references are unions of externally annotated English words or Japanese non-pause phones. They are **not newly verified vocal/nonvocal labels**. In particular, “gap activation” means activity outside those reference units; it does not prove that every gap is instrumental, silent, or free of backing vocals. English material is accompanied; PJS Japanese material is isolated singing. The high spectral gap contamination and sparse CTC support reproduce the previous limitation without qualifying either method as singing VAD. [Historical localization evidence](../alignment-data/v3/localization.json).
+These references are unions of externally annotated English words or Japanese non-pause phones. They are not newly verified vocal/nonvocal labels. In particular, "gap activation" means activity outside those reference units; it does not prove that every gap is instrumental, silent, or free of backing vocals. English material is accompanied; PJS Japanese material is isolated singing. The high spectral gap contamination and sparse CTC support reproduce the previous limitation without qualifying either method as singing VAD. [Historical localization evidence](../alignment-data/v3/localization.json).
 
 The English correspondence comparator remains lexical TP/FP/TN/FN 2/0/2/8, TIFA 5/0/2/5, and their union 7/0/2/3. These are unchanged constructed mismatch decisions, not VAD classification counts. No new combined diagnostic or automatic decision is introduced.
 

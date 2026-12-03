@@ -4,7 +4,7 @@
 
 The selected dialect uses `[mm:ss.xxx]` paragraph starts and `<mm:ss.xxx>` inline boundaries. This convention is documented by [usersync](https://github.com/iamjrmh/usersync#output-format) and implemented by [LDDC's parser](https://github.com/chenmozhijin/LDDC/blob/main/LDDC/core/parser/lrc.py) and [converter](https://github.com/chenmozhijin/LDDC/blob/main/LDDC/core/converter/lrc.py). A boundary starts the following text and ends the preceding text. A trailing boundary explicitly ends the final segment. These are conventions, not a universally standardized format.
 
-[AMLL's parser](https://github.com/amll-dev/applemusic-like-lyrics/blob/main/packages/lyric/src/formats/lrc/parser.ts) additionally accepts square-bracket inline timing, inferred final ends, translations, and other extensions. LDDC also handles another square-bracket word-timing format. Those extensions and inference policies are not implemented. Source implementations were inspected for syntax and semantics; no implementation code was copied.
+[AMLL's parser](https://github.com/amll-dev/applemusic-like-lyrics/blob/main/packages/lyric/src/formats/lrc/parser.ts) also accepts square-bracket inline timing, inferred final ends, translations, and other extensions. LDDC also handles another square-bracket word-timing format. Those extensions and inference policies are not implemented. Source implementations were inspected for syntax and semantics; no implementation code was copied.
 
 The ordinary LRC parser and version-1 project contract remain unchanged. Enhanced input is explicitly selected; there is no content-based format autodetection. Untimed paragraphs within an enhanced file retain ordinary line-level behavior.
 

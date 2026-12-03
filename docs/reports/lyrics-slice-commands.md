@@ -40,7 +40,7 @@ python3 scripts/reference_validation/check_outline.py
 python3 scripts/reference_validation/check_slice.py
 ```
 
-The last two checks require NumPy and Pillow. `check_slice.py` verifies that recomposed shaped glyph masks equal the unchanged whole-paragraph `ReferenceProbe` raster, that appearance does not alter base coverage, and that repeated separate processes produce identical output. Swift tests additionally compare raw raster bytes and immutable state in different timestamp orders and fresh renderer instances.
+The last two checks require NumPy and Pillow. `check_slice.py` verifies that recomposed shaped glyph masks equal the unchanged whole-paragraph `ReferenceProbe` raster, that appearance does not alter base coverage, and that repeated separate processes produce identical output. Swift tests also compare raw raster bytes and immutable state in different timestamp orders and fresh renderer instances.
 
 The unchanged export regression remains:
 

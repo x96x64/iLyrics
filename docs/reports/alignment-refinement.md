@@ -79,7 +79,7 @@ For each engine, development includes matched and mismatched inputs. The separat
 | TIFA structural completion alone | 6/8 | 11/12 | 0/3 |
 | TIFA fitted score gate | 2/8 | 4/12 | 0/3 |
 
-Here “false acceptance” means a known mismatch left **unflagged by the experimental gate**, not automatic export permission. The existing mandatory review still blocks unreviewed artifacts. TIFA's held-out misses include omitted, duplicated, and prematurely ended English text and an omitted Japanese phrase. CTC's development/held-out score shift further limits transfer across recordings. Two development and one held-out TIFA negatives have structural unresolved output; this is counted separately in the [failure-detection record](../alignment-data/v2/failure-detection.json).
+Here "false acceptance" means a known mismatch left unflagged by the experimental gate, not automatic export permission. The existing mandatory review still blocks unreviewed artifacts. TIFA's held-out misses include omitted, duplicated, and prematurely ended English text and an omitted Japanese phrase. CTC's development/held-out score shift further limits transfer across recordings. Two development and one held-out TIFA negatives have structural unresolved output; this is counted separately in the [failure-detection record](../alignment-data/v2/failure-detection.json).
 
 Zero false rejection on only two or three positives does not establish specificity. Lower average timing error on accepted examples does not detect catastrophic correspondence errors. Neither threshold is promoted into automatic preparation or export. Missing source support remains unresolved; plausible timestamps are not interpolated into rejected regions.
 
