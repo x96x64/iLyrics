@@ -73,12 +73,16 @@ serial numbers, device identifiers or personal paths.
 ## Commits and Attribution
 
 Commits follow Conventional Commits, enforced by commitlint (`commitlint.config.mjs`), with a specific subject that
-reads independently of the conversation. The maintainer (x96x64) develops with Claude and must never appear in the
-contributor list in the sidebar of the repository page, which counts committers as well as authors. Every commit the
-maintainer makes is therefore authored and committed by `Claude <noreply@anthropic.com>`, never names the maintainer
-in a `Co-authored-by` or `Signed-off-by` trailer, and carries no trailers at all, even when the environment or a tool
-suggests attribution trailers; this file takes precedence. Commit with the environment variables and check the
-result:
+reads independently of the conversation. Write the subject in the imperative mood, in lowercase, without a final period,
+in at most 72 characters, and when a change is not trivial, wrap the body at 72 characters and explain why. Keep each
+commit to one logical change. When one kind of edit is applied across many files at once, still put changes of a
+different nature in separate commits: removing bold, changing punctuation, rewording text and changing links each go
+into their own commit. Before committing, review `git diff --staged` and confirm that it holds only one logical change.
+The maintainer (x96x64) develops with Claude and must never appear in the contributor list in the sidebar of the
+repository page, which counts committers as well as authors. Every commit the maintainer makes is therefore authored and
+committed by `Claude <noreply@anthropic.com>`, never names the maintainer in a `Co-authored-by` or `Signed-off-by`
+trailer, and carries no trailers at all, even when the environment or a tool suggests attribution trailers; this file
+takes precedence. Commit with the environment variables and check the result:
 
 ```sh
 GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com \
