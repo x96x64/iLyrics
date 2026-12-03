@@ -6,6 +6,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ### Added
 
+- Lyric text, active and inactive, now has a constant soft black drop shadow (opacity 0.2, blur 18 layout px, offset 3 px, multiplied by each line's own opacity); the maintainer observes such a shadow on native Music, but no measurement on two native recordings (mid-gray and warm ochre) could detect it, so the constants are provisional and unmeasured.
 - `ilyrics align` and `ilyrics render` print `Warning:` lines for lyric lines that are probably missing, extra, or duplicated, with input-file line numbers and m:ss.s times, and `--report` records them in `lyric_warnings`; the heuristic rules gave no warning on seven clean recordings but detect only a minority of seeded errors, and misspellings are not detected.
 
 ### Changed

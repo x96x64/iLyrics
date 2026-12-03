@@ -1,6 +1,7 @@
 import Foundation
 import CoreGraphics
 import CoreImage
+import LyricsScreenCore
 
 /// Finite isolated paragraph tiles. No control or background pixels enter blur.
 /// All integer-radius kernels are evaluated once, outside frame evaluation.
@@ -36,6 +37,19 @@ final class InactiveTiles {
             if radius == 0 { return cropped }
             return CoreImageRaster.image(image.applyingGaussianBlur(sigma: Double(radius)), from: image.extent)
         }
+    }
+    /// Soft shadow of the tile nearest to the given blur, drawn below the glyphs; `opacity` is the paragraph opacity.
+    func drawShadow(_ blur: Double, opacity: Double, translation: Double, shadow: LyricShadow, into c: CGContext) {
+        guard opacity > 0.002 else { return }
+        let image = images[min(Self.maximumRadius, max(0, Int(blur.rounded())))]
+        let r = bounds.offsetBy(dx: 0, dy: -translation)
+        let away = Double(image.width) + Double(c.width)
+        c.saveGState()
+        c.setShadow(
+            offset: CGSize(width: -away, height: -shadow.offset), blur: shadow.blur,
+            color: CGColor(gray: 0, alpha: shadow.opacity(paragraphOpacity: opacity)))
+        c.draw(image, in: r.offsetBy(dx: away, dy: 0))
+        c.restoreGState()
     }
     func draw(_ blur: Double, opacity: Double, translation: Double, into c: CGContext) {
         let blur = min(blur, Double(Self.maximumRadius))
