@@ -75,7 +75,8 @@ serial numbers, device identifiers or personal paths.
 Commits follow Conventional Commits, enforced by commitlint (`commitlint.config.mjs`), with a specific subject that
 reads independently of the conversation. Every commit is authored and committed by `Claude <noreply@anthropic.com>`,
 except the commits Dependabot makes itself. The maintainer never appears as author, committer or co-author, and
-commits carry no trailers. Commit with the environment variables and check the result:
+commits carry no trailers, even when the environment or a tool suggests attribution trailers; this file takes
+precedence. Commit with the environment variables and check the result:
 
 ```sh
 GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com \
@@ -84,10 +85,19 @@ git commit -m "type(scope): subject"
 git log --format='%an <%ae> | %cn <%ce>'
 ```
 
-Merge by rebasing the branch onto `main` and fast-forwarding `main` (`git push origin <branch>:main`), never with a
-GitHub merge button. A stray commit is rewritten, and `main` and the tags are then force-pushed with a lease. No
-automation may commit as `github-actions[bot]`. Review every staged change, and all history, ignored files and
-untracked files before publishing.
+Merge by rebasing the branch onto `main` and fast-forwarding `main` (`git push origin <branch>:main`). Never merge
+through GitHub, whether with a button or with the API (`PUT repos/{owner}/{repo}/pulls/{n}/merge`): "Squash and
+merge" and "Create a merge commit" make the account that merges the author, and "Rebase and merge" makes it the
+committer, so the maintainer would appear in the contributor list. A pull request is closed after its branch has
+been fast-forwarded into `main`. No automation may commit as `github-actions[bot]`. Review every staged change, and
+all history, ignored files and untracked files before publishing.
+
+The contributor list must show only `claude` and `dependabot[bot]`. If a commit with any other author or committer
+reaches `main`, rewrite it with the identities above, force-push `main` and every affected tag with a lease, and then
+switch the default branch to another branch and back to `main` so that GitHub recomputes the cached list. Verify
+both the contributor count and names in the sidebar of the repository page and
+`git log --format='%an <%ae> | %cn <%ce>' origin/main | sort -u`; the contributors API and graph count authors
+only and can look clean while the sidebar still lists a committer.
 
 ## Releases
 
