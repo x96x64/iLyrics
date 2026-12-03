@@ -4,7 +4,7 @@ High-fidelity Lyrics reproduction is technically plausible. It is **not yet demo
 
 This study uses public sources checked on October 7, 2026. No production code was written, no renderer was benchmarked, and no physical iPhone measurements were performed. All numerical acceptance thresholds below are proposed engineering requirements, not measurements of Apple Music.
 
-**1. Evidence and Its Limits.** Apple’s current public site identifies iOS 27, and its current iPhone User Guide includes iOS 27. This establishes the reference generation, but not the exact Music build, layout, or animation parameters to reproduce. Freeze those against a physical device before claiming fidelity. [Apple](https://www.apple.com/os/ios/?utm_source=chatgpt.com)
+1. Evidence and Its Limits. Apple’s current public site identifies iOS 27, and its current iPhone User Guide includes iOS 27. This establishes the reference generation, but not the exact Music build, layout, or animation parameters to reproduce. Freeze those against a physical device before claiming fidelity. [Apple](https://www.apple.com/os/ios/)
 
 | Evidence Class | Established Finding | Consequence |
 |---|---|---|
@@ -16,7 +16,7 @@ This study uses public sources checked on October 7, 2026. No production code wa
 | Hypothesis | Some lyric movements can be approximated by damped springs or fitted curves. | Compare candidate curves against captures rather than assuming Apple uses springs. |
 | Unknown | Exact typography, material construction, event timing, background phase, and behavior under interrupted transitions. | These are measurement gates. |
 
-The documented behavior above comes from Apple’s current Lyrics and Sing guides. Those guides do not establish exact visual or temporal specifications. [Apple Support](https://support.apple.com/guide/iphone/show-song-credits-and-lyrics-iphb9bf483aa/ios?utm_source=chatgpt.com)
+The documented behavior above comes from Apple’s current Lyrics and Sing guides. Those guides do not establish exact visual or temporal specifications. [Apple Support](https://support.apple.com/guide/iphone/show-song-credits-and-lyrics-iphb9bf483aa/ios)
 
 Public evidence retrieved here is **insufficient for an implementation-ready numerical iOS 27 appearance specification**. The architecture and work sequence can be settled now; the numerical profile must follow empirical capture. Earlier iOS versions, macOS Music, web players, and replicas are comparison material only.
 
@@ -37,7 +37,7 @@ Full Music-screen output should follow in a later phase. The proof of concept mu
 
 Sing-style rendering must not imply vocal separation. Initially it should consume supplied timings and audio. A vocal-volume control may reflect supplied state; changing the actual vocal mix requires separately supplied stems and belongs outside the initial renderer.
 
-**3. Ground-Truth Capture Procedure.** Use **iPhone 16 Pro running the selected iOS 27 build** as the canonical reference. Apple lists this device as compatible with iOS 27 and specifies a 1206×2622 display. It is a useful established reference with Dynamic Island geometry and a high-refresh display. [Apple](https://www.apple.com/os/ios/?utm_source=chatgpt.com)
+3. Ground-Truth Capture Procedure. Use iPhone 16 Pro running the selected iOS 27 build as the canonical reference. Apple lists this device as compatible with iOS 27 and specifies a 1206×2622 display. It is a useful established reference with Dynamic Island geometry and a high-refresh display. [Apple](https://www.apple.com/os/ios/)
 
 Record a capture manifest containing the hardware model, exact OS build, available Music version information, locale, preferred languages, display zoom, text size, Bold Text, Reduce Motion, Reduce Transparency, contrast settings, material appearance settings, and playback configuration. Record artwork variant, track edition, translation/pronunciation state, Sing state, and whether animated artwork is enabled.
 
@@ -83,9 +83,9 @@ For background motion, determine whether repeated playback produces the same tra
 | SwiftUI-driven offline capture | Insufficiently explicit by default | Convenient UI authoring; framework-driven layout and animation | Snapshot fidelity and headless behavior require proof | Easy preview development, weaker export contract | Preview only |
 | Python/JS orchestrating a Swift renderer | Strong | Same native strengths | Additional process boundaries | Useful only if integrations justify complexity | Defer |
 
-Core Text exposes font cascading, metrics, lines, and glyph runs, making it suitable for explicit shaping and measurement. This supports the Swift choice, but does not prove identical iPhone and macOS output. [Apple Developer Documentation](https://developer.apple.com/documentation/CoreText?utm_source=chatgpt.com)
+Core Text exposes font cascading, metrics, lines, and glyph runs, making it suitable for explicit shaping and measurement. This supports the Swift choice, but does not prove identical iPhone and macOS output. [Apple Developer Documentation](https://developer.apple.com/documentation/CoreText)
 
-Remotion explicitly recommends rendering as a function of frame number, independent of render order, and waiting for assets and fonts. Adopt that architectural principle regardless of language. Its current license includes eligibility and derivative-use restrictions, so it should not be treated as an unrestricted permissive dependency. [Make videos programmatically](https://www.remotion.dev/docs/flickering?utm_source=chatgpt.com)
+Remotion explicitly recommends rendering as a function of frame number, independent of render order, and waiting for assets and fonts. Adopt that architectural principle regardless of language. Its current license includes eligibility and derivative-use restrictions, so it should not be treated as an unrestricted permissive dependency. [Make videos programmatically](https://www.remotion.dev/docs/flickering)
 
 Reject Python as the production rendering core because it adds no clear advantage for this specific typography target. Reject FFmpeg/libass as the scene engine because screen composition, material sampling, and glyph-level choreography would become difficult to maintain. Reject a browser-first default because native typography and controlled Apple-platform export matter more here than portability.
 
@@ -119,7 +119,7 @@ Use both a **scene hierarchy** and an **effect dependency graph**. Parent-child 
 
 Each node needs stable identity, bounds, local transform, anchor, z-order, clip, opacity, blend mode, and effect parameters. Useful node types are text group, artwork, path/icon, material region, background, mask, and system chrome.
 
-Core Animation should not own the canonical timeline. Apple documents that `CALayer.render(in:)` renders the layer tree while ignoring animations added to the render tree. It is therefore not a general “freeze Music-like animation at time t” solution. [Apple Developer Documentation](https://developer.apple.com/documentation/quartzcore/calayer/render%28in%3A%29?utm_source=chatgpt.com)
+Core Animation should not own the canonical timeline. Apple documents that `CALayer.render(in:)` renders the layer tree while ignoring animations added to the render tree. It is therefore not a general “freeze Music-like animation at time t” solution. [Apple Developer Documentation](https://developer.apple.com/documentation/quartzcore/calayer/render%28in%3A%29)
 
 Core Animation can support preview presentation. If used offline at all, set evaluated properties explicitly with implicit animation disabled and test supported effects. Do not make correctness depend on a live presentation layer.
 
@@ -215,7 +215,7 @@ Other portrait presets can share constraints, but should remain unvalidated unti
 8. Produce and mux the corresponding audio timeline.
 9. Validate the encoded output.
 
-Core Image can render into Metal textures with an explicit command buffer and color space. AVFoundation provides timestamped pixel-buffer writing; current documentation points new work toward pixel-buffer receiver APIs rather than assuming the older adaptor is the preferred interface. Isolate SDK-specific writing behind an export abstraction. [Apple Developer Documentation](https://developer.apple.com/documentation/coreimage/cicontext/render%28_%3Ato%3Acommandbuffer%3Abounds%3Acolorspace%3A%29?changes=l_3\&utm_source=chatgpt.com)
+Core Image can render into Metal textures with an explicit command buffer and color space. AVFoundation provides timestamped pixel-buffer writing; current documentation points new work toward pixel-buffer receiver APIs rather than assuming the older adaptor is the preferred interface. Isolate SDK-specific writing behind an export abstraction. [Apple Developer Documentation](https://developer.apple.com/documentation/coreimage/cicontext/render%28_%3Ato%3Acommandbuffer%3Abounds%3Acolorspace%3A%29?changes=l_3)
 
 Use Core Image for established image operations and initial blur experiments. Add custom Metal kernels when measured material behavior or profiling requires them. Native macOS materials do not establish equivalence with iPhone Music materials.
 
@@ -243,9 +243,9 @@ For export:
 
 A 1080×1920 RGBA8 frame contains approximately 8.29 MB; at 60 fps that is approximately 498 MB/s before additional passes. At 2160×3840, the corresponding raw traffic is approximately 1.99 GB/s. These calculations favor GPU-resident compositing and avoiding repeated CPU readbacks.
 
-FFmpeg is valuable as an optional encoder/muxer, media probe, and validation tool. Its filter system can also supply reference blur and compositing experiments. Keep it outside the canonical layout engine. [ffmpeg.org](https://ffmpeg.org/ffmpeg.html?utm_source=chatgpt.com)
+FFmpeg is valuable as an optional encoder/muxer, media probe, and validation tool. Its filter system can also supply reference blur and compositing experiments. Keep it outside the canonical layout engine. [ffmpeg.org](https://ffmpeg.org/ffmpeg.html)
 
-`AVVideoCompositionCoreAnimationTool` is a credible alternative for layered video composition, but adds another animation evaluation path. Use direct frame rendering and writing for the primary architecture; evaluate that tool only if a concrete export requirement justifies it. [Apple Developer Documentation](https://developer.apple.com/documentation/avfoundation/avvideocompositioncoreanimationtool?utm_source=chatgpt.com)
+`AVVideoCompositionCoreAnimationTool` is a credible alternative for layered video composition, but adds another animation evaluation path. Use direct frame rendering and writing for the primary architecture; evaluate that tool only if a concrete export requirement justifies it. [Apple Developer Documentation](https://developer.apple.com/documentation/avfoundation/avvideocompositioncoreanimationtool)
 
 **10. Prior Work and Reuse.**
 
@@ -260,9 +260,9 @@ FFmpeg is valuable as an optional encoder/muxer, media probe, and validation too
 | [MetalPetal](https://github.com/MetalPetal/MetalPetal) | GPU effect graphs, texture reuse, compositing architecture | No Apple Music material equivalence |
 | [Swift Argument Parser](https://github.com/apple/swift-argument-parser) | CLI parsing and generated help | Appropriate direct dependency |
 
-AMLL is the most relevant visual prior art found. Its README explicitly describes similarity to the iPad version and says complete imitation is not its goal. Its documented components include lyric rendering and dynamic backgrounds; its AGPL-3.0-only licensing must be considered before copying or porting code. Study concepts first; do not silently incorporate implementation into a permissively licensed project. [GitHub](https://github.com/amll-dev/applemusic-like-lyrics?utm_source=chatgpt.com)
+AMLL is the most relevant visual prior art found. Its README explicitly describes similarity to the iPad version and says complete imitation is not its goal. Its documented components include lyric rendering and dynamic backgrounds; its AGPL-3.0-only licensing must be considered before copying or porting code. Study concepts first; do not silently incorporate implementation into a permissively licensed project. [GitHub](https://github.com/amll-dev/applemusic-like-lyrics)
 
-libass is an ISC-licensed ASS/SSA renderer. MoviePy supplies general cross-platform video editing. MetalPetal demonstrates image-graph optimizations, but its own documentation notes that stronger comparative performance claims need benchmark data. [GitHub](https://github.com/libass/libass?utm_source=chatgpt.com)
+libass is an ISC-licensed ASS/SSA renderer. MoviePy supplies general cross-platform video editing. MetalPetal demonstrates image-graph optimizations, but its own documentation notes that stronger comparative performance claims need benchmark data. [GitHub](https://github.com/libass/libass)
 
 **No mature project found in this review establishes the complete requested combination:** native iOS 27 iPhone fidelity, independently evaluated arbitrary timestamps, full composition, documented device geometry, and deterministic offline video export. This is a bounded research finding, not proof that no unpublished or unindexed implementation exists.
 
@@ -279,7 +279,7 @@ libass is an ISC-licensed ASS/SSA renderer. MoviePy supplies general cross-platf
 | UI metadata | Title, artist, duration, progress, control state, optional chrome |
 | Output | Size, rational fps, codec, color policy, range, destination |
 
-TTML includes nested timing and container semantics; it is not sufficient to parse only paragraph timestamps. Normalize supported timing into absolute rational intervals. Document support for `begin`, `end`, `dur`, spans, whitespace, explicit breaks, and timing containers; reject unsupported timing modes rather than silently misinterpreting them. Disable external XML entity resolution. [w3.org](https://www.w3.org/TR/2018/REC-ttml2-20181108/?utm_source=chatgpt.com)
+TTML includes nested timing and container semantics; it is not sufficient to parse only paragraph timestamps. Normalize supported timing into absolute rational intervals. Document support for `begin`, `end`, `dur`, spans, whitespace, explicit breaks, and timing containers; reject unsupported timing modes rather than silently misinterpreting them. Disable external XML entity resolution. [w3.org](https://www.w3.org/TR/2018/REC-ttml2-20181108/)
 
 For LRC, document repeated timestamps, offsets, absent end times, and the exact enhanced syntax accepted. Inferred line ends must be marked as inferred. Reject Sing-style rendering when the input lacks required fine timing unless the user explicitly chooses a visibly labeled approximation.
 
@@ -296,7 +296,7 @@ Initial playback rates should be limited to 0 and 1. Variable-rate audio with pi
 
 **12. Proposed CLI.** Use `lyricrender` as a placeholder pending name clearance.
 
-Adopt Git-style subcommands; readable long options and explicit diagnostics informed by ripgrep; output/configuration conventions informed by yt-dlp; explicit media parameters informed by FFmpeg; and straightforward still-image output informed by ImageMagick. These are design influences, not a claim that their option grammars are identical. [git Documentation](https://git-scm.com/docs/git?utm_source=chatgpt.com)
+Adopt Git-style subcommands; readable long options and explicit diagnostics informed by ripgrep; output/configuration conventions informed by yt-dlp; explicit media parameters informed by FFmpeg; and straightforward still-image output informed by ImageMagick. These are design influences, not a claim that their option grammars are identical. [git Documentation](https://git-scm.com/docs/git)
 
 Representative invocations:
 
@@ -415,7 +415,7 @@ Rights considerations are release requirements, not legal advice:
 - Use an independent name and clear non-affiliation statement.
 - Do not extract Music icons, application assets, private frameworks, or fonts.
 - Draw original control geometry or use appropriately licensed assets.
-- Do not assume that avoiding redistribution settles all font-use permissions. Apple’s downloadable fonts have specific usage terms; review the applicable font source and license for video-generation use. [Apple Developer](https://developer.apple.com/fonts/?utm_source=chatgpt.com)
+- Do not assume that avoiding redistribution settles all font-use permissions. Apple’s downloadable fonts have specific usage terms; review the applicable font source and license for video-generation use. [Apple Developer](https://developer.apple.com/fonts/)
 - Require users to supply media they may use; do not include scraping or DRM circumvention.
 - Track rights for lyrics, audio, artwork, reference captures, and fonts independently.
 - Audit dependency licenses before reuse, especially AMLL and Remotion.
