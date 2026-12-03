@@ -45,7 +45,7 @@ python3 scripts/validate_media.py artifacts/long.mp4 1080 1920 36000
 python3 scripts/compare_frame.py artifacts/seek.png artifacts/spike.mp4 75
 ```
 
-The validation scripts require local `ffmpeg` and `ffprobe`; rendering itself does not. The frame comparison uses the still at `5/4` seconds and video frame 75, with explicit synthetic compression tolerances. Plain decoded PNGs may lack the original transfer profile; use FFmpeg’s `colorspace=all=bt709:trc=srgb:format=yuv444p` filter for an sRGB viewing copy, not for the nonlinear Rec.709 pixel comparison.
+The validation scripts require local `ffmpeg` and `ffprobe`; rendering itself does not. The frame comparison uses the still at `5/4` seconds and video frame 75, with explicit synthetic compression tolerances. Plain decoded PNGs may lack the original transfer profile; use FFmpeg's `colorspace=all=bt709:trc=srgb:format=yuv444p` filter for an sRGB viewing copy, not for the nonlinear Rec.709 pixel comparison.
 
 Outputs must not already exist. Video output is finalized at a temporary sibling path before being moved into place. Still output is written directly; interruption may leave a partial PNG. Generated media and diagnostic logs belong in ignored `artifacts/` and must not be committed.
 

@@ -4,19 +4,19 @@ High-fidelity Lyrics reproduction is technically plausible. It is not yet demons
 
 This study uses public sources checked on October 7, 2026. No production code was written, no renderer was benchmarked, and no physical iPhone measurements were performed. All numerical acceptance thresholds below are proposed engineering requirements, not measurements of Apple Music.
 
-1. Evidence and Its Limits. Apple’s current public site identifies iOS 27, and its current iPhone User Guide includes iOS 27. This establishes the reference generation, but not the exact Music build, layout, or animation parameters to reproduce. Freeze those against a physical device before claiming fidelity. [Apple](https://www.apple.com/os/ios/)
+1. Evidence and Its Limits. Apple's current public site identifies iOS 27, and its current iPhone User Guide includes iOS 27. This establishes the reference generation, but not the exact Music build, layout, or animation parameters to reproduce. Freeze those against a physical device before claiming fidelity. [Apple](https://www.apple.com/os/ios/)
 
 | Evidence Class | Established Finding | Consequence |
 |---|---|---|
 | Documented fact | Apple documents synchronized lyrics, entering and leaving Lyrics, and jumping to a verse by tapping a lyric. | These interactions belong in the reference state model. |
-| Documented fact | Apple documents Sing’s highlighted, beat-by-beat lyrics and adjustable vocal volume for supported songs. | Sing needs a separate capability and behavior profile. |
+| Documented fact | Apple documents Sing's highlighted, beat-by-beat lyrics and adjustable vocal volume for supported songs. | Sing needs a separate capability and behavior profile. |
 | Documented fact | Translation, pronunciation, and larger-text settings can affect the Lyrics presentation. | Capture settings must be recorded; translated layouts cannot be assumed equivalent. |
 | Direct observation | None of native iOS 27 Music was performed in this study. | No font sizes, blur radii, spring constants, or transition durations are asserted. |
 | Engineering inference | A finite collection of visible states can be reconstructed using shaped text, timed transforms, masks, and image effects. | A deterministic offline renderer is a credible approach. |
 | Hypothesis | Some lyric movements can be approximated by damped springs or fitted curves. | Compare candidate curves against captures rather than assuming Apple uses springs. |
 | Unknown | Exact typography, material construction, event timing, background phase, and behavior under interrupted transitions. | These are measurement gates. |
 
-The documented behavior above comes from Apple’s current Lyrics and Sing guides. Those guides do not establish exact visual or temporal specifications. [Apple Support](https://support.apple.com/guide/iphone/show-song-credits-and-lyrics-iphb9bf483aa/ios)
+The documented behavior above comes from Apple's current Lyrics and Sing guides. Those guides do not establish exact visual or temporal specifications. [Apple Support](https://support.apple.com/guide/iphone/show-song-credits-and-lyrics-iphb9bf483aa/ios)
 
 Public evidence retrieved here is insufficient for an implementation-ready numerical iOS 27 appearance specification. The architecture and work sequence can be settled now; the numerical profile must follow empirical capture. Earlier iOS versions, macOS Music, web players, and replicas are comparison material only.
 
@@ -31,9 +31,9 @@ The first release should support:
 - One validated iPhone layout and documented 9:16 presentation policies.
 - Playback, pause, gaps, and explicitly scripted seek events.
 
-Full Music-screen output should follow in a later phase. The proof of concept must nevertheless include artwork and representative controls to test the architecture’s suitability for that phase.
+Full Music-screen output should follow in a later phase. The proof of concept must nevertheless include artwork and representative controls to test the architecture's suitability for that phase.
 
-“Complete screen” should mean the visible Now Playing/Lyrics composition and specified transitions. It should not imply reproduction of the entire Music application, library browsing, account interfaces, notifications, every system overlay, or every accessibility configuration.
+"Complete screen" should mean the visible Now Playing/Lyrics composition and specified transitions. It should not imply reproduction of the entire Music application, library browsing, account interfaces, notifications, every system overlay, or every accessibility configuration.
 
 Sing-style rendering must not imply vocal separation. Initially it should consume supplied timings and audio. A vocal-volume control may reflect supplied state; changing the actual vocal mix requires separately supplied stems and belongs outside the initial renderer.
 
@@ -45,7 +45,7 @@ Use this procedure:
 
 1. Establish static geometry. Capture original-resolution screenshots of settled states. Preserve original files and color metadata. Measure screen bounds, content margins, baselines, artwork bounds, control centers, clipping edges, and visible chrome.
 2. Capture continuous behavior. Record 20–40-second passages spanning several transitions. Repeat each passage at least three times to expose phase variation, timing variation, and content-dependent behavior.
-3. Inspect recording timestamps. Determine actual frame cadence, duplicate frames, dropped frames, and variable-frame-rate behavior. A display capable of high refresh does not establish the recording’s sampling rate.
+3. Inspect recording timestamps. Determine actual frame cadence, duplicate frames, dropped frames, and variable-frame-rate behavior. A display capable of high refresh does not establish the recording's sampling rate.
 4. Capture interactions manually. Include pause/resume, forward and backward lyric taps, seeking during scrolling, entering/leaving Lyrics, and toggling Sing. Record enough lead-in to recover the preceding state.
 5. Obtain audio alignment when permitted. Check whether the recording actually contains usable audio. If absent, use a lawful external synchronized recording or visible playback references, and document the resulting timing uncertainty.
 6. Supplement when necessary. External high-speed video can reveal motion missed by screen capture, but requires correction for perspective, rolling shutter, display refresh, and camera exposure. Use screenshots for pixel geometry.
@@ -119,7 +119,7 @@ Use both a scene hierarchy and an effect dependency graph. Parent-child relation
 
 Each node needs stable identity, bounds, local transform, anchor, z-order, clip, opacity, blend mode, and effect parameters. Useful node types are text group, artwork, path/icon, material region, background, mask, and system chrome.
 
-Core Animation should not own the canonical timeline. Apple documents that `CALayer.render(in:)` renders the layer tree while ignoring animations added to the render tree. It is therefore not a general “freeze Music-like animation at time t” solution. [Apple Developer Documentation](https://developer.apple.com/documentation/quartzcore/calayer/render%28in%3A%29)
+Core Animation should not own the canonical timeline. Apple documents that `CALayer.render(in:)` renders the layer tree while ignoring animations added to the render tree. It is therefore not a general "freeze Music-like animation at time t" solution. [Apple Developer Documentation](https://developer.apple.com/documentation/quartzcore/calayer/render%28in%3A%29)
 
 Core Animation can support preview presentation. If used offline at all, set evaluated properties explicitly with implicit animation disabled and test supported effects. Do not make correctness depend on a live presentation layer.
 
@@ -145,9 +145,9 @@ x(t)=x_\mathrm{target}
 
 Here \(\tau\) is time since the transition began. Include critically damped and overdamped alternatives; do not force oscillation where captures show none.
 
-When motion is interrupted, evaluate position and velocity at the interruption and use them as the next segment’s initial conditions. Compile these segments once. Random-access evaluation then looks up a segment and evaluates it directly.
+When motion is interrupted, evaluate position and velocity at the interruption and use them as the next segment's initial conditions. Compile these segments once. Random-access evaluation then looks up a segment and evaluates it directly.
 
-Do not advance a mutable spring by “one frame” on every render call. That makes results depend on frame rate and render order. If procedural effects require simulation, precompute a deterministic trajectory or use reproducible checkpoints; analytic time functions are preferable.
+Do not advance a mutable spring by "one frame" on every render call. That makes results depend on frame rate and render order. If procedural effects require simulation, precompute a deterministic trajectory or use reproducible checkpoints; analytic time functions are preferable.
 
 Define determinism at three levels:
 
@@ -408,14 +408,14 @@ Run domain/import tests independently of GPU tests. Use a pinned macOS/GPU runne
 
 Version the project schema, appearance profile, and renderer separately. Record profile revisions in output manifests. A patch must not silently change the appearance of previously reproducible projects.
 
-Use MLA headline-style title case throughout English documentation (for example, “Rendering a Video,” “Timing and Playback State,” and “Working with CJK Text”) while preserving literals such as `README.md`, `AVAssetWriter`, and `--fps`. Keep documentation concise and generate command reference material from CLI definitions where possible.
+Use MLA headline-style title case throughout English documentation (for example, "Rendering a Video," "Timing and Playback State," and "Working with CJK Text") while preserving literals such as `README.md`, `AVAssetWriter`, and `--fps`. Keep documentation concise and generate command reference material from CLI definitions where possible.
 
 Rights considerations are release requirements, not legal advice:
 
 - Use an independent name and clear non-affiliation statement.
 - Do not extract Music icons, application assets, private frameworks, or fonts.
 - Draw original control geometry or use appropriately licensed assets.
-- Do not assume that avoiding redistribution settles all font-use permissions. Apple’s downloadable fonts have specific usage terms; review the applicable font source and license for video-generation use. [Apple Developer](https://developer.apple.com/fonts/)
+- Do not assume that avoiding redistribution settles all font-use permissions. Apple's downloadable fonts have specific usage terms; review the applicable font source and license for video-generation use. [Apple Developer](https://developer.apple.com/fonts/)
 - Require users to supply media they may use; do not include scraping or DRM circumvention.
 - Track rights for lyrics, audio, artwork, reference captures, and fonts independently.
 - Audit dependency licenses before reuse, especially AMLL and Remotion.
@@ -425,18 +425,18 @@ Rights considerations are release requirements, not legal advice:
 
 Complete visible Music-screen reproduction is also a conditional go, but belongs after the Lyrics release. Preserving the entire native composition in a 9:16 video requires `contain`; edge-to-edge 9:16 output is an adaptation or crop.
 
-Choose Swift + Core Text + Metal/Core Image + AVFoundation, with a full-screen scene model, compiled event timeline, and immutable arbitrary-time presentation snapshots. Study AMLL, Remotion, MetalPetal, libass/Aegisub, and Apple’s rendering/export examples. Reuse permissively licensed infrastructure where appropriate; independently implement the canonical appearance from measurements.
+Choose Swift + Core Text + Metal/Core Image + AVFoundation, with a full-screen scene model, compiled event timeline, and immutable arbitrary-time presentation snapshots. Study AMLL, Remotion, MetalPetal, libass/Aegisub, and Apple's rendering/export examples. Reuse permissively licensed infrastructure where appropriate; independently implement the canonical appearance from measurements.
 
 The smallest useful proof of concept is one 12–15-second authored scene containing Latin/Japanese multiline lyrics, one measured focus transition, an interrupted transition or seek, timed highlighting, a short gap, artwork, a representative material, and several original controls. Produce native-reference geometry and 1080×1920 `contain` output, random-access stills, and an encoded 60 fps video with synthetic audio markers.
 
 | Phase | Deliverable | Go Criteria | No-Go or Required Response |
 |---|---|---|---|
-| 0. Capture the Reference | Exact device/build manifest, repeated captures, measurement uncertainty, initial appearance specification | Usable geometry and motion evidence for ordinary Lyrics and Sing | Without evidence, proceed only under “inspired” status |
+| 0. Capture the Reference | Exact device/build manifest, repeated captures, measurement uncertainty, initial appearance specification | Usable geometry and motion evidence for ordinary Lyrics and Sing | Without evidence, proceed only under "inspired" status |
 | 1. Challenge Typography | Core Text layout study using Latin, Japanese, CJK and mixed-script fixtures | Correct wrapping and baseline/advance errors within approximation targets using permitted fonts | Investigate explicit shaping/layout corrections; reject high-fidelity claim if inaccessible font behavior is essential |
 | 2. Prove the Vertical Slice | The 12–15-second scene, arbitrary-time frames, background/material, controls, audio and encoded output | Random-order frames match sequential frames in pinned environment; valid 60 fps output; synchronization within one frame | Reject history-dependent rendering; repair color/export path before expanding scope |
 | 3. Test Performance | 1080p60 and 2160p60 workload reports on a named Mac | Proposed minimum: ≥15 encoded fps at 1080p60 output, bounded memory ≤4 GiB, no growth with duration; higher-resolution short render completes correctly | Profile text rerasterization, readbacks and blur passes; revise backend if basic design remains impractical |
 | 4. Ship Lyrics | TTML/LRC/JSON, ordinary and separately validated Sing-style modes, stills, audio, CLI and offline tests | Approximation gates pass across held-out fixtures; documented limitations; clean install succeeds | Do not release with silent timing inference, unexplained fallback fonts, or known drift |
 | 5. Add the Full Screen | Artwork/control choreography, chrome, entry/exit transitions, additional playback states | Full-screen geometry and transition gates pass; `contain` and `adapt` clearly distinguished | Keep unsupported states unavailable rather than fabricating native behavior |
-| 6. Qualify Production Fidelity | Expanded reference corpus, reviewed profiles, release/compatibility process | Production thresholds pass for explicitly listed configurations, including human review and rights audit | Retain “convincing approximation” designation; do not broaden the claim beyond evidence |
+| 6. Qualify Production Fidelity | Expanded reference corpus, reviewed profiles, release/compatibility process | Production thresholds pass for explicitly listed configurations, including human review and rights audit | Retain "convincing approximation" designation; do not broaden the claim beyond evidence |
 
 Proceed through these gates in order. The coding agent should preserve the selected architecture unless typography, arbitrary-time rendering, materials, or export fails a concrete proof-of-concept gate.
