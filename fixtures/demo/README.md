@@ -7,3 +7,5 @@
 ```bash
 swift run DocumentationMedia fixtures/demo/lyrics.txt docs/media/demo.png
 ```
+
+On December 3, 2026, the image was removed from the README at the maintainer's request and is no longer committed; the `DocumentationMedia` target still renders it on demand.
