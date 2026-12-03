@@ -4,6 +4,10 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Fixed
+
+- The README shows the example commands of the Quick Start and of aligning before rendering again; two code blocks had lost their contents and left an unclosed fence.
+
 ## [1.5.0] - 2026-12-03
 
 ### Added
