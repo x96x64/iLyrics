@@ -48,7 +48,7 @@ struct CreditsTests {
     }
     @Test func creditsAreVisibleBeforeTheLastParagraphIsFocused() throws {
         // Third-last paragraph focused (index 1 of 4): the credits are two lines below the last paragraph, inside
-        // the canvas, and used to be invisible because their weight was multiplied by the last paragraph's focus.
+        // the canvas, and must be visible, so their weight must not be multiplied by the last paragraph's focus.
         let far = try ink(Time(3, 2))
         let focused = try ink(Time(7, 2))
         #expect(far.sum > 0 && far.peak > 0)

@@ -27,7 +27,7 @@ private final class BatchTargets: @unchecked Sendable {
         failures = .allocate(capacity: workers)
         failures.initialize(repeating: nil)
     }
-    /// The next unclaimed frame of the batch; workers on faster cores simply claim more frames.
+    /// The next unclaimed frame of the batch; workers on faster cores claim more frames.
     func claim() -> Int? {
         lock.lock()
         defer { lock.unlock() }
