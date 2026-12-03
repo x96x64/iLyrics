@@ -65,6 +65,7 @@ Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vo
 | `--force` | render, align | Replace an existing output | Off |
 | `--title TEXT`, `--artist TEXT` | render | Header text | From the audio file's metadata |
 | `--artwork FILE` | render | Artwork image | Embedded artwork, else an original placeholder |
+| `--credits-label TEXT` | render | Label before the songwriters; a Japanese device shows "作成:" | `Written By:` |
 | `--credits TEXT` | render | Songwriters shown as "Written By:" after the last line | A `Written by:` line in plain lyrics, else none |
 | `--background artwork\|static` | render | Background style | `artwork` |
 | `--controls auto-hide\|visible` | render | Lower controls | `auto-hide` |
