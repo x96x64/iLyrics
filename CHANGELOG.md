@@ -7,7 +7,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 ### Changed
 
 - The research-script format identifiers, the annotator storage keys, and the temporary directory prefix now use the `ilyrics` prefix; readers still accept the former `ilyric` identifiers, and the annotator migrates saved annotations from the former storage keys.
-- Inactive lines are blurred by their distance from the focused line and the interlude indicator follows the 2026-12 remeasurement: it appears 0.87 s after the previous line leaves focus only for silences of 8 s or more, and the list scrolls 198 px about 0.68 s before the next line.
+- Inactive lines are blurred by their distance from the focused line, are more legible (opacity 0.4, calibrated on native light artwork), and the interlude indicator follows the 2026-12 remeasurement: it appears 0.87 s after the previous line leaves focus only for silences of 8 s or more, and the list scrolls 198 px about 0.68 s before the next line.
 
 ### Fixed
 
