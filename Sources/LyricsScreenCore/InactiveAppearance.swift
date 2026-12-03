@@ -10,20 +10,22 @@ public struct InactiveAppearance: Equatable, Sendable {
 /// Distance-dependent appearance of lines that do not hold focus, for every script.
 ///
 /// Native Music on iPhone (iOS 27.2.1, reference-private measurements summarized in
-/// docs/reports/interlude-and-inactive-line-rendering.md) blurs a line by its signed distance from the focused
-/// line: sigma 1.7 pt one line below, 3.0 pt two lines below, 3.7 pt three or more lines below, and about 2.7 pt for
-/// lines above. A layout pixel is a third of a point (103.25 layout px for the measured font size), so the sigmas
-/// below are measured values times 3. Opacity is flat in distance. During an interlude the indicator is the focus
-/// anchor and the next line is one line below it. The 0.15 s smoothstep ingress is an earlier bounded fit, and the
-/// opacity constant is a synthetic calibration against native peak-over-background alpha on light and dark artwork, not a measured alpha.
+/// docs/reports/interlude-and-inactive-line-rendering.md) blurs and dims a line by its signed distance from the
+/// focused line. A layout pixel equals a native recording pixel at the same relative layout (the lyric font size is
+/// 103.25 layout px in both), so the constants below are in layout pixels as measured by same-line matching: the sharp
+/// active crop of a line, re-blurred, fitted to the crop of the same line while inactive. The opacities were calibrated
+/// by matching the peak contrast of inactive lines, relative to white, between native recordings and our own renders
+/// at matched blur; they are synthetic calibration constants, not measured alphas. During an interlude the indicator
+/// is the focus anchor and the next line is one line below it. The 0.15 s smoothstep ingress is an earlier bounded fit.
 public enum InactiveTreatment {
-    /// Sigma in layout pixels at signed distances 0, 1, 2 and 3 lines below focus (measured points times three).
-    static let below: [Double] = [0, 5.1, 9.0, 11.1]
-    /// Sigma in layout pixels one or more lines above focus (2.7 pt times three).
-    static let above = 8.1
-    /// Opacity of an inactive line relative to the focused line, flat in distance (synthetic calibration against
-    /// native alpha-over-background measurements on light and dark artwork; blur supplies the fall-off).
-    public static let inactiveOpacity = 0.4
+    /// Sigma in layout pixels at signed distances 0, 1, 2 and 3 lines below focus.
+    static let below: [Double] = [0, 7.5, 10.2, 12.2]
+    /// Sigma in layout pixels one or more lines above focus.
+    static let above = 9.5
+    /// Opacity at signed distances 0 to 4 lines below focus; farther lines keep the last value.
+    public static let belowOpacity: [Double] = [1, 0.33, 0.285, 0.255, 0.225]
+    /// Opacity one or more lines above focus.
+    public static let aboveOpacity = 0.34
     /// Seconds of the smoothstep that moves a line's distance after a focus event.
     static let ingress = 0.15
 
@@ -34,9 +36,12 @@ public enum InactiveTreatment {
         let i = Int(x)
         return below[i] + (below[i + 1] - below[i]) * (x - Double(i))
     }
-    /// Opacity at a continuous signed distance, falling linearly to the inactive level over the first line.
+    /// Opacity at a continuous signed distance, interpolated linearly between whole lines.
     public static func opacity(distance x: Double) -> Double {
-        1 - (1 - inactiveOpacity) * min(1, abs(x))
+        if x <= 0 { return 1 - (1 - aboveOpacity) * min(1, -x) }
+        if x >= 4 { return belowOpacity[4] }
+        let i = Int(x)
+        return belowOpacity[i] + (belowOpacity[i + 1] - belowOpacity[i]) * (x - Double(i))
     }
     /// Signed line distance of every paragraph after an event, given the highest paragraph focused before it.
     private static func mapping(

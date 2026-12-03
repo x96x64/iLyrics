@@ -6,8 +6,8 @@ import LyricsScreenCore
 /// Finite isolated paragraph tiles. No control or background pixels enter blur.
 /// All integer-radius kernels are evaluated once, outside frame evaluation.
 final class InactiveTiles {
-    /// Largest integer sigma of the precomputed kernels, in layout pixels (the farthest inactive blur is 11.1).
-    static let maximumRadius = 12
+    /// Largest integer sigma of the precomputed kernels, in layout pixels (the farthest inactive blur is 12.2).
+    static let maximumRadius = 13
     let images: [CGImage]
     let bounds: CGRect
     init(_ source: CGImage) {
