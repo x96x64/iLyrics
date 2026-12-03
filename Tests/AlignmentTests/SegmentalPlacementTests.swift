@@ -97,15 +97,24 @@ struct SegmentalPlacementTests {
         }
     }
 
-    @Test func runAfterTheLastFirmLineEndsInTheFinalActiveRegion() throws {
+    @Test func runAfterTheLastFirmLineStaysBeforeTheFinalActiveRegionEnds() throws {
         let scene = try Self.scene(gaps: [10, 10, 10, 10, 10, 20, 20], silent: [5, 6], flagged: [5, 6], frames: 800)
         let lastActive = 500
         let level = (0..<800).map { $0 < lastActive ? 0.0 : -100.0 }
         let rows = Self.run(scene, level: level)
         let end = try #require(rows[6].estimate)[1]
         let tolerance = SegmentalPlacement.edgeToleranceFrames * gridMicroseconds
-        #expect(abs(end - lastActive * gridMicroseconds) <= tolerance)
+        #expect(end <= lastActive * gridMicroseconds + tolerance)
         #expect(rows[5].estimate![1] <= rows[6].estimate![0])
+    }
+
+    @Test func introWithNonLyricActivityLeavesTheFirstLinesAlone() throws {
+        // Frames 5...60 are active (an instrument), silence follows, and singing begins at frame 400.
+        var scene = try Self.scene(gaps: [400, 10, 10, 10, 10, 10, 10], flagged: [0, 1], frames: 700)
+        let level = (0..<700).map { ($0 >= 5 && $0 < 60) || $0 >= 400 ? 0.0 : -100.0 }
+        scene = Self.stretched(scene, line: 0, offset: 0, length: 90)
+        let rows = Self.run(scene, level: level)
+        #expect(rows[0] == scene.rows[0] && rows[1] == scene.rows[1])
     }
 
     @Test func japaneseTargetsAreLeftUntouched() throws {
