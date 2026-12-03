@@ -348,7 +348,7 @@ Specify configuration precedence as explicit CLI flags, project file, then defau
 
 Refuse overwrite unless explicitly authorized by `--overwrite`. Define stable exit statuses for invalid inputs, missing capabilities, rendering/export failure, and cancellation. Write outputs atomically.
 
-Keep appearance constants inside the versioned reference profile. Public options should express user intent—scene, device, timing, output—not expose dozens of spring and blur parameters.
+Keep appearance constants inside the versioned reference profile. Public options should express user intent (scene, device, timing, output) and should not expose dozens of spring and blur parameters.
 
 13. Validation and Acceptance. Maintain two distinct suites:
 

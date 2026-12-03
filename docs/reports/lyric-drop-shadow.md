@@ -2,7 +2,7 @@
 
 ## Purpose and Status
 
-The maintainer observes that native Music on iPhone (reported iOS 27.2.1, exact build Unknown) draws a soft dark drop shadow behind white lyrics on essentially all backgrounds, clearly on light and warm artwork. This report records how the renderer now draws such a shadow and why every constant is provisional. A first design made the shadow depend on the contrast of the backdrop under each line; the maintainer replaced it with a constant shadow, so the adaptive rule is not part of the renderer.
+The maintainer observes that native Music on iPhone (reported iOS 27.2.1, exact build Unknown) draws a soft dark drop shadow behind white lyrics on essentially all backgrounds, clearly on light and warm artwork. This report records how the renderer draws such a shadow and why every constant is provisional. A first design made the shadow depend on the contrast of the backdrop under each line; the maintainer replaced it with a constant shadow, so the adaptive rule is not part of the renderer.
 
 ## Rule and Constants
 

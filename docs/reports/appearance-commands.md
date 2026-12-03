@@ -27,7 +27,7 @@ python3 scripts/reference_validation/check_slice.py
 python3 scripts/reference_validation/check_appearance.py
 ```
 
-The last three commands require NumPy and Pillow. Run `check_slice.py` before `check_appearance.py`; the latter reuses its original synthetic input. It checks fitting on synthetic observations, temporal holdouts, unavailable support, Swift/Python raster agreement, and repeatability. Swift tests additionally cover raw raster equality in random timestamp order and unchanged coverage under the new appearance model.
+The last three commands require NumPy and Pillow. Run `check_slice.py` before `check_appearance.py`; the latter reuses its original synthetic input. It checks fitting on synthetic observations, temporal holdouts, unavailable support, Swift/Python raster agreement, and repeatability. Swift tests also cover raw raster equality in random timestamp order and unchanged coverage under the new appearance model.
 
 ## Private Calibration
 

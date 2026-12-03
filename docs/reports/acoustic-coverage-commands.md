@@ -29,7 +29,7 @@ python3 scripts/diagnose_acoustic_coverage.py \
 
 Original audio identities and durations must agree. Feature input is limited to 2 MiB; existing alignment validation remains applicable. By default, comparison uses original estimates. `--use-corrections` selects recorded corrections where present, allowing a corrected artifact to be inspected without rerunning inference. Neither mode changes provenance, review state, or export eligibility.
 
-Output contains source/audio/artifact/semantic-feature hashes, unresolved line IDs, two asymmetric activity-disagreement scores, suspicious proxy intervals, English lexical disagreement where supported, and limitations. Runtime fields are excluded from the semantic-feature digest. Scores are not calibrated probabilities. “Unexplained activity” can be an instrument; “unsupported estimate” can be a sustained vowel with sparse CTC emissions. A missing score is unavailable evidence, never a passed test. No exact omitted lyric text or missing-word localization is inferred.
+Output contains source/audio/artifact/semantic-feature hashes, unresolved line IDs, two asymmetric activity-disagreement scores, suspicious proxy intervals, English lexical disagreement where supported, and limitations. Runtime fields are excluded from the semantic-feature digest. Scores are not calibrated probabilities. "Unexplained activity" can be an instrument; "unsupported estimate" can be a sustained vowel with sparse CTC emissions. A missing score is unavailable evidence, never a passed test. No exact omitted lyric text or missing-word localization is inferred.
 
 ## Freeze and Evaluate Private Controls
 

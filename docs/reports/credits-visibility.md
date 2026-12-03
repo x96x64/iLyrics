@@ -5,7 +5,7 @@
 Songwriter credits ("Written By: A, B", or the label of the device language) used to be drawn only while the last
 lyric paragraph held focus, because their weight was multiplied by that paragraph's focus weight. A native Music
 recording on iOS 27 shows that the credit line behaves as the lowest line of the ordinary list. This report records the
-observation and the rule now implemented in `ScreenRenderer`, and it states which parts are measured and which are not.
+observation and the rule now implemented in `ScreenRenderer`.
 
 ## Observation
 

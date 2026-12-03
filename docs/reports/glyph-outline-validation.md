@@ -40,7 +40,7 @@ Independent vertical registration supplies diagnostic outline-position observati
 
 ## Competing Models
 
-The fixed-geometry model fits only one origin and one advance after appearance normalization. Thus brightness, local background, and partial horizontal highlighting can change without moving the layout. Synthetic fixed-outline controls additionally apply observed column-wise contrast and zero- or one-pixel blur.
+The fixed-geometry model fits only one origin and one advance after appearance normalization. Thus brightness, local background, and partial horizontal highlighting can change without moving the layout. Synthetic fixed-outline controls also apply observed column-wise contrast and zero- or one-pixel blur.
 
 The measurement-support explanation is tested through those controls, threshold changes, background-border changes, global versus column-wise normalization, linear-light interpretation, and contour-support rejection. An additional brightness-linked geometric proxy tests whether instantaneous intensity alone adequately predicts the apparent displacement. Its intensity endpoints, 145 and 252 in the diagnostic sRGB channel average, are provisional descriptive levels, not native opacity constants.
 
@@ -80,7 +80,7 @@ No horizontal scaling, tracking change, width adjustment, rewrapping, or new siz
 
 Native-to-native comparisons from PTS 6240 to 6779 identify second-line integer contour shifts of approximately −1, −2, −3, −5, −3, −1, and 0 pixels, in the same spatial order in both recordings. Independently translated native masks retain IoU 0.932–0.998. Paired vertical contour crossings corroborate the displacement: the fourth window changes by −5.204 and −5.078 pixels on average, while the final upcoming window changes by only −0.008 and −0.016 pixels. The paired-edge method rejects columns with changed edge counts or ambiguous displacement and reports coverage rather than assigning zero motion to lost support.
 
-First-line windows are substantially more stable but not uniformly stationary: the final first-line window still changes by approximately −0.743/−0.648 pixels in contour position. This qualifies a strict interpretation of “first line completed.” Its brightness is complete before every outline has settled.
+First-line windows are substantially more stable but not uniformly stationary: the final first-line window still changes by approximately −0.743/−0.648 pixels in contour position. This qualifies a strict interpretation of "first line completed." Its brightness is complete before every outline has settled.
 
 These spatially ordered contour changes explain why the earlier average second-line centroid moved approximately two pixels without requiring a two-pixel rigid shift of the entire line. The evidence favors a progressing local vertical treatment. It does not prove which native compositing operation produces it.
 
