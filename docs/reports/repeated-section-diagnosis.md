@@ -25,6 +25,10 @@ Lines with an estimate and none of the flags repeated occurrence, weak support o
 
 Three Japanese recordings are unchanged. Remember the Time keeps most of its error because its lines after number 50 have no firm anchor, so the run is bounded only by the end of the song. Variants that did not help: a lower or higher open-blank penalty, open blanks between words, a per-frame cost on ordinary blanks, a per-line rate cap, gating label states by vocal silence, and an inactive-frame cost inside lines.
 
+## Stranded Line Tails
+
+The global path can also rest the last characters of a line on a later sound, leaving a gap of more than a second inside the line. Six such lines occur in three Japanese recordings (natsu-no-kage 3, brand-new 55 and 56, kaze-to-machi 9 and 19), each 0.65 to 4.8 s late, while the largest gap between two consecutive character onsets inside a line in native Music is 1.83 s over 909 pairs. When the ordinary path leaves a line with a larger gap, a second global path charges 0.05 nats per frame for blanks between two characters of one line, and its spans replace the ordinary ones for that line only if its start moves by at most 0.5 s, its gap closes and it stays between the neighbouring lines. A charge on all blanks, or the charge alone without the guard, also moved lines that were placed well (brand-new 36, kaze-to-machi 19).
+
 ## Open Points
 
 Lines 95 to 99 of Heal the World remain two to six seconds late. A period prior for identical lines was not implemented, and no unseen recording has been evaluated. A stronger recognizer for sustained choir material, or a firmer anchor rule inside a long repeated tail, is the more promising direction.
