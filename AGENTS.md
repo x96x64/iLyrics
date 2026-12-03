@@ -97,7 +97,9 @@ reaches `main`, rewrite it with the identities above, force-push `main` and ever
 switch the default branch to another branch and back to `main` so that GitHub recomputes the cached list. Verify
 both the contributor count and names in the sidebar of the repository page and
 `git log --format='%an <%ae> | %cn <%ce>' origin/main | sort -u`; the contributors API and graph count authors
-only and can look clean while the sidebar still lists a committer.
+only and can look clean while the sidebar still lists a committer. The `Attribution` workflow runs
+`scripts/check_commit_identities.sh` on every pull request and on every push to `main`, and fails when a commit names
+anyone else as author, committer or co-author; run the script locally before pushing.
 
 ## Releases
 
