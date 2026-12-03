@@ -96,6 +96,18 @@ public struct FocusStagger: Equatable, Sendable {
     public func delay(below distance: Double) -> Double {
         min(maximumSeconds, max(0, distance * secondsPerPixel - interceptSeconds))
     }
+    /// Seconds by which each further paragraph starts later when the focus moves from a line into an interlude. The
+    /// onsets of the paragraphs below the gap were 0.10, 0.15, 0.20 and 0.25 s after that of the line that was left
+    /// (13 entries, 3 songs with six or more rows below; iOS 27.2.1, docs/reports/interlude-entry-motion.md): one step
+    /// per paragraph, whatever its height, and the first paragraph after the gap counts the dots as one more.
+    public static let entryStep = 0.05
+    /// Upper bound of the entry delay; the measured onsets reach 0.35 s at the sixth paragraph below the gap.
+    public static let entryMaximum = 0.5
+    /// Delay of the paragraph that is `rank` paragraphs below the gap that takes focus (rank 1 follows it directly);
+    /// the leaving line and everything above it start at once.
+    public static func entryDelay(rank: Int) -> Double {
+        rank <= 0 ? 0 : min(entryMaximum, entryStep * Double(rank + 1))
+    }
 }
 public struct LyricsComposition: Sendable {
     public let paragraphs: [CompositionParagraph]
@@ -109,6 +121,10 @@ public struct LyricsComposition: Sendable {
     /// Stagger used while the focus segment in effect leaves a gap; rigid when `stagger` is rigid.
     private let exitStagger: FocusStagger
     private let leavingGap: [Bool]
+    /// Whether the focus segment in effect began with the move from a line into an interlude.
+    private let enteringGap: [Bool]
+    /// Ascending layout positions of every paragraph and gap, used to rank a slot below the focus target.
+    private let slotPositions: [Double]
     /// When set, a gap's layout slot stays closed until focus reaches the gap, opens while it holds focus,
     /// and closes again afterwards, so no blank slot is shown in advance (docs/reports/gap-slot-collapse.md).
     public let collapsesGaps: Bool
@@ -151,15 +167,19 @@ public struct LyricsComposition: Sendable {
         var compiled = [FocusSegment(start: Time(0), position: firstTarget, velocity: 0, target: firstTarget, tau: tau)]
         var previousGap = initialGap != nil
         var leavingFlags = [false]
+        var enteringFlags = [false]
         for event in sorted.dropFirst() {
             let initial = compiled.last!.evaluate(event.time)
             // The scroll that leaves an interlude is faster than the default (docs/reports/interlude-and-inactive-line-rendering.md).
             let leaving = previousGap && event.gap == nil
+            let entering = !previousGap && event.gap != nil
             leavingFlags.append(leaving)
+            enteringFlags.append(entering)
             compiled.append(
                 FocusSegment(
                     start: event.time, position: initial.position, velocity: initial.velocity,
-                    target: target(event, hold: compiled.last!.target), tau: leaving ? GapIndicator.exitTau : tau))
+                    target: target(event, hold: compiled.last!.target),
+                    tau: leaving ? GapIndicator.exitTau : (entering ? GapIndicator.entryTau : tau)))
             previousGap = event.gap != nil
         }
         self.collapsesGaps = collapsesGaps
@@ -172,6 +192,8 @@ public struct LyricsComposition: Sendable {
         self.stagger = stagger
         exitStagger = stagger == .rigid ? .rigid : .exit
         leavingGap = leavingFlags
+        enteringGap = enteringFlags
+        slotPositions = (paragraphs.map(\.position) + gaps.map(\.position)).sorted()
         self.events = sorted
         self.clocks = clocks
         self.canvasWidth = paragraphs[0].input.canvasWidth
@@ -188,32 +210,44 @@ public struct LyricsComposition: Sendable {
         return segments[index].evaluate(time).position
     }
     /// Delayed scroll for a slot laid out `distance` pixels below the current focus target.
-    private func scroll(at time: Time, below distance: Double) -> Double {
-        let index = events.lastIndex(where: { $0.time <= time }) ?? 0
-        let delay = (leavingGap[index] ? exitStagger : stagger).delay(below: distance)
+    private func scroll(at time: Time, below distance: Double, of target: Double) -> Double {
+        let delay = staggerDelay(at: time, below: distance, of: target)
         if delay == 0 { return scroll(at: time) }
-        let micro = Int64((delay * 1_000_000).rounded())
-        return scroll(at: time - Time(micro, 1_000_000))
+        return scroll(at: time - Time(Int64((delay * 1_000_000).rounded()), 1_000_000))
     }
-    /// Openness of a gap slot in [0, 1]: a critically damped approach with the focus time constant.
-    private func openness(_ g: Int, at t: Double) -> Double {
+    /// Seconds by which a slot laid out `distance` pixels below the focus `target` lags the focus segment in effect.
+    private func staggerDelay(at time: Time, below distance: Double, of target: Double) -> Double {
+        let index = events.lastIndex(where: { $0.time <= time }) ?? 0
+        if enteringGap[index] {
+            guard stagger != .rigid, distance > 0 else { return 0 }
+            // Rank among the slots below the target: the number of slots in (target, target + distance].
+            let rank = slotPositions.filter { $0 > target + 1e-9 && $0 <= target + distance + 1e-9 }.count
+            return FocusStagger.entryDelay(rank: rank)
+        }
+        return (leavingGap[index] ? exitStagger : stagger).delay(below: distance)
+    }
+    /// Openness of a gap slot in [0, 1]: a critically damped approach with the entry time constant, so that it matches the scroll that enters the gap.
+    private func openness(_ g: Int, at t: Double, delay: Double = 0) -> Double {
         let w = gapWindows[g]
         guard t >= w.open else { return 0 }
         // An introduction present at the start has an established slot, not a slot that
         // grows through the first lyric. Later gaps retain their existing opening motion.
         let established = w.open == 0 && gaps[g].begin == Time(0)
-        func rise(_ u: Double) -> Double { 1 - (1 + u / tau) * exp(-u / tau) }
-        if t <= w.close { return established ? 1 : rise(t - w.open) }
+        let opening = GapIndicator.entryTau
+        func rise(_ u: Double) -> Double { 1 - (1 + u / opening) * exp(-u / opening) }
+        // While the gap holds focus, a slot below it opens together with its own delayed share of the scroll, so that
+        // the net displacement of the lines below is one staggered motion instead of a separate opening.
+        if t <= w.close { return established ? 1 : rise(max(0, t - delay - w.open)) }
         let u = t - w.close
         let opened = established ? 1 : rise(w.close - w.open)
         let closing = GapIndicator.exitTau
         return opened * (1 + u / closing) * exp(-u / closing)
     }
     /// Height of closed gap slots above a layout position.
-    private func closed(above position: Double, at t: Double) -> Double {
+    private func closed(above position: Double, at t: Double, delay: Double = 0) -> Double {
         guard collapsesGaps else { return 0 }
         return gaps.indices.reduce(0.0) { sum, g in
-            gaps[g].position < position ? sum + GapIndicator.slotHeight * (1 - openness(g, at: t)) : sum
+            gaps[g].position < position ? sum + GapIndicator.slotHeight * (1 - openness(g, at: t, delay: delay)) : sum
         }
     }
     public func evaluate(_ time: Time) -> CompositionSnapshot {
@@ -225,14 +259,17 @@ public struct LyricsComposition: Sendable {
         // Closed slots shift later items up relative to the focus target, which itself never jumps.
         let t = time.seconds
         let anchor = closed(above: target, at: t)
-        func shift(_ position: Double) -> Double { closed(above: position, at: t) - anchor }
+        func shift(_ position: Double) -> Double {
+            let delay = staggerDelay(at: time, below: position - target, of: target)
+            return closed(above: position, at: t, delay: delay) - anchor
+        }
         let states = paragraphs.enumerated().map { i, p in
             // First-baseline alignment is an explicit synthetic composition anchor.
             // Individual paragraph typography and appearance are untouched.
             ParagraphPresentation(
                 index: i,
                 translationY: 791.25 - p.input.parameters.originY - p.input.parameters.size + p.position
-                    - shift(p.position) - scroll(at: time, below: p.position - target),
+                    - shift(p.position) - scroll(at: time, below: p.position - target, of: target),
                 opacity: i == focus ? 1 : 0.38, active: p.begin <= media && media < p.end,
                 appearance: p.input.evaluate(media))
         }
@@ -241,7 +278,8 @@ public struct LyricsComposition: Sendable {
             // once focus moves on, the next line rises into the closing slot, so the marker ends there instead of
             // lasting until the media end and overlapping that line; the opening marker has always ended this way.
             GapPresentation(
-                index: i, translationY: g.position - shift(g.position) - scroll(at: time, below: g.position - target),
+                index: i,
+                translationY: g.position - shift(g.position) - scroll(at: time, below: g.position - target, of: target),
                 state: t >= gapWindows[i].close
                     ? nil
                     : g.indicator.evaluate(

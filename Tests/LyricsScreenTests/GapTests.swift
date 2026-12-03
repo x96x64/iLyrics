@@ -126,6 +126,73 @@ struct GapTests {
         let r0 = rigid.evaluate(Time(Int64((begin + 0.04) * 1000), 1000)).paragraphs
         #expect(abs((r0[0].translationY - r0[3].translationY) - (positions[0] - positions[3])) < 1e-6)
     }
+    /// Four paragraphs around one interlude: line 0 is one row high, so the gap sits 200 px below it.
+    private func entryComposition(stagger: FocusStagger = .measured) throws -> LyricsComposition {
+        let positions = [
+            0.0, 200 + GapIndicator.slotHeight, 400 + GapIndicator.slotHeight, 600 + GapIndicator.slotHeight,
+        ]
+        let paragraphs = try positions.enumerated().map { i, y in
+            CompositionParagraph(
+                input: .latin(text: "Synthetic line \(i)"), position: y, begin: Time(Int64(30 * i)),
+                end: Time(Int64(30 * i + 2)))
+        }
+        return try LyricsComposition(
+            paragraphs: paragraphs,
+            events: [
+                .init(Time(0), order: 0, paragraph: 0), .init(Time(10), order: 1, gap: 0),
+                .init(Time(1800, 100), order: 2, paragraph: 1),
+            ],
+            gaps: [.init(position: 200, begin: Time(10), end: Time(18))], stagger: stagger, collapsesGaps: true)
+    }
+    @Test func entryDelayCountsOneStepPerParagraphBelowTheGap() {
+        // Measured on 13 entries: 0.10, 0.15, 0.20 and 0.25 s after the line that was left, whatever the heights.
+        #expect(FocusStagger.entryDelay(rank: 0) == 0 && FocusStagger.entryDelay(rank: -1) == 0)
+        for (rank, seconds) in [(1, 0.10), (2, 0.15), (3, 0.20), (4, 0.25)] {
+            #expect(abs(FocusStagger.entryDelay(rank: rank) - seconds) < 1e-12)
+        }
+        #expect(FocusStagger.entryDelay(rank: 1000) == FocusStagger.entryMaximum)
+        #expect(GapIndicator.entryTau == 0.0625)
+    }
+    @Test func linesBelowAnInterludeAfterAOneRowLineDoNotDipBeforeSettling() throws {
+        // Native: after a one-row line the lines below the dots stay put (net -2 px) and only the line that was
+        // left rises; the slot opens inside the same staggered motion instead of pushing the lines down first.
+        let c = try entryComposition()
+        func y(_ i: Int, _ seconds: Double) -> Double {
+            c.evaluate(Time(Int64((seconds * 1000).rounded()), 1000)).paragraphs[i].translationY
+        }
+        let rest = (1...3).map { y($0, 9.99) }
+        for i in 1...3 {
+            var previous = rest[i - 1]
+            for step in 0..<150 {
+                let now = y(i, 10 + Double(step) * 0.01)
+                #expect(now - rest[i - 1] < 0.5, "paragraph \(i) dips down at step \(step)")
+                #expect(now <= previous + 1e-9, "paragraph \(i) is not monotone at step \(step)")
+                previous = now
+            }
+            // Settled: lines below move by slot - S = -2 px; the line that was left moves up by its 200 px.
+            #expect(abs((y(i, 12) - rest[i - 1]) - (GapIndicator.slotHeight - 200)) < 1e-6)
+        }
+        #expect(abs((y(0, 12) - y(0, 9.99)) + 200) < 1e-3)
+        // The rank offsets: the paragraph after the dots starts 0.10 s after the line that was left, the next 0.05 later.
+        #expect(y(0, 10.04) < y(0, 9.99) - 10)
+        #expect(abs(y(1, 10.09) - rest[0]) < 1e-9 && abs(y(2, 10.14) - rest[1]) < 1e-9)
+        #expect(abs(y(3, 10.19) - rest[2]) < 1e-9 && y(1, 10.2) < rest[0])
+    }
+    @Test func entryMotionIsDeterministicAtAnyTimestampAndRigidWhenUnstaggered() throws {
+        let c = try entryComposition()
+        let t = Time(10_123, 1000)
+        #expect(c.evaluate(t) == c.evaluate(t))
+        // Half-open: at the gap event the new segment is in effect with no displacement yet.
+        let at = c.evaluate(Time(10)).paragraphs
+        let before = c.evaluate(Time(10) - Time(1, 1_000_000)).paragraphs
+        #expect(zip(at, before).allSatisfy { abs($0.translationY - $1.translationY) < 1e-3 })
+        // A rigid composition moves the lines below together.
+        let rigid = try entryComposition(stagger: .rigid)
+        let r = rigid.evaluate(Time(10_080, 1000)).paragraphs
+        #expect(
+            abs((r[1].translationY - r[3].translationY) - (rigid.paragraphs[1].position - rigid.paragraphs[3].position))
+                < 1e-6)
+    }
     @Test func gapThresholdAndExitScrollAreMeasuredConstants() throws {
         // Inferred between native observations: no dots for 4.5, 7.05 and 5.3 s silences, dots for 9.5 s.
         #expect(GapIndicator.minimumGap == 8)

@@ -71,6 +71,9 @@ public struct GapIndicator: Equatable, Sendable {
     /// Time constant of the critically damped scroll that leaves a gap. The measured remaining fractions 0.53, 0.28,
     /// 0.18, 0.05 and 0.02 at 0.1, 0.167, 0.2, 0.3 and 0.35 s after the start are matched to within 0.03 by 0.0625 s.
     public static let exitTau = 0.0625
+    /// Time constant of the critically damped scroll that enters a gap. Fitted to the rows below the gap in 13 native
+    /// entries (iOS 27.2.1): 0.060 to 0.066 s, equal to the exit constant; see docs/reports/interlude-entry-motion.md.
+    public static let entryTau = 0.0625
     /// Measured native geometry (iOS 27.2.1): the largest diameter, the center spacing at the largest and smallest
     /// pulse, the fixed middle-dot center x, and the focused center y.
     public static let diameter = 43.4, maxSpacing = 68.5, minSpacing = 55.75
