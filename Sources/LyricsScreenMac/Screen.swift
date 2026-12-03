@@ -236,7 +236,12 @@ public final class ScreenRenderer {
     /// Optional backing text by paragraph index; inherited cues retain dim ink only during lead focus.
     public var secondary: [Int: SecondaryLine] = [:]
     /// Optional songwriter credits, such as "Written By: A, B", shown below the last paragraph.
-    public var credits: String? { didSet { creditLines = nil } }
+    public var credits: String? {
+        didSet {
+            creditLines = nil
+            creditTiles = nil
+        }
+    }
     private var creditLines: [CTLine]?
     private var secondaryLines: [Int: [CTLine]] = [:]
     /// Wrapped secondary lines at the measured size; cached per paragraph.
@@ -264,43 +269,98 @@ public final class ScreenRenderer {
         secondaryLines[i] = lines
         return lines
     }
-    /// Songwriter credits measured on the reference capture: background-vocal size and weight, opacity 0.32, first
-    /// baseline 163 px below the last background-vocal baseline, or at the background-vocal position without one.
-    /// The credits fade with the last paragraph's inactive treatment rather than being blurred.
+    /// Songwriter credits, measured visually on one native Music (iOS 27) recording (en-come-together, sampled every
+    /// 3 to 6 s): background-vocal size and weight, focused opacity 0.32, first baseline 163 px below the last
+    /// background-vocal baseline, or at the background-vocal position without one. The credits are the lowest line of
+    /// the list: with calibrated inactive lines they take the inactive treatment of a virtual line one position below
+    /// the last paragraph (opacity scaled so that focus on the last paragraph gives 0.32, blur from the same sigma
+    /// profile), so they scroll in with the lyrics, dim and blurred, and are sharp when the last paragraph is focused.
     static let creditsOpacity = 0.32, creditsGap = 163.0
-    private func drawCredits(_ i: Int, translation: Double, weight: Double, into c: CGContext) {
-        guard let text = credits, weight > 0, i == lyrics.paragraphs.count - 1 else { return }
+    /// Credit lines drawn once into a tall local image; its blur kernels are built lazily and cached.
+    private struct CreditTiles {
+        let tiles: InactiveTiles
+        /// Height of the local image and the distance from its top to the first baseline, in layout pixels.
+        let height, baseline: Double
+    }
+    private var creditTiles: CreditTiles?
+    private func creditLayout(_ i: Int) -> [CTLine] {
+        guard let text = credits else { return [] }
+        if let creditLines { return creditLines }
         let p = lyrics.paragraphs[i].input.parameters
         let size = p.size * SecondaryLine.sizeRatio
-        let advance = p.lineAdvance * SecondaryLine.sizeRatio
-        if creditLines == nil {
-            let regular = CTFontCreateUIFontForLanguage(.system, size, nil)!
-            let font = CTFontCreateCopyWithSymbolicTraits(regular, size, nil, .traitBold, .traitBold)!
-            let attributed = NSAttributedString(
-                string: text,
-                attributes: [
-                    NSAttributedString.Key(kCTFontAttributeName as String): font,
-                    NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 1, alpha: 1),
-                ])
-            let setter = CTTypesetterCreateWithAttributedString(attributed)
-            var lines = [CTLine]()
-            var start = 0
-            while start < attributed.length {
-                let n = max(1, CTTypesetterSuggestLineBreak(setter, start, p.width))
-                lines.append(CTTypesetterCreateLine(setter, CFRange(location: start, length: n)))
-                start += n
-            }
-            creditLines = lines
+        let regular = CTFontCreateUIFontForLanguage(.system, size, nil)!
+        let font = CTFontCreateCopyWithSymbolicTraits(regular, size, nil, .traitBold, .traitBold)!
+        let attributed = NSAttributedString(
+            string: text,
+            attributes: [
+                NSAttributedString.Key(kCTFontAttributeName as String): font,
+                NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 1, alpha: 1),
+            ])
+        let setter = CTTypesetterCreateWithAttributedString(attributed)
+        var lines = [CTLine]()
+        var start = 0
+        while start < attributed.length {
+            let n = max(1, CTTypesetterSuggestLineBreak(setter, start, p.width))
+            lines.append(CTTypesetterCreateLine(setter, CFRange(location: start, length: n)))
+            start += n
         }
+        creditLines = lines
+        return lines
+    }
+    /// Top-down baseline of the first credit line for the last paragraph `i` shifted by `translation`.
+    private func creditsFirstBaseline(_ i: Int, translation: Double) -> Double {
+        let p = lyrics.paragraphs[i].input.parameters
+        let advance = p.lineAdvance * SecondaryLine.sizeRatio
         let last =
             p.originY + Double(lyrics.paragraphs[i].lines.count - 1) * p.lineAdvance + p.size + translation
             + SecondaryLine.baselineOffset
         let secondaryCount = Double(wrappedSecondary(i).count)
-        let first = secondaryCount > 0 ? last + (secondaryCount - 1) * advance + Self.creditsGap : last
+        return secondaryCount > 0 ? last + (secondaryCount - 1) * advance + Self.creditsGap : last
+    }
+    /// Extra distance below the last paragraph's band that its credits can reach, for culling.
+    private func creditsExtent(_ i: Int) -> Double {
+        guard credits != nil, i == lyrics.paragraphs.count - 1 else { return 0 }
+        let p = lyrics.paragraphs[i].input.parameters
+        let advance = p.lineAdvance * SecondaryLine.sizeRatio
+        return Self.creditsGap + Double(wrappedSecondary(i).count + creditLayout(i).count + 2) * advance + 120
+    }
+    private func creditTiles(_ i: Int) -> CreditTiles {
+        if let creditTiles { return creditTiles }
+        let p = lyrics.paragraphs[i].input.parameters
+        let advance = p.lineAdvance * SecondaryLine.sizeRatio
+        let lines = creditLayout(i)
+        let baseline = p.size * SecondaryLine.sizeRatio * 1.5 + 40
+        let height = (baseline + Double(max(lines.count, 1)) * advance + 80).rounded(.up)
+        let c = Self.context(screen.composition.canvasWidth, Int(height))
+        c.textMatrix = .identity
+        for (k, line) in lines.enumerated() {
+            c.textPosition = CGPoint(x: p.originX, y: height - (baseline + Double(k) * advance))
+            CTLineDraw(line, c)
+        }
+        let built = CreditTiles(tiles: InactiveTiles(c.makeImage()!), height: height, baseline: baseline)
+        creditTiles = built
+        return built
+    }
+    /// Draws the credits below the last paragraph `i`. Without `blur`, the line is sharp and `weight` multiplies the
+    /// focused opacity; with `blur` (a sigma in layout pixels), `weight` is the final opacity of the blurred line.
+    private func drawCredits(
+        _ i: Int, translation: Double, weight: Double, blur: Double? = nil, into c: CGContext
+    ) {
+        guard credits != nil, weight > 0, i == lyrics.paragraphs.count - 1 else { return }
+        let first = creditsFirstBaseline(i, translation: translation)
+        if let blur {
+            let t = creditTiles(i)
+            // Maps the local image's first baseline onto the canvas baseline; the tiles move by -shift in y-up.
+            let shift = first - canvasHeight + t.height - t.baseline
+            t.tiles.draw(blur, opacity: weight, translation: shift, into: c)
+            return
+        }
+        let p = lyrics.paragraphs[i].input.parameters
+        let advance = p.lineAdvance * SecondaryLine.sizeRatio
         c.saveGState()
         c.textMatrix = .identity
         c.setAlpha(weight * Self.creditsOpacity)
-        for (k, line) in (creditLines ?? []).enumerated() {
+        for (k, line) in creditLayout(i).enumerated() {
             c.textPosition = CGPoint(x: p.originX, y: canvasHeight - (first + Double(k) * advance))
             CTLineDraw(line, c)
         }
@@ -428,6 +488,7 @@ public final class ScreenRenderer {
                 let top = input.parameters.originY + p.translationY - 40
                 let bottom =
                     top + Double(lines.count - 1) * input.parameters.lineAdvance + input.parameters.size * 2 + 80
+                    + creditsExtent(p.index)
                 if bottom < v.y || top > v.y + v.height { continue }
             }
             let style = lyrics.paragraphs[p.index].input.paragraphStyle
@@ -475,7 +536,17 @@ public final class ScreenRenderer {
                 drawSecondary(
                     p.index, translation: p.translationY, weight: a.opacity * a.focus,
                     focused: state.focus == p.index, time: state.output, into: c)
-                drawCredits(p.index, translation: p.translationY, weight: a.opacity * a.focus, into: c)
+                if credits != nil, p.index == lyrics.paragraphs.count - 1 {
+                    // The credits are a virtual line one position below the last paragraph.
+                    // Opacity follows the line one position below; the blur follows the last paragraph's own distance,
+                    // so the credits are sharp at focus, as observed on the native recording.
+                    let credit = InactiveTreatment.evaluate(
+                        state.output, paragraph: p.index, events: screen.composition.events, lineOffset: 1)
+                    drawCredits(
+                        p.index, translation: p.translationY,
+                        weight: credit.opacity * Self.creditsOpacity / InactiveTreatment.belowOpacity[1],
+                        blur: a.blur, into: c)
+                }
                 continue
             }
             let image = try lyrics.paragraphs[p.index].render(p.appearance)
