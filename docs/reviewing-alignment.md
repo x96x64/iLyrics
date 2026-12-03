@@ -49,6 +49,12 @@ For example, this illustrative excerpt identifies a fallback line; it is not a c
 
 This interval is 3.0–5.5 seconds. It does not establish that those words were sung there. `--keep-ad-libs` retains otherwise omitted vocables without making their timing reliable.
 
+## Known Alignment Limitations
+
+Some passages are placed less reliably than ordinary sung lines. Spoken introductions, repeated choruses with ad-libs that the lyrics omit, and one-word shouted calls can start from 0.6 s to several seconds away from the recording; repeated choruses are typically flagged `repeated_occurrence_requires_review`, and shouted calls `weak_*`. The `missing_line` warning covers only singing that the recognizer hears as words of the lyrics, so unlisted ad-libs and shouts may pass without a warning.
+
+Check such passages in the report and correct them in the TTML. The figures and rejected remedies are recorded in the [alignment limitations report](reports/alignment-limitations.md), which is based on a private seven-song corpus.
+
 ## Correct the TTML
 
 Make a copy so the original automatic result remains available:
