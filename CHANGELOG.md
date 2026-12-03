@@ -18,7 +18,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 - Japanese and line-timed lyrics now fill with the same moving-edge wipe as Latin lyrics, and inactive Japanese lines are blurred and dimmed like Latin ones instead of being left sharp.
 - `ilyrics align` no longer compresses lines before a stretch of singing that the lyrics omit, such as an unlisted rap or ad-lib, and then stretches one line over it; line boundaries may absorb such material at a fixed cost per frame.
 - A line that alignment could not place between two aligned lines no longer spans a long instrumental or unlisted passage; it takes at most 2.5 s on the side with more vocal activity, so the interlude indicator appears in the rest of the gap.
-- `ilyrics align` no longer lets a repeated chorus or vamp that the recognizer barely hears drift several seconds late or early: runs of low-confidence English lines between firm lines are re-placed with a duration prior, bounded by vocal activity at the song's ends, and keep word timing.
+- `ilyrics align` no longer lets a repeated chorus or vamp that the recognizer barely hears drift several seconds late or early: runs of low-confidence English lines between firm lines are re-placed with a duration prior, bounded by vocal activity at the song's end, and keep word timing.
 
 ## [1.4.0] - 2026-12-02
 

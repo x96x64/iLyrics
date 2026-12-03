@@ -9,7 +9,9 @@ import Foundation
 /// are firm anchors. Each maximal run of other lines between two firm lines is re-placed by a dynamic program over
 /// line boundaries on a coarse frame grid. A line's score is its forced CTC log-likelihood inside the segment, less a
 /// squared log-ratio penalty from its expected duration, and the gaps between lines cost a little where the vocal
-/// stem is active. A run with no firm line on one side is bounded by the song's vocal activity instead.
+/// stem is active. A run that reaches the end of the song is bounded above by the last vocal-active frame plus a
+/// tolerance; a run at the start of the song is not re-placed, because an intro can hold non-lyric sound that the
+/// stem keeps.
 ///
 /// All constants are heuristics tuned on four private recordings of English songs; they are neither measurements of
 /// native Music nor general properties of singing.
@@ -24,7 +26,7 @@ public enum SegmentalPlacement {
     static let durationRatios = 0.3...3.0
     /// A run needs at least this many firm lines to estimate the singing pace; otherwise nothing is re-placed.
     static let minimumFirmLines = 3
-    /// Tolerance in frames (3 s) around the first and last vocal-active frame for a run without a firm neighbour.
+    /// Tolerance in frames (3 s) past the last vocal-active frame, the upper bound of a run that ends the song.
     static let edgeToleranceFrames = 150
     /// Flag recorded on a re-placed line.
     public static let flag = "segmental"
@@ -68,7 +70,6 @@ public enum SegmentalPlacement {
         let pace = paces[paces.count / 2]
         let threshold = reference - VocalRules.onsetActivityDB
         func active(_ f: Int) -> Bool { f < level.count && level[f] > threshold }
-        let firstActive = (0..<frames).first(where: active) ?? 0
         let lastActive = ((0..<frames).last(where: active) ?? frames - 1) + 1
         var activePrefix = [Int](repeating: 0, count: frames + 1)
         for f in 0..<frames { activePrefix[f + 1] = activePrefix[f] + (active(f) ? 1 : 0) }
@@ -83,18 +84,17 @@ public enum SegmentalPlacement {
             while j < rows.count && !isFirm(rows[j]) { j += 1 }
             let run = i..<j
             i = j
-            guard run.allSatisfy({ labels[rows[$0].id] != nil }) else { continue }
+            // A song's first lines follow an intro that can hold non-lyric sound the stem keeps, so they are not
+            // re-placed; the ordinary path or the fill beside the first firm line stands.
+            guard run.lowerBound > 0, run.allSatisfy({ labels[rows[$0].id] != nil }) else { continue }
             place(
                 &rows, run: run, source: source, emissions: emissions, targets: targets, blank: blank,
                 labels: labels, wordLabels: wordLabels, letters: letters, pace: pace,
                 window: (
-                    start: run.lowerBound > 0
-                        ? rows[run.lowerBound - 1].estimate![1] / frame : max(0, firstActive - edgeToleranceFrames),
+                    start: rows[run.lowerBound - 1].estimate![1] / frame,
                     end: run.upperBound < rows.count
                         ? rows[run.upperBound].estimate![0] / frame : min(frames, lastActive + edgeToleranceFrames)
                 ),
-                headBound: run.lowerBound == 0 ? firstActive + edgeToleranceFrames : nil,
-                tailBound: run.upperBound == rows.count ? lastActive - edgeToleranceFrames : nil,
                 activeCount: activeCount)
         }
     }
@@ -102,7 +102,7 @@ public enum SegmentalPlacement {
     private static func place(
         _ rows: inout [LineAlignment], run: Range<Int>, source: LyricSource, emissions: [[Double]],
         targets: TextTargets, blank: Int, labels: [Int: [Int]], wordLabels: [Int: [Int]], letters: [Int: Int],
-        pace: Double, window: (start: Int, end: Int), headBound: Int?, tailBound: Int?,
+        pace: Double, window: (start: Int, end: Int),
         activeCount: (Int, Int) -> Int
     ) {
         let frame = gridMicroseconds
@@ -121,9 +121,6 @@ public enum SegmentalPlacement {
         var carry = [Double](repeating: none, count: grid + 1)
         carry[0] = 0
         for k in 1...grid { carry[k] = carry[k - 1] - gapCost[k] }
-        if let headBound {
-            for k in 0...grid where origin + k * step > headBound { carry[k] = none }
-        }
         var startOf = [[Int]](repeating: [Int](repeating: -1, count: grid + 1), count: count)
         var carrySource = [[Int]](repeating: [Int](repeating: -1, count: grid + 1), count: count)
         var ends = [Double](repeating: none, count: grid + 1)
@@ -189,7 +186,6 @@ public enum SegmentalPlacement {
         var trailing = 0.0
         for k in stride(from: grid, through: 0, by: -1) {
             if k < grid { trailing += gapCost[k + 1] }
-            if let tailBound, origin + k * step < tailBound { continue }
             if ends[k] > none && ends[k] - trailing > best {
                 best = ends[k] - trailing
                 bestEnd = k
