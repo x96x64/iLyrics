@@ -31,6 +31,7 @@ enum Render {
               --no-marquee              Keep an overflowing title static
               --no-gaps                 Omit the instrumental-gap indicator
               --credits TEXT            Songwriters shown after the last line (default: a "Written by:" line in plain lyrics)
+              --credits-label TEXT      Label before the songwriters (default: "Written By:"; "作成:" on a Japanese device)
               --keep-ad-libs            Keep vocable-only lines that cannot be timed
               --language en|ja          Language of untimed lyrics; ja is experimental (default: en)
           -j, --jobs N                  Parallel rendering workers (default: processor count)
@@ -75,7 +76,7 @@ enum Render {
             arguments,
             valued: [
                 "output", "title", "artist", "artwork", "background", "controls", "safe-area", "jobs", "report",
-                "credits", "language",
+                "credits", "credits-label", "language",
             ],
             flags: ["help", "force", "no-marquee", "no-gaps", "keep-ad-libs", "fast", "quiet", "verbose"],
             short: ["o": "output", "j": "jobs", "h": "help", "q": "quiet", "v": "verbose"])
@@ -230,6 +231,7 @@ enum Render {
                 lyrics: lyrics, audio: audio, artwork: artwork?.image ?? PlaceholderArtwork.image(),
                 highlighting: .enabled, presentation: presentation,
                 title: title, artist: artist, credits: credits,
+                creditsLabel: options.values["credits-label"] ?? "Written By:",
                 placeholderArtwork: artwork == nil)
         } catch let error as InputError { throw Failure(message: "\(lyricsURL.relativePath): \(error)") }
 

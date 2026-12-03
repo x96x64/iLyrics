@@ -6,6 +6,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ### Added
 
+- `ilyrics render --credits-label TEXT` sets the label before the songwriters (default `Written By:`); native Music shows the label "作成:" on a device set to Japanese, as observed on two native recordings.
 - `ilyrics align` and `ilyrics render` print `Warning:` lines for lyric lines that are probably missing, extra, or duplicated (a weakly supported copy of an adjacent, well supported line is reported as `duplicate_line`), with input-file line numbers and m:ss.s times, and `--report` records them in `lyric_warnings`; the heuristic rules gave no warning on seven clean recordings but detect only a minority of seeded errors, and misspellings are not detected.
 - Documentation records known alignment limitations that general rules did not fix (spoken introductions, repeated choruses with unlisted ad-libs, short shouted calls, a rejected cost tuning), with errors measured on a private seven-song corpus ([report](docs/reports/alignment-limitations.md)).
 

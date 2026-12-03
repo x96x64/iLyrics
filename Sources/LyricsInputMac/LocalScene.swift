@@ -93,12 +93,12 @@ public final class LocalScene {
         r.credits = renderer.credits
         return r
     }
-    /// `title` and `artist` override the project's header labels; `credits` names the songwriters shown after the last line.
+    /// `title` and `artist` override the project's header labels; `credits` names the songwriters shown after the last line, preceded by `creditsLabel`.
     public init(
         lyrics: LocalLyrics, audio: LocalAudio, project: ProjectSettings? = nil, artwork: CGImage? = nil,
         highlighting: Highlighting = .enabled,
         presentation: LocalPresentation = .init(), title: String? = nil, artist: String? = nil, credits: String? = nil,
-        placeholderArtwork: Bool = false
+        creditsLabel: String = "Written By:", placeholderArtwork: Bool = false
     ) throws {
         self.placeholderArtwork = placeholderArtwork
         self.lyrics = lyrics
@@ -257,7 +257,7 @@ public final class LocalScene {
             screen, calibratedInactive: true, diagnosticMarkers: false, boundedCache: true, suppliedArtwork: artwork,
             icons: presentation.icons, marquee: presentation.marquee, placeholderArtwork: placeholderArtwork)
         renderer.secondary = secondary
-        renderer.credits = credits.map { "Written By: " + $0 }
+        renderer.credits = credits.map { creditsLabel + " " + $0 }
     }
     /// Ordered presentation intervals, isolated from raster initialization and its floating-point state.
     package static func fillEvents(_ segments: [TimedSegment], lead: Time, deadline: Time?) throws -> [AppearanceEvent]
