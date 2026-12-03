@@ -58,7 +58,11 @@ public enum InactiveTreatment {
         guard let previous else { return { $0 + 1 } }
         return { previous($0) == 0 ? -1 : previous($0) }
     }
-    public static func evaluate(_ time: Time, paragraph: Int, events: [FocusEvent]) -> InactiveAppearance {
+    /// Appearance of a line at `lineOffset` further lines below the given paragraph, such as the virtual line that
+    /// holds the songwriter credits one position below the last paragraph; `focus` is that line's own focus weight.
+    public static func evaluate(
+        _ time: Time, paragraph: Int, events: [FocusEvent], lineOffset: Double = 0
+    ) -> InactiveAppearance {
         var map: ((Int) -> Int)?
         var highest = -1
         var start = events[0].time
@@ -80,7 +84,7 @@ public enum InactiveTreatment {
             start = event.time
             target = Double(map!(paragraph))
         }
-        let x = value(time)
+        let x = value(time) + lineOffset
         return InactiveAppearance(
             blur: blur(distance: x), opacity: opacity(distance: x), focus: max(0, 1 - abs(x)))
     }

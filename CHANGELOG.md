@@ -18,6 +18,7 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ### Fixed
 
+- Songwriter credits are drawn as the lowest list line instead of appearing only once the last paragraph is focused: they scroll in with the lyrics, are dimmed by the opacity rule of a line one position below the last paragraph (focused opacity 0.32 unchanged) and are blurred by the last paragraph's distance from focus, sharp at focus, as seen by visual inspection of one native recording ([report](docs/reports/credits-visibility.md)).
 - `ilyrics render` now finds the title, artist, and artwork embedded in FLAC files (Vorbis comments), which AVFoundation does not report as common metadata, instead of drawing the placeholder artwork; formats with common metadata are read as before.
 - Japanese and line-timed lyrics now fill with the same moving-edge wipe as Latin lyrics, and inactive Japanese lines are blurred and dimmed like Latin ones instead of being left sharp.
 - `ilyrics align` no longer compresses lines before a stretch of singing that the lyrics omit, such as an unlisted rap or ad-lib, and then stretches one line over it; line boundaries may absorb such material at a fixed cost per frame.
