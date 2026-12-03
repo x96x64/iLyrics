@@ -54,12 +54,12 @@ Swift-rendered background frames reproduce the Python model's ten statistics for
 
 ## Limitations and Next Steps
 
-- **Motion is provisional.** Rotation direction, orbit rate, and decorrelation speed are not identified. The candidate explanation is contamination from lyric motion and short recordings, but this is not established.
-- **Phase is unmatched.** The model reproduces statistics, not any native trajectory; the planning study anticipated this outcome for nonrepeating background motion.
-- **Layer structure is assumed.** Two counter-moving layers are a modeling choice; other structures could match the same statistics.
-- **Encoded-sRGB processing.** Saturation, gain, and blur operate on encoded values. Linear-light processing was not compared.
-- **Integration.** Local project rendering still uses the static gradient; enabling the background there requires a project-format version decision.
+- Motion is provisional: rotation direction, orbit rate, and decorrelation speed are not identified. The candidate explanation is contamination from lyric motion and short recordings, but this is not established.
+- Phase is unmatched: the model reproduces statistics, not any native trajectory; the planning study anticipated this outcome for nonrepeating background motion.
+- Layer structure is assumed: two counter-moving layers are a modeling choice; other structures could match the same statistics.
+- Encoded-sRGB processing: saturation, gain, and blur operate on encoded values. Linear-light processing was not compared.
+- Integration: local project rendering still uses the static gradient; enabling the background there requires a project-format version decision.
 
-To identify motion, the next captures should hold playback **paused** on the Lyrics screen for approximately 30 seconds for each of three songs with differing artwork, followed by approximately 30 seconds of playback through an instrumental section, under the recorded settings. Paused captures remove lyric motion and also establish whether the background moves while playback is paused.
+To identify motion, the next captures should hold playback paused on the Lyrics screen for approximately 30 seconds for each of three songs with differing artwork, followed by approximately 30 seconds of playback through an instrumental section, under the recorded settings. Paused captures remove lyric motion and also establish whether the background moves while playback is paused.
 
 Native iOS 27 Music background fidelity is not established.

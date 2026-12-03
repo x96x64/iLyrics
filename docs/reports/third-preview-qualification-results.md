@@ -21,8 +21,8 @@ Peak memory was at most 1.6 GB. Of the 79 recordings that completed, placement w
 
 The three recordings below 80% are:
 
-1. **A hard failure (0%).** The lyrics of one recording use the modifier letter apostrophe U+02BC (ʼ) in contractions. The command accepts only ASCII letters and apostrophes in alignment text, so it stopped with "Full-song CTC currently supports English ASCII letters and contractions only" and its 45 lines count as unresolved. This is a text-normalization defect, not an alignment result.
-2. **Two recordings at 70.8% and 76.0%**, whose remaining lines were unresolved or misplaced.
+1. A hard failure (0%). The lyrics of one recording use the modifier letter apostrophe U+02BC (ʼ) in contractions. The command accepts only ASCII letters and apostrophes in alignment text, so it stopped with "Full-song CTC currently supports English ASCII letters and contractions only" and its 45 lines count as unresolved. This is a text-normalization defect, not an alignment result.
+2. Two recordings at 70.8% and 76.0%, whose remaining lines were unresolved or misplaced.
 
 Without the hard failure, the pooled placement over the 79 completed recordings is 97.4%, with 2.1% unresolved.
 

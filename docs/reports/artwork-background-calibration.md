@@ -6,10 +6,10 @@ October 11, 2026. **The fitted artwork background is recalibrated so that nearly
 
 ## Model Changes
 
-- **Lift.** After the gain, a constant is added before vertical darkening: (x·gain + lift)·(1 − gradient·y). A lower gain with a positive lift compresses the blurred artwork toward a mid tone, as a translucent material would.
-- **Adaptive saturation.** The saturation multiplier is scaled by C/(C + c₀), where C is the mean CIELAB chroma of the artwork resampled to 192 × 192 pixels. C is computed once from the input, so frames remain pure functions of time.
-- **Covering scale.** The layer side may be as small as 1.28 canvas heights, the smallest size that covers the canvas at any rotation and orbit position, so neither the reconstruction nor the renderer exposes the canvas.
-- **95th-percentile chroma.** Mean chroma barely responds to a small saturated region, such as a logo on a neutral cover, so the fitting objective adds the 95th-percentile chroma of the block field.
+- Lift: after the gain, a constant is added before vertical darkening: (x·gain + lift)·(1 − gradient·y). A lower gain with a positive lift compresses the blurred artwork toward a mid tone, as a translucent material would.
+- Adaptive saturation: the saturation multiplier is scaled by C/(C + c₀), where C is the mean CIELAB chroma of the artwork resampled to 192 × 192 pixels. C is computed once from the input, so frames remain pure functions of time.
+- Covering scale: the layer side may be as small as 1.28 canvas heights, the smallest size that covers the canvas at any rotation and orbit position, so neither the reconstruction nor the renderer exposes the canvas.
+- 95th-percentile chroma: mean chroma barely responds to a small saturated region, such as a logo on a neutral cover, so the fitting objective adds the 95th-percentile chroma of the block field.
 
 ## Fitting
 

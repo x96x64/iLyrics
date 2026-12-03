@@ -10,9 +10,9 @@ In the V17 reference capture, the same phrase appears once as a focused main lin
 
 ## Implementation
 
-- **Export.** `background_vocals()` matches each lyrics line, with parenthesized phrases removed and whitespace normalized, to the next aligned line with the same text; its phrases become that line's background vocals. A line made only of parenthesized phrases attaches to the most recently matched line. `align_full_song.py export --background FILE` writes untimed `ttm:role="x-bg"` spans, which inherit the line's interval, for line and word granularity.
-- **Import.** The TTML importer accepts at most one `ttm:role="x-bg"` span per paragraph, excludes it from the main text, and records its text and interval in `LyricEntry.background`. Other `ttm:role` values are rejected.
-- **Display.** `SecondaryLine` holds the text, interval, and measured layout constants. `ScreenRenderer` draws it wrapped to the paragraph width at the measured size and offset, with the unfilled opacity and a 30-pixel soft fill ramp, weighted by the same focus transition that blends the focused paragraph. `LocalScene` reserves layout space below such a paragraph and applies the word fill lead to the secondary interval.
+- Export: `background_vocals()` matches each lyrics line, with parenthesized phrases removed and whitespace normalized, to the next aligned line with the same text; its phrases become that line's background vocals. A line made only of parenthesized phrases attaches to the most recently matched line. `align_full_song.py export --background FILE` writes untimed `ttm:role="x-bg"` spans, which inherit the line's interval, for line and word granularity.
+- Import: the TTML importer accepts at most one `ttm:role="x-bg"` span per paragraph, excludes it from the main text, and records its text and interval in `LyricEntry.background`. Other `ttm:role` values are rejected.
+- Display: `SecondaryLine` holds the text, interval, and measured layout constants. `ScreenRenderer` draws it wrapped to the paragraph width at the measured size and offset, with the unfilled opacity and a 30-pixel soft fill ramp, weighted by the same focus transition that blends the focused paragraph. `LocalScene` reserves layout space below such a paragraph and applies the word fill lead to the secondary interval.
 
 Tests cover the mapping, export, parsing, rejection of other roles, layout reservation, and drawing only under the focused paragraph.
 

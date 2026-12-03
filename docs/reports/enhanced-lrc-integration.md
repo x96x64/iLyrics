@@ -4,7 +4,7 @@
 
 Retain the experimental import with qualifications. Explicit segment boundaries now drive deterministic progressive appearance without changing paragraph focus, whole-paragraph shaping, supplied audio, or version-1 projects. Version 2 selects the input dialect explicitly. Production `ilyrics`, the writer, historical scenes, reports, and reference profiles remain unchanged. Native Music fidelity and general multilingual timing support remain unvalidated.
 
-The empirical reference remains reported iPhone 16/iOS 27.0.1, build **Unknown**, with Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text/Reduce Motion/Reduce Transparency/Increase Contrast off, Light appearance, and English system and Music languages. This gate imports user-supplied timing; it adds no native physical measurement.
+The empirical reference remains reported iPhone 16/iOS 27.0.1, build Unknown, with Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text/Reduce Motion/Reduce Transparency/Increase Contrast off, Light appearance, and English system and Music languages. This gate imports user-supplied timing; it adds no native physical measurement.
 
 ## Dialect Selection and Input Model
 

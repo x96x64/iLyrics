@@ -17,7 +17,7 @@ artifacts/alignment/venv/bin/python scripts/coverage_features.py \
 
 The output directory must already exist. Existing outputs are refused. Limits remain 256 MiB and 60 seconds of input audio; a separate temporary mono analysis copy is removed afterward. The extractor checks all pinned CTC asset hashes before inference. It uses fixed spectral settings and unconstrained CTC output, without a supplied transcript. Features include original audio identity, duration, integer-microsecond activity intervals, private greedy spelling, model/dependency provenance, and separately labeled runtime measurements.
 
-**Feature output may contain acoustic-derived copyrighted text and must remain ignored.** It is neither a replacement transcript nor shareable public evidence by default. The speech model is English; Japanese lexical comparison is explicitly unavailable. Japanese activity measurements do not establish Japanese model support. Timing grids are 10/20 ms; integer serialization does not establish microsecond acoustic accuracy.
+Feature output may contain acoustic-derived copyrighted text and must remain ignored. It is neither a replacement transcript nor shareable public evidence by default. The speech model is English; Japanese lexical comparison is explicitly unavailable. Japanese activity measurements do not establish Japanese model support. Timing grids are 10/20 ms; integer serialization does not establish microsecond acoustic accuracy.
 
 ## Inspect Without Repairing
 

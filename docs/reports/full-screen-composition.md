@@ -4,11 +4,11 @@
 
 **Retain the separate experimental full-screen scene with qualifications.** The existing Latin/Japanese lyric layout, Japanese appearance, analytic focus motion, and AVFoundation writer now compose with measured interface positions at native reference resolution. Arbitrary rational-time evaluation, public synthetic rendering, and audiovisual export pass their regression checks. No architectural obstacle or requirement for Metal was found.
 
-The result is a measured placement experiment with provisional visual treatments. It does **not** establish native Music fidelity, calibrated interface typography, native materials, inactive blur, or native control semantics. The next bounded gate should characterize inactive-lyric appearance using existing references while freezing geometry and motion.
+The result is a measured placement experiment with provisional visual treatments. It does not establish native Music fidelity, calibrated interface typography, native materials, inactive blur, or native control semantics. The next bounded gate should characterize inactive-lyric appearance using existing references while freezing geometry and motion.
 
 ## Evidence and Provenance
 
-The canonical empirical reference remains native Music on a reported iPhone 16 running iOS 27.0.1, build **Unknown**. Recorded settings remain Default Display Zoom; Text Size 4/7 counting the smallest as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; English system and Music languages. These are reported device conditions, not externally inferred build metadata.
+The canonical empirical reference remains native Music on a reported iPhone 16 running iOS 27.0.1, build Unknown. Recorded settings remain Default Display Zoom; Text Size 4/7 counting the smallest as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; English system and Music languages. These are reported device conditions, not externally inferred build metadata.
 
 Geometry comes from the [physical-reference report](physical-reference-validation.md) and v1 profile. Typography, appearance, and motion retain the qualifications in the later archived reports, including the [Latin outline diagnostic](latin-outline-motion.md). All historical reports and v1–v10 records remain unchanged. New [v11 profile](../reference-data/v11/profile.json), [geometry comparisons](../reference-data/v11/geometry.json), and [export measurements](../reference-data/v11/export.json) distinguish inherited measurements, fitted reconstruction parameters, calculated transforms, and provisional treatments.
 
@@ -53,7 +53,7 @@ The scene reuses all three original paragraphs from the motion-composition fixtu
 
 The common composition anchor remains 791.25 pixels. Its inherited two-pixel translation of the Japanese base paragraph is a synthetic composition placement, not a revision to the measured local Japanese origin. Focus changes remain at output seconds 1 and 3, with synthetic paragraph positions 0, 325, and 650. The English-derived movement applied to Japanese remains an explicit synthetic integration assumption.
 
-The new viewport applies a deterministic 80-pixel cubic-smoothstep alpha fade at its upper and lower edges. Native screenshots show fading and blurred inactive support, but do not identify the exact clip or fade function. Both the rectangle and fade are therefore **provisional**. The fully opaque interior preserves the old composition's transparent lyric raster byte-for-byte. No line reflow, font-size adjustment, or additional lyric movement is introduced.
+The new viewport applies a deterministic 80-pixel cubic-smoothstep alpha fade at its upper and lower edges. Native screenshots show fading and blurred inactive support, but do not identify the exact clip or fade function. Both the rectangle and fade are therefore provisional. The fully opaque interior preserves the old composition's transparent lyric raster byte-for-byte. No line reflow, font-size adjustment, or additional lyric movement is introduced.
 
 Inactive paragraphs retain the previous opacity-only treatment and lack native-like blur. This discrepancy is conspicuous in private overlays and synthetic stills. The soft edge removes the earlier abrupt hard cut but does not solve inactive appearance or establish native fade fidelity.
 
@@ -67,13 +67,13 @@ System status information, Dynamic Island occlusion, home indicators, and safe a
 
 The screenshot canvas remains 1179×2556; the composition input retains the distinct 1180-pixel recording canvas without rescaling text. The origin of the extra recording column remains unknown. The public fixture uses screenshot width. No provisional UIKit point canvas is substituted.
 
-Delivery uses uniform `contain` into 1080×1920: scale **0.751173709**, horizontal margins **97.1831 pixels**, and no vertical crop. The entire native layout remains visible. A recording-width canvas has a correspondingly different horizontal margin. No nonuniform stretch, silent reflow, `cover` crop, or `adapt` layout is introduced. The small existing audiovisual diagnostic flash remains separate from native screen content.
+Delivery uses uniform `contain` into 1080×1920: scale 0.751173709, horizontal margins 97.1831 pixels, and no vertical crop. The entire native layout remains visible. A recording-width canvas has a correspondingly different horizontal margin. No nonuniform stretch, silent reflow, `cover` crop, or `adapt` layout is introduced. The small existing audiovisual diagnostic flash remains separate from native screen content.
 
 ## Export Validation and Performance
 
 `LyricsScreenProbe` is a separate experimental target with native still, delivery still, and six-second video invocations. Production `ilyrics`, the previous slice/composition commands, and the AVFoundation export backend are unchanged. The writer continues to schedule 360 frames at exact `n/60`, with 800 synthetic 48-kHz PCM samples per frame and the established diagnostic clicks.
 
-Decoded output is **1080×1920 H.264, 60/1 fps, 360 frames, six seconds, Rec.709**, with mono 48-kHz AAC starting at zero and lasting six seconds. Every video timestamp passes the existing tolerance. All seven audio markers have zero error at the validator's millisecond resolution; all expected visual flashes pass. Endpoint trimming yields 288,000 audio samples, with the existing 2,112 priming samples and 704 trailing decoded padding samples handled separately. Encoded-file byte identity is not required.
+Decoded output is 1080×1920 H.264, 60/1 fps, 360 frames, six seconds, Rec.709, with mono 48-kHz AAC starting at zero and lasting six seconds. Every video timestamp passes the existing tolerance. All seven audio markers have zero error at the validator's millisecond resolution; all expected visual flashes pass. Endpoint trimming yields 288,000 audio samples, with the existing 2,112 priming samples and 704 trailing decoded padding samples handled separately. Encoded-file byte identity is not required.
 
 Measurements use an optimized build on Apple M4, macOS 27.0.1, Swift 6.4, and macOS SDK 27. FFmpeg is 8.1.2. These are isolated single-process runs, not a throughput distribution or sustained memory-growth study.
 
@@ -83,13 +83,13 @@ Measurements use an optimized build on Apple M4, macOS 27.0.1, Swift 6.4, and ma
 | Previous composition, contemporaneous run | 360 | 14.363 s | 25.065 | 14.210 s | 327.38 MiB |
 | Previous composition, archived run | 360 | 14.231 s | 25.298 | 14.065 s | Not measured |
 
-The new workload adds approximately **14.6% export time** relative to the contemporaneous composition. Process wall time is 16.48 seconds. Writer append time is 0.0123 seconds and finalization 0.0032 seconds. Producer wait counters overlap and must not be summed into wall time.
+The new workload adds approximately 14.6% export time relative to the contemporaneous composition. Process wall time is 16.48 seconds. Writer append time is 0.0123 seconds and finalization 0.0032 seconds. Producer wait counters overlap and must not be summed into wall time.
 
 Raster work dominates. Existing per-frame native paragraph canvases and Japanese mask buffers remain allocations; the screen adds a lyric layer, full native composition, fade clipping, and cached-background drawing. Artwork, header layout, gradient, and fade are initialized once. Short time labels are typeset each frame and could be cached if profiling warrants it. No application-level GPU readback or new synchronization path is introduced. The measured cost does not justify a backend redesign; animated materials and longer-duration memory behavior remain untested.
 
 ## Tests, Inspection, and Limitations
 
-All **28 Swift tests** and **61 Python tests** pass, together with release builds and every existing deterministic probe. New checks cover component bounds, visibility boundaries, event ordering, separate clocks, clipping, fades, z-order metadata, native-to-output transforms, raw equality under reordered timestamps and fresh renderers, label ink, and unavailable private inputs. Separate-process native PNGs are byte-identical for repeated synthetic requests on the recorded environment.
+All 28 Swift tests and 61 Python tests pass, together with release builds and every existing deterministic probe. New checks cover component bounds, visibility boundaries, event ordering, separate clocks, clipping, fades, z-order metadata, native-to-output transforms, raw equality under reordered timestamps and fresh renderers, label ink, and unavailable private inputs. Separate-process native PNGs are byte-identical for repeated synthetic requests on the recorded environment.
 
 Latin private integration reproduces the archived v8 results exactly. Twenty Japanese private phase renderings reproduce appearance PNGs, coverage PNGs, and state/layout JSON byte-for-byte. Full-screen cached paragraph metrics and raster data match standalone paragraph rendering. The fully opaque lyric viewport interior matches the previous composition raster exactly. The 0.081-second motion and immutable snapshots are inherited without parameter changes.
 

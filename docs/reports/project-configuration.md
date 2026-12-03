@@ -4,7 +4,7 @@
 
 **Retain experimental version 1 with qualifications.** A strict project file now prepares the existing local LRC/audio workflow with supplied metadata, optional artwork, exact additional lyric offsets, bounded output settings, and independent component visibility. Parsing remains separate from media decoding and rasterization. Historical scenes, production `ilyrics`, the writer, typography, motion, and measured appearance parameters remain unchanged.
 
-The empirical baseline remains reported iPhone 16/iOS 27.0.1, build **Unknown**: Default Display Zoom; Text Size 4/7 counting the smallest as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; English system and Music languages. This integration adds no native measurements or fidelity claim. Source integrity and prior typography results were checked only for nonregression.
+The empirical baseline remains reported iPhone 16/iOS 27.0.1, build Unknown: Default Display Zoom; Text Size 4/7 counting the smallest as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; English system and Music languages. This integration adds no native measurements or fidelity claim. Source integrity and prior typography results were checked only for nonregression.
 
 ## Schema and Preparation
 
@@ -40,7 +40,7 @@ Unsupported generalized screen/artwork/composition-transition requirements were 
 
 ## Validation and Media Results
 
-All **46 Swift tests** and **68 Python tests** pass. New tests cover schema versions, strict grammar and duplicate keys, nested unknown fields, missing/type-invalid values, UTF-8 and Unicode preservation, relative/absolute paths, exact offsets, artwork corruption/resource limits/orientation, visibility-event intersection, default-scene equivalence, reordered state/raw-raster equality, and second-line completion before departure. The complete project CLI check passes thirteen refusal cases; the unchanged local command passes WAV, AIFF, AAC, and twelve refusal cases. Invalid preparation leaves no partial video and preserves existing outputs.
+All 46 Swift tests and 68 Python tests pass. New tests cover schema versions, strict grammar and duplicate keys, nested unknown fields, missing/type-invalid values, UTF-8 and Unicode preservation, relative/absolute paths, exact offsets, artwork corruption/resource limits/orientation, visibility-event intersection, default-scene equivalence, reordered state/raw-raster equality, and second-line completion before departure. The complete project CLI check passes thirteen refusal cases; the unchanged local command passes WAV, AIFF, AAC, and twelve refusal cases. Invalid preparation leaves no partial video and preserves existing outputs.
 
 Release builds, all existing deterministic probes, and original architecture-spike, slice, composition, full-screen, and local-input export checks pass. Private Latin integration retains its archived measurements; twenty Japanese phase renderings preserve byte-identical appearance, coverage, and state/layout records. V01–V03 and V09/V10 hashes remain unchanged. No new physical calibration or motion fit was performed.
 
@@ -65,7 +65,7 @@ A fresh public clone at implementation commit `0ffab71`, without `reference-priv
 
 ## Performance
 
-An isolated optimized project export rendered **601 frames in 20.221 seconds**, or **29.722 effective fps**; raster work took **20.058 seconds**, process wall time **20.61 seconds**, and peak RSS **418.59 MiB**. Environment: Apple M4, macOS 27.0.1, Swift 6.4, macOS SDK 27, FFmpeg 8.1.2. Numerical evidence is preserved in [version-1 configuration validation](../project-configuration-data/v1/validation.json).
+An isolated optimized project export rendered 601 frames in 20.221 seconds, or 29.722 effective fps; raster work took 20.058 seconds, process wall time 20.61 seconds, and peak RSS 418.59 MiB. Environment: Apple M4, macOS 27.0.1, Swift 6.4, macOS SDK 27, FFmpeg 8.1.2. Numerical evidence is preserved in [version-1 configuration validation](../project-configuration-data/v1/validation.json).
 
 The prior local-input fixture measured 20.216 seconds, 29.728 fps, and 413.47 MiB. Artwork, metadata, and visibility differ, so isolated runs do not establish improvement or a sustained regression. An earlier run overlapping verification measured 27.580 seconds and was excluded from the isolated benchmark. Raster composition remains the dominant measured cost; parsing/image preparation occur before the writer's export timer. No maximum-duration/event memory claim, new blur pipeline, per-frame lyric shaping, or backend optimization is made.
 

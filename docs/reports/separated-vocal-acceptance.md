@@ -10,10 +10,10 @@ These are development estimates. The seventeen recordings comprise the three ori
 
 Version 2 applies only when complete-sequence CTC aligns separated vocals. Proposals are preserved unchanged.
 
-1. **Acceptance.** A proposal becomes an estimate when its forced-path mean log support is at least −3.5, its greedy similarity is at least 0.15, and its duration lies between 40 and 400 ms per alignment character. Rejections carry `weak_separated_support`, `weak_separated_lexical_agreement`, `implausible_duration`, or `implausible_rate`. Earlier speech-model flags remain as diagnostics.
-2. **Onset.** The onset moves later past leading frames more than 30 dB below the stem's 99th-percentile level, as in version 1.
-3. **Offset.** The offset extends through following frames no more than 20 dB below the reference level, by at most 0.6 seconds and never past the next proposal's onset.
-4. **Uncertain boundary.** An estimate whose duration per character exceeds 1.75 times the song's median accepted rate keeps its estimate and receives `uncertain_boundary`.
+1. Acceptance. A proposal becomes an estimate when its forced-path mean log support is at least −3.5, its greedy similarity is at least 0.15, and its duration lies between 40 and 400 ms per alignment character. Rejections carry `weak_separated_support`, `weak_separated_lexical_agreement`, `implausible_duration`, or `implausible_rate`. Earlier speech-model flags remain as diagnostics.
+2. Onset. The onset moves later past leading frames more than 30 dB below the stem's 99th-percentile level, as in version 1.
+3. Offset. The offset extends through following frames no more than 20 dB below the reference level, by at most 0.6 seconds and never past the next proposal's onset.
+4. Uncertain boundary. An estimate whose duration per character exceeds 1.75 times the song's median accepted rate keeps its estimate and receives `uncertain_boundary`.
 
 Estimates without active vocal frames are withheld with `no_vocal_activity`. The engine record stores every parameter under `vocal_rules`, version 2.
 

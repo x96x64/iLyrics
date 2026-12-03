@@ -36,12 +36,12 @@ Only N01 has a title that overflows the header. Playback start was taken as the 
 
 ## Observations
 
-- **Controls** reproduce the reference within a fraction of a pixel and its auto-hide delay within 0.08 s.
-- **Marquee** timing matches; the displacement curve differs by 6.6 px RMS. A start 0.09 s later than the model accounts for part of the difference near the start, where the title moves at about 125 px/s.
-- **Background** colour is close for four songs and differs most for N05 (10.8) and N02 (7.2); the lightness spread is too low for three songs and too high for two. The [colour-field experiment](background-colour-field.md) already showed that the background keeps more of the artwork's structure than a uniform treatment; a model that adapts the spread to the artwork would be developed on the development captures and qualified on new captures.
+- Controls reproduce the reference within a fraction of a pixel and its auto-hide delay within 0.08 s.
+- Marquee timing matches; the displacement curve differs by 6.6 px RMS. A start 0.09 s later than the model accounts for part of the difference near the start, where the title moves at about 125 px/s.
+- Background colour is close for four songs and differs most for N05 (10.8) and N02 (7.2); the lightness spread is too low for three songs and too high for two. The [colour-field experiment](background-colour-field.md) already showed that the background keeps more of the artwork's structure than a uniform treatment; a model that adapts the spread to the artwork would be developed on the development captures and qualified on new captures.
 
-- **Typography** wraps most paragraphs as the native screen does and matches line ink widths within a few pixels for nine lines in ten. The 13 differently wrapped paragraphs and the outlying widths are not yet analysed; outlying widths may include neighbouring text recognized in the same row. A balanced line-breaking experiment, suggested by one paragraph of the duet capture N07, matched the development capture V17 worse than the current greedy wrapping (49 against 53 of 55 paragraphs) and was not adopted.
-- **Background spread adaptation** improved the development folds but did not carry over to the second capture set: the lightness spread was again too low for two songs and too high for one. The comparison measures the native background through lyrics and controls, which the block statistics only partly exclude; this limits the background measurement itself.
+- Typography wraps most paragraphs as the native screen does and matches line ink widths within a few pixels for nine lines in ten. The 13 differently wrapped paragraphs and the outlying widths are not yet analysed; outlying widths may include neighbouring text recognized in the same row. A balanced line-breaking experiment, suggested by one paragraph of the duet capture N07, matched the development capture V17 worse than the current greedy wrapping (49 against 53 of 55 paragraphs) and was not adopted.
+- Background spread adaptation improved the development folds but did not carry over to the second capture set: the lightness spread was again too low for two songs and too high for one. The comparison measures the native background through lyrics and controls, which the block statistics only partly exclude; this limits the background measurement itself.
 
 ## Paired Comparison
 
@@ -66,12 +66,12 @@ The measurement procedure was settled partly on held-out material, which the pla
 
 ## Known Differences
 
-- **Focus motion** reaches 50% of its displacement about two frames (0.07 s) earlier than native, while the onset relative to the line's fill and the 90% time are within the thresholds.
-- **Word fill** is centred on native timing (median 0.00 s), but individual words spread more widely, mostly from automatic word timing.
-- **The gap indicator** appears about 0.4 s after the scroll into the gap in iLyrics and about 1.3 s after it on the native screen, and it leaves about 0.2 s later than native. The dots on the native screen may become detectable only late in a fade-in, which this test does not resolve.
-- **Inactive lines** have about 1.6 times the high-passed contrast of native in the paired frames; native inactive lines are dimmer and fade over a longer distance towards the bottom of the screen.
-- **The previous paragraph** remains visible above the focused one on the native screen. The iLyrics lyric viewport begins at y = 550 with an 80-px fade, a provisional boundary, so a previous paragraph is at most partly visible; this boundary was not measured.
-- **Title marquee** displacement, **background** colour and spread, and **typography** wrapping of some paragraphs differ as reported above.
+- Focus motion reaches 50% of its displacement about two frames (0.07 s) earlier than native, while the onset relative to the line's fill and the 90% time are within the thresholds.
+- Word fill is centred on native timing (median 0.00 s), but individual words spread more widely, mostly from automatic word timing.
+- The gap indicator appears about 0.4 s after the scroll into the gap in iLyrics and about 1.3 s after it on the native screen, and it leaves about 0.2 s later than native. The dots on the native screen may become detectable only late in a fade-in, which this test does not resolve.
+- Inactive lines have about 1.6 times the high-passed contrast of native in the paired frames; native inactive lines are dimmer and fade over a longer distance towards the bottom of the screen.
+- The previous paragraph remains visible above the focused one on the native screen. The iLyrics lyric viewport begins at y = 550 with an 80-px fade, a provisional boundary, so a previous paragraph is at most partly visible; this boundary was not measured.
+- Title marquee displacement, background colour and spread, and typography wrapping of some paragraphs differ as reported above.
 
 ## Method
 

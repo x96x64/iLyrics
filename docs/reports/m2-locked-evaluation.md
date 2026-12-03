@@ -49,10 +49,10 @@ Errors use retained estimates. Seven unflagged errors exceeded two seconds acros
 
 ## Interpretation
 
-1. **Correspondence is reliable when accepted.** Zero displacements across 637 lines on unseen recordings is the strongest evidence yet that separated-vocal CTC places supplied lines at the correct occurrence.
-2. **The lexical-agreement gate rejects mostly correct proposals.** All but two unresolved lines carry the weak-lexical-agreement flag. Of 229 such lines, 222 raw proposals overlapped their reference, with median absolute onset error of 74 ms and p95 of 2,262 ms. The greedy speech-model transcription used for that gate is unreliable on singing even when the forced path is correct; median similarity was 0.39 for overlapping proposals and 0.24 for the seven nonoverlapping ones. This diagnostic was computed after the locked run and cannot select thresholds evaluated on this set.
-3. **Offsets end early.** Signed median offset error is negative on all fourteen songs, from −45 to −390 ms, reproducing the bias observed in development. Because these annotations were not used in development, the bias is unlikely to be only a development-set artifact, although all evaluated annotations share the JamendoLyrics convention.
-4. **Onsets are close to target.** Thirteen songs meet the 100-ms onset median and twelve meet the 250-ms onset p95.
+1. Correspondence is reliable when accepted. Zero displacements across 637 lines on unseen recordings is the strongest evidence yet that separated-vocal CTC places supplied lines at the correct occurrence.
+2. The lexical-agreement gate rejects mostly correct proposals. All but two unresolved lines carry the weak-lexical-agreement flag. Of 229 such lines, 222 raw proposals overlapped their reference, with median absolute onset error of 74 ms and p95 of 2,262 ms. The greedy speech-model transcription used for that gate is unreliable on singing even when the forced path is correct; median similarity was 0.39 for overlapping proposals and 0.24 for the seven nonoverlapping ones. This diagnostic was computed after the locked run and cannot select thresholds evaluated on this set.
+3. Offsets end early. Signed median offset error is negative on all fourteen songs, from −45 to −390 ms, reproducing the bias observed in development. Because these annotations were not used in development, the bias is unlikely to be only a development-set artifact, although all evaluated annotations share the JamendoLyrics convention.
+4. Onsets are close to target. Thirteen songs meet the 100-ms onset median and twelve meet the 250-ms onset p95.
 
 ## Next Gate
 

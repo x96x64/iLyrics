@@ -10,10 +10,10 @@ This is gate B5 of the [release and fidelity decisions](release-and-fidelity-dec
 
 Recordings V12, V14, and V16 play through instrumental gaps of 16.5, 10.8, and 20.9 seconds, delimited by the indicator's appearance and disappearance. Crops around the dot row were analyzed at 30 and 60 fps. For each dot, center contrast over a surrounding ring measured brightness; the separation of the outer dots' centroids measured group scale.
 
-- **Geometry.** Dots are 42 native pixels in diameter with 67-pixel center spacing; the first center lies at x = 107 and the focused row at y = 760–762, the active-lyric anchor. The following paragraph's slot lies 226 pixels below.
-- **Fill.** Unlit dots show 13–16% of lit contrast. Each dot brightens approximately linearly in order; the third completes 1.9–2.3 seconds before the gap ends, independently of gap length.
-- **Pulse.** The group scales about the middle dot between approximately 0.87 and 1.10. Sinusoidal fits give amplitude 0.108–0.114 and phase −0.36 to −0.62 radians relative to gap start, with periods 5.14, 4.92, and 4.00 seconds. A tempo relationship could not be tested: the onset-autocorrelation tempo estimate was unreliable.
-- **Entry and exit.** Dots fade in over approximately 0.4 seconds and disappear within approximately 0.15 seconds as the next line takes focus.
+- Geometry: dots are 42 native pixels in diameter with 67-pixel center spacing; the first center lies at x = 107 and the focused row at y = 760–762, the active-lyric anchor. The following paragraph's slot lies 226 pixels below.
+- Fill: unlit dots show 13–16% of lit contrast. Each dot brightens approximately linearly in order; the third completes 1.9–2.3 seconds before the gap ends, independently of gap length.
+- Pulse: the group scales about the middle dot between approximately 0.87 and 1.10. Sinusoidal fits give amplitude 0.108–0.114 and phase −0.36 to −0.62 radians relative to gap start, with periods 5.14, 4.92, and 4.00 seconds. A tempo relationship could not be tested: the onset-autocorrelation tempo estimate was unreliable.
+- Entry and exit: dots fade in over approximately 0.4 seconds and disappear within approximately 0.15 seconds as the next line takes focus.
 
 The [sanitized measurements](../reference-data/gap/indicator.json) record fits, held-out errors, and the rejected proportional model.
 

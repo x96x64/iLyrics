@@ -8,7 +8,7 @@ The next narrow gate should address Latin typography integration, beginning with
 
 ## Reference Evidence and Baseline Reproduction
 
-The reference remains reported iPhone 16, iOS 27.0.1, exact build **Unknown**. Settings remain Default Display Zoom; Text Size 4/7 counting the smallest selectable size as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; English system and Music languages. Sing disabled and unchanged settings in V09/V10 remain user-reported confirmations.
+The reference remains reported iPhone 16, iOS 27.0.1, exact build Unknown. Settings remain Default Display Zoom; Text Size 4/7 counting the smallest selectable size as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; English system and Music languages. Sing disabled and unchanged settings in V09/V10 remain user-reported confirmations.
 
 Both originals retain their established S09 correspondence and match the documented private SHA-256 inventory before and after analysis. Historical media metadata remains 1180×2556 HEVC Main, full-range Rec.709, AAC LC stereo 44.1 kHz, and a 1/600-second video time base. No transcoding or modification of originals occurred. The 1179-pixel screenshot canvas remains distinct from the 1180-pixel recording canvas.
 
@@ -18,7 +18,7 @@ New evidence is additive: [v7 profile](../reference-data/v7/profile.json), [appe
 
 ## Sampling and Color Interpretation
 
-The experiment evaluates **199 decoded observations per recording**, retaining original PTS: V09 4803–6779 and V10 4802–6779, divided by 600. These cover sharp dim, first-line progression, second-line progression, and later partial completion. Blurred entry/departure and a fully settled two-second bright paragraph are not claimed. Each recording supplies its previously measured 180/195/210 interior-intensity crossing brackets. Adjacent observations are approximately 15–16.667 ms apart; equivalent PTS does not imply identical appearance phase.
+The experiment evaluates 199 decoded observations per recording, retaining original PTS: V09 4803–6779 and V10 4802–6779, divided by 600. These cover sharp dim, first-line progression, second-line progression, and later partial completion. Blurred entry/departure and a fully settled two-second bright paragraph are not claimed. Each recording supplies its previously measured 180/195/210 interior-intensity crossing brackets. Adjacent observations are approximately 15–16.667 ms apart; equivalent PTS does not imply identical appearance phase.
 
 Existing extractions interpret full-range Rec.709 through FFmpeg's `colorspace` conversion to full-range sRGB. Reference and reconstruction are compared as nonlinear sRGB channel-average code values on a 0–255 scale. They are neither raw encoded Rec.709 channels nor linear-light quantities. No physical luminance or measured native alpha is asserted.
 
@@ -48,13 +48,13 @@ Spatial brackets span adjacent supported columns; temporal duration brackets com
 
 Three compact candidates use the same geometry and explicit private intervals:
 
-1. **Baseline:** Existing hard spatial wipe over the supplied narrow interval, with the preceding training-recording dim fit and full completed opacity.
-2. **Spatial:** A moving cubic-smoothstep transition band across already-shaped support, with interval expansion, phase offset, band width, and two shared appearance endpoints.
-3. **Temporal:** A cubic-smoothstep interpolation of the entire shaped range, using interval expansion, phase offset, and two shared endpoints, without a horizontal boundary.
+1. Baseline: Existing hard spatial wipe over the supplied narrow interval, with the preceding training-recording dim fit and full completed opacity.
+2. Spatial: A moving cubic-smoothstep transition band across already-shaped support, with interval expansion, phase offset, band width, and two shared appearance endpoints.
+3. Temporal: A cubic-smoothstep interpolation of the entire shaped range, using interval expansion, phase offset, and two shared endpoints, without a horizontal boundary.
 
 The grid tests interval scales 1, 1.5, 2, 3, 4, and 6; phase offsets −0.5 through 1 in quarter-interval steps; and spatial widths 0.25, 0.5, 1, 1.5, 2, and 3 shaped-range advances. Linear least squares fits the two endpoints, bounded to 0.3–0.6 and 0.9–1. Alternate decoded phases train the model; the intervening phases test interpolation. The opposite recording tests transfer without retuning. Both directions are evaluated.
 
-**Both training recordings select spatial scale 3, offset 0, and width 1 advance.** Fitted dim endpoints are 0.44244/0.43287; completed endpoints are 0.98068/0.98191. These are reconstruction values under the stated compositing hypothesis. The temporal candidate selects scale 4 and offset 0 in both directions. The spatial model's approximately 95.34-pixel full band has an approximately 58-pixel 10%–90% smoothstep width; this is a model consequence, not an exact native measurement.
+Both training recordings select spatial scale 3, offset 0, and width 1 advance. Fitted dim endpoints are 0.44244/0.43287; completed endpoints are 0.98068/0.98191. These are reconstruction values under the stated compositing hypothesis. The temporal candidate selects scale 4 and offset 0 in both directions. The spatial model's approximately 95.34-pixel full band has an approximately 58-pixel 10%–90% smoothstep width; this is a model consequence, not an exact native measurement.
 
 Observed crossing brackets remain required inputs in the held-out recording. This validates conditional appearance transfer, not prediction of native lyric timing from text or audio. Temporal holdouts share neighboring frames and event annotations; they are not statistically independent passages. Exploratory inspection used both repetitions, so this is not a blinded external-corpus validation.
 
@@ -65,7 +65,7 @@ Dense scores below are pixel-weighted over 199 phases and 15 windows per recordi
 | Model | V09 → V10 Shared-Interior RMS | V10 → V09 Shared-Interior RMS |
 | --- | ---: | ---: |
 | Existing hard wipe | 10.811 | 11.036 |
-| Spatially softened progression | **6.881** | **6.976** |
+| Spatially softened progression | 6.881 | 6.976 |
 | Uniform temporal interpolation | 8.968 | 8.917 |
 
 Within-recording temporal holdout RMS is 6.881/6.759 for the spatial candidate, compared with 10.838/10.907 for the baseline. The improvement therefore extends beyond fitted phases.
@@ -74,15 +74,15 @@ Region scores use the same observed contrast-proxy categories for every candidat
 
 | Region | Baseline V09 → V10 / Reverse | Spatial V09 → V10 / Reverse | Temporal V09 → V10 / Reverse |
 | --- | ---: | ---: | ---: |
-| Boundary | 39.976 / 40.110 | **17.301 / 17.718** | 26.263 / 26.539 |
-| Completed | 7.622 / 7.831 | **7.041 / 7.171** | 7.348 / 7.415 |
-| Upcoming | **3.472 / 3.728** | 3.939 / 3.798 | 6.316 / 5.763 |
+| Boundary | 39.976 / 40.110 | 17.301 / 17.718 | 26.263 / 26.539 |
+| Completed | 7.622 / 7.831 | 7.041 / 7.171 | 7.348 / 7.415 |
+| Upcoming | 3.472 / 3.728 | 3.939 / 3.798 | 6.316 / 5.763 |
 
 The spatial model improves boundary and completed regions but slightly worsens upcoming-region error. The result is not uniform pixelwise improvement. Residual boundary errors remain appreciable; the model is retained as a bounded approximation.
 
 ## Sensitivity and Parameter Stability
 
-Changing foreground thresholds to 0.35/0.65, background borders to four/twelve pixels, appearance phase by ±10 ticks, or diagnostic support placement by ±1 pixel retains the spatial candidate's advantage over both alternatives in each direction. Its held-out RMS spans **5.953–8.886** under these perturbations. Registration perturbations are sensitivity experiments only; none changes the retained paragraph origin.
+Changing foreground thresholds to 0.35/0.65, background borders to four/twelve pixels, appearance phase by ±10 ticks, or diagnostic support placement by ±1 pixel retains the spatial candidate's advantage over both alternatives in each direction. Its held-out RMS spans 5.953–8.886 under these perturbations. Registration perturbations are sensitivity experiments only; none changes the retained paragraph origin.
 
 A finer training-only neighborhood retains interval scale 3 but selects phase offset 0.125 in both directions, with width 1.25 from V09 and 1 from V10. Held-out RMS becomes 6.859/6.911. These small improvements do not justify additional precision or repetition-specific defaults. The shared coarse candidate is retained. The offset corresponds to a fraction of the already uncertain crossing interval, and spatial width remains coupled to duration and endpoint estimation.
 
@@ -94,15 +94,15 @@ An optional `SoftAppearance` input extends only `LyricsSliceCore`, `LyricsSliceM
 
 Rational timestamps evaluate immutable interval phase independently of the frozen vertical event. The raster path multiplies cached premultiplied glyph support by a deterministic column mask. Whole-paragraph shaping, cluster boundaries, fallback, line breaks, advances, canvas dimensions, and integer vertical placement are unchanged. No new shaping, wall clock, simulation state, Metal, or export path is introduced. This bounded still-rendering experiment allocates temporary mask buffers; no new performance guarantee is claimed.
 
-Actual Swift rendering at the ten archived phases preserves **byte-identical coverage and identical line metrics** in both directions. Consequently the prior geometry comparisons remain unchanged: vertical residual RMSE 0.408/0.503 px, maximum one px, common-origin IoU 0.873–0.936 overall, and width errors 0/+1 px.
+Actual Swift rendering at the ten archived phases preserves byte-identical coverage and identical line metrics in both directions. Consequently the prior geometry comparisons remain unchanged: vertical residual RMSE 0.408/0.503 px, maximum one px, common-origin IoU 0.873–0.936 overall, and width errors 0/+1 px.
 
-Actual-renderer shared-interior RMS improves from **10.072/10.593 to 7.014/7.127**. Maximum individual-glyph RMS decreases from **45.183/50.602 to 25.918/27.759**. These scores retain the archived aggregation and include raster quantization. No independent glyph or line registration conceals disagreement.
+Actual-renderer shared-interior RMS improves from 10.072/10.593 to 7.014/7.127. Maximum individual-glyph RMS decreases from 45.183/50.602 to 25.918/27.759. These scores retain the archived aggregation and include raster quantization. No independent glyph or line registration conceals disagreement.
 
 ## Visual Findings and Verification
 
 The original synthetic fixture and private source/baseline/softened/difference composites were visually inspected, including first-line progression at PTS 5202 and second-line progression at PTS 6240. The softened treatment removes the conspicuous abrupt boundary in the inspected partial states. Outline-shaped residuals, second-line local differences, and brightness mismatches remain visible. The controlled background estimate is not a full-screen material match.
 
-All release targets, **17 Swift tests**, **47 Python tests**, existing deterministic probe checks, synthetic outline/slice checks, and the new appearance check passed. The new check exercises synthetic model selection, held-out interpolation, unavailable support, cross-language mask agreement within one code level, and repeated PNG output. Swift tests verify random-order immutable state and byte-identical raw output, including fresh renderer instances and unchanged coverage.
+All release targets, 17 Swift tests, 47 Python tests, existing deterministic probe checks, synthetic outline/slice checks, and the new appearance check passed. The new check exercises synthetic model selection, held-out interpolation, unavailable support, cross-language mask agreement within one code level, and repeated PNG output. Swift tests verify random-order immutable state and byte-identical raw output, including fresh renderer instances and unchanged coverage.
 
 Private validation reproduced archived observations, checked original hashes, completed both fitting directions and sensitivity variants, and verified the actual raster backend. Commands are documented in [Progressive Appearance Commands](appearance-commands.md).
 

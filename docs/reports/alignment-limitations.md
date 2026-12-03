@@ -30,9 +30,9 @@ Setting `activeGapCost` to 0.2 or 0.5, and `durationWeight` to 8, gave at most m
 
 ## Other Findings
 
-- **Constant offset in "Come Together".** The song shows a consistent offset of about +1.04 s against the reference. The cause is not established; it may lie in the reference, in the recording version or in the aligner, and no correction was made.
-- **Warnings for missing lines.** The `duplicate_line` warning detects lines duplicated in the supplied lyrics. The `missing_line` warning reports only singing that the recognizer hears as words of the lyrics, so ad-libs and shouts that the recognizer does not emit, as in the two sections above, give no warning that lines are absent from the supplied lyrics.
-- **"Heal the World".** The figures for this song are indicative only, because the optical character recognition of its reference is poor.
+- Constant offset in "Come Together": the song shows a consistent offset of about +1.04 s against the reference. The cause is not established; it may lie in the reference, in the recording version or in the aligner, and no correction was made.
+- Warnings for missing lines: the `duplicate_line` warning detects lines duplicated in the supplied lyrics. The `missing_line` warning reports only singing that the recognizer hears as words of the lyrics, so ad-libs and shouts that the recognizer does not emit, as in the two sections above, give no warning that lines are absent from the supplied lyrics.
+- "Heal the World": the figures for this song are indicative only, because the optical character recognition of its reference is poor.
 
 ## What Was Not Verified
 

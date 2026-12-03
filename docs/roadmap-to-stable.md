@@ -21,10 +21,10 @@ October 11, 2026. This roadmap carries the project from the current state to the
 
 ### Current State
 
-- **Video generation** is considered sufficient by the maintainer after the ninth Man in the Mirror video. It covers the measured focus lead, word fill with lift and sustained-word emphasis, background vocals, the title marquee, control auto-hide, gap slots, and the recalibrated artwork background. Reports from [First Complete Real-Song Video](reports/first-real-song-video.md) through [Gap Slot Collapse](reports/gap-slot-collapse.md) record the measurements.
-- **Alignment** runs natively on macOS without Python or FFmpeg, as recorded in [Native Alignment Pipeline](reports/native-alignment-pipeline.md) and [Native Model Installation and Decoding](reports/native-model-installation.md). It reproduces the Python reference on a complete recording and exports word-timed TTML byte-identically from the same alignment.
-- **Export throughput** is about 1.2 times real time with parallel rendering ([Playback Smoothness, Fill Lead, and Control Transition](reports/playback-smoothness-and-fill-lead.md)).
-- **The `ilyrics` command** provides `render`, `align`, `models`, and `doctor`, replacing the rendering and alignment probes; the probes used by private reference validation remain as developer tools.
+- Video generation is considered sufficient by the maintainer after the ninth Man in the Mirror video. It covers the measured focus lead, word fill with lift and sustained-word emphasis, background vocals, the title marquee, control auto-hide, gap slots, and the recalibrated artwork background. Reports from [First Complete Real-Song Video](reports/first-real-song-video.md) through [Gap Slot Collapse](reports/gap-slot-collapse.md) record the measurements.
+- Alignment runs natively on macOS without Python or FFmpeg, as recorded in [Native Alignment Pipeline](reports/native-alignment-pipeline.md) and [Native Model Installation and Decoding](reports/native-model-installation.md). It reproduces the Python reference on a complete recording and exports word-timed TTML byte-identically from the same alignment.
+- Export throughput is about 1.2 times real time with parallel rendering ([Playback Smoothness, Fill Lead, and Control Transition](reports/playback-smoothness-and-fill-lead.md)).
+- The `ilyrics` command provides `render`, `align`, `models`, and `doctor`, replacing the rendering and alignment probes; the probes used by private reference validation remain as developer tools.
 
 ### Decisions in Force
 
@@ -60,36 +60,36 @@ Cloud sessions run on Linux. Swift targets that import Apple frameworks cannot b
 
 ## Stage 1: Experimental Source Release
 
-1. **Single command.** Replace the probes with one `ilyrics` executable modeled on established tools (ripgrep, fd, bat, GitHub CLI, FFmpeg, yt-dlp): `ilyrics render AUDIO LYRICS -o VIDEO` with automatic alignment, plus subcommands for alignment only, export only, model installation, and diagnostics. Options include presentation features enabled by default where rights permit, `--jobs`, deterministic CPU inference by default, and an explicit opt-in for faster non-reproducible inference. Lyrics normalization moves into Swift: parenthesized phrases become background vocals, section labels are dropped, and paragraphs are split to at most four lines.
-2. **Remaining defects** from the first real-song video: stereo audio output instead of mono; direct high-resolution Apple Lossless input; explicit reporting of unresolved and placed lines; peak memory reduction in the native pipeline (currently 3.6 GB).
-3. **Model distribution.** Host the weightless templates (about 3.6 MB for HTDemucs, 1 MB for wav2vec2) as release assets or in the repository, with Apache-2.0 notices for wav2vec2 and a statement that the Demucs checkpoint is downloaded from its publisher.
+1. Single command: replace the probes with one `ilyrics` executable modeled on established tools (ripgrep, fd, bat, GitHub CLI, FFmpeg, yt-dlp): `ilyrics render AUDIO LYRICS -o VIDEO` with automatic alignment, plus subcommands for alignment only, export only, model installation, and diagnostics. Options include presentation features enabled by default where rights permit, `--jobs`, deterministic CPU inference by default, and an explicit opt-in for faster non-reproducible inference. Lyrics normalization moves into Swift: parenthesized phrases become background vocals, section labels are dropped, and paragraphs are split to at most four lines.
+2. Remaining defects from the first real-song video: stereo audio output instead of mono; direct high-resolution Apple Lossless input; explicit reporting of unresolved and placed lines; peak memory reduction in the native pipeline (currently 3.6 GB).
+3. Model distribution: host the weightless templates (about 3.6 MB for HTDemucs, 1 MB for wav2vec2) as release assets or in the repository, with Apache-2.0 notices for wav2vec2 and a statement that the Demucs checkpoint is downloaded from its publisher.
 4. **README and documentation.** Rewrite the README for users: what iLyrics is, installation, a quick start, the command reference, model downloads and rights, limitations, and acknowledgments (Codex and Claude). Consolidate developer documentation and keep historical reports as records. All titles and headings use MLA title case.
-5. **Repository organization.** Remove or archive superseded spike targets and probes in a dedicated cleanup milestone, keep CI green, and audit history, ignored files, and untracked files before publication.
+5. Repository organization: remove or archive superseded spike targets and probes in a dedicated cleanup milestone, keep CI green, and audit history, ignored files, and untracked files before publication.
 
-**Progress (October 11, 2026).** Items 1 to 5 are complete except the final publication audit: the command is implemented and verified on the development recording; stereo output, direct 96-kHz Apple Lossless input, and placement reporting are fixed; peak memory fell from 5.4 GB to 1.6 GB for alignment and 3.0 GB for a complete render; the templates are distributed in the repository after removing checkpoint-derived inline values ([Model Template Distribution](reports/model-template-distribution.md)); the README is rewritten with a generated demonstration image; and the reports are indexed in [Documentation](README.md).
+Progress (October 11, 2026). Items 1 to 5 are complete except the final publication audit: the command is implemented and verified on the development recording; stereo output, direct 96-kHz Apple Lossless input, and placement reporting are fixed; peak memory fell from 5.4 GB to 1.6 GB for alignment and 3.0 GB for a complete render; the templates are distributed in the repository after removing checkpoint-derived inline values ([Model Template Distribution](reports/model-template-distribution.md)); the README is rewritten with a generated demonstration image; and the reports are indexed in [Documentation](README.md).
 
-**Confirmation point 1:** the maintainer approved the command design on October 11, 2026, and reviews the README, the repository state, and the license notices before any release tag. No tag or release is created without explicit approval.
+Confirmation point 1: the maintainer approved the command design on October 11, 2026, and reviews the README, the repository state, and the license notices before any release tag. No tag or release is created without explicit approval.
 
 ## Stage 2: Public Preview
 
-1. **Unseen requalification.** Select English recordings never used in development, with public human annotations where possible, and score them once with the frozen native pipeline in an isolated session that cannot see references during preparation. Report line placement, onset and offset errors, word onset errors, and unresolved lines against the M2 conditions ([M2 Qualification Procedure](reports/m2-qualification-procedure.md)).
-2. **Failure analysis without tuning on the test set.** Improvements found afterwards are developed on development data and require a new unseen set.
-3. **Performance.** Reduce export and alignment time where measurements show a clear bottleneck; GPU inference remains opt-in until it is reproducible.
-4. **Packaging.** A signed command-line distribution through Homebrew, npm, and pip, the latter two as thin installers of the native macOS binary; first-run model installation with progress reporting; and failure messages that state the exact recovery step.
+1. Unseen requalification: select English recordings never used in development, with public human annotations where possible, and score them once with the frozen native pipeline in an isolated session that cannot see references during preparation. Report line placement, onset and offset errors, word onset errors, and unresolved lines against the M2 conditions ([M2 Qualification Procedure](reports/m2-qualification-procedure.md)).
+2. Failure analysis without tuning on the test set: improvements found afterwards are developed on development data and require a new unseen set.
+3. Performance: reduce export and alignment time where measurements show a clear bottleneck; GPU inference remains opt-in until it is reproducible.
+4. Packaging: a signed command-line distribution through Homebrew, npm, and pip, the latter two as thin installers of the native macOS binary; first-run model installation with progress reporting; and failure messages that state the exact recovery step.
 
-**Progress (October 11, 2026).** Version 0.1.0 was released as the experimental source release with packaged assets, the distribution channels are prepared ([Releasing](releasing.md)), and the first unseen qualification was run: synchronization does not yet qualify, because 16.5% of lines remain unresolved and one long recording failed, although only 0.9% were misplaced ([Preview Qualification Results](reports/preview-qualification-results.md)). The next gate revises the acceptance rules and bounds long-recording alignment on development data, then requires a new unseen set.
+Progress (October 11, 2026). Version 0.1.0 was released as the experimental source release with packaged assets, the distribution channels are prepared ([Releasing](releasing.md)), and the first unseen qualification was run: synchronization does not yet qualify, because 16.5% of lines remain unresolved and one long recording failed, although only 0.9% were misplaced ([Preview Qualification Results](reports/preview-qualification-results.md)). The next gate revises the acceptance rules and bounds long-recording alignment on development data, then requires a new unseen set.
 
-**Confirmation point 2:** the maintainer approves the unseen recording set and any downloads before scoring, approves the qualification report, and approves the preview release.
+Confirmation point 2: the maintainer approves the unseen recording set and any downloads before scoring, approves the qualification report, and approves the preview release.
 
 ## Stage 3: Stable Release
 
-1. **Visual preset qualification.** Define acceptance thresholds against the iPhone 16 reference captures (timing of focus, fill, and controls; background statistics; typography geometry) and verify them with a reproducible private procedure that reports only sanitized numbers.
-2. **Japanese planning.** Prepare the Japanese alignment track for the following release without delaying the stable English release.
-3. **Release engineering.** Versioning, changelog, reproducible builds, and a support statement.
+1. Visual preset qualification: define acceptance thresholds against the iPhone 16 reference captures (timing of focus, fill, and controls; background statistics; typography geometry) and verify them with a reproducible private procedure that reports only sanitized numbers.
+2. Japanese planning: prepare the Japanese alignment track for the following release without delaying the stable English release.
+3. Release engineering: versioning, changelog, reproducible builds, and a support statement.
 
-**Progress (October 12, 2026).** The visual qualification is complete ([Visual Qualification Results](reports/visual-qualification-results.md)): the controls meet the approved thresholds and the other properties are recorded with their known differences, as decision 14 provides. The paired comparison exposed three defects, which are fixed: paragraph spacing, a limit of 64 paragraphs, and paragraphs wrapping beyond four lines. Version 1.0.0 is prepared on the branch `release/1.0.0` with its changelog and a [support statement](../README.md#limitations); Japanese planning remains for the following release. No tag, release, or package has been created.
+Progress (October 12, 2026). The visual qualification is complete ([Visual Qualification Results](reports/visual-qualification-results.md)): the controls meet the approved thresholds and the other properties are recorded with their known differences, as decision 14 provides. The paired comparison exposed three defects, which are fixed: paragraph spacing, a limit of 64 paragraphs, and paragraphs wrapping beyond four lines. Version 1.0.0 is prepared on the branch `release/1.0.0` with its changelog and a [support statement](../README.md#limitations); Japanese planning remains for the following release. No tag, release, or package has been created.
 
-**Confirmation point 3:** the maintainer approves the visual qualification results and the stable release.
+Confirmation point 3: the maintainer approves the visual qualification results and the stable release.
 
 ## Working Rules for Cloud Sessions
 

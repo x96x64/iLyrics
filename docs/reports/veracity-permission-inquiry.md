@@ -2,7 +2,7 @@
 
 ## Draft Status
 
-Prepared on October 8, 2026, for the CPJKU veracity maintainers or the responsible checkpoint rights holder. **Unsent.** Sending requires explicit user authorization. No public issue, email, or other contact has been initiated. This inquiry requests clarification, not permission inferred from an unanswered message.
+Prepared on October 8, 2026, for the CPJKU veracity maintainers or the responsible checkpoint rights holder. Unsent. Sending requires explicit user authorization. No public issue, email, or other contact has been initiated. This inquiry requests clarification, not permission inferred from an unanswered message.
 
 ## Proposed Inquiry
 

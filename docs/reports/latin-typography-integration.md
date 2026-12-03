@@ -2,7 +2,7 @@
 
 ## Disposition
 
-The evidence supports a shared experimental **static Latin configuration conditional on supplied observed line structure**. It does not establish a shared automatic-wrapping rule or native Music fidelity. Size 104.25 native pixels remained selected in every case exclusion and extraction-sensitivity variant. Common-origin vertical residuals remain larger than the completed Japanese result and require state-controlled investigation before Latin motion or appearance integration.
+The evidence supports a shared experimental static Latin configuration conditional on supplied observed line structure. It does not establish a shared automatic-wrapping rule or native Music fidelity. Size 104.25 native pixels remained selected in every case exclusion and extraction-sensitivity variant. Common-origin vertical residuals remain larger than the completed Japanese result and require state-controlled investigation before Latin motion or appearance integration.
 
 The production renderer, export backend, Japanese typography, bounded vertical treatment, and softened appearance are unchanged. Historical reports and reference profiles remain archival records.
 
@@ -10,7 +10,7 @@ The production renderer, export backend, Japanese typography, bounded vertical t
 
 The sources are private screenshots S02, S03, S04, and S05; the existing calibration identifier S04B denotes the observed-break comparison of S04. All four files were verified as 1179×2556 PNG images with Display P3 profiles. Their private transcriptions agree with the observed line text when line boundaries are replaced with spaces; punctuation was retained. OCR was not used.
 
-The reported device is iPhone 16 running iOS 27.0.1, with build **Unknown**. Reported settings remain Default Display Zoom, Text Size 4/7 counting the smallest setting as 1/7, Bold Text off, Reduce Motion off, Reduce Transparency off, Increase Contrast off, Light appearance, and English system and Music languages. Capture-state assertions from the later Japanese recordings were not transferred to these English screenshots.
+The reported device is iPhone 16 running iOS 27.0.1, with build Unknown. Reported settings remain Default Display Zoom, Text Size 4/7 counting the smallest setting as 1/7, Bold Text off, Reduce Motion off, Reduce Transparency off, Increase Contrast off, Light appearance, and English system and Music languages. Capture-state assertions from the later Japanese recordings were not transferred to these English screenshots.
 
 The previous screenshot inventory did not contain original SHA-256 values. A private hash inventory was therefore established in this gate and verified again after processing. This demonstrates preservation during this investigation, not retrospective verification against an unavailable historical hash. All four archived numerical comparisons reproduced exactly, providing additional continuity evidence.
 
@@ -36,7 +36,7 @@ At size 104.25, unbroken S04 input did not reproduce the observed structure at a
 
 S05 exposes a different ambiguity. At size 104.25, width 983 produces the observed line structure automatically; width 987 produces a longer second line and shorter third line. The competing second line has a Core Text typographic width of 985.259 pixels, whereas the observed constrained second line measures 732.753 pixels. This is a genuine wrapping boundary within the tested width uncertainty. It does not justify choosing a screenshot-specific width or declaring the observed boundary source-authored.
 
-With explicit observed boundaries, widths 983, 987, and 991 tie. Width 987 is therefore retained as a **provisional prior**, not a newly identified native width. The resulting held-out experiment predicts widths conditional on supplied structure; it does not predict the structure itself.
+With explicit observed boundaries, widths 983, 987, and 991 tie. Width 987 is therefore retained as a provisional prior, not a newly identified native width. The resulting held-out experiment predicts widths conditional on supplied structure; it does not predict the structure itself.
 
 ## Shared Latin Configuration
 
@@ -106,4 +106,4 @@ The measured environment was Apple M4, macOS 27.0.1, Swift 6.4 (`swiftlang-6.4.0
 
 Native font identity, source-authored break semantics, a unique automatic-layout width, and the causes of the vertical differences remain unknown. Four static English cases cannot establish a universal script rule, paragraph-spacing policy, or timing model.
 
-Proceed with constrained static Latin integration as an experimental result. The next gate should measure **Latin anchor and line-advance behavior across states in the existing recordings**, before implementing focus motion or progressive appearance. The smallest experiment is to follow the same English paragraph through sharp comparable states and test whether the present vertical residuals persist under controlled support and common-origin registration. Existing recordings should be inspected before requesting additional captures. Automatic source-break inference remains outside the supported model.
+Proceed with constrained static Latin integration as an experimental result. The next gate should measure Latin anchor and line-advance behavior across states in the existing recordings, before implementing focus motion or progressive appearance. The smallest experiment is to follow the same English paragraph through sharp comparable states and test whether the present vertical residuals persist under controlled support and common-origin registration. Existing recordings should be inspected before requesting additional captures. Automatic source-break inference remains outside the supported model.

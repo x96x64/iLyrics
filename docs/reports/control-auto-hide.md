@@ -6,9 +6,9 @@ October 10, 2026. **During playback, the native Lyrics screen hides its lower co
 
 ## Measurements
 
-- **Timing.** The progress bar, transport controls, volume slider, and lower buttons disappear together between two consecutive frames at song time 3.78 s. The translation and singing buttons above the progress bar disappear with them; the header and grabber remain.
-- **Reveal.** Lyrics in the newly exposed area cross-fade in over about 0.13 s, measured as the correlation of that area with its settled appearance.
-- **Extent.** With controls hidden, lyric contrast continues to the bottom of the screen and declines over roughly the last 300 pixels, from about y = 2,250 to the bottom edge at 2,556.
+- Timing: the progress bar, transport controls, volume slider, and lower buttons disappear together between two consecutive frames at song time 3.78 s. The translation and singing buttons above the progress bar disappear with them; the header and grabber remain.
+- Reveal: lyrics in the newly exposed area cross-fade in over about 0.13 s, measured as the correlation of that area with its settled appearance.
+- Extent: with controls hidden, lyric contrast continues to the bottom of the screen and declines over roughly the last 300 pixels, from about y = 2,250 to the bottom edge at 2,556.
 
 ## Implementation
 

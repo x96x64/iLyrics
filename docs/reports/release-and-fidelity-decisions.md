@@ -8,8 +8,8 @@ October 9, 2026. This record documents maintainer decisions made after the [segm
 
 iLyrics has two primary objectives of equal weight:
 
-1. **Automatic synchronization** of user-supplied lyric text with the corresponding singing recording.
-2. **Faithful reproduction of the native Music Lyrics screen** on iPhone running iOS 27, including the artwork-derived dynamic background, lyric blur and appearance, interface materials, controls and symbols, typography, and motion.
+1. Automatic synchronization of user-supplied lyric text with the corresponding singing recording.
+2. Faithful reproduction of the native Music Lyrics screen on iPhone running iOS 27, including the artwork-derived dynamic background, lyric blur and appearance, interface materials, controls and symbols, typography, and motion.
 
 The earlier rule that visual implementation resumes only after M2 and an M3 round-trip is withdrawn. Synchronization and visual fidelity proceed as independent tracks with separate evidence gates.
 
@@ -25,7 +25,7 @@ The maintainer selected all three stages defined by the release plan, in order:
 
 ## Software License
 
-The maintainer selected **Apache-2.0** for iLyrics source code. This resolves the license decision in milestone M0. Third-party model, dependency, and content rights remain separate obligations.
+The maintainer selected Apache-2.0 for iLyrics source code. This resolves the license decision in milestone M0. Third-party model, dependency, and content rights remain separate obligations.
 
 ## Track A: Synchronization
 

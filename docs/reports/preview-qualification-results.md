@@ -39,10 +39,10 @@ On the aligned lines of these polyphonic recordings, word onsets have a median e
 
 ## Failure Analysis
 
-1. **Conservative acceptance.** Of the 1,065 scored sections, 176 were unresolved: 36 from the failed recording, 122 placed between neighbours, and 18 omitted as untimed vocable lines. Among the 140 unresolved sections of completed recordings, the most frequent rejection reasons were weak lexical agreement of the greedy transcription (116), an implausible duration per character (87), repeated text requiring review (78), and weak acoustic support (66); lines usually carry several reasons. The even placement between neighbours still overlapped the annotated section, with its one-second tolerance, for 102 of the 122 placed lines. As in the [M2 locked evaluation](m2-locked-evaluation.md), the greedy-similarity gate rejects many forced proposals that are correct.
-2. **A hard failure on a long recording.** One recording stopped with "Full-song CTC trace exceeds 120 MB", a resource bound of the complete-sequence alignment, so none of its 36 sections were timed. The command must degrade, for example by aligning in bounded passages, instead of failing.
-3. **Simultaneous different words.** Type (c) sections are the weakest, with 34% unresolved and 3.8% wrong placement, which is expected when several voices sing different words.
-4. **Accuracy when aligned.** Wrong placement of 0.9% and word containment of 99.1% show that the errors are mostly omissions of timing rather than misplacements.
+1. Conservative acceptance. Of the 1,065 scored sections, 176 were unresolved: 36 from the failed recording, 122 placed between neighbours, and 18 omitted as untimed vocable lines. Among the 140 unresolved sections of completed recordings, the most frequent rejection reasons were weak lexical agreement of the greedy transcription (116), an implausible duration per character (87), repeated text requiring review (78), and weak acoustic support (66); lines usually carry several reasons. The even placement between neighbours still overlapped the annotated section, with its one-second tolerance, for 102 of the 122 placed lines. As in the [M2 locked evaluation](m2-locked-evaluation.md), the greedy-similarity gate rejects many forced proposals that are correct.
+2. A hard failure on a long recording. One recording stopped with "Full-song CTC trace exceeds 120 MB", a resource bound of the complete-sequence alignment, so none of its 36 sections were timed. The command must degrade, for example by aligning in bounded passages, instead of failing.
+3. Simultaneous different words. Type (c) sections are the weakest, with 34% unresolved and 3.8% wrong placement, which is expected when several voices sing different words.
+4. Accuracy when aligned. Wrong placement of 0.9% and word containment of 99.1% show that the errors are mostly omissions of timing rather than misplacements.
 
 ## Consequences
 
