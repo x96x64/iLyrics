@@ -37,7 +37,8 @@ let package = Package(
             dependencies: [
                 "AlignmentCore", "LyricsInputCore", "LyricsInputMac", "LyricsScreenCore", "LyricsScreenMac",
                 "TimelineCore",
-            ]),
+            ],
+            resources: [.copy("Fixtures")]),
         .testTarget(name: "TimelineTests", dependencies: ["TimelineCore", "VideoExport"]),
         .target(name: "AlignmentCore"),
         .target(name: "AlignmentMac", dependencies: ["AlignmentCore"]),
