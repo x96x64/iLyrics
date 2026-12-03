@@ -4,6 +4,8 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 ### Added
 
 - `ilyrics render --credits-label TEXT` sets the label before the songwriters (default `Written By:`); native Music shows the label "作成:" on a device set to Japanese, as observed on two native recordings.
@@ -175,7 +177,8 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 - The `render`, `align`, `models`, and `doctor` commands: synchronization of plain lyrics with HTDemucs and wav2vec 2.0 through Core ML, and a 1080 × 1920, 60-frame-per-second Lyrics video.
 - Plain, TTML, LRC, and Enhanced-LRC lyrics, stereo audio, high-resolution Apple Lossless input, and placeholder artwork.
 
-[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/x96x64/iLyrics/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/x96x64/iLyrics/compare/v1.3.2...v1.4.0
 [1.3.2]: https://github.com/x96x64/iLyrics/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/x96x64/iLyrics/compare/v1.3.0...v1.3.1
