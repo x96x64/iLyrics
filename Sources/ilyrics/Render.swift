@@ -130,7 +130,8 @@ enum Render {
             options.values["title"] ?? tags.title ?? audioURL.deletingPathExtension().lastPathComponent)
         let artist = headerLabel(options.values["artist"] ?? tags.artist ?? "Unknown Artist")
 
-        let canvas: LyricsCanvas = safeArea == "reels" ? .reels : .video
+        let canvas = LyricsCanvas.selected(
+            reelsSafeArea: safeArea == "reels", environment: ProcessInfo.processInfo.environment)
         // Untimed paragraphs that cannot fit the screen are reported before minutes of alignment.
         if !["ttml", "lrc"].contains(lyricsURL.pathExtension.lowercased()),
             let raw = try? String(contentsOf: lyricsURL, encoding: .utf8)
@@ -249,7 +250,7 @@ enum Render {
             }
         }
         let metrics = try await Exporter.video(
-            width: 1080, height: 1920, to: temporary, frames: frames,
+            width: canvas.exportSize.width, height: canvas.exportSize.height, to: temporary, frames: frames,
             workers: renderers.map { r in { time, context in try r.draw(time, into: context) } },
             audioChannels: audio.channels, audioSample: { audio.interleavedSample($0) }, submitted: submitted)
         try finishOutput(temporary, to: output, force: options.has("force"), inputs: inputs)

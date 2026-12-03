@@ -198,6 +198,21 @@ struct VideoLayoutTests {
         #expect(r.screen.evaluate(Time(6)).components.first { $0.part == .more }!.visible)
     }
 
+    @Test func productCanvasStaysAt1440AndNativeIsMeasurementOnly() {
+        #expect(LyricsCanvas.product == .video && LyricsCanvas.product.width == 1440)
+        #expect(LyricsCanvas.selected(reelsSafeArea: false, environment: [:]) == .video)
+        #expect(LyricsCanvas.selected(reelsSafeArea: true, environment: [:]) == .reels)
+        // Other values of the measurement variable and unrelated variables change nothing.
+        #expect(
+            LyricsCanvas.selected(reelsSafeArea: false, environment: [LyricsCanvas.measurementVariable: "video"])
+                == .video)
+        #expect(LyricsCanvas.selected(reelsSafeArea: false, environment: ["HOME": "x"]) == .video)
+        #expect(LyricsCanvas.video.exportSize == (1080, 1920))
+        let measurement = LyricsCanvas.selected(
+            reelsSafeArea: false, environment: [LyricsCanvas.measurementVariable: "native"])
+        #expect(measurement == .native && measurement.width == 1179 && measurement.exportSize == (1180, 2556))
+    }
+
     @Test func reelsSafeAreaKeepsTheLayoutInsideTheCroppedWidth() throws {
         let canvas = LyricsCanvas.reels
         #expect(canvas.width == 1304 && canvas.height == 2560 && canvas.inset == 68 && canvas.widthExtension == 125)

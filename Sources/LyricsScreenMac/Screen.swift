@@ -14,7 +14,8 @@ public final class ScreenRenderer {
     private let backdrop, artwork, fadeMask, expandedFadeMask: CGImage
     private let tileCache: TileCache
     private let dynamicBackdrop: ArtworkBackdrop?
-    /// Constant soft lyric shadow; nil disables it. Provisional constants live in `LyricShadow`.
+    /// Optional constant soft lyric shadow. The default is nil: native Music shows no measurable shadow
+    /// (docs/reports/lyric-shadow-measurement.md), and `LyricShadow.candidate` is an opt-in synthetic value.
     public let lyricShadow: LyricShadow?
     public let icons: ScreenIconSet
     private let symbols = SystemSymbols()
@@ -29,7 +30,7 @@ public final class ScreenRenderer {
         _ screen: LyricsScreen, calibratedInactive: Bool = false, diagnosticMarkers: Bool = true,
         boundedCache: Bool = false, suppliedArtwork: CGImage? = nil, icons: ScreenIconSet = .original,
         marquee: TitleMarquee? = nil, sharing: ScreenRenderer? = nil, placeholderArtwork: Bool = false,
-        lyricShadow: LyricShadow? = .provisional
+        lyricShadow: LyricShadow? = nil
     ) throws {
         self.lyricShadow = lyricShadow
         let marquee = marquee?.adapted(to: screen.canvas)
