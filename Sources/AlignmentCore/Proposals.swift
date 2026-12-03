@@ -167,8 +167,8 @@ func wordProposals(_ line: SourceLine, indices: [Int], spans: [[Int]], duration:
 /// Sung length of one estimated syllable of a Latin word in a Japanese line: 450 ms. English words in Japanese songs
 /// are sung far slower than the kana around them (about 500 ms for "Up beat" and 400 ms for "I love you" in a screen
 /// recording of native Music), so the line's own kana pace squeezed them. The value is a heuristic fitted to that
-/// recording, not a measured property of native Music; the separated-vocal activity was tried and rejected, because
-/// backing vocals keep it active through the words.
+/// recording, not a measured property of native Music. The separated-vocal activity is not used, because backing
+/// vocals keep it active through the words.
 let japaneseLatinSyllableMicroseconds = 450_000
 
 /// Japanese unit timing. Aligned units take the span of their labels and extend to the next unit's start, so that the
@@ -352,7 +352,7 @@ public enum VocalRules {
 
     /// Shortest gap between the starts of two consecutive units of a Japanese line that splits the line: 5 s. Sung units
     /// last well under this, so a later unit is taken to sit on another sound. The value is a heuristic fitted to
-    /// screen recordings of native Music, not a measured property of it. A vocal-activity criterion was rejected: the
+    /// screen recordings of native Music, not a measured property of it. A vocal-activity criterion is not used: the
     /// separated vocals stay above the offset threshold through the interlude that strands the units.
     public static let japaneseSplitGap = 5_000_000
     /// Bounds of the pace, in microseconds per unit, given to units moved across a split.
