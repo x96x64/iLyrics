@@ -15,14 +15,15 @@ public struct InactiveAppearance: Equatable, Sendable {
 /// lines above. A layout pixel is a third of a point (103.25 layout px for the measured font size), so the sigmas
 /// below are measured values times 3. Opacity is flat in distance. During an interlude the indicator is the focus
 /// anchor and the next line is one line below it. The 0.15 s smoothstep ingress is an earlier bounded fit, and the
-/// opacity constant is a synthetic calibration against the native relative opacity (0.19-0.29), not a measured alpha.
+/// opacity constant is a synthetic calibration against native peak-over-background alpha on light and dark artwork, not a measured alpha.
 public enum InactiveTreatment {
     /// Sigma in layout pixels at signed distances 0, 1, 2 and 3 lines below focus (measured points times three).
     static let below: [Double] = [0, 5.1, 9.0, 11.1]
     /// Sigma in layout pixels one or more lines above focus (2.7 pt times three).
     static let above = 8.1
-    /// Opacity of an inactive line relative to the focused line (synthetic calibration).
-    public static let inactiveOpacity = 0.22
+    /// Opacity of an inactive line relative to the focused line, flat in distance (synthetic calibration against
+    /// native alpha-over-background measurements on light and dark artwork; blur supplies the fall-off).
+    public static let inactiveOpacity = 0.4
     /// Seconds of the smoothstep that moves a line's distance after a focus event.
     static let ingress = 0.15
 
