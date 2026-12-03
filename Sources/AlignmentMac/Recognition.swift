@@ -108,6 +108,11 @@ public func alignLyrics(
         vocabulary: model.vocabulary, blank: model.blank)
     let activity = try VocalRules.activity(vocals)
     VocalRules.apply(&rows, level: activity.level, reference: activity.reference, neighbours: neighbourAcceptance)
+    if language != .japanese {
+        SegmentalPlacement.replace(
+            &rows, source: source, emissions: emissions, targets: targets, vocabulary: model.vocabulary,
+            blank: model.blank, level: activity.level, reference: activity.reference)
+    }
     // Japanese acoustic scores on sung vocals are far below the English acceptance thresholds, yet the forced path is
     // usually well placed (maintainer review of the POPS evaluation, 2026-10-15), so every complete forced proposal
     // is accepted; word timing is kept only when it lies inside the line.
