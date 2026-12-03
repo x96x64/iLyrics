@@ -92,6 +92,6 @@ On the maintainer's Apple M4 Mac with 16 GB memory, macOS 27.0.1, and Apple Swif
 
 ## Publication Status
 
-After staged-diff review, code and tests were committed as `4d0f1b9` — `fix(render): separate opening interlude markers from lyrics` — with the required Codex co-author trailer. The explicitly permitted early normal push to `origin/main` succeeded. [GitHub Actions run 38322924618](https://github.com/x96x64/ilyrics/actions/runs/38322924618) passed both Swift and Python jobs; its logs confirm that all three opening-gap regressions passed within `AudioSceneTests`.
+After staged-diff review, code and tests were committed as `4d0f1b9` (`fix(render): separate opening interlude markers from lyrics`) with the required Codex co-author trailer. The explicitly permitted early normal push to `origin/main` succeeded. [GitHub Actions run 38322924618](https://github.com/x96x64/ilyrics/actions/runs/38322924618) passed both Swift and Python jobs; its logs confirm that all three opening-gap regressions passed within `AudioSceneTests`.
 
 This report remains an uncommitted draft requiring explicit maintainer approval. The final documentation commit, normal push, and resulting CI verification will follow that approval. No tag, release, package publication, force push, or history rewrite was performed.

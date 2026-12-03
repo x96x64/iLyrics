@@ -408,7 +408,7 @@ Run domain/import tests independently of GPU tests. Use a pinned macOS/GPU runne
 
 Version the project schema, appearance profile, and renderer separately. Record profile revisions in output manifests. A patch must not silently change the appearance of previously reproducible projects.
 
-Use MLA headline-style title case throughout English documentation—for example, “Rendering a Video,” “Timing and Playback State,” and “Working with CJK Text”—while preserving literals such as `README.md`, `AVAssetWriter`, and `--fps`. Keep documentation concise and generate command reference material from CLI definitions where possible.
+Use MLA headline-style title case throughout English documentation (for example, “Rendering a Video,” “Timing and Playback State,” and “Working with CJK Text”) while preserving literals such as `README.md`, `AVAssetWriter`, and `--fps`. Keep documentation concise and generate command reference material from CLI definitions where possible.
 
 Rights considerations are release requirements, not legal advice:
 
