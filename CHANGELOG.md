@@ -4,6 +4,10 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- The security policy names 1.5.x as the supported version, and its scope mentions embedded audio metadata and artwork and the temporary files that `ilyrics` writes.
+
 ### Fixed
 
 - The README shows the example commands of the Quick Start and of aligning before rendering again; two code blocks had lost their contents and left an unclosed fence.

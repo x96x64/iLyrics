@@ -8,8 +8,8 @@ version is installed.
 
 | Version | Supported |
 | ------- | --------- |
-| 1.4.x   | Yes       |
-| < 1.4   | No        |
+| 1.5.x   | Yes       |
+| < 1.5   | No        |
 
 ## Reporting a Vulnerability
 
@@ -23,7 +23,8 @@ reporter asks not to be named.
 ## Scope
 
 `ilyrics` runs locally on your Mac and needs no credentials. Its only network access is the one-time download of the
-alignment models from their publishers, each checked against a pinned SHA-256 digest. It reads audio, lyrics, TTML,
-LRC and model files, and writes only the output files and the model cache that you name or configure. Reports about
-unsafe handling of files, paths, downloads or untrusted input, and about the integrity of the published wheel, are in
-scope. Problems in the Music app, in macOS, or in the third-party models themselves are not.
+alignment models from their publishers, each checked against a pinned SHA-256 digest. It reads audio files with their
+embedded metadata and artwork, lyrics, TTML, LRC and model files, and writes only the output files and the model cache
+that you name or configure, together with temporary files that it removes. Reports about unsafe handling of files,
+paths, downloads or untrusted input, and about the integrity of the published wheel, are in scope. Problems in the Music
+app, in macOS, or in the third-party models themselves are not.
