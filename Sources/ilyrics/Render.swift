@@ -42,21 +42,6 @@ enum Render {
           -h, --help                    Show this help
         """
 
-    /// Title, artist, and artwork from the audio file's common metadata.
-    static func metadata(_ url: URL) async -> (title: String?, artist: String?, artwork: Data?) {
-        guard let items = try? await AVURLAsset(url: url).load(.commonMetadata) else { return (nil, nil, nil) }
-        func first(_ id: AVMetadataIdentifier) -> AVMetadataItem? {
-            AVMetadataItem.metadataItems(from: items, filteredByIdentifier: id).first
-        }
-        func text(_ id: AVMetadataIdentifier) async -> String? {
-            let value = (try? await first(id)?.load(.stringValue)) ?? nil
-            let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            return trimmed.isEmpty ? nil : trimmed
-        }
-        let artwork = try? await first(.commonIdentifierArtwork)?.load(.dataValue)
-        return (await text(.commonIdentifierTitle), await text(.commonIdentifierArtist), artwork ?? nil)
-    }
-
     /// The header holds at most this many UTF-16 units per label.
     static let headerLimit = 80
 
@@ -126,7 +111,7 @@ enum Render {
         }
         let started = Date()
         // Header text: options first, then the audio file's metadata, checked before any lengthy work.
-        let tags = await metadata(audioURL)
+        let tags = await EmbeddedMetadata.read(audioURL)
         let title = headerLabel(
             options.values["title"] ?? tags.title ?? audioURL.deletingPathExtension().lastPathComponent)
         let artist = headerLabel(options.values["artist"] ?? tags.artist ?? "Unknown Artist")
