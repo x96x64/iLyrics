@@ -4,6 +4,10 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- `ilyrics align` and `ilyrics render` print `Warning:` lines for lyric lines that are probably missing, extra, or duplicated, with input-file line numbers and m:ss.s times, and `--report` records them in `lyric_warnings`; the heuristic rules gave no warning on seven clean recordings but detect only a minority of seeded errors, and misspellings are not detected.
+
 ### Changed
 
 - The research-script format identifiers, the annotator storage keys, and the temporary directory prefix now use the `ilyrics` prefix; readers still accept the former `ilyric` identifiers, and the annotator migrates saved annotations from the former storage keys.
