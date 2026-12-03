@@ -171,7 +171,7 @@ struct VideoLayoutTests {
         let r = scene.renderer
         let saved = r.secondary
         #expect(r.screen.composition.evaluate(Time(0)).gaps[0].state != nil)
-        #expect(r.screen.composition.evaluate(Time(51, 10)).gaps[0].state == nil)
+        #expect(r.screen.composition.evaluate(Time(53, 10)).gaps[0].state == nil)
         #expect(saved.count == 4 && saved[2]!.hasExplicitTiming)
         for time in [
             Time(0), Time(5_099_999, 1_000_000), Time(51, 10), Time(6), Time(809, 100), Time(81, 10), Time(15),

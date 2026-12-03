@@ -134,6 +134,10 @@ public final class LocalScene {
                 continue
             }
             var lead = presentation.focusLead
+            // After an interlude the list scrolls later than for an ordinary line: the dots finish fading 0.77 s before
+            // the first word and the scroll follows a pause (measured, iOS 27.2.1). Without a focus lead there is no
+            // measured motion to follow, so the lead stays zero.
+            if gapStarts[i] != nil, lead > Time(0) { lead = Time(Int64(GapIndicator.exitFocusLead * 1000), 1000) }
             if let priorOnset, priorOnset < entry.time {
                 let interval = entry.time - priorOnset
                 let half = Time(interval.numerator, interval.denominator * 2)

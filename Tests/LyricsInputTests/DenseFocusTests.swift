@@ -173,7 +173,9 @@ extension InputTests {
         #expect(composition.gaps.count == 1)
         #expect(composition.evaluate(Time(1)).focus == -1)
         #expect(composition.evaluate(Time(1)).gaps[0].state != nil)
-        #expect(composition.evaluate(Time(21, 10)).focus == 1)
+        // After an interlude the next line takes focus 0.68 s before its onset, not 0.9 s.
+        #expect(composition.evaluate(Time(21, 10)).focus == -1)
+        #expect(composition.evaluate(Time(233, 100)).focus == 1)
         #expect(scene.lyrics.entries == lyrics.entries)
     }
 }

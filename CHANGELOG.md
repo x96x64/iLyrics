@@ -7,10 +7,11 @@ All notable changes to iLyrics are recorded here. The format follows [Keep a Cha
 ### Changed
 
 - The research-script format identifiers, the annotator storage keys, and the temporary directory prefix now use the `ilyrics` prefix; readers still accept the former `ilyric` identifiers, and the annotator migrates saved annotations from the former storage keys.
-- The interlude indicator follows a remeasurement on iOS 27.2.1: it fades in about 2.4 s into a gap over 0.8 s, pulses between 0.75 and 1.0 scale over about 4.85 s, and leaves with a 0.15 s fade and shrink, with measured dot size and spacing.
+- Inactive lines are blurred by their distance from the focused line and the interlude indicator follows the 2026-12 remeasurement: it appears 0.87 s after the previous line leaves focus only for silences of 8 s or more, and the list scrolls 198 px about 0.68 s before the next line.
 
 ### Fixed
 
+- Japanese and line-timed lyrics now fill with the same moving-edge wipe as Latin lyrics, and inactive Japanese lines are blurred and dimmed like Latin ones instead of being left sharp.
 - `ilyrics align` no longer compresses lines before a stretch of singing that the lyrics omit, such as an unlisted rap or ad-lib, and then stretches one line over it; line boundaries may absorb such material at a fixed cost per frame.
 - A line that alignment could not place between two aligned lines no longer spans a long instrumental or unlisted passage; it takes at most 2.5 s on the side with more vocal activity, so the interlude indicator appears in the rest of the gap.
 

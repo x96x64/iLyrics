@@ -179,8 +179,8 @@ public struct ParagraphInput: Codable, Sendable {
     public func validate() throws {
         let p = parameters
         try appearance?.validate()
-        guard motion == nil || paragraphStyle == .latinTimed else {
-            throw ScreenError.invalid("Word motion requires supplied Latin timing")
+        guard motion == nil || paragraphStyle?.timed == true else {
+            throw ScreenError.invalid("Word motion requires supplied timing")
         }
         let count = text.split(separator: "\n", omittingEmptySubsequences: false).count
         let structureValid = paragraphStyle != nil ? (1...4).contains(count) : count == 2
@@ -263,8 +263,11 @@ public struct ParagraphInput: Codable, Sendable {
                 let words = (text as NSString).substring(with: NSRange(location: e.start, length: e.length)).split(
                     whereSeparator: \.isWhitespace
                 ).count
+                // Japanese has no word separators: a span is emphasized only when the line has several spans, because a
+                // single span is a line-level fallback (LRC).
+                let single = paragraphStyle == .japaneseTimed ? events.count > 1 : words == 1
                 let k =
-                    words != 1 || (motion.emphasisFinalOnly && index != events.count - 1)
+                    !single || (motion.emphasisFinalOnly && index != events.count - 1)
                     ? 0 : motion.emphasis(begin: a, end: b, at: t)
                 displacement -= motion.liftOffset(begin: a, at: t) + motion.emphasisLift * k
                 scale = 1 + (motion.emphasisScale - 1) * k
@@ -319,9 +322,9 @@ public struct ParagraphInput: Codable, Sendable {
         soft.softness = 0.25
         soft.completedOpacity = 1
         return ParagraphInput(
-            text: text, parameters: p, events: events, appearance: japanese ? soft : nil,
+            text: text, parameters: p, events: events, appearance: japanese && motion == nil ? soft : nil,
             paragraphStyle: japanese ? .japaneseTimed : .latinTimed, breakEvidence: "supplied-explicit-structure",
-            motion: japanese ? nil : motion)
+            motion: motion)
     }
     /// Original synthetic text and timings, independent of commercial references.
     public static func synthetic(canvasWidth: Int = 1179, softened: Bool = false) -> ParagraphInput {

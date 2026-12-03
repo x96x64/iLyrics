@@ -143,12 +143,16 @@ public struct LyricsComposition: Sendable {
         let openingTarget = initialGap.flatMap { gaps[$0].begin == Time(0) ? gaps[$0].position : nil }
         let firstTarget = openingTarget ?? target(sorted[0], hold: paragraphs[0].position)
         var compiled = [FocusSegment(start: Time(0), position: firstTarget, velocity: 0, target: firstTarget, tau: tau)]
+        var previousGap = initialGap != nil
         for event in sorted.dropFirst() {
             let initial = compiled.last!.evaluate(event.time)
+            // The scroll that leaves an interlude is faster than the default (docs/reports/interlude-and-inactive-line-rendering.md).
+            let leaving = previousGap && event.gap == nil
             compiled.append(
                 FocusSegment(
                     start: event.time, position: initial.position, velocity: initial.velocity,
-                    target: target(event, hold: compiled.last!.target), tau: tau))
+                    target: target(event, hold: compiled.last!.target), tau: leaving ? GapIndicator.exitTau : tau))
+            previousGap = event.gap != nil
         }
         self.collapsesGaps = collapsesGaps
         gapWindows = gaps.indices.map { g in
@@ -191,7 +195,8 @@ public struct LyricsComposition: Sendable {
         if t <= w.close { return established ? 1 : rise(t - w.open) }
         let u = t - w.close
         let opened = established ? 1 : rise(w.close - w.open)
-        return opened * (1 + u / tau) * exp(-u / tau)
+        let closing = GapIndicator.exitTau
+        return opened * (1 + u / closing) * exp(-u / closing)
     }
     /// Height of closed gap slots above a layout position.
     private func closed(above position: Double, at t: Double) -> Double {
