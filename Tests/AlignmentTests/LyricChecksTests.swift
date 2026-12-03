@@ -92,6 +92,60 @@ struct LyricChecksTests {
         #expect(detect(rows, intervals, evidence(active: [0..<200, 200..<400, 400..<590])).isEmpty)
     }
 
+    private func copies(_ scores: [(Double, Double)], text: String = "abc abc") -> [LineAlignment] {
+        scores.enumerated().map { index, score in
+            row(
+                index, text: text, estimate: nil, support: score.0, similarity: score.1,
+                flags: ["repeated_occurrence_requires_review"])
+        }
+    }
+
+    private func spans(_ count: Int) -> [[Int]] { (0..<count).map { [$0 * 2_800_000, $0 * 2_800_000 + 2_700_000] } }
+
+    @Test func weakCopyBesideASupportedLineIsADuplicate() {
+        let rows = copies([(-7, 0.05), (-0.5, 0.9), (-6, 0.1), (-5, 0.2)])
+        let found = detect(rows, spans(4), evidence(active: [0..<580]))
+        #expect(found.map(\.kind) == [.duplicateLine, .duplicateLine, .duplicateLine])
+        #expect(found.map(\.line) == [0, 2, 3])
+    }
+
+    @Test func misreadCopyOfAnAdjacentLineIsADuplicate() {
+        var rows = copies([(-0.8, 0.8), (-5.5, 0.1)], text: "abc abc abc abc")
+        rows[1] = row(1, text: "abc abc abc abd", estimate: nil, support: -5.5, similarity: 0.1)
+        let found = detect(rows, spans(2), evidence(active: [0..<280]))
+        #expect(found == [LyricWarning(kind: .duplicateLine, line: 1, interval: spans(2)[1])])
+    }
+
+    @Test func repeatedLineThatIsSungEveryTimeIsNotADuplicate() {
+        let rows = copies([(-0.3, 0.88), (-0.5, 0.84), (-2.2, 0.5), (-3.4, 0.14)])
+        #expect(detect(rows, spans(4), evidence(active: [0..<590])).isEmpty)
+    }
+
+    @Test func weakCopiesWithoutASupportedOccurrenceAreNotDuplicates() {
+        let rows = copies([(-7, 0.05), (-6, 0.1)])
+        #expect(detect(rows, spans(2), evidence(active: [0..<280])).isEmpty)
+    }
+
+    @Test func weakLineBesideDifferentTextIsNotADuplicate() {
+        var rows = copies([(-7, 0.05), (-0.5, 0.9)])
+        rows[1] = row(1, text: "cab cab", estimate: nil, support: -0.5, similarity: 0.9)
+        #expect(detect(rows, spans(2), evidence(active: [0..<280])).isEmpty)
+    }
+
+    @Test func duplicateIsReportedInsteadOfExtra() {
+        let rows = [
+            row(0, estimate: [0, 4_000_000], support: -7, similarity: 0),
+            row(1, estimate: [4_000_000, 8_000_000], support: -0.5, similarity: 0.9),
+        ]
+        let found = detect(rows, [[0, 4_000_000], [4_000_000, 8_000_000]], evidence(active: [0..<400]))
+        #expect(found.map(\.kind) == [.duplicateLine])
+    }
+
+    @Test func skippedCopiesAreNotReported() {
+        let rows = copies([(-7, 0.05), (-0.5, 0.9)])
+        #expect(detect(rows, spans(2), evidence(active: [0..<280]), skipped: [0]).isEmpty)
+    }
+
     @Test func japaneseUsesOnlyActivityRules() {
         let weak = row(0, text: "abc", estimate: [0, 4_000_000], support: -9, similarity: 0)
         #expect(detect([weak], [[0, 4_000_000]], evidence(active: [0..<200], japanese: true)).isEmpty)

@@ -148,12 +148,15 @@ enum Align {
             let span = "\(LyricChecks.formatTime(w.interval[0]))-\(LyricChecks.formatTime(w.interval[1]))"
             var entry: [String: Any] = ["kind": w.kind.rawValue, "interval_us": w.interval]
             switch w.kind {
-            case .extraLine:
+            case .extraLine, .duplicateLine:
                 let number = w.line.map { $0 < normalized.sourceLines.count ? normalized.sourceLines[$0] : $0 + 1 } ?? 0
                 entry["line"] = number
+                let reason =
+                    w.kind == .duplicateLine
+                    ? "it repeats an adjacent line that the recording supports only once"
+                    : "the recording does not support it"
                 console.warning(
-                    "line \(number) of \(lyrics.lastPathComponent) (\(span)) may be extra or duplicated: "
-                        + "the recording does not support it")
+                    "line \(number) of \(lyrics.lastPathComponent) (\(span)) may be extra or duplicated: \(reason)")
             case .missingLine:
                 console.warning(
                     "singing at \(span) is not covered by any line; a line may be missing from "
