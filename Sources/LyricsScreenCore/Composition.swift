@@ -90,6 +90,9 @@ public struct FocusStagger: Equatable, Sendable {
     public static let rigid = try! FocusStagger(secondsPerPixel: 0, interceptSeconds: 0, maximumSeconds: 0)
     public static let measured = try! FocusStagger(
         secondsPerPixel: 0.000147, interceptSeconds: 0.033, maximumSeconds: 0.3)
+    /// Stagger of the scroll that leaves an interlude: delay 0.046, 0.072, 0.098 and 0.142 s at 200, 340, 500 and 700
+    /// px below the next paragraph (18 exits, iOS 27.2.1), proportional to the distance with no intercept.
+    public static let exit = try! FocusStagger(secondsPerPixel: 0.00022, interceptSeconds: 0, maximumSeconds: 0.3)
     public func delay(below distance: Double) -> Double {
         min(maximumSeconds, max(0, distance * secondsPerPixel - interceptSeconds))
     }
@@ -103,6 +106,9 @@ public struct LyricsComposition: Sendable {
     public var canvas: LyricsCanvas { .forWidth(canvasWidth) }
     public let tau: Double
     public let stagger: FocusStagger
+    /// Stagger used while the focus segment in effect leaves a gap; rigid when `stagger` is rigid.
+    private let exitStagger: FocusStagger
+    private let leavingGap: [Bool]
     /// When set, a gap's layout slot stays closed until focus reaches the gap, opens while it holds focus,
     /// and closes again afterwards, so no blank slot is shown in advance (docs/reports/gap-slot-collapse.md).
     public let collapsesGaps: Bool
@@ -144,10 +150,12 @@ public struct LyricsComposition: Sendable {
         let firstTarget = openingTarget ?? target(sorted[0], hold: paragraphs[0].position)
         var compiled = [FocusSegment(start: Time(0), position: firstTarget, velocity: 0, target: firstTarget, tau: tau)]
         var previousGap = initialGap != nil
+        var leavingFlags = [false]
         for event in sorted.dropFirst() {
             let initial = compiled.last!.evaluate(event.time)
             // The scroll that leaves an interlude is faster than the default (docs/reports/interlude-and-inactive-line-rendering.md).
             let leaving = previousGap && event.gap == nil
+            leavingFlags.append(leaving)
             compiled.append(
                 FocusSegment(
                     start: event.time, position: initial.position, velocity: initial.velocity,
@@ -162,6 +170,8 @@ public struct LyricsComposition: Sendable {
         self.paragraphs = paragraphs
         self.gaps = gaps
         self.stagger = stagger
+        exitStagger = stagger == .rigid ? .rigid : .exit
+        leavingGap = leavingFlags
         self.events = sorted
         self.clocks = clocks
         self.canvasWidth = paragraphs[0].input.canvasWidth
@@ -179,7 +189,8 @@ public struct LyricsComposition: Sendable {
     }
     /// Delayed scroll for a slot laid out `distance` pixels below the current focus target.
     private func scroll(at time: Time, below distance: Double) -> Double {
-        let delay = stagger.delay(below: distance)
+        let index = events.lastIndex(where: { $0.time <= time }) ?? 0
+        let delay = (leavingGap[index] ? exitStagger : stagger).delay(below: distance)
         if delay == 0 { return scroll(at: time) }
         let micro = Int64((delay * 1_000_000).rounded())
         return scroll(at: time - Time(micro, 1_000_000))

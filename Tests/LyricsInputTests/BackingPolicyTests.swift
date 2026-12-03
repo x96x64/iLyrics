@@ -182,7 +182,7 @@ extension AudioSceneTests {
             }
             if opening {
                 #expect(r.screen.composition.evaluate(Time(0)).gaps[0].state != nil)
-                #expect(r.screen.composition.evaluate(Time(53, 10)).gaps[0].state == nil)
+                #expect(r.screen.composition.evaluate(Time(57, 10)).gaps[0].state == nil)
             }
         }
     }
