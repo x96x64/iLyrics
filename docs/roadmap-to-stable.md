@@ -98,3 +98,7 @@ Cloud sessions run on Linux. Swift targets that import Apple frameworks cannot b
 - Report progress to the maintainer in Japanese at each completed step and at every confirmation point; wait for approval where this roadmap requires it.
 - Never add private recordings, lyrics, captures, model weights, or converted models with weights to Git; ask before any download.
 - Do not create releases, tags, or public announcements without explicit approval.
+
+## Progress Note of December 3, 2026
+
+Japanese becomes a supported language in v1.5.0: synchronization with `--language ja` and Japanese display are no longer experimental, because the maintainer compared the display with native recordings and accepted the result. The known limitations, lines that begin with English words starting late and line changes arriving slightly early or late, remain documented in the README. The earlier dated entries above are preserved as historical records and are not rewritten.

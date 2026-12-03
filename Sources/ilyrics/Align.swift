@@ -68,11 +68,6 @@ enum Align {
         progress.finish()
         console.detail("  Decoded in \(elapsed(decodedAt.timeIntervalSince(started)))")
         let models = try await Models.ready(console)
-        if language == .japanese {
-            console.warning(
-                "Japanese synchronization is experimental: lines that begin with English words may start late, and line changes may come slightly early or late."
-            )
-        }
         // Japanese shares the separation model and adds its own recognition model, installed on first use.
         var recognizer = (model: models.recognizer, vocabulary: models.vocabulary)
         if language == .japanese {
@@ -306,7 +301,7 @@ enum Align {
               --force         Replace an existing output
               --keep-ad-libs  Keep vocable-only lines that cannot be timed
               --language en|ja
-                              Language of the lyrics; ja is experimental (default: en)
+                              Language of the lyrics (default: en)
               --fast          GPU and Neural Engine inference; faster but not reproducible
               --report FILE   Write a JSON report of estimates, placements, and timings
           -q, --quiet         Print only warnings and errors

@@ -72,7 +72,7 @@ Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vo
 | `--safe-area none\|reels` | render | `reels` insets the header, lyrics, and lower controls by 51 video pixels on each side, the width that Instagram Reels crops on an iPhone with a 1179 × 2556 display ([measurement](reports/instagram-reels-safe-area.md)); the background still fills the frame | `none` |
 | `--no-marquee`, `--no-gaps` | render | Disable the title marquee or the instrumental-gap indicator | Enabled |
 | `--keep-ad-libs` | render, align | Keep untimed vocable-only lines | Off |
-| `--language en\|ja` | render, align | Language of plain lyrics; `ja` is experimental, and the first Japanese alignment installs the Japanese model | `en` |
+| `--language en\|ja` | render, align | Language of plain lyrics; the first Japanese alignment installs the Japanese model | `en` |
 | `-j, --jobs N` | render | Parallel rendering workers | Active processor count |
 | `--fast` | render, align | GPU and Neural Engine inference; faster but not reproducible | Off: CPU, reproducible |
 | `--report FILE` | render, align | JSON report of estimates, placements, and timings | None |

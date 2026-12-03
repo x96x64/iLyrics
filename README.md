@@ -14,12 +14,8 @@ iLyrics aligns plain lyrics to a recording and renders a video that reproduces t
 ilyrics render song.m4a lyrics.txt -o video.mp4
 ```
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/demo.png" alt="Three full-width frames of a rendered Lyrics video of Twinkle, Twinkle, Little Star, with the More button at the top right: the first line filling while the playback controls are visible, the next line filling word by word after the controls have hidden, and the instrumental-gap indicator" width="720">
-</p>
-
 > [!IMPORTANT]
-> Automatic synchronization supports English and may require manual correction. Japanese synchronization with `--language ja` is experimental. Backing choruses remain experimental and unsupported.
+> Automatic synchronization supports English and Japanese and may require manual correction. Backing choruses remain experimental and unsupported.
 >
 > All pooled third-qualification criteria for English synchronization were met on 80 unseen recordings, but three recordings failed the per-recording placement threshold of 80%; the complete locked qualification criteria were not met ([results](https://github.com/x96x64/iLyrics/blob/main/docs/reports/third-preview-qualification-results.md)). The visual preset was measured against unseen screen recordings of the Music app; the remaining weaknesses and known differences are listed under [Limitations](https://github.com/x96x64/iLyrics/blob/main/README.md#limitations). See [Requirements](https://github.com/x96x64/iLyrics/blob/main/README.md#requirements) and [Versioning and Changelog](https://github.com/x96x64/iLyrics/blob/main/README.md#versioning-and-changelog) for what is covered. iLyrics is not affiliated with, endorsed by, or sponsored by Apple.
 
@@ -36,7 +32,7 @@ ilyrics render song.m4a lyrics.txt -o video.mp4
 - macOS 14 or later on Apple silicon; the prebuilt binary is built for arm64 only.
 - Python 3.8 or later with `pipx` or `pip` for the installation, or a Swift 6 toolchain (Xcode 16 or the Command Line Tools 16 or later) to build from source.
 - About 600 MB of disk space for the alignment models, and 8 GB of memory or more for complete songs.
-- An unprotected recording and lyrics in English, or experimentally in Japanese with `--language ja`.
+- An unprotected recording and lyrics in English, or in Japanese with `--language ja`.
 
 ## Installation
 
@@ -133,7 +129,7 @@ Run `ilyrics doctor` first; it shows the installed version and checks each requi
 
 ## Limitations
 
-- Automatic synchronization supports English. Japanese synchronization with `--language ja` is experimental: lines that begin with English words may start late, line changes may come slightly early or late, and every forced alignment is accepted without the acoustic checks applied to English, so review the result before publishing. It was evaluated on one album only ([report](https://github.com/x96x64/iLyrics/blob/main/docs/reports/japanese-alignment.md)). Japanese typography and line wrapping have not been compared with the native screen. Other languages are not supported.
+- Automatic synchronization supports English and Japanese. For Japanese synchronization with `--language ja`, lines that begin with English words may start late, line changes may come slightly early or late, and every forced alignment is accepted without the acoustic checks applied to English, so review the result before publishing. It was evaluated on one album only ([report](https://github.com/x96x64/iLyrics/blob/main/docs/reports/japanese-alignment.md)). Japanese typography and line wrapping have not been compared with the native screen. Other languages are not supported.
 - Backing choruses, including parenthesized phrases and standalone chorus-only lines written as ordinary lines, are experimental, unverified, and unsupported. Exclude them from `lyrics.txt`; lead-sung refrains, `[Chorus]` labels, and vocable-only lines remain permitted. See [Plain Text](https://github.com/x96x64/iLyrics/blob/main/docs/input-formats.md#plain-text) for observed issues and unchanged compatibility.
 - In the historical evaluation of commit `e0ab92a`, 95.9% of 3,005 scored lines across 80 unseen recordings had an accepted interval overlapping the manual reference interval, 0.5% had accepted intervals without overlap, and 3.6% were unresolved; three recordings fell below 80% ([qualification results](https://github.com/x96x64/iLyrics/blob/main/docs/reports/third-preview-qualification-results.md)). This is a line-placement measure, not word-timing accuracy or a fresh evaluation of subsequent releases. Unresolved lines may receive fallback timing in the exported video. Accuracy is lower when several singers sing different words at once and for shouted or heavily processed vocals. Lines without reliable timing are placed rather than aligned and fill steadily rather than word by word; see [Reviewing an Alignment](https://github.com/x96x64/iLyrics/blob/main/docs/reviewing-alignment.md).
 - Some alignment errors are known and have no general remedy: spoken introductions can start 0.6 to 1.9 s early, repeated choruses with ad-libs that the lyrics omit can drift several seconds, and short shouted calls can be 0.6 to 1.9 s late. These were measured on a private seven-song corpus ([report](https://github.com/x96x64/iLyrics/blob/main/docs/reports/alignment-limitations.md)); review such passages in the alignment report.
@@ -145,7 +141,7 @@ Backing choruses and vocables: do not include backing choruses in `lyrics.txt`. 
 
 ## SF Symbols and Rights
 
-Control icons are SF Symbols, resolved at render time from the Mac running iLyrics; iLyrics never bundles or redistributes them. Apple's [SF Symbols license](https://developer.apple.com/support/terms/) does not expressly permit their use in exported videos, so you are responsible for how you use and publish the videos you create. The demonstration image above shows SF Symbols rendered the same way; the original icon set in this repository is used for tests. See [SF Symbols Rights Assessment](https://github.com/x96x64/iLyrics/blob/main/docs/sf-symbols-rights-assessment.md).
+Control icons are SF Symbols, resolved at render time from the Mac running iLyrics; iLyrics never bundles or redistributes them. Apple's [SF Symbols license](https://developer.apple.com/support/terms/) does not expressly permit their use in exported videos, so you are responsible for how you use and publish the videos you create. The original icon set in this repository is used for tests. See [SF Symbols Rights Assessment](https://github.com/x96x64/iLyrics/blob/main/docs/sf-symbols-rights-assessment.md).
 
 The demonstration uses "The Star" by Jane Taylor (1806), which is in the public domain, with synthetic timing and no recording.
 

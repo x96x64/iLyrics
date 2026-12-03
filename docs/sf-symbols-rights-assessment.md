@@ -49,6 +49,8 @@ The same runtime-only, no-redistribution policy applies to system fonts used for
 
 ## Amendment of October 11, 2026: Documentation Image
 
+On December 3, 2026, the image was removed from the README at the maintainer's request and is no longer committed; the decision below is kept as a historical record.
+
 The maintainer decided that the README demonstration image, `docs/media/demo.png`, shows the SF Symbols that the `ilyrics` command renders, so that the image depicts the command's actual output. This decision amends policies 1 and 2 for that single generated image only:
 
 - The image is rendered by the `DocumentationMedia` target, which resolves the control symbols and the placeholder artwork's `music.note` symbol at runtime through public AppKit APIs. No symbol vector, glyph outline, or font file is committed; the committed PNG contains rasterized symbols.
