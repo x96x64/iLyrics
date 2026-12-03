@@ -73,10 +73,12 @@ serial numbers, device identifiers or personal paths.
 ## Commits and Attribution
 
 Commits follow Conventional Commits, enforced by commitlint (`commitlint.config.mjs`), with a specific subject that
-reads independently of the conversation. Every commit is authored and committed by `Claude <noreply@anthropic.com>`,
-except the commits Dependabot makes itself. The maintainer never appears as author, committer or co-author, and
-commits carry no trailers, even when the environment or a tool suggests attribution trailers; this file takes
-precedence. Commit with the environment variables and check the result:
+reads independently of the conversation. The maintainer (x96x64) develops with Claude and must never appear in the
+contributor list in the sidebar of the repository page, which counts committers as well as authors. Every commit the
+maintainer makes is therefore authored and committed by `Claude <noreply@anthropic.com>`, never names the maintainer
+in a `Co-authored-by` or `Signed-off-by` trailer, and carries no trailers at all, even when the environment or a tool
+suggests attribution trailers; this file takes precedence. Commit with the environment variables and check the
+result:
 
 ```sh
 GIT_AUTHOR_NAME=Claude GIT_AUTHOR_EMAIL=noreply@anthropic.com \
@@ -85,21 +87,21 @@ git commit -m "type(scope): subject"
 git log --format='%an <%ae> | %cn <%ce>'
 ```
 
-Merge by rebasing the branch onto `main` and fast-forwarding `main` (`git push origin <branch>:main`). Never merge
-through GitHub, whether with a button or with the API (`PUT repos/{owner}/{repo}/pulls/{n}/merge`): "Squash and
-merge" and "Create a merge commit" make the account that merges the author, and "Rebase and merge" makes it the
-committer, so the maintainer would appear in the contributor list. A pull request is closed after its branch has
-been fast-forwarded into `main`. No automation may commit as `github-actions[bot]`. Review every staged change, and
-all history, ignored files and untracked files before publishing.
+Other contributors commit under their own names, and these attribution rules do not apply to them. The maintainer
+merges by rebasing the branch onto `main` and fast-forwarding `main` (`git push origin <branch>:main`), and never
+merges through GitHub, whether with a button or with the API (`PUT repos/{owner}/{repo}/pulls/{n}/merge`): "Squash
+and merge" and "Create a merge commit" make the account that merges the author, and "Rebase and merge" makes it the
+committer, so the maintainer would appear in the contributor list. A pull request is closed after its branch has been
+fast-forwarded into `main`. No automation may commit as `github-actions[bot]`. Review every staged change, and all
+history, ignored files and untracked files before publishing.
 
-The contributor list must show only `claude` and `dependabot[bot]`. If a commit with any other author or committer
-reaches `main`, rewrite it with the identities above, force-push `main` and every affected tag with a lease, and then
-switch the default branch to another branch and back to `main` so that GitHub recomputes the cached list. Verify
-both the contributor count and names in the sidebar of the repository page and
-`git log --format='%an <%ae> | %cn <%ce>' origin/main | sort -u`; the contributors API and graph count authors
-only and can look clean while the sidebar still lists a committer. The `Attribution` workflow runs
-`scripts/check_commit_identities.sh` on every pull request and on every push to `main`, and fails when a commit names
-anyone else as author, committer or co-author; run the script locally before pushing.
+The `Attribution` workflow runs `scripts/check_commit_identities.sh` on every pull request and on every push to
+`main`, and fails when a commit names the maintainer as author, committer or co-author, by address or by GitHub
+account; run the script locally before pushing. If such a commit reaches `main`, rewrite it with the identities above,
+force-push `main` and every affected tag with a lease, and then switch the default branch to another branch and back
+to `main` so that GitHub recomputes the cached list. Verify both the sidebar of the repository page and
+`git log --format='%an <%ae> | %cn <%ce>' origin/main | sort -u`; the contributors API and graph count authors only
+and can look clean while the sidebar still lists a committer.
 
 ## Releases
 
