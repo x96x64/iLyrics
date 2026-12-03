@@ -4,13 +4,13 @@
 
 **A shared typography model suitable for the first measured Lyrics fidelity vertical slice is not yet established.** A small public-system-font model substantially explains ordinary Latin ink geometry, but wrapping remains sensitive to an underidentified paragraph width. Two Japanese cases require different effective sizes under the tested model. The mixed-script case does not establish a general alignment or fallback rule.
 
-The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture remains **retained with qualifications**. This experiment does not contradict deterministic arbitrary-time rendering or justify Metal. Production typography, motion, materials, output transforms, and the `ilyrics` executable are unchanged. No native iOS 27 Music fidelity claim follows from these results.
+The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture remains retained with qualifications. This experiment does not contradict deterministic arbitrary-time rendering or justify Metal. Production typography, motion, materials, output transforms, and the `ilyrics` executable are unchanged. No native iOS 27 Music fidelity claim follows from these results.
 
 ## Starting Evidence and Provenance
 
 The [planning study](../planning-study.md), [architecture spike](architecture-spike.md), [physical-reference validation](physical-reference-validation.md), and [v1 reference profile](../reference-data/v1/profile.json) remain unchanged historical records. Before extension, the four archived typography comparisons reproduced exactly: native ink bounds, selected candidate advances and widths, and threshold-specific first-line mask IoU. The reproduction workflow additionally retains the unbroken S04 diagnostic.
 
-The reference environment remains reported **iPhone 16, iOS 27.0.1, build Unknown**, Default Display Zoom, Text Size 4/7 with the smallest selectable size counted as 1/7, Bold Text off, Reduce Motion off, Reduce Transparency off, Increase Contrast off, Light appearance, and English system and Music languages. No externally researched build identifier was substituted.
+The reference environment remains reported iPhone 16, iOS 27.0.1, build Unknown, Default Display Zoom, Text Size 4/7 with the smallest selectable size counted as 1/7, Bold Text off, Reduce Motion off, Reduce Transparency off, Increase Contrast off, Light appearance, and English system and Music languages. No externally researched build identifier was substituted.
 
 Eight original screenshot sources were analyzed: S02, S03, S04, S05, S07, S08, S09, and S10. S04B denotes the explicit-observed-break comparison of S04, not another capture. The originals are 1179×2556 Display P3 screenshots. All measurements remain in native screenshot pixels with a top-left origin; UIKit points and safe-area semantics are not inferred. Recordings were not reanalyzed during this static gate. Their previously verified metadata and timing findings remain in the historical report.
 
@@ -42,13 +42,13 @@ The Japanese fallback reports requested size 104, an identity font matrix, and w
 
 S04's observed boundary is not reproduced by the unbroken input at widths 983, 987, or 991. Its original unbroken comparison allocates UTF-16 line lengths 20/3; the observed-break input allocates 16/7. S09 likewise wraps unbroken input as 10/5 rather than the observed eight- and seven-character lines. S10's observed two-line structure also requires a boundary constraint under the tested width range.
 
-These are **observed input constraints with unknown source semantics**. The evidence does not distinguish source-authored newlines, content metadata, or another native layout constraint. Width was not reduced to conceal these cases. Automatically matching S02, S03, or S05 also does not prove their source lacks authored breaks.
+These are observed input constraints with unknown source semantics. The evidence does not distinguish source-authored newlines, content metadata, or another native layout constraint. Width was not reduced to conceal these cases. Automatically matching S02, S03, or S05 also does not prove their source lacks authored breaks.
 
 S10 remains explicitly right-aligned as observed. At size 104 and the inherited x=96 canvas origin, its two right ink-edge errors are +2 and 0 pixels; left-edge errors are +2 and −5 pixels. Alignment is therefore evaluated separately from paragraph width and local registration. There is no evidence that mixed script itself selects right alignment.
 
 ## Latin Results and Parameter Stability
 
-At width 987, the shared ordinary Latin fit selects size **104.5**, with case-balanced ink-width RMSE **2.236 pixels**. Sizes are fitted in native raster coordinates, not measured native font settings.
+At width 987, the shared ordinary Latin fit selects size 104.5, with case-balanced ink-width RMSE 2.236 pixels. Sizes are fitted in native raster coordinates, not measured native font settings.
 
 | Case | Line Ink-Width Errors, Pixels | Registered Line IoU at the Baseline Threshold |
 | --- | --- | --- |
@@ -80,23 +80,23 @@ One S09 second-line glyph has uncertain source code-point identity. An alternate
 
 The mixed-script width objective selects size 103.5, with errors −3/+1 and RMSE 2.236 pixels. Its first-line IoU is only 0.733, compared with 0.777 at size 104 and 0.798 at 104.5. Minimizing width alone therefore does not optimize outline agreement. Alpha and luminance sensitivity shift its optimum to 103.75. A single mixed-script case cannot support an exclusion test or a new script-specific rule.
 
-A shared size across ordinary Latin, Japanese, and mixed cases selects 104.5 but has case-balanced width RMSE **10.156 pixels**; S08 is 24 pixels too wide. The evidence rejects promotion of that single-size candidate, not the Core Text architecture.
+A shared size across ordinary Latin, Japanese, and mixed cases selects 104.5 but has case-balanced width RMSE 10.156 pixels; S08 is 24 pixels too wide. The evidence rejects promotion of that single-size candidate, not the Core Text architecture.
 
 ## Baselines, Line Advance, and Paragraph Spacing
 
-Baseline proxies register each candidate line to its screenshot mask and translate the known Core Text baseline into native coordinates. They remain **fitted proxies**, not directly observed native baselines.
+Baseline proxies register each candidate line to its screenshot mask and translate the known Core Text baseline into native coordinates. They remain fitted proxies, not directly observed native baselines.
 
-At Latin size 104.5, per-case first-baseline fits span **789.0–793.83 pixels**. Fitted line advances are S02 125.0, S03 125.5, S04B 129.0, and S05 124.0 pixels. A case-balanced shared regression gives first baseline **791.466**, line advance **125.325**, residual RMSE **1.903**, and maximum absolute residual **3.291 pixels**. These are diagnostic summary parameters, not new rendering constants.
+At Latin size 104.5, per-case first-baseline fits span 789.0–793.83 pixels. Fitted line advances are S02 125.0, S03 125.5, S04B 129.0, and S05 124.0 pixels. A case-balanced shared regression gives first baseline 791.466, line advance 125.325, residual RMSE 1.903, and maximum absolute residual 3.291 pixels. These are diagnostic summary parameters, not new rendering constants.
 
-The earlier approximate baseline y=792 remains compatible with a conservative **±5-pixel investigation band**. There is no justification for a one-pixel baseline acceptance rule. The earlier approximately 128-pixel line advance is not established as universal: independently registered line proxies span 124–129 pixels. S09's fitted advance is 127 pixels; S10's is 128. Neither establishes transfer across states or scripts.
+The earlier approximate baseline y=792 remains compatible with a conservative ±5-pixel investigation band. There is no justification for a one-pixel baseline acceptance rule. The earlier approximately 128-pixel line advance is not established as universal: independently registered line proxies span 124–129 pixels. S09's fitted advance is 127 pixels; S10's is 128. Neither establishes transfer across states or scripts.
 
 Side bearings explain why native ink edges are not identical to the paragraph origin. Partial highlighting, dim glyphs, blur, outline differences, and rasterization can influence registration. Inactive paragraphs are not controlled samples of paragraph spacing: their blur and state differ, and source grouping is unresolved. No universal paragraph-spacing parameter was fitted from the line-advance measurements.
 
 ## Measurement Sensitivity and Remaining Differences
 
-At the default candidate alpha threshold, changing contrast thresholds 15–35 leaves extracted widths unchanged and moves some vertical ink edges by one pixel. Lowering the luminance cutoff changes some edges by up to two pixels. This supports a provisional **0–2-pixel extraction-sensitivity allowance**, not a final geometry tolerance or a complete uncertainty budget.
+At the default candidate alpha threshold, changing contrast thresholds 15–35 leaves extracted widths unchanged and moves some vertical ink edges by one pixel. Lowering the luminance cutoff changes some edges by up to two pixels. This supports a provisional 0–2-pixel extraction-sensitivity allowance, not a final geometry tolerance or a complete uncertainty budget.
 
-S05's third-line width is unchanged when the luminance cutoff decreases from 145 to 100, but IoU rises from **0.640 to 0.863**. The default cutoff excludes parts of dim glyphs. It would be incorrect to attribute that entire discrepancy to font outlines. S09's second line is also threshold-sensitive; at size 103 its IoU ranges approximately 0.735–0.768 over contrast thresholds. Bright S08 is more stable: size-102 IoU ranges 0.923–0.928.
+S05's third-line width is unchanged when the luminance cutoff decreases from 145 to 100, but IoU rises from 0.640 to 0.863. The default cutoff excludes parts of dim glyphs. It would be incorrect to attribute that entire discrepancy to font outlines. S09's second line is also threshold-sensitive; at size 103 its IoU ranges approximately 0.735–0.768 over contrast thresholds. Bright S08 is more stable: size-102 IoU ranges 0.923–0.928.
 
 Localized shape residuals remain even where line widths match. No whole-screen SSIM or PSNR was used. The sensitivity study does not measure physical repeat-capture variability: these are repeated analyses of fixed images. Exact local reproduction and deterministic probe pixels establish tool repeatability only. No final fidelity thresholds are adopted.
 
@@ -112,8 +112,8 @@ A fresh public checkout without `reference-private/` built and passed the comple
 
 ## Next Engineering Gate
 
-Proceed with **state-controlled typography refinement**, not a cross-script fidelity vertical slice. The smallest material unresolved question is whether the Japanese size difference persists when the same glyphs are observed repeatedly in comparable settled active states. The Latin wrap-boundary sensitivity should remain an explicit validation condition; source-authored break semantics must not be guessed.
+Proceed with state-controlled typography refinement, not a cross-script fidelity vertical slice. The smallest material unresolved question is whether the Japanese size difference persists when the same glyphs are observed repeatedly in comparable settled active states. The Latin wrap-boundary sensitivity should remain an explicit validation condition; source-authored break semantics must not be guessed.
 
-Minimum additional evidence: for each Japanese passage represented by S08 and S09, provide **two original recordings of approximately 6–8 seconds**, covering arrival in the active state and at least two seconds of settled readable display. Preserve device settings, record whether Sing is enabled, and avoid manual scrolling during the settled interval. These four short recordings distinguish repeatability and state effects from a fixed script correction; they do not authorize a motion or highlighting-model refinement in this gate. No additional English capture is required immediately. Previously documented temporal and material capture requirements remain separate.
+Minimum additional evidence: for each Japanese passage represented by S08 and S09, provide two original recordings of approximately 6–8 seconds, covering arrival in the active state and at least two seconds of settled readable display. Preserve device settings, record whether Sing is enabled, and avoid manual scrolling during the settled interval. These four short recordings distinguish repeatability and state effects from a fixed script correction; they do not authorize a motion or highlighting-model refinement in this gate. No additional English capture is required immediately. Previously documented temporal and material capture requirements remain separate.
 
 Retain the calibrated candidates and uncertainty bounds in validation tooling. A subsequent measured vertical slice should begin only after a shared rule or defensible state distinction explains Japanese geometry and survives exclusion checks without screenshot-specific size constants.

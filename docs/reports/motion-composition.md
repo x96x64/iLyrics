@@ -8,7 +8,7 @@ A finer critically damped reconstruction improves average held-out error over th
 
 ## Reference Environment and Provenance
 
-The empirical reference remains reported iPhone 16 running iOS 27.0.1, exact build **Unknown**. Reported settings remain Default Display Zoom; Text Size 4/7 counting the smallest selectable size as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; and English system and Music languages. No external build information was substituted.
+The empirical reference remains reported iPhone 16 running iOS 27.0.1, exact build Unknown. Reported settings remain Default Display Zoom; Text Size 4/7 counting the smallest selectable size as 1/7; Bold Text, Reduce Motion, Reduce Transparency, and Increase Contrast off; Light appearance; and English system and Music languages. No external build information was substituted.
 
 V01–V03 retain their established mapping to the comparable English passage. Originals were decoded without modification. Their previous inventory did not include SHA-256 values, so this gate established a private integrity inventory and checked it again after processing. Original decoded PTS match the archived frame lists, all 540 tracked observations reproduce within the public CSV's rounding, and archived coarse-model parameters and residuals reproduce exactly. This is not retrospective verification against an unavailable historical source hash.
 
@@ -26,7 +26,7 @@ A leading-glyph region differs from the complete-line trajectory by a nearly con
 
 A second tracked line supplies a paragraph-rigidity diagnostic. Its mean centroid separation from the first line changes from approximately 119.56–119.65 pixels before movement to 126.59–127.46 pixels afterward. Across the complete window, separation spans approximately 119.37–128.17 pixels. Source contact sheets confirm the same paragraph and the progression from blurred/dim to sharper support.
 
-Different glyph shapes, blur, contrast, and the fourfold reduction affect these two centroids differently. The separation is therefore **not measured native line advance**, and the change does not establish native scaling or baseline animation. Neither a varying line advance nor a font-size correction was introduced. The approximately 325-pixel first-line displacement also does not establish universal paragraph spacing.
+Different glyph shapes, blur, contrast, and the fourfold reduction affect these two centroids differently. The separation is therefore not measured native line advance, and the change does not establish native scaling or baseline animation. Neither a varying line advance nor a font-size correction was introduced. The approximately 325-pixel first-line displacement also does not establish universal paragraph spacing.
 
 ## Candidate Selection and Held-Out Evidence
 
@@ -38,7 +38,7 @@ The finer critical search uses time constants 0.065–0.095 seconds in 0.001-sec
 | --- | --- | ---: | ---: |
 | Cubic Hermite | 0.422 s | 4.061–4.136 px | 16.416–16.991 px |
 | Quintic smoothstep | 0.510–0.512 s | 3.918–3.994 px | 14.928–15.296 px |
-| Critical response | 0.081 s | **2.218–2.253 px** | **8.939–9.816 px** |
+| Critical response | 0.081 s | 2.218–2.253 px | 8.939–9.816 px |
 
 Each recording selects the same critical time constant. Fitted displacement ranges from −324.587 to −324.936 pixels; starting centroids range from 1084.119 to 1084.337 pixels. The candidate is not evidence of Apple's spring constants or implementation.
 
@@ -73,7 +73,7 @@ Output time schedules video and audio. Interface focus events use output time. M
 
 Paragraph translation equals the composition anchor minus its local baseline, plus paragraph position minus evaluated scroll. Positive scroll therefore moves text upward. Media-interval membership is retained as an explicit active-state flag; interface focus determines the fixture’s opacity and scroll, so a synthetic seek does not silently invent a focus event.
 
-The synthetic fixture contains three original paragraphs: two-line Latin, two-line Japanese, and a four-line automatically wrapped Latin paragraph. Focus changes at output seconds 1 and 3; paragraph positions are 0, 325, and 650 native pixels. Those spacings reuse the order of magnitude of the inspected displacement but are **synthetic composition inputs**, not a universal native rule. Paragraph media intervals are 0–1, 1–3, and 3–6 seconds.
+The synthetic fixture contains three original paragraphs: two-line Latin, two-line Japanese, and a four-line automatically wrapped Latin paragraph. Focus changes at output seconds 1 and 3; paragraph positions are 0, 325, and 650 native pixels. Those spacings reuse the order of magnitude of the inspected displacement but are synthetic composition inputs, not a universal native rule. Paragraph media intervals are 0–1, 1–3, and 3–6 seconds.
 
 A common composition first-baseline anchor of 791.25 pixels positions the focused paragraph. Local typography remains unchanged: the Japanese base baseline is 789.25, so its composition placement includes an explicit two-pixel translation. This does not revise the measured Japanese origin or assert a shared native anchor. The Latin rounded synthetic origin and advance remain those of the previous gate.
 
@@ -93,13 +93,13 @@ Delivery uses uniform `contain` into 1080×1920: scale 0.751173709 and horizonta
 
 A small shared `Exporter.video` overload accepts deterministic drawing and PCM callbacks. The previous renderer-specific entry point wraps this overload with its original four-second timeline and audio behavior. H.264/AAC settings, buffer pooling, explicit timestamps, backpressure, endpoint trimming, and atomic publication remain unchanged. This adapter avoids duplicating the AVFoundation writer. `ilyrics` command behavior and production scene code remain unchanged.
 
-The new fixture uses synthetic media-clock tones and output-clock synchronization clicks. It exports 360 frames at exact `n/60` timestamps over six seconds. The qualified run took **14.231 seconds**, or **25.298 effective fps**, on Apple M4/macOS 27.0.1 in a release build. Raster work accounted for 14.065 seconds. Wait metrics overlap between the independent audio/video producers and must not be added to wall time.
+The new fixture uses synthetic media-clock tones and output-clock synchronization clicks. It exports 360 frames at exact `n/60` timestamps over six seconds. The qualified run took 14.231 seconds, or 25.298 effective fps, on Apple M4/macOS 27.0.1 in a release build. Raster work accounted for 14.065 seconds. Wait metrics overlap between the independent audio/video producers and must not be added to wall time.
 
 The compositor currently allocates full native paragraph canvases and temporary Japanese appearance masks per frame. Cached shaping avoids repeated typesetting, but CPU rasterization and copying dominate this bounded run. No GPU readback or new Metal path was introduced. This is a machine-specific short-run observation, not a sustained throughput or memory-growth guarantee; peak memory was not measured in this gate.
 
 ## Verification and Visual Inspection
 
-The complete public suites passed **24 Swift tests** and **53 Python tests**, together with release builds and existing probe, typography, outline, slice, appearance, and Latin checks. New tests cover focus selection, simultaneous event ordering, half-open boundaries, analytic response, interrupted continuity, independent media clocks, invalid events, paragraph ordering, clipping, scheduling, and raw raster equality under reordered requests and fresh renderer instances. A public fitting/probe check verifies held-out synthetic response recovery and Swift/Python analytic agreement.
+The complete public suites passed 24 Swift tests and 53 Python tests, together with release builds and existing probe, typography, outline, slice, appearance, and Latin checks. New tests cover focus selection, simultaneous event ordering, half-open boundaries, analytic response, interrupted continuity, independent media clocks, invalid events, paragraph ordering, clipping, scheduling, and raw raster equality under reordered requests and fresh renderer instances. A public fitting/probe check verifies held-out synthetic response recovery and Swift/Python analytic agreement.
 
 Private Latin calibration and common-origin integration reproduced the version-8 results exactly. All 20 archived V09/V10 Japanese phase comparisons reproduced appearance images, coverage images, and state JSON byte-for-byte. Composition tests additionally compare each cached paragraph's metrics and native raster to the standalone renderer. These preserve local geometry and appearance; synthetic global paragraph placement is a separate operation.
 

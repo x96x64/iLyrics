@@ -20,8 +20,8 @@ Lines flagged `uncertain_boundary` misplaced 17% of their words by more than 300
 
 ## Rules
 
-- **Fallback.** With word granularity, a line with similarity below 0.4, or flagged `uncertain_boundary`, `weak_acoustic_support`, or `weak_separated_support`, is exported as a single span covering the line, so the renderer fills it at a steady pace over the estimated line interval.
-- **Interjections.** The vocable rule for omitting standalone lines now also covers interjections such as woo, hoo, ow, hee, yeah, hey, and the ad-lib "shamone". Lines that mix them with lexical words are kept.
+- Fallback: with word granularity, a line with similarity below 0.4, or flagged `uncertain_boundary`, `weak_acoustic_support`, or `weak_separated_support`, is exported as a single span covering the line, so the renderer fills it at a steady pace over the estimated line interval.
+- Interjections: the vocable rule for omitting standalone lines now also covers interjections such as woo, hoo, ow, hee, yeah, hey, and the ad-lib "shamone". Lines that mix them with lexical words are kept.
 
 In Man in the Mirror, four lines are omitted and fifteen fall back to steady fill; the other lines keep word timing. Tests cover the single-span fallback and the extended interjection rule.
 

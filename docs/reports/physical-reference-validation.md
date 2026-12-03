@@ -4,13 +4,13 @@
 
 The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture is **retained with qualifications**. Physical references expose substantial differences from the deliberately synthetic spike: capture geometry, type size and weight, wrapping, alignment, focus timing, and background variation. They do not demonstrate an architectural obstacle to deterministic reconstruction. No production renderer, timeline, export backend, or existing spike test was changed. Metal is not justified by these measurements.
 
-This gate establishes an initial measured reference and reproducible diagnostics. It does **not** establish native Music fidelity. The next narrow gate is typography calibration in native reference coordinates, using the existing private screenshots before introducing measured motion or materials into a scene.
+This gate establishes an initial measured reference and reproducible diagnostics. It does not establish native Music fidelity. The next narrow gate is typography calibration in native reference coordinates, using the existing private screenshots before introducing measured motion or materials into a scene.
 
 The planning study and architecture-spike report remain unchanged historical records. Their provisional 402×874 canvas and synthetic constants are not physical measurements.
 
 ## Reference Environment and Provenance
 
-The reported device is **iPhone 16, iOS 27.0.1**. The exact device build is **Unknown**. No external build lookup was substituted for device evidence.
+The reported device is iPhone 16, iOS 27.0.1. The exact device build is Unknown. No external build lookup was substituted for device evidence.
 
 | Setting | Reported Value |
 | --- | --- |
@@ -32,7 +32,7 @@ The [internal profile](../reference-data/v1/profile.json) is version 1 of a vali
 
 ## Verified Capture Properties
 
-All screenshots are **1179×2556 RGB PNGs with a Display P3 ICC profile**. All recordings use an MP4-family container and **1180×2556 HEVC Main**, decoded as `yuvj420p`, with full-range (`pc`) Rec.709 matrix, transfer, and primaries metadata. These are declarations in the files, not a calibration of the device display. Audio is **AAC LC, stereo, 44,100 Hz**. Both streams begin at timestamp zero.
+All screenshots are 1179×2556 RGB PNGs with a Display P3 ICC profile. All recordings use an MP4-family container and 1180×2556 HEVC Main, decoded as `yuvj420p`, with full-range (`pc`) Rec.709 matrix, transfer, and primaries metadata. These are declarations in the files, not a calibration of the device display. Audio is AAC LC, stereo, 44,100 Hz. Both streams begin at timestamp zero.
 
 | Source | Video Duration (s) | Audio Duration (s) | Container Video Samples | Decoded Frames | 9-Tick / 10-Tick Intervals |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -41,7 +41,7 @@ All screenshots are **1179×2556 RGB PNGs with a Display P3 ICC profile**. All r
 | V03 | 29.571667 | 29.566259 | 1778 | 1777 | 27 / 1749 |
 | V04 | 19.536667 | 19.531882 | 1175 | 1174 | 18 / 1155 |
 
-Video timestamps use **1/600-second ticks**. The nominal rate is `60/1`, but decoded intervals are 15 or 16.6667 ms. Frame index divided by 60 is therefore not capture time. There are no non-increasing decoded timestamps or longer interior intervals in this corpus. Each recording contains one terminal packet marked for discard; that accounts for the container/decoded count discrepancy. It is not evidence of an interior dropped frame. Display refreshes missed before encoding cannot be excluded.
+Video timestamps use 1/600-second ticks. The nominal rate is `60/1`, but decoded intervals are 15 or 16.6667 ms. Frame index divided by 60 is therefore not capture time. There are no non-increasing decoded timestamps or longer interior intervals in this corpus. Each recording contains one terminal packet marked for discard; that accounts for the container/decoded count discrepancy. It is not evidence of an interior dropped frame. Display refreshes missed before encoding cannot be excluded.
 
 No adjacent decoded frames are byte-identical within the tested 1040×1400 lyric-region crop after fourfold reduction. Nevertheless, 274, 401, 246, and 325 adjacent pairs respectively have mean absolute differences below 0.05 code values in that reduced region. Compression and animated backgrounds prevent interpreting these nearly unchanged regions as proof of duplicate source display frames. No full-screen perceptual duplicate classifier was used.
 
@@ -81,7 +81,7 @@ Inactive lines are visibly blurred and have lower contrast. Their apparent bound
 
 ## Typography Findings
 
-The unchanged spike resolves **Helvetica** for Latin and **HiraginoSans-W3** for Japanese. The diagnostic candidate uses the public Core Text system-font API with the bold symbolic trait; this machine resolves **`.SFNS-Bold`** and **`.HiraKakuInterface-W6`**. These observed macOS names do not identify the native iPhone Music fonts.
+The unchanged spike resolves Helvetica for Latin and HiraginoSans-W3 for Japanese. The diagnostic candidate uses the public Core Text system-font API with the bold symbolic trait; this machine resolves `.SFNS-Bold` and `.HiraKakuInterface-W6`. These observed macOS names do not identify the native iPhone Music fonts.
 
 The spike was tested at 81 native pixels, corresponding to its synthetic size 27 under the explicit three-pixel hypothesis. A small candidate grid tested sizes 99, 102, 104, 105, and 108, with the shared 987-pixel width and 128-pixel line advance. The spike retains its synthetic 111-pixel advance at this test scale, 17 pixels below the fitted reference advance. Whole paragraphs remain shaped together. Timed words or characters were not independently laid out.
 
@@ -120,13 +120,13 @@ Other transitions were inspected but not fitted. Position is the only independen
 
 ## Repeatability and Progressive Highlighting
 
-Settled anchor means in the last half-second of the measurement window are 758.680, 759.564, and 759.370 px: a spread of **0.884 px**. Within-capture standard deviations are 0.523–0.695 px. Changing the tracking-window radius produces median differences of 0.20–0.57 px and transient maxima of 3.71–3.81 px. These observations do not support treating every measured transient position as subpixel ground truth.
+Settled anchor means in the last half-second of the measurement window are 758.680, 759.564, and 759.370 px: a spread of 0.884 px. Within-capture standard deviations are 0.523–0.695 px. Changing the tracking-window radius produces median differences of 0.20–0.57 px and transient maxima of 3.71–3.81 px. These observations do not support treating every measured transient position as subpixel ground truth.
 
 Ordinary English highlighting progresses from left to right through the inspected line, leaving completed regions brighter and upcoming regions dimmer without an observed change in line wrapping. The reconstruction preserves whole-paragraph shaping. Three fixed glyph groups in V01 cross half of their observed contrast range at approximately 0.932, 1.298, and 1.930 seconds. After focus-phase registration, corresponding V02 crossings differ by approximately −19, −2, and −2 ms. The first V03 group is already bright and changes by only four code values; its crossing is rejected as unavailable. The other V03 groups differ by approximately −35 and −2 ms. These are contrast-proxy timings, not verified source word timestamps.
 
 The foreground-minus-background contrast proxy ranges roughly 89–101 code values before a detectable change and 136–195 afterward in the first two recordings. It does not identify alpha, luminance in physical units, or a universal completed/upcoming color. Edge softness could not be isolated from glyph geometry, background variation, and capture rasterization. Japanese and mixed-script screenshots show active/upcoming treatments, but no supplied recording establishes their progression timing. S07 establishes a Sing-related static state and expanded vocal control; ordinary timing measurements are not transferred to Sing.
 
-Provisional **investigation bands**, not fidelity acceptance criteria, are ±2 px for settled-anchor comparisons, approximately ±4 px for this moving-anchor measurement, and ±50 ms for repeated contrast-crossing alignment. The latter accommodates observed variability and capture sampling. Final typography, motion, and material tolerances remain unset. Historical synthetic codec/export thresholds remain separate and unchanged.
+Provisional investigation bands, not fidelity acceptance criteria, are ±2 px for settled-anchor comparisons, approximately ±4 px for this moving-anchor measurement, and ±50 ms for repeated contrast-crossing alignment. The latter accommodates observed variability and capture sampling. Final typography, motion, and material tolerances remain unset. Historical synthetic codec/export thresholds remain separate and unchanged.
 
 ## Interactions and Instrumental Gaps
 
@@ -136,7 +136,7 @@ The instrumental-gap indicator is a distinct three-dot state. In S01, dot x-span
 
 ## Backgrounds and Materials
 
-A foreground-free right-edge strip at x=1120–1160, y=550–2150 was sampled every 120 decoded frames while retaining each selected PTS. Encoded Rec.709 RGB means vary temporally by channel ranges of approximately **35–45 code values in V01**, **13–18 in V02**, **19–26 in V03**, and **13–19 in V04**. Changes in top-to-bottom strip gradients also establish spatially varying evolution.
+A foreground-free right-edge strip at x=1120–1160, y=550–2150 was sampled every 120 decoded frames while retaining each selected PTS. Encoded Rec.709 RGB means vary temporally by channel ranges of approximately 35–45 code values in V01, 13–18 in V02, 19–26 in V03, and 13–19 in V04. Changes in top-to-bottom strip gradients also establish spatially varying evolution.
 
 Comparable passages have different background states. Their first strip means are approximately `(73.70,73.31,66.57)`, `(67.22,66.95,62.50)`, and `(75.60,72.71,66.45)`. This weakens a simple assumption that the background is solely a fixed function of displayed media time. It does not prove randomness: an independent phase, session state, or other deterministic input remains possible. A static blurred backdrop is therefore insufficient for temporal reference reproduction.
 
@@ -144,7 +144,7 @@ Artwork and background colors are visually related in the supplied examples, but
 
 ## Native Layout and Delivery
 
-For a 1179×2556 screenshot reference delivered at 1080×1920, uniform `contain` uses scale **0.751173709**, with **97.1831-pixel horizontal offsets** and no vertical offset. Uniform `cover` uses scale **0.916030534**, with a **−210.6870-pixel vertical offset**, cropping the native top and bottom. Neither changes native wrapping.
+For a 1179×2556 screenshot reference delivered at 1080×1920, uniform `contain` uses scale 0.751173709, with 97.1831-pixel horizontal offsets and no vertical offset. Uniform `cover` uses scale 0.916030534, with a −210.6870-pixel vertical offset, cropping the native top and bottom. Neither changes native wrapping.
 
 An edge-to-edge 9:16 layout that reflows text or moves surrounding UI is an `adapt` presentation. It is not native screenshot reproduction. No adaptation policy was implemented, and the historical synthetic scene's transform remains unchanged.
 
@@ -156,11 +156,11 @@ Python validation provides exact timestamp statistics, uniform transforms, bound
 
 Validation on Apple M4, macOS 27.0.1 build 26A434, Swift 6.4, macOS SDK 27, and FFmpeg/ffprobe 8.1.2 included:
 
-- All **nine existing Swift tests**, including rational scheduling, interruption continuity, event ordering, Core Text coverage, and random-access raw raster equality: passed.
-- **Nine public Python tests** covering timestamp intervals, transforms, model fitting/holdout, arbitrary-order evaluation, mask registration, degeneracy, path escape, and unavailable inputs: passed.
-- Release `ReferenceProbe` build and **eight ordered synthetic evaluations at four timestamps**, plus a new-directory regression run: Swift/Python positions agreed within 1e-9; repeated PNGs were byte-identical on this machine.
-- **Six diagnostic evaluations at four timestamps spanning the measured transition**: repeated PNGs were byte-identical. Original independent diagnostic text was used; the resulting image was visually inspected.
-- Private analysis of **10 screenshots and 4 recordings**: decoded frame/PTS counts matched, all selected inputs were readable, and five typography cases across four screenshots were evaluated. Contact sheets, original screenshots, selected recording frames, control details, and text crops were visually inspected.
+- All nine existing Swift tests, including rational scheduling, interruption continuity, event ordering, Core Text coverage, and random-access raw raster equality: passed.
+- Nine public Python tests covering timestamp intervals, transforms, model fitting/holdout, arbitrary-order evaluation, mask registration, degeneracy, path escape, and unavailable inputs: passed.
+- Release `ReferenceProbe` build and eight ordered synthetic evaluations at four timestamps, plus a new-directory regression run: Swift/Python positions agreed within 1e-9; repeated PNGs were byte-identical on this machine.
+- Six diagnostic evaluations at four timestamps spanning the measured transition: repeated PNGs were byte-identical. Original independent diagnostic text was used; the resulting image was visually inspected.
+- Private analysis of 10 screenshots and 4 recordings: decoded frame/PTS counts matched, all selected inputs were readable, and five typography cases across four screenshots were evaluated. Contact sheets, original screenshots, selected recording frames, control details, and text crops were visually inspected.
 - Fresh public checkout without `reference-private/`: all nine Swift tests, nine Python tests, the release build, deterministic probe checks, and path-guard regression passed. Reference analysis returned `unavailable` before optional dependencies were loaded. The checkout remained clean apart from ignored build/test artifacts.
 
 The first fresh-checkout probe run exposed a Foundation path-alias inconsistency between existing temporary paths and nonexistent output directories. The privacy guard rejected a valid synthetic output before writing it. Resolving the existing parent before appending new path components corrected the defect; a focused regression check covers new output directories. The initial scene-probe build exposed a Swift numeric-type mismatch in a rectangle initializer; it was corrected before validation. One path-guard test initially compared resolved and unresolved macOS temporary-directory paths; the expectation was corrected to test canonical paths. A bytecode-cache check encountered a sandbox restriction and passed after its cache was redirected into ignored artifacts. A resource-reporting wrapper recorded 68.87 seconds for one full private analysis but failed to query a protected system statistic; its exit status was not treated as analysis failure or proof of successful memory measurement. The analysis was separately rerun without that wrapper. No new renderer performance claim or cross-machine raster-equality guarantee follows from this gate.
@@ -169,6 +169,6 @@ The first fresh-checkout probe run exposed a Foundation path-alias inconsistency
 
 Native font identity, exact native baselines, source-authored line breaks, a universal paragraph-spacing rule, UIKit point/safe-area geometry, and state selection remain unresolved. The four typography screenshots do not cover every glyph, punctuation rule, or fallback path. Only one repeated focus transition has a quantitative model comparison. Scale, blur, opacity, highlight-edge softness, Sing timing, Japanese/mixed-script timing, gap timing, interruption latency, and full Lyrics entry/exit remain unmeasured or insufficiently separated. Material reconstruction is limited to broad spatial and temporal observations.
 
-Proceed with **native-space typography calibration**: resolve authored breaks, preserve whole-paragraph shaping, evaluate a shared Latin/CJK metric model against the existing English, Japanese, and mixed-script cases, and retain localized residuals. Do not transfer the candidate sizes directly into the production renderer as universal constants. The existing screenshots are sufficient to begin this gate; no additional capture is required for that immediate work.
+Proceed with native-space typography calibration: resolve authored breaks, preserve whole-paragraph shaping, evaluate a shared Latin/CJK metric model against the existing English, Japanese, and mixed-script cases, and retain localized residuals. Do not transfer the candidate sizes directly into the production renderer as universal constants. The existing screenshots are sufficient to begin this gate; no additional capture is required for that immediate work.
 
 Before a subsequent temporal fidelity gate, the minimum missing evidence is two repetitions each of: an approximately 12-second Japanese/mixed-script passage containing a focus transition and progressive highlighting; an approximately 12-second Sing-enabled passage comparable to an ordinary reference; and an approximately 10-second ordinary instrumental gap continuing into the first lyric. A separate approximately 8-second interaction clip, repeated twice, is needed only when validating interruption behavior: interrupt an active focus transition, then pause and resume. Keep device settings unchanged and preserve original recordings. These captures address specific unresolved behaviors rather than duplicating the measured ordinary English transition.

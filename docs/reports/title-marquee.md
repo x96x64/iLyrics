@@ -8,10 +8,10 @@ October 10, 2026. **The native Lyrics screen scrolls an overflowing title leftwa
 
 The title band was extracted at the capture's native rate of approximately 60 fps for the first 40 seconds. Horizontal displacement was tracked by subpixel correlation of consecutive frames and checked against direct matching of mid-scroll frames with a resting frame. Integrated tracking underestimated displacement by about 1.2%; direct matching gave 254 and 442 pixels where the fitted model below predicts 255 and 440.
 
-- **Easing.** Scrolling is not constant-speed. Speed jumps to about 125 px/s, peaks near 153 px/s about 2 s into the scroll, and decays to rest over the final 5 s. A cubic Bézier, (0.296, 0.340, 0.567, 1.0), fitted over two cycles with an 8.71-s duration leaves an RMS residual of 0.54 px.
-- **Cycle.** One scroll moves the label by its ink width plus a 104-pixel ink gap, after which the second copy occupies the resting position. The measured cycle distance is approximately 908 pixels, a mean speed of 104.3 px/s.
-- **Timing.** The first scroll begins at song time 8.71 s. Successive scrolls begin 13.13 s apart, leaving a 4.42-s pause at rest.
-- **Clip and fades.** Scrolling ink is visible from x = 312, the artwork's right edge, to x = 977. Opacity ramps linearly over about 20 pixels at the left edge and 22 pixels at the right edge; the right fade is also present at rest.
+- Easing: scrolling is not constant-speed. Speed jumps to about 125 px/s, peaks near 153 px/s about 2 s into the scroll, and decays to rest over the final 5 s. A cubic Bézier, (0.296, 0.340, 0.567, 1.0), fitted over two cycles with an 8.71-s duration leaves an RMS residual of 0.54 px.
+- Cycle: one scroll moves the label by its ink width plus a 104-pixel ink gap, after which the second copy occupies the resting position. The measured cycle distance is approximately 908 pixels, a mean speed of 104.3 px/s.
+- Timing: the first scroll begins at song time 8.71 s. Successive scrolls begin 13.13 s apart, leaving a 4.42-s pause at rest.
+- Clip and fades: scrolling ink is visible from x = 312, the artwork's right edge, to x = 977. Opacity ramps linearly over about 20 pixels at the left edge and 22 pixels at the right edge; the right fade is also present at rest.
 
 ## Implementation
 

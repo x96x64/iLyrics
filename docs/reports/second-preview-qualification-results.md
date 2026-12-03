@@ -29,9 +29,9 @@ The first and second sets differ in recordings, so the comparison indicates dire
 
 The 218 unresolved sections fall into three groups:
 
-1. **Omitted vocable lines: 104 sections (5.4% of all).** Sections consisting only of vocables such as "ooh" or "yeah" that the evidence did not accept are omitted from the output by design, following the maintainer's earlier decision to drop untimed ad-libs. The procedure counts them as unresolved. With `--keep-ad-libs` they would be placed rather than omitted, which also counts as unresolved.
-2. **Placed lines: 82 sections (4.2%).** Lines without accepted timing are spread between their neighbours; 43 of these placements still fall within the annotated section and its one-second tolerance.
-3. **One recording longer than ten minutes: 32 sections (1.6%).** The command's documented limit of 600 seconds of audio stopped the alignment.
+1. Omitted vocable lines: 104 sections (5.4% of all). Sections consisting only of vocables such as "ooh" or "yeah" that the evidence did not accept are omitted from the output by design, following the maintainer's earlier decision to drop untimed ad-libs. The procedure counts them as unresolved. With `--keep-ad-libs` they would be placed rather than omitted, which also counts as unresolved.
+2. Placed lines: 82 sections (4.2%). Lines without accepted timing are spread between their neighbours; 43 of these placements still fall within the annotated section and its one-second tolerance.
+3. One recording longer than ten minutes: 32 sections (1.6%). The command's documented limit of 600 seconds of audio stopped the alignment.
 
 Counting placed lines whose steady fill falls in the right section, 90.2% of sections would be shown at the right place in a rendered video.
 

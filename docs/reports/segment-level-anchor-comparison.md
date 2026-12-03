@@ -42,10 +42,10 @@ These errors are conditional on support filtering and compare supplied line anno
 
 ## Failure Localization
 
-1. **Recognition coverage is dominant.** The [lexical comparison](../alignment-data/v12/lexical-comparison.json) found identical raw lexical tokens (242, 488, and 427) under both representations. Within reference-overlapping windows, 5, 15, and 9 occurrences had no raw lexical support under the unchanged edit criterion. Retaining segment text cannot recover words that were never recognized.
-2. **Representation loss is real but small.** Three, eight, and zero missing occurrences had raw lexical support without an eligible correct-region candidate. Segment retention recovered part of this loss and introduced comparable loss through broader shared intervals.
-3. **Window ownership is minor.** Post-selection single-window analysis without midpoint ownership found one additional region, in EN-F02.
-4. **Boundary refinement remains a separate limitation.** Of 73 segment-supported regions, CTC retained seventeen. Chronological conflict, weak lexical agreement, and weak acoustic support remain the most frequent rejection flags.
+1. Recognition coverage is dominant. The [lexical comparison](../alignment-data/v12/lexical-comparison.json) found identical raw lexical tokens (242, 488, and 427) under both representations. Within reference-overlapping windows, 5, 15, and 9 occurrences had no raw lexical support under the unchanged edit criterion. Retaining segment text cannot recover words that were never recognized.
+2. Representation loss is real but small. Three, eight, and zero missing occurrences had raw lexical support without an eligible correct-region candidate. Segment retention recovered part of this loss and introduced comparable loss through broader shared intervals.
+3. Window ownership is minor. Post-selection single-window analysis without midpoint ownership found one additional region, in EN-F02.
+4. Boundary refinement remains a separate limitation. Of 73 segment-supported regions, CTC retained seventeen. Chronological conflict, weak lexical agreement, and weak acoustic support remain the most frequent rejection flags.
 
 ## Performance and Verification
 

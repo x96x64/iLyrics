@@ -8,7 +8,7 @@ The reported stationary tail and interface changes are consistent with the autho
 
 ## Reference Environment and Integrity
 
-The reference remains native Music on an iPhone 16 running reported iOS 27.0.1, build **Unknown**. Existing settings remain Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text off, Reduce Motion off, Reduce Transparency off, Increase Contrast off, Light appearance, and English system and Music languages.
+The reference remains native Music on an iPhone 16 running reported iOS 27.0.1, build Unknown. Existing settings remain Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text off, Reduce Motion off, Reduce Transparency off, Increase Contrast off, Light appearance, and English system and Music languages.
 
 Original V01–V03 hashes match the existing private inventory. Actual presentation timestamps match the archived frame lists. Fresh full-range Rec.709-to-sRGB extraction reproduces the archived native RGB crops byte-for-byte. The archived v10 outline result also matches its committed numerical record. Original media remain unchanged. No new physical captures were required.
 
@@ -20,7 +20,7 @@ New [v12 evidence](../reference-data/v12/appearance.json) records fitted diagnos
 
 The original six-second benchmark was retained unchanged. All 360 presentation states and decoded frames were inspected computationally. Focus events occur at seconds 0, 1, and 3. The final transition starts near scroll position 325, reaches 649.981139 at second 4, and reaches 649.999999999999 by the last frame against target 650. There is no scheduled focus event after second 3. The stationary tail is an intentional endpoint hold, not an incorrectly terminated animation.
 
-Optional-control visibility changes occur exactly at frames **120, 240, and 300**: compact Sing appears, expanded Sing replaces it, and lower/optional controls disappear. Time labels change at integer media seconds. These abrupt authored changes remain useful boundary tests; no arbitrary extra animation was added to conceal them.
+Optional-control visibility changes occur exactly at frames 120, 240, and 300: compact Sing appears, expanded Sing replaces it, and lower/optional controls disappear. Time labels change at integer media seconds. These abrupt authored changes remain useful boundary tests; no arbitrary extra animation was added to conceal them.
 
 A fixed-coordinate audit of transport, bottom controls, handle, compact-control, and expanded-control regions covers every decoded frame. In the original video, regional mean differences above two encoded levels occur only at scheduled visibility boundaries. The largest unscheduled handle difference is 0.869 levels; transport is 0.344 and bottom controls 0.265. Compression produces small fluctuations. This bounded audit does not prove the absence of every subpixel artifact, but establishes no alternating visibility or unexpected one-frame removal in those regions. The new video passes the same audit.
 
@@ -32,7 +32,7 @@ Geometry remains frozen. The principal diagnostic follows the archived common pa
 
 One sharp V01 template at PTS 2825/600 supplies corresponding glyph support. Local background is estimated from the upper and lower eight rows. The template uses positive contrast normalized by its 95th percentile; both per-column and whole-region normalization are tested. An eight-pixel interior inset tests support-window sensitivity. No OCR, new shaping, or geometry fitting is used.
 
-The measured quantity is mean-channel **nonlinear sRGB contrast**, following explicit full-range Rec.709 interpretation. It is neither calibrated luminance nor measured alpha. Background variation, incomplete support, progressive brightness, rasterization, and remaining common-anchor error remain nuisance factors.
+The measured quantity is mean-channel nonlinear sRGB contrast, following explicit full-range Rec.709 interpretation. It is neither calibrated luminance nor measured alpha. Background variation, incomplete support, progressive brightness, rasterization, and remaining common-anchor error remain nuisance factors.
 
 Four bounded hypotheses are compared:
 
@@ -41,7 +41,7 @@ Four bounded hypotheses are compared:
 3. Shared bounded Gaussian blur plus contrast with an immediate focus change.
 4. The same endpoints with cubic-smoothstep interpolation across an explicit focus event.
 
-Blur candidates are 4, 6, 7, 8, and 10 native pixels. Duration candidates are 0.05, 0.10, 0.15, 0.25, 0.35, and 0.45 seconds. Endpoint gains use only observations earlier than −0.2 seconds or later than +0.5 seconds relative to archived fitted onset. The transition is selected from the training recordings; each excluded recording is evaluated without retuning. The inherited sharp V01 template is shared, so these are held-out **appearance parameters**, not fully independent glyph-template validation.
+Blur candidates are 4, 6, 7, 8, and 10 native pixels. Duration candidates are 0.05, 0.10, 0.15, 0.25, 0.35, and 0.45 seconds. Endpoint gains use only observations earlier than −0.2 seconds or later than +0.5 seconds relative to archived fitted onset. The transition is selected from the training recordings; each excluded recording is evaluated without retuning. The inherited sharp V01 template is shared, so these are held-out appearance parameters, not fully independent glyph-template validation.
 
 ## Held-Out Results and Sensitivity
 
@@ -53,9 +53,9 @@ Errors are regional RMS differences on a 0–255 diagnostic scale, with equal we
 | V02 | 9.643 | 9.027 | 7.943 | 7.058 |
 | V03 | 9.694 | 9.425 | 8.403 | 7.863 |
 
-All three primary exclusions select blur **8 pixels** and duration **0.15 seconds**. Interpolated training RMS is 6.985, 7.655, and 7.367 respectively. Held-out inactive-state RMS is 7.398, 5.782, and 6.507; transition-window RMS is 12.358, 9.307, and 9.660. Transition residuals remain larger than aggregate errors.
+All three primary exclusions select blur 8 pixels and duration 0.15 seconds. Interpolated training RMS is 6.985, 7.655, and 7.367 respectively. Held-out inactive-state RMS is 7.398, 5.782, and 6.507; transition-window RMS is 12.358, 9.307, and 9.660. Transition residuals remain larger than aggregate errors.
 
-Fitted inactive contrast gains range from 0.223 to 0.233 and active gains from 0.521 to 0.586. Their ratios range approximately 0.391–0.432. The renderer uses **0.42** as a bounded relative appearance choice; those gains do not identify native compositing alpha. Individual regional exploratory blur optima ranged from roughly 5 to the tested upper limit of 10 pixels, exposing spatial support and background confounding rather than establishing per-glyph blur settings.
+Fitted inactive contrast gains range from 0.223 to 0.233 and active gains from 0.521 to 0.586. Their ratios range approximately 0.391–0.432. The renderer uses 0.42 as a bounded relative appearance choice; those gains do not identify native compositing alpha. Individual regional exploratory blur optima ranged from roughly 5 to the tested upper limit of 10 pixels, exposing spatial support and background confounding rather than establishing per-glyph blur settings.
 
 Whole-region normalization yields held-out interpolated RMS 9.065, 6.239, and 7.125. Interior support yields 10.246, 7.440, and 8.290. The interpolated model retains 8 pixels and 0.15 seconds in all nine normalization/window exclusions. A noninterpolated interior fit selects 10 pixels once, which weakens exact kernel interpretation. Shifting phase by ±1/60 second changes primary held-out interpolated RMS by less than 0.10 levels. These phase shifts are sensitivity tests, not verified native event times.
 

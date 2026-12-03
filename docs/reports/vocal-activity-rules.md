@@ -10,8 +10,8 @@ This gate follows the [separated-vocal CTC report](separated-vocal-ctc-alignment
 
 Both rules apply only when complete-sequence CTC aligns separated vocals. They use the vocal stem's 20-ms RMS level relative to its own 99th-percentile level.
 
-1. **Implausible duration.** An estimate shorter than 40 ms per alignment character is withheld with the flag `implausible_duration`. Across the three recordings, every retained estimate that overlapped its reference lasted at least 53.3 ms per character; the single displaced estimate lasted 30 ms per character.
-2. **Leading inactivity.** An estimate's onset moves to the first frame within it whose level is no more than 30 dB below the reference level. Onsets only move later; offsets and proposals never change. An estimate with no active frame is withheld with `no_vocal_activity`. The trim is recorded as `vocal_onset_trim_us`.
+1. Implausible duration: an estimate shorter than 40 ms per alignment character is withheld with the flag `implausible_duration`. Across the three recordings, every retained estimate that overlapped its reference lasted at least 53.3 ms per character; the single displaced estimate lasted 30 ms per character.
+2. Leading inactivity: an estimate's onset moves to the first frame within it whose level is no more than 30 dB below the reference level. Onsets only move later; offsets and proposals never change. An estimate with no active frame is withheld with `no_vocal_activity`. The trim is recorded as `vocal_onset_trim_us`.
 
 A symmetric rule that extended offsets through continuing vocal activity was examined and rejected: it corrected EN-F01's early offsets but overshot substantially on EN-F02 and EN-F03. A constant offset correction was not introduced, because the early-offset bias may reflect the reference annotation convention rather than acoustic error.
 

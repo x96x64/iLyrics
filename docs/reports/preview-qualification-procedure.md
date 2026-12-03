@@ -28,12 +28,12 @@ A line's status is taken from the report: **aligned** lines have an estimate; **
 
 Set B, per section line, excluding `*` sections from scoring:
 
-1. **Placement accuracy:** the share of scored lines that are aligned and whose estimated interval midpoint lies within the annotated section extended by one second on each side, to allow for the one-second resolution.
-2. **Wrong placement:** the share of scored lines that are aligned but whose midpoint lies outside that tolerance.
-3. **Unresolved rate:** the share of scored lines that are unresolved.
-4. **Word containment:** among words of aligned scored lines, the share whose estimated interval midpoint lies within the extended section.
-5. **Section onset difference** (diagnostic only): estimated line onset minus annotated section start; section boundaries are pauses, not sung onsets, so this is not a timing error.
-6. **Run time and peak memory** per recording, relative to its duration.
+1. Placement accuracy: the share of scored lines that are aligned and whose estimated interval midpoint lies within the annotated section extended by one second on each side, to allow for the one-second resolution.
+2. Wrong placement: the share of scored lines that are aligned but whose midpoint lies outside that tolerance.
+3. Unresolved rate: the share of scored lines that are unresolved.
+4. Word containment: among words of aligned scored lines, the share whose estimated interval midpoint lies within the extended section.
+5. Section onset difference (diagnostic only): estimated line onset minus annotated section start; section boundaries are pauses, not sung onsets, so this is not a timing error.
+6. Run time and peak memory per recording, relative to its duration.
 
 Set A, against the human annotations: line placement at the correct occurrence, unresolved rate, and absolute onset and offset errors of lines and word onsets (median, 95th percentile, and share above 500 ms), as defined in the [M2 procedure](m2-qualification-procedure.md).
 

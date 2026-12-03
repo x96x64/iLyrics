@@ -12,7 +12,7 @@ October 9, 2026. This procedure defines the first locked English evaluation for 
 
 Four commercially released recordings from the maintainer's local library were selected as EN-Q01 through EN-Q04: a mid-tempo disco arrangement, a fast rock arrangement with dense guitar, a ballad-to-gospel arrangement with repeated choruses and choir, and a sparse ballad. All four are by one performer, which falls short of the release plan's target of three performers and limits generalization. Selection, titles, file locations, and original hashes are recorded only in ignored `reference-private/m2/selection.json`. The maintainer authorized local processing on the condition that the original files are never modified; the evaluation reads them in place and verifies their hashes before and after processing.
 
-**No prediction may be produced for EN-Q01 through EN-Q04 until every reference file exists and its hash is recorded.** Thresholds, rules, and parameters must not change after the first locked run.
+No prediction may be produced for EN-Q01 through EN-Q04 until every reference file exists and its hash is recorded. Thresholds, rules, and parameters must not change after the first locked run.
 
 ## Lyrics Files
 
@@ -24,8 +24,8 @@ Browsers generally cannot play the 96-kHz Apple Lossless originals. Lossless 48-
 
 A first attempt at real-time onset and offset tapping proved too error-prone for reliable references. The annotator therefore uses two passes. Open `scripts/annotation/line-annotator.html`, load the listening copy, the vocal stem, and the lyrics file.
 
-1. **Tap starts.** During playback, press `Enter` as each line begins; `Backspace` undoes the last tap. Correct the text of any line that differs from the recording.
-2. **Refine on the waveform.** For each line, a zoomed vocal-stem waveform is shown around the line. Click to place the start at the first sung sound and Shift-click to place the end at the last sung sound; `P` replays the line. Mark genuinely ambiguous boundaries with `U`.
+1. Tap starts. During playback, press `Enter` as each line begins; `Backspace` undoes the last tap. Correct the text of any line that differs from the recording.
+2. Refine on the waveform. For each line, a zoomed vocal-stem waveform is shown around the line. Click to place the start at the first sung sound and Shift-click to place the end at the last sung sound; `P` replays the line. Mark genuinely ambiguous boundaries with `U`.
 
 Export writes `EN-Q0N.sung.txt` and `EN-Q0N.reference.json`. Work is autosaved in the browser. A single maintainer annotation is practical engineering evidence, not independent multi-annotator ground truth; the visual vocal-stem convention may favor energy-based boundaries and is recorded as a limitation.
 

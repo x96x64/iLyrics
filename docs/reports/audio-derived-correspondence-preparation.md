@@ -2,7 +2,7 @@
 
 ## Status and Approval Boundary
 
-October 9, 2026. The first model-free portion of M1 in the [release plan](implementation-release-readiness.md) is implemented. It accepts saved, explicitly audio-only lexical evidence, preserves authoritative lyric occurrences, generates bounded candidates, and reconciles chronological alternatives with skips and abstention. **Whisper has not been provisioned or executed. Its correspondence accuracy and M1 acceptance remain unevaluated.** Bounded CTC refinement of selected anchors is pending the approved acoustic stage; coarse regions never become final timing estimates.
+October 9, 2026. The first model-free portion of M1 in the [release plan](implementation-release-readiness.md) is implemented. It accepts saved, explicitly audio-only lexical evidence, preserves authoritative lyric occurrences, generates bounded candidates, and reconciles chronological alternatives with skips and abstention. Whisper has not been provisioned or executed. Its correspondence accuracy and M1 acceptance remain unevaluated. Bounded CTC refinement of selected anchors is pending the approved acoustic stage; coarse regions never become final timing estimates.
 
 The existing production CLI, project schemas, Swift renderer, timing importers, TIFA/veracity implementations, pronunciation overrides, and review/export behavior remain unchanged. No software license is selected. Restricted research weights are not dependencies of the new model-free path.
 
@@ -64,14 +64,14 @@ The command validates the original audio hash, refuses existing output files, an
 
 ## Pinned Provisioning Proposal
 
-The [machine-readable proposal](../alignment-data/v10/provisioning.json) records exact artifact identities and the 202-file source selection. Its status is **proposed, not authorized**. Public metadata was inspected on October 9, 2026; model/package payloads were not downloaded.
+The [machine-readable proposal](../alignment-data/v10/provisioning.json) records exact artifact identities and the 202-file source selection. Its status is proposed, not authorized. Public metadata was inspected on October 9, 2026; model/package payloads were not downloaded.
 
 | Artifact | Identity | Exact Payload Bytes |
 | --- | --- | ---: |
 | Multilingual `ggml-small.bin` | `ggerganov/whisper.cpp`, revision `5359861c739e955e79d9a303bcbc70fb988958b1`; SHA-256 `1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b` | 487,601,967 |
 | CPU build source | `ggml-org/whisper.cpp`, revision `d1be6fde11ac6e0407606b4e42fe72d34add8037`; 202 Git-blob identities listed in the proposal | 12,445,968 |
 | Isolated CMake 3.31.6 universal2 wheel | SHA-256 `da9d4fd9abd571fd016ddb27da0428b10277010b23bb21e3678f8b9e96e1686e` | 47,224,338 |
-| Total payload | Excludes transport metadata and retry overhead | **547,272,273** |
+| Total payload | Excludes transport metadata and retry overhead | 547,272,273 |
 
 [The model distribution](https://huggingface.co/ggerganov/whisper.cpp/tree/5359861c739e955e79d9a303bcbc70fb988958b1) declares MIT; upstream Whisper explicitly distinguishes its MIT code and weights in the release-plan sources. [Pinned runtime source](https://github.com/ggml-org/whisper.cpp/tree/d1be6fde11ac6e0407606b4e42fe72d34add8037) is MIT with embedded dependency notices. [CMake package metadata](https://pypi.org/pypi/cmake/3.31.6/json) declares Apache-2.0 for the packaging project; [CMake itself](https://cmake.org/licensing/) is BSD-3-Clause with separately noticed bundled components. Preserve notices and verify payload hashes after approved transfer. These licenses do not license evaluation recordings, lyrics, or training-corpus redistribution. No TIFA or veracity weights enter the default proposal.
 
@@ -79,7 +79,7 @@ CMake is unavailable on the current command path. Version 3.31.6 accommodates th
 
 The current environment is macOS 27.0.1 arm64 with the previously documented Apple M4/16-GiB configuration and existing isolated Python 3.12.14/CTC dependencies. The runtime documents Apple Silicon CPU support and approximately 852 MB memory for `small`; local initialization, inference, and peak process-tree memory remain unmeasured. The public [runtime instructions](https://github.com/ggml-org/whisper.cpp/blob/d1be6fde11ac6e0407606b4e42fe72d34add8037/README.md) are compatibility evidence, not a successful local build.
 
-The proposed additional transfer cap is **560,000,000 bytes**. Proposed additional peak allocated storage is **2,000,000,000 bytes**, including the checkpoint and retained wheel; allowances of 220 MiB for CMake extraction, 256 MiB for source/build outputs, 160 MiB for serial analysis/diagnostics, and 512 MiB for fresh public-checkout verification; and remaining margin. These are conservative allocation bounds, not measured installed sizes. Stop before exceeding either cap; do not delete historical assets. No other models, datasets, global packages, or services are included.
+The proposed additional transfer cap is 560,000,000 bytes. Proposed additional peak allocated storage is 2,000,000,000 bytes, including the checkpoint and retained wheel; allowances of 220 MiB for CMake extraction, 256 MiB for source/build outputs, 160 MiB for serial analysis/diagnostics, and 512 MiB for fresh public-checkout verification; and remaining margin. These are conservative allocation bounds, not measured installed sizes. Stop before exceeding either cap; do not delete historical assets. No other models, datasets, global packages, or services are included.
 
 ## Resource Accounting and Next Decision
 
@@ -87,6 +87,6 @@ The comprehensive starting allocation was 14,603,735,040 bytes. After baseline r
 
 The current ceilings remain 15,000,000,000 allocated bytes and 2,000,000,000 cumulative download bytes. Exact historical traffic remains unknown; retain the prior 1.514-GB conservative charge plus a 2-MB allowance for this gate's public source/metadata inspection, totaling 1.516 decimal GB before any provisioning. This is a planning charge, not an exact transfer ledger.
 
-The concrete request is to authorize only the listed provisioning/build/evaluation scope, increase the cumulative download ceiling to **2,100,000,000 bytes**, and increase the comprehensive storage ceiling to **17,000,000,000 bytes**, while enforcing the additional caps above. Current allocation plus the additional 2-GB cap remains below 17 GB. Personal-use intent and permissive upstream licenses do not substitute for this resource approval.
+The concrete request is to authorize only the listed provisioning/build/evaluation scope, increase the cumulative download ceiling to 2,100,000,000 bytes, and increase the comprehensive storage ceiling to 17,000,000,000 bytes, while enforcing the additional caps above. Current allocation plus the additional 2-GB cap remains below 17 GB. Personal-use intent and permissive upstream licenses do not substitute for this resource approval.
 
 **M1 decision: no-go for advancement to complete-song qualification; acoustic evidence is pending, not failed.** No Whisper candidate-availability rate, wrong-chorus count, timing accuracy, runtime, or memory result exists. After approval, verify/build the pinned assets, implement audio-only bounded inference and CTC refinement, develop only on EN-F01, and evaluate unchanged parameters on EN-F02/03. Apply the frozen targets: at least 90% correct-region candidate availability per song, fewer unresolved occurrences than CTC, and no additional unflagged displacement. Separate missing recognition/candidate coverage from incorrect chronological selection and boundary failure. Stop for the smallest identified correction if these targets fail; do not tune evaluation recordings or promote coarse overlap to lexical proof.

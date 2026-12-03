@@ -16,14 +16,14 @@ Alignment ran `align_full_song.py align --separator` on the original 96-kHz Appl
 
 Visual inspection of sampled frames confirmed line-by-line focus, inactive-line blur, the artwork-derived background, and runtime control symbols at their measured positions. The following defects and gaps were found:
 
-1. **Paragraph limits.** A complete song with one paragraph per line exceeded the 64-paragraph bound; limits were raised to 256.
-2. **Presentation integration.** The background, symbols, and gap indicator were available only in diagnostic scenes; `LocalPresentation` now exposes them for local projects, opt-in.
-3. **Line-level export.** The preparation tool's TTML export groups each paragraph of up to four lines into one focus unit and refuses unresolved lines. Native presentation advances line by line, so export must emit one unit per line and handle unresolved lines explicitly.
-4. **Apple Lossless decoding.** The local audio importer rejected the 96-kHz Apple Lossless original with a duration mismatch, although FFmpeg decoded it consistently.
-5. **Mono audio.** The exporter writes mono AAC; stereo preservation is required for a product.
-6. **Throughput.** 17.8 frames per second is below the proposed 20-fps target with all presentation features enabled.
-7. **Viewport.** Lyrics are clipped above the visible controls throughout; native behavior when controls auto-hide during playback is not modeled.
-8. **Workflow.** Five separate tools and manual JSON editing were required; a single command is needed.
+1. Paragraph limits: a complete song with one paragraph per line exceeded the 64-paragraph bound; limits were raised to 256.
+2. Presentation integration: the background, symbols, and gap indicator were available only in diagnostic scenes; `LocalPresentation` now exposes them for local projects, opt-in.
+3. Line-level export: the preparation tool's TTML export groups each paragraph of up to four lines into one focus unit and refuses unresolved lines. Native presentation advances line by line, so export must emit one unit per line and handle unresolved lines explicitly.
+4. Apple Lossless decoding: the local audio importer rejected the 96-kHz Apple Lossless original with a duration mismatch, although FFmpeg decoded it consistently.
+5. Mono audio: the exporter writes mono AAC; stereo preservation is required for a product.
+6. Throughput: 17.8 frames per second is below the proposed 20-fps target with all presentation features enabled.
+7. Viewport: lyrics are clipped above the visible controls throughout; native behavior when controls auto-hide during playback is not modeled.
+8. Workflow: five separate tools and manual JSON editing were required; a single command is needed.
 
 ## Consequences
 

@@ -8,9 +8,9 @@ October 14, 2026. **Instagram Reels crops 51 pixels from each side of a 1080 × 
 
 A frame of the published video was decoded from the source file and fitted to the screenshot by least squares over a region without Instagram interface elements, at the 8-bit gray level. The best fit scales the video by 1.204 and offsets it by −61 pixels horizontally and −2 pixels vertically on the 1179 × 2556 screenshot, with a residual of 10.8 gray levels. The background moves between the screenshot and the decoded frame, which accounts for most of the residual.
 
-- **Height.** The video is scaled to the height of the player, which ends at the top of the bottom navigation bar: 1,920 video pixels occupy 2,312 screen pixels. Nothing is cropped vertically.
-- **Width.** The scaled video is 1,300 screen pixels wide, so 61 screen pixels are cropped from each side: video columns 0–50 and 1,030–1,079 are not shown. The visible width is 979 of 1,080 video pixels.
-- **Effect on the default layout.** The left edge of the lyrics and the header artwork fall about 4 screen pixels from the screen edge, and the More button about 40 pixels from the right edge.
+- Height: the video is scaled to the height of the player, which ends at the top of the bottom navigation bar: 1,920 video pixels occupy 2,312 screen pixels. Nothing is cropped vertically.
+- Width: the scaled video is 1,300 screen pixels wide, so 61 screen pixels are cropped from each side: video columns 0–50 and 1,030–1,079 are not shown. The visible width is 979 of 1,080 video pixels.
+- Effect on the default layout: the left edge of the lyrics and the header artwork fall about 4 screen pixels from the screen edge, and the More button about 40 pixels from the right edge.
 
 The screenshot is the account owner's view of the reel; other viewers' interface differs below the video. The Instagram app version is Unknown. Devices with other display aspect ratios crop by different amounts.
 

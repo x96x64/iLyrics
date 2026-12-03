@@ -2,7 +2,7 @@
 
 ## Status and Preconditions
 
-This is an implementation-ready **conditional procedure**, not an executed evaluation or a new public command contract. Its [readiness report](veracity-evaluation-readiness.md) and [versioned record](../alignment-data/v5/readiness.json) identify unresolved prerequisites. No adapter or VAD evaluation harness currently exists. Do not execute inference until checkpoint scope, material permissions, independent labels, frozen partitions, preprocessing parity, and explicit provisioning approval are recorded.
+This is an implementation-ready conditional procedure, not an executed evaluation or a new public command contract. Its [readiness report](veracity-evaluation-readiness.md) and [versioned record](../alignment-data/v5/readiness.json) identify unresolved prerequisites. No adapter or VAD evaluation harness currently exists. Do not execute inference until checkpoint scope, material permissions, independent labels, frozen partitions, preprocessing parity, and explicit provisioning approval are recorded.
 
 Keep all audio, annotations, checkpoints, environment overlays, features, scores, logs, and diagnostic plots under ignored `artifacts/` or `reference-private/`. Retain originals read-only. Public records may contain aggregate counts, hashes and neutral source IDs; never publish lyric text, audio, private paths, or weights. Network access belongs only to explicitly approved preparation. Evaluation and rendering then remain offline and separate.
 
@@ -56,7 +56,7 @@ A maximum bounded calibration grid remains thresholds 0.41/0.51/0.61 and smoothi
 
 Rerun the frozen spectral/CTC feature extractor on the identical new excerpts using its existing model/configuration, without refitting. Compare all three to the same independently verified annotations. Historical English proxy results (spectral gap activation 100%, CTC vocal-duration recall approximately 13–20%) are motivation, not independent ground truth or a new detector result.
 
-The following **existing command template has not been executed in this gate** and reproduces the separate archived lexical/mismatch comparator, not a new VAD evaluator:
+The following existing command template has not been executed in this gate and reproduces the separate archived lexical/mismatch comparator, not a new VAD evaluator:
 
 ```sh
 python3 scripts/evaluate_acoustic_coverage.py score \

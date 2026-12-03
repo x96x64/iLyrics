@@ -1,6 +1,6 @@
-**Recommendation: proceed with a measurement-led proof of concept, using Swift on macOS, Core Text, Metal/Core Image, and AVFoundation.** Build a deterministic composition engine that models the complete screen, but make Lyrics-focused rendering the initial public release.
+Recommendation: proceed with a measurement-led proof of concept, using Swift on macOS, Core Text, Metal/Core Image, and AVFoundation. Build a deterministic composition engine that models the complete screen, but make Lyrics-focused rendering the initial public release.
 
-High-fidelity Lyrics reproduction is technically plausible. It is **not yet demonstrated for iOS 27**, and pixel-identical reproduction across devices, operating-system versions, and fonts should not be promised. Complete-screen reproduction is also plausible within a defined set of states, but requires substantially more measurement and introduces an unavoidable aspect-ratio decision.
+High-fidelity Lyrics reproduction is technically plausible. It is not yet demonstrated for iOS 27, and pixel-identical reproduction across devices, operating-system versions, and fonts should not be promised. Complete-screen reproduction is also plausible within a defined set of states, but requires substantially more measurement and introduces an unavoidable aspect-ratio decision.
 
 This study uses public sources checked on October 7, 2026. No production code was written, no renderer was benchmarked, and no physical iPhone measurements were performed. All numerical acceptance thresholds below are proposed engineering requirements, not measurements of Apple Music.
 
@@ -18,9 +18,9 @@ This study uses public sources checked on October 7, 2026. No production code wa
 
 The documented behavior above comes from Apple’s current Lyrics and Sing guides. Those guides do not establish exact visual or temporal specifications. [Apple Support](https://support.apple.com/guide/iphone/show-song-credits-and-lyrics-iphb9bf483aa/ios)
 
-Public evidence retrieved here is **insufficient for an implementation-ready numerical iOS 27 appearance specification**. The architecture and work sequence can be settled now; the numerical profile must follow empirical capture. Earlier iOS versions, macOS Music, web players, and replicas are comparison material only.
+Public evidence retrieved here is insufficient for an implementation-ready numerical iOS 27 appearance specification. The architecture and work sequence can be settled now; the numerical profile must follow empirical capture. Earlier iOS versions, macOS Music, web players, and replicas are comparison material only.
 
-**2. Scope and Fidelity Contract.** Define the target as a named profile tied to an observed OS build, device, and settings—for example, an internal `ios27-reference-v1` profile whose manifest records the actual build number.
+2. Scope and Fidelity Contract. Define the target as a named profile tied to an observed OS build, device, and settings, for example an internal `ios27-reference-v1` profile whose manifest records the actual build number.
 
 The first release should support:
 
@@ -43,14 +43,14 @@ Record a capture manifest containing the hardware model, exact OS build, availab
 
 Use this procedure:
 
-1. **Establish static geometry.** Capture original-resolution screenshots of settled states. Preserve original files and color metadata. Measure screen bounds, content margins, baselines, artwork bounds, control centers, clipping edges, and visible chrome.
-2. **Capture continuous behavior.** Record 20–40-second passages spanning several transitions. Repeat each passage at least three times to expose phase variation, timing variation, and content-dependent behavior.
-3. **Inspect recording timestamps.** Determine actual frame cadence, duplicate frames, dropped frames, and variable-frame-rate behavior. A display capable of high refresh does not establish the recording’s sampling rate.
-4. **Capture interactions manually.** Include pause/resume, forward and backward lyric taps, seeking during scrolling, entering/leaving Lyrics, and toggling Sing. Record enough lead-in to recover the preceding state.
-5. **Obtain audio alignment when permitted.** Check whether the recording actually contains usable audio. If absent, use a lawful external synchronized recording or visible playback references, and document the resulting timing uncertainty.
-6. **Supplement when necessary.** External high-speed video can reveal motion missed by screen capture, but requires correction for perspective, rolling shutter, display refresh, and camera exposure. Use screenshots for pixel geometry.
-7. **Extract frames using their presentation timestamps.** Do not treat frame number divided by a nominal rate as ground truth for variable-rate captures.
-8. **Fit and cross-validate.** Fit motion and appearance parameters on one subset; validate on different passages, line lengths, and scripts.
+1. Establish static geometry. Capture original-resolution screenshots of settled states. Preserve original files and color metadata. Measure screen bounds, content margins, baselines, artwork bounds, control centers, clipping edges, and visible chrome.
+2. Capture continuous behavior. Record 20–40-second passages spanning several transitions. Repeat each passage at least three times to expose phase variation, timing variation, and content-dependent behavior.
+3. Inspect recording timestamps. Determine actual frame cadence, duplicate frames, dropped frames, and variable-frame-rate behavior. A display capable of high refresh does not establish the recording’s sampling rate.
+4. Capture interactions manually. Include pause/resume, forward and backward lyric taps, seeking during scrolling, entering/leaving Lyrics, and toggling Sing. Record enough lead-in to recover the preceding state.
+5. Obtain audio alignment when permitted. Check whether the recording actually contains usable audio. If absent, use a lawful external synchronized recording or visible playback references, and document the resulting timing uncertainty.
+6. Supplement when necessary. External high-speed video can reveal motion missed by screen capture, but requires correction for perspective, rolling shutter, display refresh, and camera exposure. Use screenshots for pixel geometry.
+7. Extract frames using their presentation timestamps. Do not treat frame number divided by a nominal rate as ground truth for variable-rate captures.
+8. Fit and cross-validate. Fit motion and appearance parameters on one subset; validate on different passages, line lengths, and scripts.
 
 Required fixtures should include:
 
@@ -71,11 +71,11 @@ Measure position, scale, opacity, and blur separately. A brightening glyph can a
 
 For background motion, determine whether repeated playback produces the same trajectory and phase. If it does not, validate its spatial and temporal characteristics rather than promising a pixelwise match to an unknowable random sequence.
 
-**4. Technology Comparison.** The following judgments are architectural assessments, not benchmark results.
+4. Technology Comparison. The following judgments are architectural assessments, not benchmark results.
 
 | Candidate | Arbitrary-Time Rendering | Typography and Materials | Export and Performance | Portability and Maintenance | Decision |
 |---|---|---|---|---|---|
-| Swift + Core Text + Metal/Core Image | Strong with explicit state evaluation | Best access to Apple text APIs; fully controllable effects; iPhone parity unproven | Direct GPU-to-video path; promising at 1080p60 and higher | macOS-specific renderer; coherent native toolchain | **Choose** |
+| Swift + Core Text + Metal/Core Image | Strong with explicit state evaluation | Best access to Apple text APIs; fully controllable effects; iPhone parity unproven | Direct GPU-to-video path; promising at 1080p60 and higher | macOS-specific renderer; coherent native toolchain | Choose |
 | TypeScript/JavaScript + browser | Strong if every effect derives from supplied time | Good typography; browser/platform differences; custom materials possible | Credible frame capture and encoding; browser and GPU overhead need testing | Broad portability; browser pinning and asset loading add complexity | Strong fallback |
 | Remotion-based implementation | Established frame-driven model | Same browser limitations | Mature programmatic-video workflow | Useful ecosystem; license requires separate consideration | Study, not default dependency |
 | Python + Pillow/Cairo/Skia/MoviePy | Strong at orchestration level | Requires careful shaping backend; no automatic Apple typography advantage | Straightforward export, but CPU image processing and copies can dominate | Portable; native dependencies complicate packaging | Use for measurement and QA |
@@ -91,7 +91,7 @@ Reject Python as the production rendering core because it adds no clear advantag
 
 These are target-specific choices. If Linux rendering becomes mandatory, reconsider the browser or Skia/HarfBuzz route rather than obscuring a macOS dependency behind wrappers.
 
-**5. Recommended Architecture.** Use a Swift package with a platform-independent domain/timeline core and a macOS rendering backend.
+5. Recommended Architecture. Use a Swift package with a platform-independent domain/timeline core and a macOS rendering backend.
 
 The rendering contract should be:
 
@@ -115,7 +115,7 @@ Model the full screen from the beginning:
 | Render settings | Output size, rational fps, color policy, codec, quality, seed |
 | Provenance | Input hashes, resolved fonts, software versions, profile revision |
 
-Use both a **scene hierarchy** and an **effect dependency graph**. Parent-child relationships express transforms, clipping, and opacity. Effect dependencies express operations such as sampling the background behind a material panel. A material must not accidentally blur itself or content composited above it.
+Use both a scene hierarchy and an effect dependency graph. Parent-child relationships express transforms, clipping, and opacity. Effect dependencies express operations such as sampling the background behind a material panel. A material must not accidentally blur itself or content composited above it.
 
 Each node needs stable identity, bounds, local transform, anchor, z-order, clip, opacity, blend mode, and effect parameters. Useful node types are text group, artwork, path/icon, material region, background, mask, and system chrome.
 
@@ -125,11 +125,11 @@ Core Animation can support preview presentation. If used offline at all, set eva
 
 SwiftUI can provide a timeline scrubber, fixture browser, parameter inspector, and preview window around the same renderer. It must not independently determine export layout.
 
-**6. Time, Playback, and Reproducible Motion.** Separate three clocks:
+6. Time, Playback, and Reproducible Motion. Separate three clocks:
 
-- **Output time:** position in the produced video.
-- **Media time:** position in the supplied audio/lyric timeline.
-- **Interface time:** elapsed time driving UI transitions and any background motion.
+- Output time: position in the produced video.
+- Media time: position in the supplied audio/lyric timeline.
+- Interface time: elapsed time driving UI transitions and any background motion.
 
 A pause freezes media time. Whether it freezes a background animation is a measured behavior. A seek changes media time while potentially starting a new interface transition.
 
@@ -159,7 +159,7 @@ Define determinism at three levels:
 
 Record OS, GPU, renderer version, shader version, font fingerprints, color settings, seed, and encoder configuration. Pinning Swift dependencies alone does not pin system fonts or GPU behavior.
 
-**7. Typography and Lyric Behavior.** Shape complete text runs before applying timed highlighting. Preserve shaping across timing boundaries; splitting every word into separately laid-out views can change kerning, ligatures, and wrapping.
+7. Typography and Lyric Behavior. Shape complete text runs before applying timed highlighting. Preserve shaping across timing boundaries; splitting every word into separately laid-out views can change kerning, ligatures, and wrapping.
 
 Maintain a mapping from source text ranges to shaped glyph clusters and visual fragments. Timed units may cross line boundaries, and glyph clusters may not map one-to-one to Unicode characters.
 
@@ -183,7 +183,7 @@ Use explicit line ends and gap intervals where available. Do not automatically h
 
 A timed highlight should operate on shaped glyph masks. Whether progression is a wipe, a discrete change, a softened edge, a glow, or a combination remains an empirical question.
 
-**8. Device Geometry and 9:16 Output.** Use top-left-origin logical device points internally, with floating-point geometry and one explicit output transform. Keep device layout separate from video dimensions.
+8. Device Geometry and 9:16 Output. Use top-left-origin logical device points internally, with floating-point geometry and one explicit output transform. Keep device layout separate from video dimensions.
 
 Use 402×874 points as the provisional iPhone 16 Pro working canvas corresponding to 1206×2622 at 3×; verify logical bounds, display zoom, safe areas, and capture dimensions on the actual device before freezing the preset. Do not infer safe-area insets from the display resolution.
 
@@ -197,13 +197,13 @@ There are three distinct output policies:
 
 For the specified physical display dimensions, fitting height into 1080×1920 produces an approximately 883-pixel-wide image, leaving approximately 98 pixels on each side. Filling the width instead produces approximately 2348 pixels of height, requiring roughly 428 pixels of vertical cropping. These are geometric calculations, not UI measurements.
 
-**Default full-screen fidelity output should use `contain`.** A borderless 9:16 composition can be offered as `adapt`, clearly identified as adapted. Nonuniform stretching should not be supported.
+Default full-screen fidelity output should use `contain`. A borderless 9:16 composition can be offered as `adapt`, clearly identified as adapted. Nonuniform stretching should not be supported.
 
 Represent safe areas, status content, home indicator, rounded display mask, and Dynamic Island occlusion separately. Determine which elements are actually present in screenshots and recordings; physical display occlusion is not automatically application content.
 
 Other portrait presets can share constraints, but should remain unvalidated until tested. Do not label interpolated geometry as a measured device profile.
 
-**9. Materials and Video Export.** Choose a native pipeline:
+9. Materials and Video Export. Choose a native pipeline:
 
 1. Resolve and decode assets.
 2. Shape text and compile layout.
@@ -247,7 +247,7 @@ FFmpeg is valuable as an optional encoder/muxer, media probe, and validation too
 
 `AVVideoCompositionCoreAnimationTool` is a credible alternative for layered video composition, but adds another animation evaluation path. Use direct frame rendering and writing for the primary architecture; evaluate that tool only if a concrete export requirement justifies it. [Apple Developer Documentation](https://developer.apple.com/documentation/avfoundation/avvideocompositioncoreanimationtool)
 
-**10. Prior Work and Reuse.**
+10. Prior Work and Reuse.
 
 | Project | What to Study or Reuse | Boundary |
 |---|---|---|
@@ -264,9 +264,9 @@ AMLL is the most relevant visual prior art found. Its README explicitly describe
 
 libass is an ISC-licensed ASS/SSA renderer. MoviePy supplies general cross-platform video editing. MetalPetal demonstrates image-graph optimizations, but its own documentation notes that stronger comparative performance claims need benchmark data. [GitHub](https://github.com/libass/libass)
 
-**No mature project found in this review establishes the complete requested combination:** native iOS 27 iPhone fidelity, independently evaluated arbitrary timestamps, full composition, documented device geometry, and deterministic offline video export. This is a bounded research finding, not proof that no unpublished or unindexed implementation exists.
+No mature project found in this review establishes the complete requested combination: native iOS 27 iPhone fidelity, independently evaluated arbitrary timestamps, full composition, documented device geometry, and deterministic offline video export. This is a bounded research finding, not proof that no unpublished or unindexed implementation exists.
 
-**11. Inputs and Normalization.** Accept local, user-supplied assets. Rendering should require no service connection.
+11. Inputs and Normalization. Accept local, user-supplied assets. Rendering should require no service connection.
 
 | Input | Contract |
 |---|---|
@@ -294,7 +294,7 @@ Define offsets unambiguously:
 
 Initial playback rates should be limited to 0 and 1. Variable-rate audio with pitch handling is a separate feature.
 
-**12. Proposed CLI.** Use `lyricrender` as a placeholder pending name clearance.
+12. Proposed CLI. Use `lyricrender` as a placeholder pending name clearance.
 
 Adopt Git-style subcommands; readable long options and explicit diagnostics informed by ripgrep; output/configuration conventions informed by yt-dlp; explicit media parameters informed by FFmpeg; and straightforward still-image output informed by ImageMagick. These are design influences, not a claim that their option grammars are identical. [git Documentation](https://git-scm.com/docs/git)
 
@@ -350,10 +350,10 @@ Refuse overwrite unless explicitly authorized by `--overwrite`. Define stable ex
 
 Keep appearance constants inside the versioned reference profile. Public options should express user intent—scene, device, timing, output—not expose dozens of spring and blur parameters.
 
-**13. Validation and Acceptance.** Maintain two distinct suites:
+13. Validation and Acceptance. Maintain two distinct suites:
 
-- **Public offline regression suite:** original or redistributable lyrics, audio, artwork, and fonts; no Apple Music, subscription, or network.
-- **Reference fidelity suite:** controlled native captures and matching metadata, retained or distributed only as permitted.
+- Public offline regression suite: original or redistributable lyrics, audio, artwork, and fonts; no Apple Music, subscription, or network.
+- Reference fidelity suite: controlled native captures and matching metadata, retained or distributed only as permitted.
 
 Synthetic fixtures test the implementation, but cannot alone prove resemblance to native Music. Native captures establish fidelity. When lawful matching media cannot be distributed, publish measurement summaries and sanitized geometry/motion fixtures rather than commercial media.
 
@@ -387,7 +387,7 @@ Have at least three reviewers inspect randomized A/B clips at normal speed and f
 
 If capture uncertainty exceeds the claimed tolerance, the fidelity claim is a no-go until measurement improves.
 
-**14. Repository, Releases, and Rights.** Use clear package boundaries:
+14. Repository, Releases, and Rights. Use clear package boundaries:
 
 | Module | Responsibility |
 |---|---|
@@ -421,13 +421,13 @@ Rights considerations are release requirements, not legal advice:
 - Audit dependency licenses before reuse, especially AMLL and Remotion.
 - Keep a licensed fallback-font mode, clearly indicating that it cannot satisfy the canonical typography claim.
 
-**15. Decisive Recommendation and Implementation Blueprint.** **High-fidelity iOS 27 Lyrics reproduction is a conditional go.** A convincing, measured recreation of a defined device/build and fixture set is a realistic objective. Universal pixel identity is not.
+15. Decisive Recommendation and Implementation Blueprint. High-fidelity iOS 27 Lyrics reproduction is a conditional go. A convincing, measured recreation of a defined device/build and fixture set is a realistic objective; universal pixel identity is not.
 
-**Complete visible Music-screen reproduction is also a conditional go, but belongs after the Lyrics release.** Preserving the entire native composition in a 9:16 video requires `contain`; edge-to-edge 9:16 output is an adaptation or crop.
+Complete visible Music-screen reproduction is also a conditional go, but belongs after the Lyrics release. Preserving the entire native composition in a 9:16 video requires `contain`; edge-to-edge 9:16 output is an adaptation or crop.
 
-Choose **Swift + Core Text + Metal/Core Image + AVFoundation**, with a full-screen scene model, compiled event timeline, and immutable arbitrary-time presentation snapshots. Study AMLL, Remotion, MetalPetal, libass/Aegisub, and Apple’s rendering/export examples. Reuse permissively licensed infrastructure where appropriate; independently implement the canonical appearance from measurements.
+Choose Swift + Core Text + Metal/Core Image + AVFoundation, with a full-screen scene model, compiled event timeline, and immutable arbitrary-time presentation snapshots. Study AMLL, Remotion, MetalPetal, libass/Aegisub, and Apple’s rendering/export examples. Reuse permissively licensed infrastructure where appropriate; independently implement the canonical appearance from measurements.
 
-The smallest useful proof of concept is one **12–15-second authored scene** containing Latin/Japanese multiline lyrics, one measured focus transition, an interrupted transition or seek, timed highlighting, a short gap, artwork, a representative material, and several original controls. Produce native-reference geometry and 1080×1920 `contain` output, random-access stills, and an encoded 60 fps video with synthetic audio markers.
+The smallest useful proof of concept is one 12–15-second authored scene containing Latin/Japanese multiline lyrics, one measured focus transition, an interrupted transition or seek, timed highlighting, a short gap, artwork, a representative material, and several original controls. Produce native-reference geometry and 1080×1920 `contain` output, random-access stills, and an encoded 60 fps video with synthetic audio markers.
 
 | Phase | Deliverable | Go Criteria | No-Go or Required Response |
 |---|---|---|---|

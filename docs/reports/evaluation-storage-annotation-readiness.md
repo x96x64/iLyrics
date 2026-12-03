@@ -14,7 +14,7 @@ The revised [resource policy](evaluation-resource-policy.md) records the approve
 | `reference-private/`, including originals and derived visual analysis | 4,862,353,408 | 4.862 | 4.528 |
 | Current `.build/` | 984,068,096 | 0.984 | 0.916 |
 | Seven retained public-verification checkouts | 3,021,520,896 | 3.022 | 2.814 |
-| **Total** | **13,147,078,656** | **13.147** | **12.244** |
+| Total | 13,147,078,656 | 13.147 | 12.244 |
 
 This confirms the user's rounded 4.0/4.5-GiB directory readings. The historical 5.515-GB inventory used alignment-only roots and five related checkouts. The broader charge includes every visual/reference output, the current build, and earlier architecture/typography verification checkouts. Whole-root totals include their descendants once; external interpreter symlinks reference a shared existing runtime. Directory allocation is not an APFS unique-extent measurement. Approximately 37.929 GB (35.324 GiB) of filesystem capacity remained available. Nothing was deleted or excluded to fit the ceiling. The user approved a 15-GB ceiling with this complete scope. Reverification reproduced the same total, leaving 1,852,921,344 bytes of budget headroom; available filesystem capacity was 40,181,760,000 bytes.
 
