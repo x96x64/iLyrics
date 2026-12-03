@@ -119,6 +119,17 @@ has at least three lines, about 300 characters of prose. Preserve completed repo
 findings in new reports; the planning study and `docs/*-data` directories are historical too. Do not select a software
 license without a separate explicit decision.
 
+Before committing, pushing or otherwise publishing a change that adds or edits documentation, code comments or commit
+messages, review the changed text with the humanizer skill and apply its findings. Documentation includes Markdown files
+such as `README.md`, `CHANGELOG.md` and the files under `docs/`, and the bodies of pull requests and release notes. For
+a commit message, review the body; the subject keeps the Conventional Commits form that commitlint enforces
+(`type(scope): subject`, lowercase, imperative, at most 72 characters), and no finding may change that form. Review only
+the changed prose, comments and commit messages, and leave code, string literals, test data and lyrics data unchanged.
+Do not apply a finding that would change a fact, a number, a condition or the strength of a claim. When a finding
+conflicts with another rule in this file, such as ASCII quotes, title-case headings or the bold verdict sentence of a
+report, this file takes precedence. State in the completion report which text the review covered and which findings were
+not applied, and why.
+
 ## Conventions
 
 These conventions are deliberately flexible: change one in a `docs:` commit when a better form is found, and keep
