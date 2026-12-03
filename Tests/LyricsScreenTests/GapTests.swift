@@ -51,23 +51,86 @@ struct GapTests {
     }
     @Test func exitFadesLinearlyAndCompletesBeforeTheGapEnds() throws {
         let g = GapIndicator.fitted
-        // Measured: the fade lasts about 0.15 s and is complete 0.77 s before the next line's first word.
-        #expect(g.exitLead == 0.77 && g.fadeOut == 0.15)
+        // Measured on 18 exits: the fade lasts about 0.22 s and is complete 0.40 s before the next line's first word.
+        #expect(g.exitLead == 0.40 && g.fadeOut == 0.22)
         let vanish = 16 - g.exitLead
         let half = g.evaluate(elapsed: vanish - g.fadeOut / 2, duration: 16)!
         #expect(abs(half.visibility - 0.5) < 1e-9)
         let before = g.evaluate(elapsed: vanish - g.fadeOut, duration: 16)!
         let end = g.evaluate(elapsed: vanish - 1e-9, duration: 16)!
         #expect(before.visibility == 1 && end.visibility < 1e-6)
-        #expect(end.scale <= GapIndicator.exitScale + 1e-6 && before.scale > end.scale - 0.06)
+        #expect(abs(end.scale - GapIndicator.exitScale) < 1e-3 && before.scale > end.scale)
         #expect(g.evaluate(elapsed: vanish, duration: 16) == nil)
-        #expect(g.evaluate(elapsed: 16 - 0.5, duration: 16) == nil)
+        #expect(g.evaluate(elapsed: 16 - 0.3, duration: 16) == nil)
+    }
+    @Test func exitGrowsToTheLargestSizeThenShrinksAndVanishes() throws {
+        // Measured on 18 exits: smallest size (33 px) until 1.75 s before the next line, growth to 43.7 px, then
+        // shrinking to about 0.64 while the fade completes. The pulse is locked to the exit for any gap length.
+        let g = GapIndicator.fitted
+        for duration in [9.5, 12.0, 16.0, 23.7, 61.0] {
+            let vanish = duration - g.exitLead
+            let low = vanish - GapIndicator.releaseLead
+            let small = g.evaluate(elapsed: low, duration: duration)!
+            #expect(abs(small.scale - (1 - 2 * g.amplitude)) < 1e-6)
+            let peak = g.evaluate(elapsed: vanish - GapIndicator.shrinkDuration, duration: duration)!
+            #expect(peak.scale > 0.995)
+            // Growth is monotonic from the smallest size to the peak, then the group shrinks monotonically.
+            var previous = small.scale
+            for i in 1...20 {
+                let t = low + Double(i) * (GapIndicator.releaseLead - GapIndicator.shrinkDuration) / 20
+                let s = g.evaluate(elapsed: t, duration: duration)!.scale
+                #expect(s >= previous - 1e-12)
+                previous = s
+            }
+            for i in 1...20 {
+                let t = vanish - GapIndicator.shrinkDuration + Double(i) * GapIndicator.shrinkDuration / 20 - 1e-9
+                let s = g.evaluate(elapsed: t, duration: duration)!.scale
+                #expect(s <= previous + 1e-12)
+                previous = s
+            }
+        }
+    }
+    @Test func scrollLeavingAGapStartsLaterTheFartherBelowTheNextParagraph() throws {
+        // Measured on 18 exits: the next paragraph starts first and each paragraph below follows 0.00022 s per pixel
+        // later (0.046 s at 200 px, 0.142 s at 700 px); all end at the same rigid layout positions.
+        let slot = GapIndicator.slotHeight
+        let positions = [slot, slot + 200, slot + 400, slot + 900]
+        let paragraphs = try positions.enumerated().map { i, y in
+            CompositionParagraph(
+                input: .latin(text: "Synthetic line \(i)"), position: y, begin: Time(20 + 3 * Int64(i)),
+                end: Time(22 + 3 * Int64(i)))
+        }
+        let composition = try LyricsComposition(
+            paragraphs: paragraphs,
+            events: [
+                .init(Time(0), order: 0, gap: 0), .init(Time(2000, 100) - Time(37, 100), order: 1, paragraph: 0),
+            ],
+            gaps: [.init(position: 0, begin: Time(0), end: Time(20))], stagger: .measured)
+        let begin = 20 - GapIndicator.exitFocusLead
+        func moved(_ i: Int, _ seconds: Double) -> Double {
+            let before = composition.evaluate(Time(Int64((begin - 0.01) * 1000), 1000)).paragraphs[i].translationY
+            return before - composition.evaluate(Time(Int64(seconds * 1000), 1000)).paragraphs[i].translationY
+        }
+        // Shortly after the start only the next paragraph has moved, and the farther ones start in order of distance.
+        #expect(moved(0, begin + 0.04) > 20 && moved(1, begin + 0.04) < 1)
+        #expect(moved(1, begin + 0.07) > 1 && moved(3, begin + 0.07) < 1)
+        let delay = FocusStagger.exit.delay(below: 900)
+        #expect(abs(delay - 0.198) < 1e-9 && abs(FocusStagger.exit.delay(below: 200) - 0.044) < 1e-9)
+        // Once settled every paragraph has moved by the same amount, so spacing is preserved.
+        let settled = begin + 1.5
+        #expect(abs(moved(0, settled) - moved(3, settled)) < 1e-3)
+        // A rigid composition keeps the exit rigid.
+        let rigid = try LyricsComposition(
+            paragraphs: paragraphs, events: composition.events,
+            gaps: [.init(position: 0, begin: Time(0), end: Time(20))])
+        let r0 = rigid.evaluate(Time(Int64((begin + 0.04) * 1000), 1000)).paragraphs
+        #expect(abs((r0[0].translationY - r0[3].translationY) - (positions[0] - positions[3])) < 1e-6)
     }
     @Test func gapThresholdAndExitScrollAreMeasuredConstants() throws {
         // Inferred between native observations: no dots for 4.5, 7.05 and 5.3 s silences, dots for 9.5 s.
         #expect(GapIndicator.minimumGap == 8)
-        // The next line takes focus 0.09 s after the dots are gone, and the list moves 198 px (196-200 measured).
-        #expect(abs(GapIndicator.exitFocusLead - (GapIndicator.fitted.exitLead - 0.09)) < 1e-9)
+        // The next line starts to move 0.03 s after the dots are gone, and the list moves 198 px (196-200 measured).
+        #expect(abs(GapIndicator.exitFocusLead - (GapIndicator.fitted.exitLead - 0.03)) < 1e-9)
         #expect(GapIndicator.slotHeight == 198)
         // Critically damped remaining fraction of the exit scroll against the native 0.53/0.28/0.18/0.05/0.02.
         let tau = GapIndicator.exitTau
@@ -86,8 +149,9 @@ struct GapTests {
         // The first dot starts to fill at the opening delay, and the pulse shrinks from its largest size afterwards.
         let started = g.evaluate(elapsed: g.openingDelay + 0.2, duration: 20, opening: true)!
         #expect(started.fills[0] > 0 && started.fills[1] == 0)
-        let later = g.evaluate(elapsed: g.openingDelay + g.period / 2, duration: 20, opening: true)!
-        #expect(abs(later.scale - (1 - 2 * g.amplitude)) < 1e-9)
+        // The period is adjusted so that the pulse is smallest at the start of the release.
+        let low = 20 - g.exitLead - GapIndicator.releaseLead
+        #expect(abs(g.evaluate(elapsed: low, duration: 20, opening: true)!.scale - (1 - 2 * g.amplitude)) < 1e-6)
         #expect(g.evaluate(elapsed: 20, duration: 20, opening: true) == nil)
         #expect(
             g.evaluate(elapsed: 7, duration: 20, opening: true) == g.evaluate(elapsed: 7, duration: 20, opening: true))

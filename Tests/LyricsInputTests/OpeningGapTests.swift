@@ -43,15 +43,15 @@ extension AudioSceneTests {
         let scene = try Self.scene()
         let r = scene.renderer
         let c = r.screen.composition
-        // The first line takes focus 0.68 s before its onset; the dots are gone 0.09 s earlier (5.23 s).
-        let lead = Time(532, 100)
-        let gone = Time(523, 100)
+        // The first line starts to move 0.37 s before its onset; the dots are gone 0.03 s earlier (5.60 s).
+        let lead = Time(563, 100)
+        let gone = Time(560, 100)
         #expect(c.evaluate(gone - Time(1, 1_000_000)).focus == -1)
         #expect(c.evaluate(gone - Time(1, 1_000_000)).gaps[0].state != nil)
         #expect(c.evaluate(gone).gaps[0].state == nil)
         #expect(c.evaluate(lead - Time(1, 1_000_000)).focus == -1)
         #expect(c.evaluate(lead - Time(1, 1_000_000)).gaps[0].state == nil)
-        for time in [lead, lead + Time(1, 60), Time(28, 5), Time(5999, 1000), Time(6)] {
+        for time in [lead, lead + Time(1, 60), Time(29, 5), Time(5999, 1000), Time(6)] {
             let s = c.evaluate(time)
             #expect(s.focus == 0 && s.gaps[0].state == nil)
             let noMarker = CompositionSnapshot(
