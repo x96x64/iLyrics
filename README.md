@@ -90,10 +90,16 @@ ilyrics models remove   # delete the installed models
 Prepare an unprotected recording and a UTF-8 `lyrics.txt` containing the matching lead lyrics in sung order, one line per line, in English or, with `--language ja`, in Japanese. Replace the example paths below with your files. For a reproducible rendering check without a recording of your own, use the [supplied-timing example](https://github.com/x96x64/iLyrics/blob/main/docs/rendering-example.md); its generated tones do not test automatic synchronization.
 
 ```bash
+# 1. Check the environment
+ilyrics doctor
+
+# 2. Render a video from a recording and plain lyrics
+ilyrics render song.m4a lyrics.txt -o video.mp4
+```
 
 ## Usage Overview
 
-```
+```text
 ilyrics render AUDIO LYRICS -o VIDEO.mp4 [options]
 ilyrics align  AUDIO LYRICS -o LYRICS.ttml [options]
 ilyrics models install | status | remove
@@ -103,7 +109,9 @@ ilyrics doctor
 `render` produces a video. Plain text lyrics (`.txt`) are aligned first; timed lyrics (`.ttml`, `.lrc`) are used as supplied. `align` stops after synchronization and writes word-timed TTML, which you can inspect, correct, and render later. The title, artist, and artwork are read from the audio file's metadata; `--title`, `--artist`, and `--artwork` override them. Exit status is 0 on success, 1 on a runtime failure, and 2 on a usage error.
 
 ```bash
-
+# Align first, check or correct the timing, then render the corrected file
+ilyrics align song.m4a lyrics.txt -o lyrics.ttml
+ilyrics render song.m4a lyrics.ttml -o video.mp4
 ```
 
 The complete option table and the environment variables are in the [command reference](https://github.com/x96x64/iLyrics/blob/main/docs/commands.md). The lyrics syntax, the timed formats and the audio limits are in [Lyrics Input Formats](https://github.com/x96x64/iLyrics/blob/main/docs/input-formats.md). To check an alignment and correct it by hand, read [Reviewing and Correcting an Alignment](https://github.com/x96x64/iLyrics/blob/main/docs/reviewing-alignment.md). The pipeline and its measured performance are described in [How It Works](https://github.com/x96x64/iLyrics/blob/main/docs/how-it-works.md).
