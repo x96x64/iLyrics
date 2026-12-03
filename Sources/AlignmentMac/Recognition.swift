@@ -112,9 +112,17 @@ public func alignLyricsWithEvidence(
         throw AlignmentError.invalid("Text cannot be represented by the recognition model")
     }
     let emissions = try model.emissions(vocals)
-    let spans = try ctcPath(
-        emissions, targets: targets.tokens.map { model.vocabulary[$0]! }, blank: model.blank,
-        openBlanks: boundaryPenalty == nil ? [] : lineBoundaryBlanks(targets), openPenalty: boundaryPenalty ?? 0)
+    let ids = targets.tokens.map { model.vocabulary[$0]! }
+    let open = boundaryPenalty == nil ? Set<Int>() : lineBoundaryBlanks(targets)
+    var spans = try ctcPath(
+        emissions, targets: ids, blank: model.blank, openBlanks: open, openPenalty: boundaryPenalty ?? 0)
+    if let first = spans {
+        spans = try StrandedTails.repair(first, targets: targets) {
+            try ctcPath(
+                emissions, targets: ids, blank: model.blank, openBlanks: open, openPenalty: boundaryPenalty ?? 0,
+                interiorBlanks: StrandedTails.interiorBlanks(targets), interiorCost: StrandedTails.interiorBlankCost)
+        }
+    }
     var rows = try proposals(
         source, duration: durationMicroseconds, emissions: emissions, targets: targets, spans: spans,
         vocabulary: model.vocabulary, blank: model.blank)

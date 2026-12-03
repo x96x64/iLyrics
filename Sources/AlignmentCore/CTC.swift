@@ -107,9 +107,12 @@ public func lineBoundaryBlanks(_ targets: TextTargets) -> Set<Int> {
 /// `openBlanks` names blank states, by the index of the target that follows them (`targets.count` for the final
 /// blank), that also absorb any frame at its best label score less `openPenalty` per frame. Placed at line
 /// boundaries, they let sung material missing from the lyrics (an unlisted rap or ad-lib) pass between lines instead
-/// of stretching a neighbouring line over it. The default, no open blanks, reproduces the Python reference.
+/// of stretching a neighbouring line over it. `interiorBlanks` names blank states in the same way that cost
+/// `interiorCost` per frame, which discourages a line from resting on a blank between two of its own characters. The
+/// defaults, no open blanks and no interior cost, reproduce the Python reference.
 public func ctcPath(
-    _ emissions: [[Double]], targets: [Int], blank: Int = 0, openBlanks: Set<Int> = [], openPenalty: Double = 0
+    _ emissions: [[Double]], targets: [Int], blank: Int = 0, openBlanks: Set<Int> = [], openPenalty: Double = 0,
+    interiorBlanks: Set<Int> = [], interiorCost: Double = 0
 ) throws -> [[Int]]? {
     let frames = emissions.count
     guard !targets.isEmpty, targets.count <= 12000, frames > 0, frames <= 60000 else {
@@ -131,6 +134,7 @@ public func ctcPath(
     var scores = [Double](repeating: -.infinity, count: count)
     scores[0] = 0
     let skip = labels.enumerated().map { j, v in j > 1 && v != blank && v != labels[j - 2] }
+    let restCost = (0..<count).map { j in j % 2 == 0 && interiorBlanks.contains(j / 2) ? interiorCost : 0 }
     let open = (0..<count).map { j in j % 2 == 0 && openBlanks.contains(j / 2) }
     let anyOpen = open.contains(true)
     var trace = [UInt8](repeating: 0, count: (cells + 3) / 4)
@@ -152,7 +156,8 @@ public func ctcPath(
                 value = scores[j - 2]
                 choice = 2
             }
-            next[j] = value + (open[j] ? max(emission[labels[j]], wildcard) : emission[labels[j]])
+            next[j] =
+                value + (open[j] ? max(emission[labels[j]], wildcard) : emission[labels[j]]) - restCost[j]
             if choice != 0 {
                 let cell = base + j
                 trace[cell >> 2] |= choice << UInt8((cell & 3) * 2)
