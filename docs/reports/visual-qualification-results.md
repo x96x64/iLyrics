@@ -55,10 +55,10 @@ Per capture, iLyrics minus native:
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | N01 | 59, 60 | −0.23 s | −0.07 s | +0.03 s | 74% | 10.1 (28) |
 | N02 | 51, 58 | +0.07 s | −0.07 s | +0.20 s | 52% | 16.0 (6) |
-| N03 | 56, 57 | −0.22 s | −0.07 s | 0.00 s | 66% | — |
+| N03 | 56, 57 | −0.22 s | −0.07 s | 0.00 s | 66% | n/a |
 | N04 | 45, 63 | +0.07 s | 0.00 s | −0.10 s | 77% | 23.6 (9) |
-| N05 | 61, 79 | −0.23 s | −0.07 s | −0.10 s | 66% | — |
-| N06 | 88, 86 | −0.10 s | −0.07 s | +0.13 s | 59% | — |
+| N05 | 61, 79 | −0.23 s | −0.07 s | −0.10 s | 66% | n/a |
+| N06 | 88, 86 | −0.10 s | −0.07 s | +0.13 s | 59% | n/a |
 
 Inactive frames are paired only when the lyric column of both videos agrees closely, which requires the same lines in the same places; recognition errors and differences in automatic gaps left no such frames for three captures.
 

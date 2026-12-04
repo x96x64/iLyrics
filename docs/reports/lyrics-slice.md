@@ -14,7 +14,7 @@ The original V09/V10 hashes matched the prior private inventory before and after
 
 The renderer distinguishes the 1179×2556 screenshot canvas from the 1180×2556 recording canvas. Both use native pixels and a top-left origin. Changing capture width does not rescale or reflow text. The origin of the extra recording column remains unknown. No UIKit point geometry, safe-area behavior, or 9:16 delivery transform is inferred.
 
-The [v6 profile](../reference-data/v6/profile.json), [comparison results](../reference-data/v6/slice-validation.json), and [numerical observations](../reference-data/v6/observations.csv) preserve new evidence separately from v1–v5. Historical reports and profiles remain unchanged.
+The [v6 profile](../reference-data/v6/profile.json), [comparison results](../reference-data/v6/slice-validation.json), and [numerical observations](../reference-data/v6/observations.csv) preserve new evidence separately from v1 to v5. Historical reports and profiles remain unchanged.
 
 ## Experimental Implementation
 
@@ -61,11 +61,11 @@ Appearance error is evaluated separately against sRGB-interpreted source intensi
 
 No registration reaches the search boundary. These residuals measure additional integer displacement of actual rendered support. They are distinct from v5's continuous-model-versus-integer-observation errors of 0.383/0.531 pixels and must not be interpreted as increased physical measurement precision.
 
-Held-out common-origin IoU is 0.892–0.934 and 0.873–0.936, exactly reproducing the v5 bounded-treatment scores. Mean glyph IoU is 0.919/0.914, with minima 0.821/0.800. The identical scores demonstrate faithful integration of that diagnostic geometry without independently registered glyph offsets.
+Held-out common-origin IoU is 0.892 to 0.934 and 0.873 to 0.936, exactly reproducing the v5 bounded-treatment scores. Mean glyph IoU is 0.919/0.914, with minima 0.821/0.800. The identical scores demonstrate faithful integration of that diagnostic geometry without independently registered glyph offsets.
 
 All 40 rendered comparisons preserve two lines and width errors 0/+1 pixel against the corresponding observed 742/653-pixel line widths. The shared size is unchanged. No per-recording font size, horizontal scale, tracking adjustment, or forced-width break was introduced.
 
-On shared interior support, bounded-treatment appearance error is 10.072/10.593 RMS intensity levels on a 0–255 diagnostic scale. Individual glyph RMS errors reach 45.183/50.602. At least 96.0%/95.7% of native interior support remains in the shared mask. Including unmatched native interior pixels raises appearance RMS to 12.486/12.859. The error therefore cannot be attributed entirely to misplaced edges.
+On shared interior support, bounded-treatment appearance error is 10.072/10.593 RMS intensity levels on a 0 to 255 diagnostic scale. Individual glyph RMS errors reach 45.183/50.602. At least 96.0%/95.7% of native interior support remains in the shared mask. Including unmatched native interior pixels raises appearance RMS to 12.486/12.859. The error therefore cannot be attributed entirely to misplaced edges.
 
 The approximately two-pixel vertical investigation band is met in these integer diagnostics, but it is not a final fidelity threshold. Outline differences, partial-highlight treatment, event correspondence, compression, and raster quantization remain independent limitations.
 

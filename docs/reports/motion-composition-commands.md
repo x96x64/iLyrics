@@ -40,7 +40,7 @@ python3 scripts/reference_validation/latin_validation.py
 python3 scripts/reference_validation/latin_integration.py
 ```
 
-The motion command requires the preserved private V01–V03 manifest, original recordings, archived frame lists, and archived motion-fit results under `reference-private/analysis/`. It verifies ignore policy, establishes or checks a local SHA-256 inventory, decodes originals without changing them, reproduces the archived trajectory and fits, measures anchor sensitivity, and evaluates reverse-recording holdouts. Actual PTS use the verified 1/600-second time base. Source mappings, hashes, decoded derivatives, and detailed outputs remain private.
+The motion command requires the preserved private V01 to V03 manifest, original recordings, archived frame lists, and archived motion-fit results under `reference-private/analysis/`. It verifies ignore policy, establishes or checks a local SHA-256 inventory, decodes originals without changing them, reproduces the archived trajectory and fits, measures anchor sensitivity, and evaluates reverse-recording holdouts. Actual PTS use the verified 1/600-second time base. Source mappings, hashes, decoded derivatives, and detailed outputs remain private.
 
 Without principal private inputs, commands return explicit JSON `unavailable` states before loading optional image dependencies. Inconsistent supplied evidence, unsafe paths, or failed integrity checks remain errors. The motion script is specific to the inspected transition, not automatic event discovery. Public numerical records require separate review; the script does not publish them.
 

@@ -19,8 +19,8 @@ Core ML execution on the GPU or Neural Engine was not reproducible. Two separati
 
 | Stage | CPU Only | All Compute Units (Not Reproducible) |
 | --- | ---: | ---: |
-| Separation, 318.7 s recording | 44–56 s | 26–27 s |
-| Recognition and alignment | 15.5 s | 4–6 s |
+| Separation, 318.7 s recording | 44 to 56 s | 26 to 27 s |
+| Recognition and alignment | 15.5 s | 4 to 6 s |
 
 With CPU separation and CPU recognition, every line estimate, flag, and word boundary equals the Python pipeline run on the same decoded mixture. The Python pipeline itself took about 13 s for recognition and longer for separation; its separation is also not bit-reproducible across runs.
 

@@ -8,9 +8,9 @@ This report records development measurements and implementation checks. It does 
 
 ## Sources and Reference Restrictions
 
-Measurement used development recordings V01–V17 and N07, together with only the authorized upper title region of N08. The reference device is the reported iPhone 16 running iOS 27.0.1; its exact build remains Unknown. No device build was inferred from external information.
+Measurement used development recordings V01 to V17 and N07, together with only the authorized upper title region of N08. The reference device is the reported iPhone 16 running iOS 27.0.1; its exact build remains Unknown. No device build was inferred from external information.
 
-N01–N06, screenshots IMG_0334–IMG_0339, N08 outside its authorized title region, and N09–N10 were not opened, inspected, measured, compared, or used for tuning. The completed visual qualification report was read only for historical context. Ignore behavior was confirmed before processing. Reference crops, extracted pixels, detailed measurements, and machine-specific logs remain in ignored local storage. No protected reference content is included in this report.
+N01 to N06, screenshots IMG_0334 to IMG_0339, N08 outside its authorized title region, and N09 to N10 were not opened, inspected, measured, compared, or used for tuning. The completed visual qualification report was read only for historical context. Ignore behavior was confirmed before processing. Reference crops, extracted pixels, detailed measurements, and machine-specific logs remain in ignored local storage. No protected reference content is included in this report.
 
 ## Coordinate Systems and Method
 
@@ -26,11 +26,11 @@ Within the More search region, ink was thresholded 70 encoded luminance levels a
 
 | Property | Finding | Evidence Classification |
 | --- | --- | --- |
-| Aggregate ink bounds | Left 1007; top 377–378; right 1063–1064; bottom 390 pixels | Development measurement; approximately ±1 pixel at each edge |
-| Ink center | x = 1035–1035.5; y = 383.5–384 pixels | Derived from measured bounds |
-| Ink dimensions | 56–57 pixels wide and 12–13 pixels high | Development measurement |
+| Aggregate ink bounds | Left 1007; top 377 to 378; right 1063 to 1064; bottom 390 pixels | Development measurement; approximately ±1 pixel at each edge |
+| Ink center | x = 1035 to 1035.5; y = 383.5 to 384 pixels | Derived from measured bounds |
+| Ink dimensions | 56 to 57 pixels wide and 12 to 13 pixels high | Development measurement |
 | Dot geometry | Approximately 12-pixel diameter, with approximately 22-pixel horizontal center spacing | Geometry estimate from separated ink groups |
-| Bright-interior color | RGB ranges (255, 254–255, 255) in extracted encoded RGB | Development measurement; conversion and compression dependent |
+| Bright-interior color | RGB ranges (255, 254 to 255, 255) in extracted encoded RGB | Development measurement; conversion and compression dependent |
 | Apparent opacity | Median 1.0 in each channel; minimum channel estimate approximately 0.992 | Encoded-value estimate |
 | Enclosing disc | No enclosing disc was visible in inspected crops | Observation; no native material decomposition |
 | Title separation | The existing title clip ends at x = 977; measured More ink begins at x = 1007 | 30-pixel separation using the existing clip and new development measurements |
@@ -44,7 +44,7 @@ A separate 48-frame, nominal 60-fps V17 crop beginning at capture time 3.5 secon
 
 The More component uses ink bounds (1007, 378, 56, 12), with center (1035, 384), and remains outside the lower-control transition group. It follows the existing metadata visibility mask. This mask association and foreground z-order are implementation choices, not measured native interactions.
 
-The runtime configuration is `ellipsis`, 20 points, medium weight, opaque white, without a disc. A local public-API raster sweep over regular, medium, and semibold weights and sizes 17–23 points in half-point increments identified a matching 56 × 12-pixel medium-weight raster at 20 points. These settings fit the rendering Mac's symbol geometry; they do not identify the native iPhone's actual font configuration. The original icon uses three independently drawn circles and contains no copied Apple asset. The existing `doctor` symbol-availability check includes `ellipsis`.
+The runtime configuration is `ellipsis`, 20 points, medium weight, opaque white, without a disc. A local public-API raster sweep over regular, medium, and semibold weights and sizes 17 to 23 points in half-point increments identified a matching 56 × 12-pixel medium-weight raster at 20 points. These settings fit the rendering Mac's symbol geometry; they do not identify the native iPhone's actual font configuration. The original icon uses three independently drawn circles and contains no copied Apple asset. The existing `doctor` symbol-availability check includes `ellipsis`.
 
 No new event, wall-clock state, animation cache, or menu interaction is introduced. Explicit rational timestamps continue to determine immutable screen snapshots. Existing event ordering and half-open transition semantics are retained.
 
@@ -88,7 +88,7 @@ Rendering and media checks used:
 python3 scripts/validate_media.py artifacts/more-button/original-controls.mp4 1080 1920 360
 ```
 
-Media validation passed: 1080 × 1920, 360 decoded frames, 60/1 fps, six-second video and audio duration, all presentation timestamps, BT.709 metadata, 48-kHz mono synthetic audio, 288,000 trimmed samples, and expected audio and visual synchronization markers. All seven detected audio-marker errors were zero at the validator's 1-ms resolution. Representative decoded dot interiors remained approximately white, with channel values 251–255.
+Media validation passed: 1080 × 1920, 360 decoded frames, 60/1 fps, six-second video and audio duration, all presentation timestamps, BT.709 metadata, 48-kHz mono synthetic audio, 288,000 trimmed samples, and expected audio and visual synchronization markers. All seven detected audio-marker errors were zero at the validator's 1-ms resolution. Representative decoded dot interiors remained approximately white, with channel values 251 to 255.
 
 On an Apple M4 Mac with 16 GB memory, macOS 27.0.1, and Apple Swift 6.4, the optimized single-worker synthetic export took 20.48 seconds, or 17.57 fps. The process recorded a maximum resident set of approximately 450 MB and a peak memory footprint of approximately 225 MB. This is a short synthetic rendering check, not a representative production throughput benchmark or a comparative performance-regression measurement. Raw raster equality is established only within this local environment; installed fonts and symbols may differ elsewhere. `git diff --check` passed.
 

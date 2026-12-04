@@ -4,7 +4,7 @@
 
 **Retain a bounded spatially softened appearance model in the experimental Japanese slice.** It improves both reverse-recording holdouts without altering shaped coverage, line metrics, or the frozen vertical treatment. Native Music fidelity, exact compositing behavior, and native lyric timing remain unvalidated. Production `ilyrics`, export, focus motion, materials, and delivery policies are unchanged.
 
-The next narrow gate should address Latin typography integration, beginning with the existing S05 wrap-boundary ambiguity and held-out S02–S05 layout checks. The Japanese candidate can remain a qualified experimental baseline. No additional physical recording is required for that immediate work.
+The next narrow gate should address Latin typography integration, beginning with the existing S05 wrap-boundary ambiguity and held-out S02 to S05 layout checks. The Japanese candidate can remain a qualified experimental baseline. No additional physical recording is required for that immediate work.
 
 ## Reference Evidence and Baseline Reproduction
 
@@ -18,9 +18,9 @@ New evidence is additive: [v7 profile](../reference-data/v7/profile.json), [appe
 
 ## Sampling and Color Interpretation
 
-The experiment evaluates 199 decoded observations per recording, retaining original PTS: V09 4803–6779 and V10 4802–6779, divided by 600. These cover sharp dim, first-line progression, second-line progression, and later partial completion. Blurred entry/departure and a fully settled two-second bright paragraph are not claimed. Each recording supplies its previously measured 180/195/210 interior-intensity crossing brackets. Adjacent observations are approximately 15–16.667 ms apart; equivalent PTS does not imply identical appearance phase.
+The experiment evaluates 199 decoded observations per recording, retaining original PTS: V09 4803 to 6779 and V10 4802 to 6779, divided by 600. These cover sharp dim, first-line progression, second-line progression, and later partial completion. Blurred entry/departure and a fully settled two-second bright paragraph are not claimed. Each recording supplies its previously measured 180/195/210 interior-intensity crossing brackets. Adjacent observations are approximately 15 to 16.667 ms apart; equivalent PTS does not imply identical appearance phase.
 
-Existing extractions interpret full-range Rec.709 through FFmpeg's `colorspace` conversion to full-range sRGB. Reference and reconstruction are compared as nonlinear sRGB channel-average code values on a 0–255 scale. They are neither raw encoded Rec.709 channels nor linear-light quantities. No physical luminance or measured native alpha is asserted.
+Existing extractions interpret full-range Rec.709 through FFmpeg's `colorspace` conversion to full-range sRGB. Reference and reconstruction are compared as nonlinear sRGB channel-average code values on a 0 to 255 scale. They are neither raw encoded Rec.709 channels nor linear-light quantities. No physical luminance or measured native alpha is asserted.
 
 Fifteen known glyph-support windows retain the existing common paragraph origin and frozen v5 vertical model. Background is estimated independently in each column from the upper/lower eight-pixel borders. Contrast-normalized native masks are eroded by one pixel in four directions and intersected with rendered coverage. No local registration changes the reconstruction. Dense comparisons translate cached, already-shaped support by the same integer-placement rule as the renderer; no text unit is independently shaped.
 
@@ -34,12 +34,12 @@ For measurement summaries, a shared contrast-ratio proxy is normalized between p
 
 | Observation | V09 | V10 |
 | --- | ---: | ---: |
-| Accepted spatial 90%–10% boundary brackets | 14 | 20 |
+| Accepted spatial 90% to 10% boundary brackets | 14 | 20 |
 | Median bracket-midpoint width | 64 px | 63 px |
-| Observed midpoint range | 49–68 px | 24–67 px |
-| Complete temporal 10%–90% contrast crossings | 13 | 14 |
+| Observed midpoint range | 49 to 68 px | 24 to 67 px |
+| Complete temporal 10% to 90% contrast crossings | 13 | 14 |
 | Median interval midpoint | 0.183 s | 0.182 s |
-| Interval midpoint range | 0.100–0.500 s | 0.083–0.498 s |
+| Interval midpoint range | 0.100 to 0.500 s | 0.083 to 0.498 s |
 | Unavailable complete intervals | 2 | 1 |
 
 Spatial brackets span adjacent supported columns; temporal duration brackets combine uncertainty at both endpoint frames. These are sparse, support-conditioned observations, not a measured blur kernel or universal wipe duration. The 24-pixel spatial outlier and missing intervals expose incomplete support and threshold dependence. The final range lacks a complete appearance annotation in V09; it remains upcoming in the reconstruction instead of receiving invented timing.
@@ -52,9 +52,9 @@ Three compact candidates use the same geometry and explicit private intervals:
 2. Spatial: A moving cubic-smoothstep transition band across already-shaped support, with interval expansion, phase offset, band width, and two shared appearance endpoints.
 3. Temporal: A cubic-smoothstep interpolation of the entire shaped range, using interval expansion, phase offset, and two shared endpoints, without a horizontal boundary.
 
-The grid tests interval scales 1, 1.5, 2, 3, 4, and 6; phase offsets −0.5 through 1 in quarter-interval steps; and spatial widths 0.25, 0.5, 1, 1.5, 2, and 3 shaped-range advances. Linear least squares fits the two endpoints, bounded to 0.3–0.6 and 0.9–1. Alternate decoded phases train the model; the intervening phases test interpolation. The opposite recording tests transfer without retuning. Both directions are evaluated.
+The grid tests interval scales 1, 1.5, 2, 3, 4, and 6; phase offsets −0.5 through 1 in quarter-interval steps; and spatial widths 0.25, 0.5, 1, 1.5, 2, and 3 shaped-range advances. Linear least squares fits the two endpoints, bounded to 0.3 to 0.6 and 0.9 to 1. Alternate decoded phases train the model; the intervening phases test interpolation. The opposite recording tests transfer without retuning. Both directions are evaluated.
 
-Both training recordings select spatial scale 3, offset 0, and width 1 advance. Fitted dim endpoints are 0.44244/0.43287; completed endpoints are 0.98068/0.98191. These are reconstruction values under the stated compositing hypothesis. The temporal candidate selects scale 4 and offset 0 in both directions. The spatial model's approximately 95.34-pixel full band has an approximately 58-pixel 10%–90% smoothstep width; this is a model consequence, not an exact native measurement.
+Both training recordings select spatial scale 3, offset 0, and width 1 advance. Fitted dim endpoints are 0.44244/0.43287; completed endpoints are 0.98068/0.98191. These are reconstruction values under the stated compositing hypothesis. The temporal candidate selects scale 4 and offset 0 in both directions. The spatial model's approximately 95.34-pixel full band has an approximately 58-pixel 10% to 90% smoothstep width; this is a model consequence, not an exact native measurement.
 
 Observed crossing brackets remain required inputs in the held-out recording. This validates conditional appearance transfer, not prediction of native lyric timing from text or audio. Temporal holdouts share neighboring frames and event annotations; they are not statistically independent passages. Exploratory inspection used both repetitions, so this is not a blinded external-corpus validation.
 
@@ -70,7 +70,7 @@ Dense scores below are pixel-weighted over 199 phases and 15 windows per recordi
 
 Within-recording temporal holdout RMS is 6.881/6.759 for the spatial candidate, compared with 10.838/10.907 for the baseline. The improvement therefore extends beyond fitted phases.
 
-Region scores use the same observed contrast-proxy categories for every candidate: upcoming ≤10%, boundary 10%–90%, and completed ≥90%. Categories are column-aggregated and support-conditioned, not independently verified native states.
+Region scores use the same observed contrast-proxy categories for every candidate: upcoming ≤10%, boundary 10% to 90%, and completed ≥90%. Categories are column-aggregated and support-conditioned, not independently verified native states.
 
 | Region | Baseline V09 → V10 / Reverse | Spatial V09 → V10 / Reverse | Temporal V09 → V10 / Reverse |
 | --- | ---: | ---: | ---: |
@@ -82,7 +82,7 @@ The spatial model improves boundary and completed regions but slightly worsens u
 
 ## Sensitivity and Parameter Stability
 
-Changing foreground thresholds to 0.35/0.65, background borders to four/twelve pixels, appearance phase by ±10 ticks, or diagnostic support placement by ±1 pixel retains the spatial candidate's advantage over both alternatives in each direction. Its held-out RMS spans 5.953–8.886 under these perturbations. Registration perturbations are sensitivity experiments only; none changes the retained paragraph origin.
+Changing foreground thresholds to 0.35/0.65, background borders to four/twelve pixels, appearance phase by ±10 ticks, or diagnostic support placement by ±1 pixel retains the spatial candidate's advantage over both alternatives in each direction. Its held-out RMS spans 5.953 to 8.886 under these perturbations. Registration perturbations are sensitivity experiments only; none changes the retained paragraph origin.
 
 A finer training-only neighborhood retains interval scale 3 but selects phase offset 0.125 in both directions, with width 1.25 from V09 and 1 from V10. Held-out RMS becomes 6.859/6.911. These small improvements do not justify additional precision or repetition-specific defaults. The shared coarse candidate is retained. The offset corresponds to a fraction of the already uncertain crossing interval, and spatial width remains coupled to duration and endpoint estimation.
 
@@ -94,7 +94,7 @@ An optional `SoftAppearance` input extends only `LyricsSliceCore`, `LyricsSliceM
 
 Rational timestamps evaluate immutable interval phase independently of the frozen vertical event. The raster path multiplies cached premultiplied glyph support by a deterministic column mask. Whole-paragraph shaping, cluster boundaries, fallback, line breaks, advances, canvas dimensions, and integer vertical placement are unchanged. No new shaping, wall clock, simulation state, Metal, or export path is introduced. This bounded still-rendering experiment allocates temporary mask buffers; no new performance guarantee is claimed.
 
-Actual Swift rendering at the ten archived phases preserves byte-identical coverage and identical line metrics in both directions. Consequently the prior geometry comparisons remain unchanged: vertical residual RMSE 0.408/0.503 px, maximum one px, common-origin IoU 0.873–0.936 overall, and width errors 0/+1 px.
+Actual Swift rendering at the ten archived phases preserves byte-identical coverage and identical line metrics in both directions. Consequently the prior geometry comparisons remain unchanged: vertical residual RMSE 0.408/0.503 px, maximum one px, common-origin IoU 0.873 to 0.936 overall, and width errors 0/+1 px.
 
 Actual-renderer shared-interior RMS improves from 10.072/10.593 to 7.014/7.127. Maximum individual-glyph RMS decreases from 45.183/50.602 to 25.918/27.759. These scores retain the archived aggregation and include raster quantization. No independent glyph or line registration conceals disagreement.
 

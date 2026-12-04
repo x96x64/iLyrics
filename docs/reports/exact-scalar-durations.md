@@ -2,7 +2,7 @@
 
 ## Failure and Cause
 
-The native report `fill-boundary-native-verification.md` recorded an unresolved package-API case with focus lead `Time(1, 144_115_188_075_855_872)`, supplied spans at 0.999–0.9995 s and 0.9995–1 s, and a following paragraph at 1 s. The allocation correction succeeded independently, but renderer initialization still trapped in the pre-existing `Time.-` path used by `ParagraphInput.evaluate`. The original consumer implementation reproduced signal 5 again before this correction. This report supersedes that specific unresolved initialization and sampled-rendering finding; it does not revise the historical results.
+The native report `fill-boundary-native-verification.md` recorded an unresolved package-API case with focus lead `Time(1, 144_115_188_075_855_872)`, supplied spans at 0.999 to 0.9995 s and 0.9995 to 1 s, and a following paragraph at 1 s. The allocation correction succeeded independently, but renderer initialization still trapped in the pre-existing `Time.-` path used by `ParagraphInput.evaluate`. The original consumer implementation reproduced signal 5 again before this correction. This report supersedes that specific unresolved initialization and sampled-rendering finding; it does not revise the historical results.
 
 The requested duration can be meaningful as a scalar even when its exact rational denominator cannot fit in a `Time`. Subtracting 1999/2000 from the generated deadline requires the denominator 125 × 2^57, which exceeds Int64. Paragraph phase was evaluated during renderer initialization even when progress was already clamped outside the interval. Later focus and inactive-appearance evaluation also formed rational differences solely to convert them to scalar seconds.
 

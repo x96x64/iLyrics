@@ -8,17 +8,17 @@ The correction changes only the placement intervals supplied for eligible unreso
 
 ## Development Inputs and Classification
 
-The corpus contains the twenty previously observed English JamendoLyrics recordings and the maintainer-approved example: 21 recordings in total. EN-F01–EN-F03 are existing aliases within the twenty; EN-J01–EN-J14 and three former Set A identities complete the approved list. Former Set A is development-only. The identity manifest and audio hashes were audited without adding the aliases as extra recordings. All twenty source-audio hashes and both example-original hashes remain unchanged.
+The corpus contains the twenty previously observed English JamendoLyrics recordings and the maintainer-approved example: 21 recordings in total. EN-F01 to EN-F03 are existing aliases within the twenty; EN-J01 to EN-J14 and three former Set A identities complete the approved list. Former Set A is development-only. The identity manifest and audio hashes were audited without adding the aliases as extra recordings. All twenty source-audio hashes and both example-original hashes remain unchanged.
 
 Existing private copies and baselines were reused. The example's previously prepared private alignment copy was retained; no numeric-token or audio-format enhancement was implemented. Generated inputs, TTML, JSON reports, activity traces, videos, decoded media, and machine-specific logs remain in ignored private storage. No source lyrics, protected media, personal paths, or private reference derivatives are included in the public changes.
 
-No consumed MUSDB18 test or training material, JamendoLyrics++ qualification material, other held-out material, unclassified recording, or out-of-scope visual capture was accessed. No recordings, models, or test dependencies were downloaded. The visual recordings V01–V17 and N01–N10 and screenshots IMG_0334–IMG_0339 remained unused. These results are development evidence and mechanical regression checks, not independent qualification.
+No consumed MUSDB18 test or training material, JamendoLyrics++ qualification material, other held-out material, unclassified recording, or out-of-scope visual capture was accessed. No recordings, models, or test dependencies were downloaded. The visual recordings V01 to V17 and N01 to N10 and screenshots IMG_0334 to IMG_0339 remained unused. These results are development evidence and mechanical regression checks, not independent qualification.
 
 ## Reproduction Before the Change
 
 The existing fallback algorithm spreads unresolved runs between accepted anchors and allocates at most 2.5 seconds per line at an opening or closing boundary. These allocations are supplied placements rather than acoustic estimates. They previously had no activity-guided relocation step.
 
-Both saved synthetic cases were rerun through the unchanged release alignment command before production editing. Their TTML reproduced byte-for-byte, and all line-report values matched the saved evidence. The leading placement was 5.620001–8.120000 seconds; the trailing placement was 4.200001–6.700000 seconds. The original synthetic construction supplies no suitable independent vocal region for either unresolved target. Detected attacks and tails intersect the accepted lead intervals. The revised policy deliberately retains both placements without shortening, including their existing presentation during silence.
+Both saved synthetic cases were rerun through the unchanged release alignment command before production editing. Their TTML reproduced byte-for-byte, and all line-report values matched the saved evidence. The leading placement was 5.620001 to 8.120000 seconds; the trailing placement was 4.200001 to 6.700000 seconds. The original synthetic construction supplies no suitable independent vocal region for either unresolved target. Detected attacks and tails intersect the accepted lead intervals. The revised policy deliberately retains both placements without shortening, including their existing presentation during silence.
 
 Reported intervals use the existing audio-relative microsecond coordinate system, with zero at the start of the decoded recording and half-open begin/end intervals.
 
@@ -26,10 +26,10 @@ The two existing positive synthetic cases were reused. Their target vocal surrog
 
 | Synthetic Case | Baseline Fallback (s) | Actual Fallback (s) | Selected Activity Component (s) | Shift (s) |
 | --- | --- | --- | --- | ---: |
-| Saved Leading | 5.620001–8.120000 | 5.620001–8.120000 | None Suitable | 0 |
-| Saved Trailing | 4.200001–6.700000 | 4.200001–6.700000 | None Suitable | 0 |
-| Active Leading | 17.580001–20.080000 | 8.520001–11.020000 | 8.520000–18.080000 | −9.060 |
-| Active Trailing | 3.800001–6.300000 | 12.520001–15.020000 | 12.520000–18.580000 | +8.720 |
+| Saved Leading | 5.620001 to 8.120000 | 5.620001 to 8.120000 | None Suitable | 0 |
+| Saved Trailing | 4.200001 to 6.700000 | 4.200001 to 6.700000 | None Suitable | 0 |
+| Active Leading | 17.580001 to 20.080000 | 8.520001 to 11.020000 | 8.520000 to 18.080000 | −9.060 |
+| Active Trailing | 3.800001 to 6.300000 | 12.520001 to 15.020000 | 12.520000 to 18.580000 | +8.720 |
 
 Both positive placements lie wholly within their selected components and the generated target-vocal regions. Their accepted lead intervals are unchanged. Activity boundaries are numerical observations from the existing detector; they do not establish the complete sung interval or the identity of the supplied words.
 
@@ -51,30 +51,30 @@ The baseline contains 930 main-line report rows: 894 aligned, 31 placed, and fiv
 
 | Recording | Moved Timed Fallbacks | Unchanged Timed Fallbacks | Shifts (s) |
 | --- | ---: | ---: | --- |
-| EN-F01 | 0 | 0 | — |
-| EN-F02 | 0 | 0 | — |
-| EN-F03 | 0 | 0 | — |
-| EN-J01 | 0 | 3 | — |
-| EN-J02 | 0 | 0 | — |
-| EN-J03 | 0 | 0 | — |
-| EN-J04 | 0 | 2 | — |
-| EN-J05 | 0 | 1 | — |
-| EN-J06 | 0 | 1 | — |
-| EN-J07 | 0 | 0 | — |
+| EN-F01 | 0 | 0 | none |
+| EN-F02 | 0 | 0 | none |
+| EN-F03 | 0 | 0 | none |
+| EN-J01 | 0 | 3 | none |
+| EN-J02 | 0 | 0 | none |
+| EN-J03 | 0 | 0 | none |
+| EN-J04 | 0 | 2 | none |
+| EN-J05 | 0 | 1 | none |
+| EN-J06 | 0 | 1 | none |
+| EN-J07 | 0 | 0 | none |
 | EN-J08 | 1 | 6 | −3.580 |
-| EN-J09 | 0 | 2 | — |
-| EN-J10 | 0 | 0 | — |
-| EN-J11 | 0 | 2 | — |
-| EN-J12 | 0 | 7 | — |
-| EN-J13 | 0 | 0 | — |
-| EN-J14 | 0 | 0 | — |
-| Set-A-01 | 0 | 1 | — |
-| Set-A-02 | 0 | 0 | — |
+| EN-J09 | 0 | 2 | none |
+| EN-J10 | 0 | 0 | none |
+| EN-J11 | 0 | 2 | none |
+| EN-J12 | 0 | 7 | none |
+| EN-J13 | 0 | 0 | none |
+| EN-J14 | 0 | 0 | none |
+| Set-A-01 | 0 | 1 | none |
+| Set-A-02 | 0 | 0 | none |
 | Set-A-03 | 3 | 2 | +1.280 Each |
-| Example | 0 | 0 | — |
-| Total | 4 | 27 | — |
+| Example | 0 | 0 | none |
+| Total | 4 | 27 | none |
 
-The individual movements are EN-J08 row 1, from 54.660001–57.160000 to 51.080001–53.580000 seconds; and Set-A-03 rows 44–46, from 215.620001–218.120000, 218.120001–220.620000, and 220.620001–223.120000 to 216.900001–219.400000, 219.400001–221.900000, and 221.900001–224.400000 seconds, respectively.
+The individual movements are EN-J08 row 1, from the interval 54.660001 to 57.160000 to the interval 51.080001 to 53.580000 seconds; and Set-A-03 rows 44 to 46, from the intervals 215.620001 to 218.120000, 218.120001 to 220.620000, and 220.620001 to 223.120000 to the intervals 216.900001 to 219.400000, 219.400001 to 221.900000, and 221.900001 to 224.400000 seconds, respectively.
 
 The maximum absolute development shift is 3.580 seconds. Including the positive synthetic cases, the maximum is 9.060 seconds. No evaluated shift exceeds the required ten-second gate. The rule itself does not introduce a general ten-second cap for unevaluated recordings; that gate establishes the observed development impact.
 

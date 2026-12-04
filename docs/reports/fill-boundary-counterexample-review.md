@@ -35,7 +35,7 @@ The added input regression covers 1, 3, and 999 microseconds and the existing mi
 
 ### Empty Entries Do Not Use the Computed Deadline
 
-Relevant paths: `LocalScene.swift`, deadline construction around lines 145–150 and empty-entry focus insertion around lines 130–132. A timestamped empty LRC entry receives an event at its exact timestamp, whereas the preceding paragraph calculates a deadline as if the empty entry were an ordinary led lyric line.
+Relevant paths: `LocalScene.swift`, deadline construction around lines 145 to 150 and empty-entry focus insertion around lines 130 to 132. A timestamped empty LRC entry receives an event at its exact timestamp, whereas the preceding paragraph calculates a deadline as if the empty entry were an ordinary led lyric line.
 
 Minimal synthetic LRC, focus lead 0.9 s, fill lead zero, no gap insertion, one-second audio:
 
@@ -54,7 +54,7 @@ This event-schedule mismatch predates the patch; unnecessary advancement of thes
 
 Relevant paths: `LyricsScreenMac/Paragraph.swift`, `smoothedFront` and the `render` branch that replaces per-span progress, and `LyricsScreenCore/Presentation.swift`, `WordMotion.measured`.
 
-Use a paragraph beginning at zero and ending at 5.1 s, containing a single span at 4.42–4.52 s, followed by a paragraph beginning at 5.1 s. With measured focus lead 0.9 s, fill lead 0.22 s, and measured word motion, the corrected interval is `[4.199, 4.2]`. The presentation snapshot reports progress 1 at the 4.2 s deadline. The renderer then replaces that progress with a centered moving average of width 0.12 s.
+Use a paragraph beginning at zero and ending at 5.1 s, containing a single span at 4.42 to 4.52 s, followed by a paragraph beginning at 5.1 s. With measured focus lead 0.9 s, fill lead 0.22 s, and measured word motion, the corrected interval is `[4.199, 4.2]`. The presentation snapshot reports progress 1 at the 4.2 s deadline. The renderer then replaces that progress with a centered moving average of width 0.12 s.
 
 For a synthetic unit of visual advance, the exact average at the deadline is `(0.0005 + 0.06) / 0.12 = 121/240`, approximately 0.50417. The full average reaches 1 only when the entire averaging window is past the final knot, at 4.26 s. This is an analytical result of the source formula, not a measured pixel or native-reference comparison. It demonstrates why snapshot endpoint assertions and frame repeatability alone do not prove completed visible fill at focus departure.
 
@@ -72,7 +72,7 @@ The existing tests exercise one timed span per paragraph and do not cover this c
 
 The next-line deadline is not necessarily the first event that removes current focus. A TTML paragraph `[0, 0.0005]`, followed by another at 3 s, with fill lead zero and a minimum gap of 1 s, loses focus to the gap at 0.0005 s. Its 1 ms minimum presentation interval remains `[0, 0.001]`, because the computed next-line deadline is 2.1 s. An explicit release with `holdsFinishedLine == false` can produce the same earlier departure even without a gap.
 
-For a final paragraph `[0.9995, 1]` with one-second audio and fill lead zero, no next-line deadline is constructed. Its presentation end remains 1.0005 s, beyond its source/audio end and beyond its explicit release when enabled. These paths are unchanged by both fill commits. The existing gap test uses a comfortably bounded 0.9–1 s span and therefore does not test this minimum-duration case. No new final-line, gap, or hold policy was introduced.
+For a final paragraph `[0.9995, 1]` with one-second audio and fill lead zero, no next-line deadline is constructed. Its presentation end remains 1.0005 s, beyond its source/audio end and beyond its explicit release when enabled. These paths are unchanged by both fill commits. The existing gap test uses a comfortably bounded 0.9 to 1 s span and therefore does not test this minimum-duration case. No new final-line, gap, or hold policy was introduced.
 
 ## Preserved Properties and Qualification
 

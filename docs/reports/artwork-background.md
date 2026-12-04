@@ -2,19 +2,19 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **Retain an experimental artwork-derived background with qualified appearance and provisional motion.** The native Music Lyrics background on the reference iPhone 16 is a heavily blurred, continuously moving color field derived from the track artwork, darker toward the bottom of the screen. iLyrics now reconstructs it as two enlarged, rotating, orbiting artwork layers, a large Gaussian blur, a saturation and gain transfer, and vertical darkening, all evaluated from explicit output time. Color, spatial structure, and vertical gradient generalize to held-out songs within approximately 1.4–2.5 tolerance units. Temporal behavior is not identified by the current corpus and remains provisional.
+October 9, 2026. **Retain an experimental artwork-derived background with qualified appearance and provisional motion.** The native Music Lyrics background on the reference iPhone 16 is a heavily blurred, continuously moving color field derived from the track artwork, darker toward the bottom of the screen. iLyrics now reconstructs it as two enlarged, rotating, orbiting artwork layers, a large Gaussian blur, a saturation and gain transfer, and vertical darkening, all evaluated from explicit output time. Color, spatial structure, and vertical gradient generalize to held-out songs within approximately 1.4 to 2.5 tolerance units. Temporal behavior is not identified by the current corpus and remains provisional.
 
 This is gate B1 of the [release and fidelity decisions](release-and-fidelity-decisions.md). The model is an iLyrics reconstruction fitted to phase-independent statistics, not Apple's implementation, and it does not reproduce the phase of any recording. The original static gradient remains the default; the new background is opt-in.
 
 ## Reference Observations
 
-The private corpus contains nine relevant recordings of three songs on iPhone 16, reported iOS 27.0.1, exact build Unknown, under the previously recorded settings: song A in V01–V03, song B in V05–V06, and song C in V07–V10. V04 was excluded because its song has no corresponding screenshot artwork. Artwork was cropped from the header of one screenshot per song, inside the measured bounds `[96,276,312,492)` with a 12-pixel inset. Crops, frames, and fields remain under ignored `reference-private/`.
+The private corpus contains nine relevant recordings of three songs on iPhone 16, reported iOS 27.0.1, exact build Unknown, under the previously recorded settings: song A in V01 to V03, song B in V05 to V06, and song C in V07 to V10. V04 was excluded because its song has no corresponding screenshot artwork. Artwork was cropped from the header of one screenshot per song, inside the measured bounds `[96,276,312,492)` with a 12-pixel inset. Crops, frames, and fields remain under ignored `reference-private/`.
 
 Each recording was decoded at 10 fps and quarter resolution. To suppress white lyric and control ink, each 32-pixel block retains the mean of its darkest 30% of pixels; the status-bar rows are removed. Direct observations:
 
 - The background hue matches the artwork hue within approximately 5°, chroma is approximately preserved or slightly increased, and lightness is reduced relative to bright artwork.
-- The top of the screen is brighter than the bottom by approximately 8–24 L* units.
-- The field changes continuously. Its temporal autocorrelation decays over seconds, with a slow global rotation of approximately 0.01–0.04 radians per second and translations of approximately 10–20 native pixels per second.
+- The top of the screen is brighter than the bottom by approximately 8 to 24 L* units.
+- The field changes continuously. Its temporal autocorrelation decays over seconds, with a slow global rotation of approximately 0.01 to 0.04 radians per second and translations of approximately 10 to 20 native pixels per second.
 - Large dark and light regions resemble enlarged, blurred portions of the artwork.
 
 Temporal statistics differ strongly by song. The block field cannot fully exclude lyric scrolling, blurred inactive lines, and control visibility changes, and song B's recordings last only approximately ten seconds. Whether the motion depends on playback state, tempo, or the song is unknown.
@@ -23,7 +23,7 @@ Temporal statistics differ strongly by song. The block field cannot fully exclud
 
 `ArtworkBackground` evaluates two layers at output time *t*. Each layer is the artwork scaled to `scale × canvas height`, centered on an orbit of radius `orbit × canvas height` at angular velocity `orbitRate`, and rotated at `rotationRate`; the two layers use fixed opposite directions and phases. The equal-weight composite receives a Gaussian blur of `blur` native pixels, a saturation multiplier about Rec. 709 luma in encoded sRGB, a uniform `gain`, and a linear vertical darkening of `gradient` from top to bottom.
 
-Ten phase-independent statistics were fitted: mean L* and chroma, spatial L* deviation, top-minus-bottom L*, temporal autocorrelation at 1, 2, and 4 seconds, horizontal and vertical spatial correlation, and median rotation, plus a hue term. Tolerances are the standard deviation across repeated recordings of each song, with fixed floors where repetitions agreed more closely than measurement noise. Fitting used Nelder–Mead with 260 evaluations. Each song was held out in turn, and a final fit used all three.
+Ten phase-independent statistics were fitted: mean L* and chroma, spatial L* deviation, top-minus-bottom L*, temporal autocorrelation at 1, 2, and 4 seconds, horizontal and vertical spatial correlation, and median rotation, plus a hue term. Tolerances are the standard deviation across repeated recordings of each song, with fixed floors where repetitions agreed more closely than measurement noise. Fitting used Nelder-Mead with 260 evaluations. Each song was held out in turn, and a final fit used all three.
 
 | Parameter | All Songs | Held-Out A | Held-Out B | Held-Out C |
 | --- | ---: | ---: | ---: | ---: |

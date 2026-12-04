@@ -60,7 +60,7 @@ Coordinates above use a top-left origin in decoded recording pixels. Renderer co
 
 The reference device remains the reported iPhone 16 running iOS 27.0.1, exact build Unknown. Native opening-slot initialization and its precise marker departure were not directly measured. Starting with an established slot and relinquishing marker ownership at first-lyric focus are disclosed implementation decisions supported by the synthetic defect and permitted internal-gap observations. No independently measured native opening fade is claimed.
 
-N01–N06, IMG_0334–IMG_0339, N08 outside its authorized title region, and N09–N10 remained unused. N08 was not opened at all. The completed visual qualification report was read solely for historical context. Reference classifications were not changed. Private crops and measurements remain in ignored private storage; this report contains no protected reference text, images, or private paths.
+N01 to N06, IMG_0334 to IMG_0339, N08 outside its authorized title region, and N09 to N10 remained unused. N08 was not opened at all. The completed visual qualification report was read solely for historical context. Reference classifications were not changed. Private crops and measurements remain in ignored private storage; this report contains no protected reference text, images, or private paths.
 
 ## Tests and Export Results
 

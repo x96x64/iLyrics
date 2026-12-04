@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **Retain a fitted, deterministic three-dot instrumental-gap indicator.** The native Music Lyrics screen on the reference iPhone 16, reported iOS 27.0.1, exact build Unknown, shows three dots during instrumental gaps. They fill from left to right across the gap and the group pulses in scale. A model in which the fill completes a fixed 2.22 seconds before the gap ends reproduces all three measured gaps with held-out RMSE of 0.038–0.046 in normalized brightness, better than a model proportional to gap duration. The pulse is a sinusoidal group scale of ±11% whose phase restarts at the gap; its period differs by song, 4.0–5.1 seconds, for an unidentified reason.
+October 10, 2026. **Retain a fitted, deterministic three-dot instrumental-gap indicator.** The native Music Lyrics screen on the reference iPhone 16, reported iOS 27.0.1, exact build Unknown, shows three dots during instrumental gaps. They fill from left to right across the gap and the group pulses in scale. A model in which the fill completes a fixed 2.22 seconds before the gap ends reproduces all three measured gaps with held-out RMSE of 0.038 to 0.046 in normalized brightness, better than a model proportional to gap duration. The pulse is a sinusoidal group scale of ±11% whose phase restarts at the gap; its period differs by song, 4.0 to 5.1 seconds, for an unidentified reason.
 
 This is gate B5 of the [release and fidelity decisions](release-and-fidelity-decisions.md). Pause-state observations are recorded below. Gaps are supplied explicitly; automatic gap detection from lyric timing is not implemented.
 
@@ -10,9 +10,9 @@ This is gate B5 of the [release and fidelity decisions](release-and-fidelity-dec
 
 Recordings V12, V14, and V16 play through instrumental gaps of 16.5, 10.8, and 20.9 seconds, delimited by the indicator's appearance and disappearance. Crops around the dot row were analyzed at 30 and 60 fps. For each dot, center contrast over a surrounding ring measured brightness; the separation of the outer dots' centroids measured group scale.
 
-- Geometry: dots are 42 native pixels in diameter with 67-pixel center spacing; the first center lies at x = 107 and the focused row at y = 760–762, the active-lyric anchor. The following paragraph's slot lies 226 pixels below.
-- Fill: unlit dots show 13–16% of lit contrast. Each dot brightens approximately linearly in order; the third completes 1.9–2.3 seconds before the gap ends, independently of gap length.
-- Pulse: the group scales about the middle dot between approximately 0.87 and 1.10. Sinusoidal fits give amplitude 0.108–0.114 and phase −0.36 to −0.62 radians relative to gap start, with periods 5.14, 4.92, and 4.00 seconds. A tempo relationship could not be tested: the onset-autocorrelation tempo estimate was unreliable.
+- Geometry: dots are 42 native pixels in diameter with 67-pixel center spacing; the first center lies at x = 107 and the focused row at y = 760 to 762, the active-lyric anchor. The following paragraph's slot lies 226 pixels below.
+- Fill: unlit dots show 13 to 16% of lit contrast. Each dot brightens approximately linearly in order; the third completes 1.9 to 2.3 seconds before the gap ends, independently of gap length.
+- Pulse: the group scales about the middle dot between approximately 0.87 and 1.10. Sinusoidal fits give amplitude 0.108 to 0.114 and phase −0.36 to −0.62 radians relative to gap start, with periods 5.14, 4.92, and 4.00 seconds. A tempo relationship could not be tested: the onset-autocorrelation tempo estimate was unreliable.
 - Entry and exit: dots fade in over approximately 0.4 seconds and disappear within approximately 0.15 seconds as the next line takes focus.
 
 The [sanitized measurements](../reference-data/gap/indicator.json) record fits, held-out errors, and the rejected proportional model.

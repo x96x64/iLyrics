@@ -15,15 +15,15 @@ The label therefore appears to round rather than truncate; this remains an infer
 
 ## Corrected Timings
 
-- Focus lead: native scrolling begins a median 0.90 s before iLyrics's estimated onset of the next line (interquartile range 0.76–1.11 s, 62 lines). The scroll starts a median 0.33 s before iLyrics's estimated end of the previous line, which version 2 rules extend through continuing vocal activity. The lead grows from 0.78 s for gaps under 0.5 s to 1.29 s for gaps of 1–2 s. A clock-independent check gives the same structure: scrolling begins a median 1.07 s before the first fill of the new line. `LocalPresentation.measuredMotion` now uses a 0.90-s lead.
+- Focus lead: native scrolling begins a median 0.90 s before iLyrics's estimated onset of the next line (interquartile range 0.76 to 1.11 s, 62 lines). The scroll starts a median 0.33 s before iLyrics's estimated end of the previous line, which version 2 rules extend through continuing vocal activity. The lead grows from 0.78 s for gaps under 0.5 s to 1.29 s for gaps of 1 to 2 s. A clock-independent check gives the same structure: scrolling begins a median 1.07 s before the first fill of the new line. `LocalPresentation.measuredMotion` now uses a 0.90-s lead.
 - Marquee delay: the first title scroll begins at song time 8.11 s, not 8.71 s.
 
 ## Word Fill Measurements
 
 The focused row of V17 was scanned at 30 fps over the whole song. For each 20-pixel column group, a fill event was recorded where ink brightness rose by at least 45% while the paragraph was stationary: 1,848 events, 1,648 within a word interval that iLyrics's separated-vocal alignment estimated for the same recording.
 
-- Lift: relative to words in the same row that had not yet filled, a filling word rises 3.5 px. The rise follows a critically damped response with a 0.17-s time constant: half height after 0.27 s and 90% after 0.73 s, measured over 1,783 events. Lift grows with word duration: at 0.8 s after the fill event, words shorter than 0.3 s have risen a median 2.9 px, words of 0.6–1.0 s 4.8 px, and words of 1.5 s or longer 6.2 px.
-- Edge: on a sustained word, the fill front moves at a steady rate with a 25–35-pixel transition between unfilled and filled ink (10–90%).
+- Lift: relative to words in the same row that had not yet filled, a filling word rises 3.5 px. The rise follows a critically damped response with a 0.17-s time constant: half height after 0.27 s and 90% after 0.73 s, measured over 1,783 events. Lift grows with word duration: at 0.8 s after the fill event, words shorter than 0.3 s have risen a median 2.9 px, words of 0.6 to 1.0 s 4.8 px, and words of 1.5 s or longer 6.2 px.
+- Edge: on a sustained word, the fill front moves at a steady rate with a 25 to 35-pixel transition between unfilled and filled ink (10 to 90%).
 - Emphasis: one sustained word of 1.66 s was examined frame by frame. Image registration against its resting appearance shows scale growing to 1.05 and lift to about 12 pixels, rising during the latter part of the word and peaking at its end, together with a white glow around the filled glyphs. The emphasis disappears as the paragraph leaves focus.
 - Unfilled opacity: two samples gave unfilled-glyph opacities of 0.57 and 0.70 relative to filled glyphs; the existing value of 0.42 is unchanged pending a broader measurement.
 

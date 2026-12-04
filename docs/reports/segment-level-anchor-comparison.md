@@ -49,7 +49,7 @@ These errors are conditional on support filtering and compare supplied line anno
 
 ## Performance and Verification
 
-Measurements used Apple M4, 16 GiB, macOS 27.0.1, and the existing isolated Python 3.12.14 environment. Complete processing took 24.6, 33.6, and 77.9 seconds. Parent peak RSS was 1.15–1.41 GB; the maximum Whisper child peak was 0.67 GB. These are separate high-water marks, not a simultaneous process-tree peak. Concurrent work may influence timings.
+Measurements used Apple M4, 16 GiB, macOS 27.0.1, and the existing isolated Python 3.12.14 environment. Complete processing took 24.6, 33.6, and 77.9 seconds. Parent peak RSS was 1.15 to 1.41 GB; the maximum Whisper child peak was 0.67 GB. These are separate high-water marks, not a simultaneous process-tree peak. Concurrent work may influence timings.
 
 All 186 Python and 61 Swift tests passed in the working tree and in a fresh public checkout without models, private recordings, or network access. Release builds, raw BGRA determinism, and the synthetic preparation/correction/export check (1080×1920, 601 frames) passed. The [verification record](../alignment-data/v12/verification.json) lists sanitized environment, performance, and resource measurements.
 
