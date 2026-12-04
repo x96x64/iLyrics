@@ -15,7 +15,7 @@ cycler==0.12.1
 dask==2026.8.0
 decorator==5.3.1
 einops==0.8.2
-filelock==4.0.12
+filelock==4.3.0
 flatbuffers==25.12.19
 fonttools==4.66.1
 frozenlist==1.8.0
