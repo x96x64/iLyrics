@@ -14,7 +14,7 @@ ilyrics align  AUDIO LYRICS -o LYRICS.ttml [options]
 ilyrics models install | status | remove
 ilyrics doctor
 ilyrics help [COMMAND]
-ilyrics --help | --version
+ilyrics --help | -V, --version
 ```
 
 - `render` produces a Lyrics video. Untimed lyrics (`.txt`) are aligned automatically first; timed lyrics (`.ttml`, `.lrc`, Enhanced LRC) are used as supplied.
