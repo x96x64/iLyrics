@@ -71,7 +71,7 @@ Across these providers, the reviewed sources do not establish consistently avail
 
 ## Permission Analysis
 
-Technical retrieval, provider contract, underlying lyric rights, audio rights, and software licensing are independent. The following matrix concerns this proposed workflow, not every possible licensed use. Unresolved means the reviewed material does not establish permission; it does not mean automatically forbidden. A contractual prohibition requires an applicable replacement authorization, not a confirmation checkbox.
+Technical retrieval, provider contract, underlying lyric rights, audio rights, and software licensing are independent. This matrix concerns this proposed workflow, not every possible licensed use. Unresolved means the reviewed material does not establish permission; it does not mean automatically forbidden. A contractual prohibition requires an applicable replacement authorization, not a confirmation checkbox.
 
 | Operation | LRCLIB | Musixmatch Public API Terms | LyricFind | Apple Public Retrieval |
 | --- | --- | --- | --- | --- |

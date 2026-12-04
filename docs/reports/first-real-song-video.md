@@ -14,7 +14,7 @@ Alignment ran `align_full_song.py align --separator` on the original 96-kHz Appl
 
 ## Findings
 
-Visual inspection of sampled frames confirmed line-by-line focus, inactive-line blur, the artwork-derived background, and runtime control symbols at their measured positions. The following defects and gaps were found:
+Visual inspection of sampled frames confirmed line-by-line focus, inactive-line blur, the artwork-derived background, and runtime control symbols at their measured positions. These defects and gaps were found:
 
 1. Paragraph limits: a complete song with one paragraph per line exceeded the 64-paragraph bound; limits were raised to 256.
 2. Presentation integration: the background, symbols, and gap indicator were available only in diagnostic scenes; `LocalPresentation` now exposes them for local projects, opt-in.

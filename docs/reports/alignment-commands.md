@@ -32,7 +32,7 @@ This command requires network access during installation. Do not run it as part 
 
 ## Estimate, Review, and Prepare
 
-Use new output filenames and an existing ignored output directory. The following paths are examples, not bundled model locations:
+Use new output filenames and an existing ignored output directory. These paths are examples, not bundled model locations:
 
 ```sh
 artifacts/alignment/venv/bin/python scripts/align_lyrics.py align \

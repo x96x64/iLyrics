@@ -56,7 +56,7 @@ A maximum bounded calibration grid remains thresholds 0.41/0.51/0.61 and smoothi
 
 Rerun the frozen spectral/CTC feature extractor on the identical new excerpts using its existing model/configuration, without refitting. Compare all three to the same independently verified annotations. Historical English proxy results (spectral gap activation 100%, CTC vocal-duration recall approximately 13 to 20%) are motivation, not independent ground truth or a new detector result.
 
-The following existing command template has not been executed in this gate and reproduces the separate archived lexical/mismatch comparator, not a new VAD evaluator:
+This existing command template has not been executed in this gate and reproduces the separate archived lexical/mismatch comparator, not a new VAD evaluator:
 
 ```sh
 python3 scripts/evaluate_acoustic_coverage.py score \
