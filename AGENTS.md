@@ -96,8 +96,11 @@ merges by rebasing the branch onto `main` and fast-forwarding `main` (`git push 
 merges through GitHub, whether with a button or with the API (`PUT repos/{owner}/{repo}/pulls/{n}/merge`): "Squash
 and merge" and "Create a merge commit" make the account that merges the author, and "Rebase and merge" makes it the
 committer, so the maintainer would appear in the contributor list. A pull request is closed after its branch has been
-fast-forwarded into `main`. No automation may commit as `github-actions[bot]`. Review every staged change, and all
-history, ignored files and untracked files before publishing.
+fast-forwarded into `main`. The same applies to a Dependabot pull request. Its commits have GitHub as the committer, and
+fast-forwarding `main` to them without a rebase puts GitHub on `main` as the committer, so first rebase the branch with
+`GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com git rebase --force-rebase main`, which makes
+`Claude <noreply@anthropic.com>` the committer and keeps `dependabot[bot]` as the author. No automation may commit as
+`github-actions[bot]`. Review every staged change, and all history, ignored files and untracked files before publishing.
 
 The `Attribution` workflow runs `scripts/check_commit_identities.sh` on every pull request and on every push to
 `main`, and fails when a commit names the maintainer as author, committer or co-author, by address or by GitHub
