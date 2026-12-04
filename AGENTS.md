@@ -113,9 +113,11 @@ and can look clean while the sidebar still lists a committer.
 ## Releases
 
 A release title is exactly `vX.Y.Z`. Its body is the `CHANGELOG.md` section verbatim, followed by
-`**Full Changelog**: <compare URL>`, and `scripts/release_notes.py` generates it. Tags are annotated
-(`git tag -a vX.Y.Z -m "vX.Y.Z"`). Never edit a released section or its notes afterward. PyPI is the only distribution
-channel; `docs/releasing.md` describes the procedure and the one-time setup.
+`**Full Changelog**: <compare URL>`, and `scripts/release_notes.py` generates it. Tags are annotated, and their tagger
+is `Claude <noreply@anthropic.com>`
+(`GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com git tag -a vX.Y.Z -m "vX.Y.Z"`). Never edit a
+released section or its notes afterward. PyPI is the only distribution channel; `docs/releasing.md` describes the
+procedure and the one-time setup.
 
 ## Documentation
 
