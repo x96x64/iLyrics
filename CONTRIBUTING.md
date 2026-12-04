@@ -56,7 +56,7 @@ that the maintainer never appears in the contributor list; `AGENTS.md` describes
 1. Create a branch from `main`, for example `feat/safe-area`.
 2. Keep each commit to one logical change.
 3. Update `docs/commands.md` and the section Unreleased of `CHANGELOG.md` with every change of behavior.
-4. Open a pull request against `main`. CI must pass (build, tests, formatting and commitlint) before it is merged.
+4. Open a pull request against `main`. CI must pass (build, tests, formatting, commitlint and the Attribution check) before it is merged.
 
 ## Reporting Problems
 
