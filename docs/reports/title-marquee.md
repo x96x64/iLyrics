@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **The native Lyrics screen scrolls an overflowing title leftward along a measured easing curve and repeats the scroll after a pause; iLyrics now reproduces this motion as an opt-in presentation option.** The motion was measured from the V17 reference capture described in [Lyrics Motion Timing and Stagger](lyrics-motion-timing.md), whose title exceeds the header width. Static header rendering is unchanged unless the option is enabled.
+October 10, 2026. The native Lyrics screen scrolls an overflowing title leftward along a measured easing curve and repeats the scroll after a pause; iLyrics now reproduces this motion as an opt-in presentation option. The motion was measured from the V17 reference capture described in [Lyrics Motion Timing and Stagger](lyrics-motion-timing.md), whose title exceeds the header width. Static header rendering is unchanged unless the option is enabled.
 
 ## Measurements
 

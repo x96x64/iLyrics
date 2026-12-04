@@ -80,6 +80,6 @@ A fresh public checkout passed verification without the private corpus, includin
 
 ## Next Gate
 
-**Go: first measured full-screen Lyrics composition.** Retain the current analytic focus motion with its qualified residual envelope. Keep the relative-line candidate diagnostic; neither its limited generality nor its geometric interpretation justifies integration.
+Go: first measured full-screen Lyrics composition. Retain the current analytic focus motion with its qualified residual envelope. Keep the relative-line candidate diagnostic; neither its limited generality nor its geometric interpretation justifies integration.
 
 The minimum next scene should combine the already measured artwork and header placement, title/artist geometry, lyric viewport, progress, transport, volume, and bottom controls with original assets and explicit timing. Preserve native coordinates, distinct capture geometries, and an explicit delivery transform. Clipping, inactive appearance, materials, and timing must retain their measured or provisional classifications. Full Music reproduction and native fidelity remain unestablished. No new physical capture or additional narrow motion-model search is required before that integration experiment.

@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 14, 2026. **Instagram Reels crops 51 pixels from each side of a 1080 × 1920 video on an iPhone with a 1179 × 2556 display, which places iLyrics's lyrics and header within a few pixels of the screen edges; `ilyrics render --safe-area reels` now keeps every control and lyric line inside the visible width.** The crop was measured on one screenshot of a published reel in the maintainer's account. Instagram's own interface over the video, such as the header, the action buttons, and the caption, is outside the scope of this change; the maintainer chose to address the side crop only.
+October 14, 2026. Instagram Reels crops 51 pixels from each side of a 1080 × 1920 video on an iPhone with a 1179 × 2556 display, which places iLyrics's lyrics and header within a few pixels of the screen edges; `ilyrics render --safe-area reels` now keeps every control and lyric line inside the visible width. The crop was measured on one screenshot of a published reel in the maintainer's account. Instagram's own interface over the video, such as the header, the action buttons, and the caption, is outside the scope of this change; the maintainer chose to address the side crop only.
 
 ## Measurement
 

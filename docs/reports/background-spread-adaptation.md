@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 12, 2026. **The background now adapts the strength of its light and dark structure to the artwork, which improved the fit to the development captures in every held-out fold but one, where it was unchanged.** The [visual qualification](visual-qualification-results.md) had found the lightness spread of the background 33% away from the held-out captures on average: too flat for some artwork and too uneven for other artwork. Following the qualification rules, the change was developed only on the development captures; the held-out captures were not used.
+October 12, 2026. The background now adapts the strength of its light and dark structure to the artwork, which improved the fit to the development captures in every held-out fold but one, where it was unchanged. The [visual qualification](visual-qualification-results.md) had found the lightness spread of the background 33% away from the held-out captures on average: too flat for some artwork and too uneven for other artwork. Following the qualification rules, the change was developed only on the development captures; the held-out captures were not used.
 
 ## Model
 

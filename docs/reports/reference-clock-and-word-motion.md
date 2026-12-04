@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **The V17 reference capture's clock was misaligned by about 0.6 seconds, so the native focus lead is about 0.90 seconds rather than 0.30 seconds; iLyrics's measured lead and marquee delay are corrected accordingly.** With word timings now available, the same capture also yields the native word fill: a soft edge, a small lift for every sung word, and an emphasis of scale, lift, and glow for sustained words. iLyrics reproduces these as an opt-in presentation option. The reports [Lyrics Motion Timing and Stagger](lyrics-motion-timing.md) and [Title Marquee](title-marquee.md) remain historical records; this report supersedes their absolute timings.
+October 10, 2026. The V17 reference capture's clock was misaligned by about 0.6 seconds, so the native focus lead is about 0.90 seconds rather than 0.30 seconds; iLyrics's measured lead and marquee delay are corrected accordingly. With word timings now available, the same capture also yields the native word fill: a soft edge, a small lift for every sung word, and an emphasis of scale, lift, and glow for sustained words. iLyrics reproduces these as an opt-in presentation option. The reports [Lyrics Motion Timing and Stagger](lyrics-motion-timing.md) and [Title Marquee](title-marquee.md) remain historical records; this report supersedes their absolute timings.
 
 ## Clock Correction
 

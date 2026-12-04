@@ -2,7 +2,7 @@
 
 ## Decision and Scope
 
-**No-go for automatic full-song segmentation or unattended synchronization.** Independent acoustic evidence provides limited incremental information, but none of the tested diagnostics reliably verifies lyric correspondence. English audio-only lexical disagreement detects two newly reserved mismatches missed by TIFA's prior gate. It still misses eight of ten reserved English mismatches by itself and all three previously missed English controls. A spectral proxy confuses accompaniment with vocal coverage; CTC nonblank activity omits most annotated singing duration. No automatic acceptance, rejection, endpoint correction, or operational preparation gate is enabled.
+No-go for automatic full-song segmentation or unattended synchronization. Independent acoustic evidence provides limited incremental information, but none of the tested diagnostics reliably verifies lyric correspondence. English audio-only lexical disagreement detects two newly reserved mismatches missed by TIFA's prior gate. It still misses eight of ten reserved English mismatches by itself and all three previously missed English controls. A spectral proxy confuses accompaniment with vocal coverage; CTC nonblank activity omits most annotated singing duration. No automatic acceptance, rejection, endpoint correction, or operational preparation gate is enabled.
 
 The new Python commands are explicit research diagnostics. They read local audio/features and alignment artifacts, preserve estimates and corrections, and emit separate records. Swift rendering, pronunciation overrides, failed endpoint-repair policy, TTML preparation, project schemas, typography, appearance, focus motion, and export remain unchanged. All inference precedes rendering. The mandatory automatic-synchronization requirement remains incomplete; deferred visual and product work remains deferred. The interface reference remains iPhone 16, reported iOS 27.0.1, build Unknown. This experiment makes no native-fidelity claim.
 
@@ -48,7 +48,7 @@ Each score's threshold is fitted only on development controls: above the highest
 
 ## Held-Out Detection
 
-Tables use **TP** for a flagged mismatch, **FP** for a flagged matched-text control, **TN** for an unflagged matched control, and **FN** for an unflagged mismatch. These are correspondence labels; a matched transcript does not imply that every estimated timestamp is accurate. Flags do not authorize automatic rejection. Counts unavailable to a candidate are listed separately.
+Tables use TP for a flagged mismatch, FP for a flagged matched-text control, TN for an unflagged matched control, and FN for an unflagged mismatch. These are correspondence labels; a matched transcript does not imply that every estimated timestamp is accurate. Flags do not authorize automatic rejection. Counts unavailable to a candidate are listed separately.
 
 | Reserved Scope and Candidate | TP | FP | TN | FN | Unavailable |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ No correction-effort or user-review-time reduction was measured. Better detectio
 
 ## Next Mandatory Gate
 
-**Do not proceed to automatic full-song segmentation.** The independent lexical signal contributes information beyond the prior forced-path scores, but not reliable coverage verification. Activity detection and verification of the correct words remain separate unsolved requirements. The research commands may assist inspection; none qualifies for automatic rejection or acceptance in preparation.
+Do not proceed to automatic full-song segmentation. The independent lexical signal contributes information beyond the prior forced-path scores, but not reliable coverage verification. Activity detection and verification of the correct words remain separate unsolved requirements. The research commands may assist inspection; none qualifies for automatic rejection or acceptance in preparation.
 
 The smallest next experiment is one independently trained singing-aware vocal-activity candidate against these frozen mixture/CTC baselines, using newly reserved accompanied passages and manually verified vocal/nonvocal boundaries, including at least one additional singer. First verify a specific candidate's license, size, local inference compatibility, and cumulative resource budget; obtain approval before substantial downloads. Do not add a separator or another aligner by default. The current all-gap spectral activity and sparse CTC support justify testing a dedicated signal, but a positive activity result must not be presented as lexical correspondence. Retain the fixed English lexical diagnostic as a separate, qualified comparator for omitted/reordered content, and include new repeated/extra-text controls before any operational threshold.
 

@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **A1 does not pass M1.** Separating vocals with the pinned Demucs `htdemucs` checkpoint before audio-only Whisper recognition raised correct-region availability from 93 to 104 of 140 occurrences, but every recording remained below the 90% threshold. Raw lexical coverage barely changed: occurrences without any raw lexical support fell only from 29 to 26. Bounded CTC refinement retained sixteen estimates, against nineteen for mixture-input Whisper anchors and 53 for the frozen complete-sequence CTC baseline.
+October 9, 2026. A1 does not pass M1. Separating vocals with the pinned Demucs `htdemucs` checkpoint before audio-only Whisper recognition raised correct-region availability from 93 to 104 of 140 occurrences, but every recording remained below the 90% threshold. Raw lexical coverage barely changed: occurrences without any raw lexical support fell only from 29 to 26. Bounded CTC refinement retained sixteen estimates, against nineteen for mixture-input Whisper anchors and 53 for the frozen complete-sequence CTC baseline.
 
 The result localizes the limitation further. Removing accompaniment does not make Whisper `small` recognize substantially more sung lyrics. Audio-only recognition coverage, not accompaniment interference with recognition, is the dominant constraint of the anchor architecture. This report follows the [segment-level comparison](segment-level-anchor-comparison.md) and the [release and fidelity decisions](release-and-fidelity-decisions.md). The production CLI, Swift renderer, project schemas, importers, exporter, and correction format are unchanged.
 
@@ -57,7 +57,7 @@ All 194 Python tests passed in the working tree and in a fresh public checkout w
 
 ## Decision and Next Gate
 
-**M1 no-go. Further development of the Whisper `small` anchor architecture is not justified.** Neither timestamp representation nor accompaniment removal moved lexical recognition coverage materially, and the anchor path retains far fewer final estimates than complete-sequence CTC.
+M1 no-go. Further development of the Whisper `small` anchor architecture is not justified. Neither timestamp representation nor accompaniment removal moved lexical recognition coverage materially, and the anchor path retains far fewer final estimates than complete-sequence CTC.
 
 The release decisions named a bounded singing-specific aligner comparison as the step after a failed separation gate. The present evidence supports one cheaper experiment first. Complete-sequence CTC alignment does not depend on audio-only recognition coverage and previously produced the most supported estimates; its documented failures include accompaniment, drift, and endpoint absorption. The next single step is complete-sequence and bounded CTC alignment on the separated vocals, using the already provisioned models and no new downloads, evaluated under unchanged M1 criteria with EN-F01 development and frozen EN-F02/03 comparison. If it does not satisfy M1, the singing-specific aligner comparison follows.
 

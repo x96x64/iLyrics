@@ -6,7 +6,7 @@ October 9, 2026. iLyrics should retain its deterministic Swift rendering archite
 
 The limited fallback is legitimately supplied synchronized LRC or TTML, validated against the actual recording. It does not satisfy the mandatory automatic-alignment requirement for untimed input. Music cache access, provider subscriptions, TIFA's restricted weights, and unqualified veracity predictions must not become prerequisites for the public product.
 
-**No-go for a usable public release today. Go for one bounded correspondence implementation.** Working rendering experiments are not a supported product, and the repository has no selected software license. Public source availability alone does not constitute an open-source licensing grant. This report updates the intended distribution scope without changing historical results or personal evaluation permissions.
+No-go for a usable public release today. Go for one bounded correspondence implementation. Working rendering experiments are not a supported product, and the repository has no selected software license. Public source availability alone does not constitute an open-source licensing grant. This report updates the intended distribution scope without changing historical results or personal evaluation permissions.
 
 Evidence categories are explicit below: repository measurements are historical observations; external capabilities and licenses are documented claims; the architecture, thresholds, and milestones are proposed requirements. All external sources were accessed October 9, 2026. Licensing analysis identifies engineering obligations and uncertainties, not legal advice.
 

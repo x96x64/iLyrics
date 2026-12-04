@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **During playback, the native Lyrics screen hides its lower controls about 3.8 seconds after playback begins and extends the lyrics to the bottom edge; iLyrics now offers this as an opt-in presentation option.** The behavior was measured from the V17 reference capture on the clock established in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md). Previously, iLyrics clipped lyrics above the controls for the whole video, which [the first real-song video](first-real-song-video.md) recorded as a defect.
+October 10, 2026. During playback, the native Lyrics screen hides its lower controls about 3.8 seconds after playback begins and extends the lyrics to the bottom edge; iLyrics now offers this as an opt-in presentation option. The behavior was measured from the V17 reference capture on the clock established in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md). Previously, iLyrics clipped lyrics above the controls for the whole video, which [the first real-song video](first-real-song-video.md) recorded as a defect.
 
 ## Measurements
 

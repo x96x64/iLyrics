@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **Aligning the complete supplied lyrics to separated vocals is the strongest synchronization result recorded by iLyrics, but it does not pass M1 under the frozen criteria.** Replacing the mixture with the pinned Demucs vocal stem as the CTC input doubled retained line estimates from 53 to 106 of 140 occurrences and reduced unresolved occurrences from 87 to 34. EN-F01 and EN-F03 satisfied every M1 condition. EN-F02 failed one condition: a single retained estimate did not overlap its reference and was not flagged as a displacement.
+October 9, 2026. Aligning the complete supplied lyrics to separated vocals is the strongest synchronization result recorded by iLyrics, but it does not pass M1 under the frozen criteria. Replacing the mixture with the pinned Demucs vocal stem as the CTC input doubled retained line estimates from 53 to 106 of 140 occurrences and reduced unresolved occurrences from 87 to 34. EN-F01 and EN-F03 satisfied every M1 condition. EN-F02 failed one condition: a single retained estimate did not overlap its reference and was not flagged as a displacement.
 
 This experiment follows the [vocal-separation recognition report](vocal-separation-recognition.md), which identified it as the next single step. No new model or package was downloaded. The production CLI, Swift renderer, project schemas, importers, exporter, and correction format are unchanged.
 
@@ -53,7 +53,7 @@ All 196 Python tests passed. No downloads occurred. The [verification record](..
 
 ## Decision and Next Gate
 
-**M1 no-go by one unflagged displacement; go for separated-vocal CTC as the lead synchronization architecture.** The Whisper anchor path is retained only as historical evidence.
+M1 no-go by one unflagged displacement; go for separated-vocal CTC as the lead synchronization architecture. The Whisper anchor path is retained only as historical evidence.
 
 The next gate should develop failure detection and boundary treatment on EN-F01 through EN-F03, which are now development material, without relaxing any acceptance threshold: implausible-duration flags for short estimates, detection of leading and trailing audio absorbed by the first and last lines, and investigation of the offset bias, using vocal-stem activity as evidence where it is independently justified. Qualification then requires a new locked English set under M2: at least four newly supplied, lawfully usable recordings annotated before any prediction is inspected. Japanese automatic alignment remains unevaluated.
 

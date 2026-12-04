@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **A frame-by-frame comparison of iLyrics's second complete video with the native V17 capture found three visible defects: word fill trailing native by 0.22 seconds, scrolling that stepped in whole pixels, and controls that vanished instantly. All three are corrected.** The comparison scanned both videos with the same procedure on the clock established in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md). The maintainer reported the same three defects independently after viewing the video.
+October 11, 2026. A frame-by-frame comparison of iLyrics's second complete video with the native V17 capture found three visible defects: word fill trailing native by 0.22 seconds, scrolling that stepped in whole pixels, and controls that vanished instantly. All three are corrected. The comparison scanned both videos with the same procedure on the clock established in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md). The maintainer reported the same three defects independently after viewing the video.
 
 ## Fill Lead
 

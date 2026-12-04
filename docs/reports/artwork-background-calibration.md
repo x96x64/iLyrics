@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **The fitted artwork background is recalibrated so that nearly neutral artwork yields a subdued background while colorful artwork keeps its color.** The maintainer observed that iLyrics's background was darker, more saturated, and more changeable than the native screen. Measured against the native V17 capture of a high-contrast, nearly neutral cover, the previous model reached CIELAB lightness 17 against 33 and a 95th-percentile chroma of 28 against 7. The revised model adds a lift term, a saturation that adapts to the artwork's mean chroma, and a smaller canvas-covering layer scale. It improves held-out fit on all four covers. The reports [Artwork Background](artwork-background.md) and [Artwork Background Motion](artwork-background-motion.md) remain historical records; motion parameters are unchanged.
+October 11, 2026. The fitted artwork background is recalibrated so that nearly neutral artwork yields a subdued background while colorful artwork keeps its color. The maintainer observed that iLyrics's background was darker, more saturated, and more changeable than the native screen. Measured against the native V17 capture of a high-contrast, nearly neutral cover, the previous model reached CIELAB lightness 17 against 33 and a 95th-percentile chroma of 28 against 7. The revised model adds a lift term, a saturation that adapts to the artwork's mean chroma, and a smaller canvas-covering layer scale. It improves held-out fit on all four covers. The reports [Artwork Background](artwork-background.md) and [Artwork Background Motion](artwork-background-motion.md) remain historical records; motion parameters are unchanged.
 
 ## Model Changes
 

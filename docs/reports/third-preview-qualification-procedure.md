@@ -16,10 +16,10 @@ The dataset's lyrics file of each recording is the input text, with parenthesis 
 
 A line's status is taken from the report: aligned, or unresolved (placed or omitted). Vocable-only lines are excluded from the scored lines and reported separately. Over all scored lines pooled:
 
-- **placement accuracy**, the share of lines aligned with an interval that overlaps the reference line interval, at least 95%;
-- **wrong placement**, aligned lines without overlap, at most 2%;
-- **unresolved rate** at most 5%;
-- **word containment**, the share of words of aligned scored lines whose estimated midpoint lies within their reference line interval extended by 0.5 seconds on each side, at least 95%;
+- placement accuracy, the share of lines aligned with an interval that overlaps the reference line interval, at least 95%;
+- wrong placement, aligned lines without overlap, at most 2%;
+- unresolved rate at most 5%;
+- word containment, the share of words of aligned scored lines whose estimated midpoint lies within their reference line interval extended by 0.5 seconds on each side, at least 95%;
 - no recording below 80% placement; and
 - run time at most twice the recording duration.
 

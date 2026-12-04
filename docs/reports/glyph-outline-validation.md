@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**Go for a first measured Japanese Lyrics typography vertical slice, with explicit qualifications.** Repeated V09/V10 observations support a small bounded vertical-treatment reconstruction over the shared size-103.25 Core Text paragraph. Fixed geometry with appearance normalization does not explain the observed contour displacement. The remaining uncertainty is sufficiently bounded for an experimental slice; native Music fidelity and Apple's private implementation remain unestablished.
+Go for a first measured Japanese Lyrics typography vertical slice, with explicit qualifications. Repeated V09/V10 observations support a small bounded vertical-treatment reconstruction over the shared size-103.25 Core Text paragraph. Fixed geometry with appearance normalization does not explain the observed contour displacement. The remaining uncertainty is sufficiently bounded for an experimental slice; native Music fidelity and Apple's private implementation remain unestablished.
 
 This conclusion supersedes the previous gate's unresolved disposition without modifying its historical report. Production rendering, focus motion, materials, export, UI, and delivery transforms are unchanged. The architecture remains retained with qualifications; Metal is not justified by this experiment.
 
@@ -108,6 +108,6 @@ The analysis retains the existing Apple M4, macOS 27.0.1, Swift 6.4, FFmpeg 8.1.
 
 ## Next Engineering Gate
 
-**The Japanese ambiguity is sufficiently bounded for a first measured typography slice.** Its minimum scope is one experimental native-space, two-line Japanese paragraph with whole-paragraph shaping, the shared base configuration, explicit observed break constraints, and deterministic appearance-event inputs. Evaluate arbitrary rational timestamps with one common origin and the bounded vertical candidate; retain synthetic public text and private comparisons separately.
+The Japanese ambiguity is sufficiently bounded for a first measured typography slice. Its minimum scope is one experimental native-space, two-line Japanese paragraph with whole-paragraph shaping, the shared base configuration, explicit observed break constraints, and deterministic appearance-event inputs. Evaluate arbitrary rational timestamps with one common origin and the bounded vertical candidate; retain synthetic public text and private comparisons separately.
 
 The next slice should preserve shaping when mapping presentation state to glyph support, verify the provisional two-pixel investigation band across held-out phases, and report residual outline differences. It must not imply solved focus motion, materials, complete UI fidelity, general Japanese timing, or native-font identity. No additional physical recording is required before this bounded integration experiment.

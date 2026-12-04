@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 12, 2026. **The space between consecutive paragraphs was a provisional constant of 110 native pixels and is now 75 pixels, measured on a development capture.** Consecutive single-line paragraphs on the native screen are about 200 px apart; iLyrics placed them 235.5 px apart.
+October 12, 2026. The space between consecutive paragraphs was a provisional constant of 110 native pixels and is now 75 pixels, measured on a development capture. Consecutive single-line paragraphs on the native screen are about 200 px apart; iLyrics placed them 235.5 px apart.
 
 ## Discovery
 

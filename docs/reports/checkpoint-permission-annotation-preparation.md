@@ -2,7 +2,7 @@
 
 ## Readiness Update
 
-October 8, 2026. Work began on clean `main` at `1416180601525d7d972509635e50341f10f7de07`, equal to freshly fetched `origin/main`. The requested guidance, historical activity/readiness evidence, preparation procedure, interval diagnostics, synthetic tests, and Git history were inspected. **Provisioning remains blocked.** No new detector accuracy exists, and no model, package, recording, or inference was introduced. Automatic singing synchronization remains mandatory and incomplete; transcription, retrieval, and deferred visual/product features remain outside this task.
+October 8, 2026. Work began on clean `main` at `1416180601525d7d972509635e50341f10f7de07`, equal to freshly fetched `origin/main`. The requested guidance, historical activity/readiness evidence, preparation procedure, interval diagnostics, synthetic tests, and Git history were inspected. Provisioning remains blocked. No new detector accuracy exists, and no model, package, recording, or inference was introduced. Automatic singing synchronization remains mandatory and incomplete; transcription, retrieval, and deferred visual/product features remain outside this task.
 
 The [final inquiry](veracity-final-permission-inquiry.md) verifies an institutional contact and supplies an exact user-controlled sending procedure. It preserves the pinned checkpoint identity and separates local noncommercial inference, aggregate-measurement publication, redistribution, modification, and commercial use. It is unsent. The historical draft and reports remain unchanged. No further permission research is required before obtaining a reply from the responsible party.
 

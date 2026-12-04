@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **Both neural models of the alignment pipeline convert to Core ML with output matching PyTorch, and run two to four times faster; the separation weights can be supplied at first launch without redistribution.** The maintainer decided that iLyrics should run natively on macOS without a Python setup step, and that the htdemucs separation weights, which carry no license statement and were trained partly on non-public recordings, must not be bundled but obtained on first use. This report establishes feasibility; the Swift implementation of the pipeline is not yet written.
+October 11, 2026. Both neural models of the alignment pipeline convert to Core ML with output matching PyTorch, and run two to four times faster; the separation weights can be supplied at first launch without redistribution. The maintainer decided that iLyrics should run natively on macOS without a Python setup step, and that the htdemucs separation weights, which carry no license statement and were trained partly on non-public recordings, must not be bundled but obtained on first use. This report establishes feasibility; the Swift implementation of the pipeline is not yet written.
 
 Environment: Apple M4, macOS 27.0.1, coremltools 9.0 (about 16 MB of wheels, installed offline without upgrading NumPy 2.5.3), PyTorch 2.8.0. Converted packages remain under the ignored `artifacts/coreml/`.
 

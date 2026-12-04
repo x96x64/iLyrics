@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 12, 2026. **Realigning unaccepted runs of lines between accepted anchors did not improve synchronization, so the change was not adopted.** On the thirteen observed MUSDB18 recordings with the lowest placement, it changed one section from unresolved to correctly placed among 225 scored sections; the remaining unresolved lines are limited by recognition, not by drift of the alignment path.
+October 12, 2026. Realigning unaccepted runs of lines between accepted anchors did not improve synchronization, so the change was not adopted. On the thirteen observed MUSDB18 recordings with the lowest placement, it changed one section from unresolved to correctly placed among 225 scored sections; the remaining unresolved lines are limited by recognition, not by drift of the alignment path.
 
 ## Motivation
 

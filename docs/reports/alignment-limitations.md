@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-December 3, 2026. **Record seven alignment limitations that an investigation could not remove with general rules.** The investigation compared line-start times of `ilyrics align` with the native Music reference on a private seven-song corpus. Spoken introductions, repeated choruses with unlisted ad-libs, and short shouted calls leave line starts several hundred milliseconds to several seconds away from the reference, and two attempts at tuning the placement costs made the corpus worse overall.
+December 3, 2026. Record seven alignment limitations that an investigation could not remove with general rules. The investigation compared line-start times of `ilyrics align` with the native Music reference on a private seven-song corpus. Spoken introductions, repeated choruses with unlisted ad-libs, and short shouted calls leave line starts several hundred milliseconds to several seconds away from the reference, and two attempts at tuning the placement costs made the corpus worse overall.
 
 All numbers below are line-start errors against the native Music reference, measured on a private seven-song corpus whose recordings, reference text and frames are not in Git. The reference carries an offset that is estimated, not measured, at -0.35 s; it is not applied to the figures unless stated.
 

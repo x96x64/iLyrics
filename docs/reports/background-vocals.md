@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **Background vocals now appear as a smaller secondary line under the focused lyric line, as on the native screen.** Lyrics may mark them with parentheses; the alignment tool attaches them to the aligned lines at export, and the TTML importer reads them from `ttm:role="x-bg"` spans, the convention used by Apple's TTML lyrics. Background vocals are not aligned separately: a secondary line fills across its main line's interval, which is an approximation.
+October 11, 2026. Background vocals now appear as a smaller secondary line under the focused lyric line, as on the native screen. Lyrics may mark them with parentheses; the alignment tool attaches them to the aligned lines at export, and the TTML importer reads them from `ttm:role="x-bg"` spans, the convention used by Apple's TTML lyrics. Background vocals are not aligned separately: a secondary line fills across its main line's interval, which is an approximation.
 
 ## Measurements
 

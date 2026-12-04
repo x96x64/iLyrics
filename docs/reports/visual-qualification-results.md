@@ -2,7 +2,7 @@
 
 ## Status
 
-October 12, 2026. **Complete. The visual preset does not meet the approved thresholds: controls meet them, and title marquee, background, typography, focus motion, word fill, the gap indicator, and inactive lines each fail at least one measure.** All eight properties of the approved [Visual Qualification Plan](visual-qualification-plan.md) were measured on the held-out captures N01 to N06 and the six held-out screenshots, with the thresholds fixed beforehand; a property, once measured, cannot be refitted on these captures. Under decision 14 of the [roadmap](../roadmap-to-stable.md), the stable release proceeds on this report as a documented record of fidelity, with the differences below stated as known differences, rather than on a pass of every property.
+October 12, 2026. Complete. The visual preset does not meet the approved thresholds: controls meet them, and title marquee, background, typography, focus motion, word fill, the gap indicator, and inactive lines each fail at least one measure. All eight properties of the approved [Visual Qualification Plan](visual-qualification-plan.md) were measured on the held-out captures N01 to N06 and the six held-out screenshots, with the thresholds fixed beforehand; a property, once measured, cannot be refitted on these captures. Under decision 14 of the [roadmap](../roadmap-to-stable.md), the stable release proceeds on this report as a documented record of fidelity, with the differences below stated as known differences, rather than on a pass of every property.
 
 ## Second Capture Set
 

@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 11, 2026. **Version 3 of the vocal rules accepts rejected lines that are framed by accepted neighbours, which raised placement on the development recordings from 87.5% to 93.0% while wrong placement stayed at 1.2%.** The change addresses the main failure of the [first preview qualification](preview-qualification-results.md): correct forced proposals rejected by conservative evidence thresholds.
+October 11, 2026. Version 3 of the vocal rules accepts rejected lines that are framed by accepted neighbours, which raised placement on the development recordings from 87.5% to 93.0% while wrong placement stayed at 1.2%. The change addresses the main failure of the [first preview qualification](preview-qualification-results.md): correct forced proposals rejected by conservative evidence thresholds.
 
 ## Development Data
 

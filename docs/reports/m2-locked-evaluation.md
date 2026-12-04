@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **M2 does not pass.** The frozen separated-vocal CTC pipeline with vocal-activity rules was evaluated once on fourteen human-annotated English recordings never used in development. No song satisfied every condition. The pipeline placed 406 of 637 lines at the correct occurrence and left 231 unresolved, against 154 correct placements for the complete-sequence mixture baseline. **No retained estimate was displaced**: every one of the 406 estimates overlapped its own reference line. Onset accuracy largely met the targets; coverage and offset accuracy did not.
+October 10, 2026. M2 does not pass. The frozen separated-vocal CTC pipeline with vocal-activity rules was evaluated once on fourteen human-annotated English recordings never used in development. No song satisfied every condition. The pipeline placed 406 of 637 lines at the correct occurrence and left 231 unresolved, against 154 correct placements for the complete-sequence mixture baseline. No retained estimate was displaced: every one of the 406 estimates overlapped its own reference line. Onset accuracy largely met the targets; coverage and offset accuracy did not.
 
 A post-hoc diagnostic identifies the dominant coverage loss: 222 of the 229 lines rejected for weak lexical agreement had raw proposals at the correct occurrence. This finding defines the next development gate; it does not change the result recorded here.
 

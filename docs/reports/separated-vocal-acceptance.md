@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **Version 2 vocal rules raise cross-validated correct placement from about 66% to 90.5% of lines while keeping displacement near zero.** The [locked M2 evaluation](m2-locked-evaluation.md) showed that the speech-model lexical gate rejected mostly correct proposals and that offsets ended early. Version 2 replaces the gate with separated-stem evidence, extends offsets through continuing vocal activity, and flags implausibly slow lines. Leave-one-song-out cross-validation over seventeen human-annotated recordings estimates 703 correct placements among 705 accepted of 777 lines, a median onset error of 42 ms, and a median offset error of 65 ms.
+October 10, 2026. Version 2 vocal rules raise cross-validated correct placement from about 66% to 90.5% of lines while keeping displacement near zero. The [locked M2 evaluation](m2-locked-evaluation.md) showed that the speech-model lexical gate rejected mostly correct proposals and that offsets ended early. Version 2 replaces the gate with separated-stem evidence, extends offsets through continuing vocal activity, and flags implausibly slow lines. Leave-one-song-out cross-validation over seventeen human-annotated recordings estimates 703 correct placements among 705 accepted of 777 lines, a median onset error of 42 ms, and a median offset error of 65 ms.
 
 These are development estimates. The seventeen recordings comprise the three original development recordings and the fourteen M2 recordings, which became development material once observed. No unseen requalification has occurred, and M2 is not passed by this report.
 
