@@ -49,7 +49,7 @@ omegaconf==2.3.1
 onnxruntime==1.30.0
 packaging==26.3
 partd==1.4.2
-pillow==12.3.0
+pillow==13.0.0
 plac==1.4.7
 platformdirs==4.12.4
 pooch==1.9.0
