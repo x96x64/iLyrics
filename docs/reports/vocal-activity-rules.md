@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **Two vocal-stem rules remove every observed unflagged displacement and leading-audio absorption on the development recordings.** They are development results, not qualification. The rules were selected after inspecting EN-F01 through EN-F03, so those recordings can no longer test them without bias. M2 qualification on newly supplied, independently annotated recordings remains required.
+October 9, 2026. Two vocal-stem rules remove every observed unflagged displacement and leading-audio absorption on the development recordings. They are development results, not qualification. The rules were selected after inspecting EN-F01 through EN-F03, so those recordings can no longer test them without bias. M2 qualification on newly supplied, independently annotated recordings remains required.
 
 This gate follows the [separated-vocal CTC report](separated-vocal-ctc-alignment.md). The production CLI, Swift renderer, project schemas, importers, exporter, and correction format are unchanged. No downloads occurred.
 

@@ -10,7 +10,7 @@ The command omits a line from the output when it consists only of vocables, such
 
 From the next qualification onward:
 
-- A section is **vocable-only** when every word of its text matches the command's vocable pattern (`TTMLExport.nonlexical`). The classification depends on the text alone, so it is fixed before any audio is processed.
+- A section is vocable-only when every word of its text matches the command's vocable pattern (`TTMLExport.nonlexical`). The classification depends on the text alone, so it is fixed before any audio is processed.
 - Vocable-only sections are excluded from the scored sections for placement accuracy, wrong placement, unresolved rate, word containment, and the per-recording placement criterion.
 - They are reported separately: their count, the share omitted, and, of those aligned, the share correctly placed.
 

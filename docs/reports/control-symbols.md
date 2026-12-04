@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **Retain an opt-in runtime SF Symbols icon set whose measured geometry matches the reference controls within two native pixels.** Ten control symbols on the reference iPhone 16, reported iOS 27.0.1, exact build Unknown, were measured from eight private screenshots and reproduced by resolving public SF Symbols at runtime with fitted point sizes, weights, opacities, and ink centers. Every rendered ink bound lies within ±2 native pixels of the median reference bound, inside the release plan's proposed p95 static-geometry target of five pixels.
+October 9, 2026. Retain an opt-in runtime SF Symbols icon set whose measured geometry matches the reference controls within two native pixels. Ten control symbols on the reference iPhone 16, reported iOS 27.0.1, exact build Unknown, were measured from eight private screenshots and reproduced by resolving public SF Symbols at runtime with fitted point sizes, weights, opacities, and ink centers. Every rendered ink bound lies within ±2 native pixels of the median reference bound, inside the release plan's proposed p95 static-geometry target of five pixels.
 
 This is gate B2 of the [release and fidelity decisions](release-and-fidelity-decisions.md). It follows the policy in the [SF Symbols rights assessment](../sf-symbols-rights-assessment.md): symbols are resolved only on the rendering Mac, never stored in the repository, and never used in public fixtures, golden images, or documentation media. The original icon set remains the renderer default; the maintainer-selected product default will be applied by the future supported command-line interface.
 

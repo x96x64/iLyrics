@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **iLyrics produced its first complete Lyrics video of a commercially released song from supplied lyrics and audio with automatic synchronization.** The maintainer supplied lyric text for one recording from their local library. The separated-vocal CTC pipeline with version 2 rules timed 66 of 72 sung lines automatically. The renderer then exported a 318.7-second, 1080×1920, 60-fps video with the fitted artwork background, runtime control symbols, and instrumental-gap insertion. This milestone exercised existing components end to end; it is not a qualification and does not publish the recording, lyrics, or video.
+October 10, 2026. iLyrics produced its first complete Lyrics video of a commercially released song from supplied lyrics and audio with automatic synchronization. The maintainer supplied lyric text for one recording from their local library. The separated-vocal CTC pipeline with version 2 rules timed 66 of 72 sung lines automatically. The renderer then exported a 318.7-second, 1080×1920, 60-fps video with the fitted artwork background, runtime control symbols, and instrumental-gap insertion. This milestone exercised existing components end to end; it is not a qualification and does not publish the recording, lyrics, or video.
 
 ## Procedure
 

@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 11, 2026. **English synchronization still does not meet the preview criteria, although every measure improved and misplacement remained below 1%.** The command built from commit `4d0e2c6`, with the version 3 [neighbour acceptance](neighbour-acceptance.md), was evaluated once on the 96 never-processed MUSDB18 training recordings, as locked in the [Second Preview Qualification Procedure](second-preview-qualification-procedure.md). One recording has no scored sections because all of its sung sections are marked `*`, which leaves 95 recordings and 1,940 scored sections.
+October 11, 2026. English synchronization still does not meet the preview criteria, although every measure improved and misplacement remained below 1%. The command built from commit `4d0e2c6`, with the version 3 [neighbour acceptance](neighbour-acceptance.md), was evaluated once on the 96 never-processed MUSDB18 training recordings, as locked in the [Second Preview Qualification Procedure](second-preview-qualification-procedure.md). One recording has no scored sections because all of its sung sections are marked `*`, which leaves 95 recordings and 1,940 scored sections.
 
 ## Qualification Measures
 

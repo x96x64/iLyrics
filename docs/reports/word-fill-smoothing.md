@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **Short words no longer fill in a single frame, and sustained words no longer tremble while their emphasis grows and releases.** The maintainer observed both defects in the fifth Man in the Mirror video. Word fill now follows a smoothed paragraph front, and scaled words are resampled with high-quality interpolation.
+October 11, 2026. Short words no longer fill in a single frame, and sustained words no longer tremble while their emphasis grows and releases. The maintainer observed both defects in the fifth Man in the Mirror video. Word fill now follows a smoothed paragraph front, and scaled words are resampled with high-quality interpolation.
 
 ## Measurements
 

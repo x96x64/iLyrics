@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **Both alignment models now install on the user's Mac from their official files, and the native pipeline runs end to end from an audio file without FFmpeg or Python.** This report follows [Native Alignment Pipeline](native-alignment-pipeline.md), which established exact parity of the Swift implementation with the Python reference and the on-device rebuilding of the HTDemucs weights.
+October 11, 2026. Both alignment models now install on the user's Mac from their official files, and the native pipeline runs end to end from an audio file without FFmpeg or Python. This report follows [Native Alignment Pipeline](native-alignment-pipeline.md), which established exact parity of the Swift implementation with the Python reference and the on-device rebuilding of the HTDemucs weights.
 
 Measurements: Apple M4, macOS 27.0.1, Core ML on the CPU.
 

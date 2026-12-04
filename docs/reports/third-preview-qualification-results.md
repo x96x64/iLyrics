@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 12, 2026. **Every pooled criterion was met on 80 unseen JamendoLyrics++ recordings, but three recordings fell below the per-recording threshold of 80% placement, so the locked criteria are narrowly not met.** One of the three is a hard failure caused by an unsupported apostrophe character in the lyrics text, not by alignment. The evaluation followed the [Third Preview Qualification Procedure](third-preview-qualification-procedure.md) with `ilyrics` built from commit `fe39d04`, and, as the maintainer decided, concludes the preview qualification.
+October 12, 2026. Every pooled criterion was met on 80 unseen JamendoLyrics++ recordings, but three recordings fell below the per-recording threshold of 80% placement, so the locked criteria are narrowly not met. One of the three is a hard failure caused by an unsupported apostrophe character in the lyrics text, not by alignment. The evaluation followed the [Third Preview Qualification Procedure](third-preview-qualification-procedure.md) with `ilyrics` built from commit `fe39d04`, and, as the maintainer decided, concludes the preview qualification.
 
 ## Qualification Measures
 

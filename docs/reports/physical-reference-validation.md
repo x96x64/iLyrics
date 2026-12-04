@@ -2,7 +2,7 @@
 
 ## Disposition
 
-The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture is **retained with qualifications**. Physical references expose substantial differences from the deliberately synthetic spike: capture geometry, type size and weight, wrapping, alignment, focus timing, and background variation. They do not demonstrate an architectural obstacle to deterministic reconstruction. No production renderer, timeline, export backend, or existing spike test was changed. Metal is not justified by these measurements.
+The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture is retained with qualifications. Physical references expose substantial differences from the deliberately synthetic spike: capture geometry, type size and weight, wrapping, alignment, focus timing, and background variation. They do not demonstrate an architectural obstacle to deterministic reconstruction. No production renderer, timeline, export backend, or existing spike test was changed. Metal is not justified by these measurements.
 
 This gate establishes an initial measured reference and reproducible diagnostics. It does not establish native Music fidelity. The next narrow gate is typography calibration in native reference coordinates, using the existing private screenshots before introducing measured motion or materials into a scene.
 

@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **Separated-vocal CTC alignment places word onsets within a median 42 ms of human annotations, with 92.6% within 200 ms, across 4,365 words in seventeen recordings.** Word intervals are derived from the forced character spans that already time each line, so word timing adds no model, download, or inference pass. A baseline that divides each estimated line among its words by character count reaches a median of 175 ms and 53.7% within 200 ms. Word timing can now be exported as TTML spans and rendered with the native word fill described in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md).
+October 10, 2026. Separated-vocal CTC alignment places word onsets within a median 42 ms of human annotations, with 92.6% within 200 ms, across 4,365 words in seventeen recordings. Word intervals are derived from the forced character spans that already time each line, so word timing adds no model, download, or inference pass. A baseline that divides each estimated line among its words by character count reaches a median of 175 ms and 53.7% within 200 ms. Word timing can now be exported as TTML spans and rendered with the native word fill described in [Reference Clock Correction and Word Motion](reference-clock-and-word-motion.md).
 
 These are development estimates on the seventeen recordings already used to select the [version 2 vocal rules](separated-vocal-acceptance.md); no unseen requalification has occurred.
 

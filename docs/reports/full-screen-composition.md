@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**Retain the separate experimental full-screen scene with qualifications.** The existing Latin/Japanese lyric layout, Japanese appearance, analytic focus motion, and AVFoundation writer now compose with measured interface positions at native reference resolution. Arbitrary rational-time evaluation, public synthetic rendering, and audiovisual export pass their regression checks. No architectural obstacle or requirement for Metal was found.
+Retain the separate experimental full-screen scene with qualifications. The existing Latin/Japanese lyric layout, Japanese appearance, analytic focus motion, and AVFoundation writer now compose with measured interface positions at native reference resolution. Arbitrary rational-time evaluation, public synthetic rendering, and audiovisual export pass their regression checks. No architectural obstacle or requirement for Metal was found.
 
 The result is a measured placement experiment with provisional visual treatments. It does not establish native Music fidelity, calibrated interface typography, native materials, inactive blur, or native control semantics. The next bounded gate should characterize inactive-lyric appearance using existing references while freezing geometry and motion.
 
@@ -105,4 +105,4 @@ Initial visual inspection found missing secondary labels because Core Text image
 
 Private originals, transcriptions, captures, hashes, crops, masks, overlays, and detailed diagnostics remain ignored. Public data contains neutral identifiers, numerical geometry, fitted/provisional classifications, and sanitized export measurements. Commits preserve human identities and the verified attribution convention. Historical reports, profiles, and backup references are unchanged; no release or tag is created.
 
-**Go for retaining the full-screen experimental scene.** The smallest justified next gate is state-controlled inactive-lyric appearance: use existing repeated recordings to characterize blur and contrast around focus changes while freezing shaping, anchors, motion, and component placement. Test a bounded appearance model with held-out repetitions before integration. Measured dynamic materials, control refinement, and preliminary external-input handling remain subsequent work. Native Music fidelity and a complete usable public renderer are not yet established.
+Go for retaining the full-screen experimental scene. The smallest justified next gate is state-controlled inactive-lyric appearance: use existing repeated recordings to characterize blur and contrast around focus changes while freezing shaping, anchors, motion, and component placement. Test a bounded appearance model with held-out repetitions before integration. Measured dynamic materials, control refinement, and preliminary external-input handling remain subsequent work. Native Music fidelity and a complete usable public renderer are not yet established.

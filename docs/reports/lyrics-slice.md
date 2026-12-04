@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**The deterministic native-space geometry integration is supported within the inspected S09 states; progressive-appearance fidelity remains unvalidated.** A separate experimental renderer preserves whole-paragraph shaping and reproduces the previous common-origin mask comparisons when driven by explicit private appearance annotations. It does not establish native Music fidelity, general Japanese support, or Apple's private implementation.
+The deterministic native-space geometry integration is supported within the inspected S09 states; progressive-appearance fidelity remains unvalidated. A separate experimental renderer preserves whole-paragraph shaping and reproduces the previous common-origin mask comparisons when driven by explicit private appearance annotations. It does not establish native Music fidelity, general Japanese support, or Apple's private implementation.
 
 The next gate should refine progressive appearance on the existing V09/V10 corpus with geometry frozen. Latin typography, focus motion, materials, and full-screen composition should remain separate subsequent gates. No new capture is required immediately.
 
@@ -87,4 +87,4 @@ Private inputs, annotations, masks, images, and diagnostics remain ignored. Publ
 
 ## Next Engineering Gate
 
-**Retain the experimental geometry integration and refine progressive appearance next.** Use the existing V09/V10 frames to measure the complete brightness progression and edge-softness profile around the supplied events, freeze the current paragraph geometry, and fit one bounded appearance candidate with reverse recording holdouts. This is smaller and better supported than beginning Latin integration, focus-motion refinement, or full-screen composition. The current result is a measured experimental slice, not validated native iOS 27 Music fidelity.
+Retain the experimental geometry integration and refine progressive appearance next. Use the existing V09/V10 frames to measure the complete brightness progression and edge-softness profile around the supplied events, freeze the current paragraph geometry, and fit one bounded appearance candidate with reverse recording holdouts. This is smaller and better supported than beginning Latin integration, focus-motion refinement, or full-screen composition. The current result is a measured experimental slice, not validated native iOS 27 Music fidelity.

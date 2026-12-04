@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**Retain the bounded local-input workflow with qualifications.** Supplied UTF-8 LRC and unprotected local audio now drive the existing experimental full-screen scene through its complete audio duration. Exact event timing, random-access state, whole-paragraph shaping, and the established AVFoundation writer are preserved. This is a practical developer experiment, not a stable public CLI, finalized project format, or native Music fidelity claim.
+Retain the bounded local-input workflow with qualifications. Supplied UTF-8 LRC and unprotected local audio now drive the existing experimental full-screen scene through its complete audio duration. Exact event timing, random-access state, whole-paragraph shaping, and the established AVFoundation writer are preserved. This is a practical developer experiment, not a stable public CLI, finalized project format, or native Music fidelity claim.
 
 Historical reports, reference profiles, production `ilyrics`, and the export backend remain unchanged. The empirical reference remains reported iPhone 16/iOS 27.0.1, build Unknown, with Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text/Reduce Motion/Reduce Transparency/Increase Contrast off, Light appearance, and English system and Music languages. No new native measurement or font identity is inferred from this integration.
 
@@ -78,4 +78,4 @@ Private references and reference-derived diagnostics remain ignored. Public chan
 
 ## Next Engineering Gate
 
-**Go for retaining the reproducible local-input experiment.** The next bounded priority is a versioned experimental project configuration for input paths, supplied metadata/artwork, timing policy, and component visibility, with explicit compatibility and reproducibility checks before public stabilization. Broader synchronization formats and lawful acquisition remain subsequent gates; dynamic materials, SF Symbols licensing/control refinement, generalized transitions, and edge-to-edge adaptation remain deferred. Native Music fidelity is unvalidated.
+Go for retaining the reproducible local-input experiment. The next bounded priority is a versioned experimental project configuration for input paths, supplied metadata/artwork, timing policy, and component visibility, with explicit compatibility and reproducibility checks before public stabilization. Broader synchronization formats and lawful acquisition remain subsequent gates; dynamic materials, SF Symbols licensing/control refinement, generalized transitions, and edge-to-edge adaptation remain deferred. Native Music fidelity is unvalidated.

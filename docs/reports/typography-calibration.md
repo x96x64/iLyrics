@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**A shared typography model suitable for the first measured Lyrics fidelity vertical slice is not yet established.** A small public-system-font model substantially explains ordinary Latin ink geometry, but wrapping remains sensitive to an underidentified paragraph width. Two Japanese cases require different effective sizes under the tested model. The mixed-script case does not establish a general alignment or fallback rule.
+A shared typography model suitable for the first measured Lyrics fidelity vertical slice is not yet established. A small public-system-font model substantially explains ordinary Latin ink geometry, but wrapping remains sensitive to an underidentified paragraph width. Two Japanese cases require different effective sizes under the tested model. The mixed-script case does not establish a general alignment or fallback rule.
 
 The Swift, Core Text, Core Graphics/Core Image, and AVFoundation architecture remains retained with qualifications. This experiment does not contradict deterministic arbitrary-time rendering or justify Metal. Production typography, motion, materials, output transforms, and the `ilyrics` executable are unchanged. No native iOS 27 Music fidelity claim follows from these results.
 
@@ -26,7 +26,7 @@ The initial grid varied requested size from 101 to 106 pixels in 0.25-pixel step
 
 Selection requires matching observed line content and line count, then minimizes mean squared ink-width error with equal weight per case. Incorrect wrapping is ineligible regardless of width score. Leave-one-case-out analysis records excluded-case errors, wrapping failures, and all equally scored candidates. Sing-related S07 is excluded from ordinary Latin fitting. Individual-line mask IoU uses bounded integer registration within ±5 pixels after ink-origin alignment. Registration translations and boundary hits remain visible; independently registered lines do not prove a correct shared paragraph layout.
 
-Native ink bounds are **measured image-derived values**. Sizes, baselines, registration translations, and selected configurations are **fitted reconstruction parameters**. Proposed explanations are **engineering inferences**. Investigation bands are **provisional**, and unidentifiable properties remain **unknown**. No fitted model is attributed to Apple's private implementation.
+Native ink bounds are measured image-derived values. Sizes, baselines, registration translations, and selected configurations are fitted reconstruction parameters. Proposed explanations are engineering inferences. Investigation bands are provisional, and unidentifiable properties remain unknown. No fitted model is attributed to Apple's private implementation.
 
 ## Font Models and Public API Findings
 

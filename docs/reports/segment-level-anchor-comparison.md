@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **M1 does not pass, and segment-level anchors do not materially improve correspondence.** Retaining native Whisper segment intervals recovered nineteen previously missing correct-region candidates but lost eleven, a net gain of eight across 140 occurrences. Correct-region availability remained below 90% on every recording. Bounded CTC refinement retained seventeen line estimates, compared with nineteen for word-split anchors and 53 for the frozen complete-sequence CTC baseline.
+October 9, 2026. M1 does not pass, and segment-level anchors do not materially improve correspondence. Retaining native Whisper segment intervals recovered nineteen previously missing correct-region candidates but lost eleven, a net gain of eight across 140 occurrences. Correct-region availability remained below 90% on every recording. Bounded CTC refinement retained seventeen line estimates, compared with nineteen for word-split anchors and 53 for the frozen complete-sequence CTC baseline.
 
 The recognized lexical content was identical under both representations in all 26 windows. Twenty-nine occurrences lacked sufficient raw lexical support even inside reference-overlapping windows. Timestamp-representation changes alone therefore cannot satisfy M1. This report continues the [Whisper evaluation](audio-derived-correspondence-evaluation.md) and preserves the seven milestones of the [release plan](implementation-release-readiness.md). The production CLI, Swift renderer, project schemas, LRC/TTML importers, audiovisual exporter, correction format, and historical evaluation records are unchanged.
 
@@ -57,7 +57,7 @@ No downloads occurred. The comprehensive allocated inventory began at 15,921,377
 
 ## Decision and Next Gate
 
-**M1 no-go. Further timestamp-representation or ranking changes to the current Whisper path are not justified.** Segment anchors confirm the earlier localization: most missing correspondence arises from absent lexical recognition in accompanied singing, not from discarded timing.
+M1 no-go. Further timestamp-representation or ranking changes to the current Whisper path are not justified. Segment anchors confirm the earlier localization: most missing correspondence arises from absent lexical recognition in accompanied singing, not from discarded timing.
 
 The smallest justified architectural change is a single permissively licensed vocal-separation stage before audio-only recognition, evaluated under the unchanged M1 criteria with EN-F01 development and frozen EN-F02/03 comparison. The separation model, its code and weight licenses, exact artifact identities, and resource requirements must be documented and explicitly approved before provisioning; current headroom is insufficient without revised authorization. If separation does not raise raw lexical coverage and correct-region availability to the M1 threshold, the next single step is a bounded comparison with one singing-specific aligner rather than further Whisper tuning.
 

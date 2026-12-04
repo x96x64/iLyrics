@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **Retain a fitted, deterministic three-dot instrumental-gap indicator.** The native Music Lyrics screen on the reference iPhone 16, reported iOS 27.0.1, exact build Unknown, shows three dots during instrumental gaps. They fill from left to right across the gap and the group pulses in scale. A model in which the fill completes a fixed 2.22 seconds before the gap ends reproduces all three measured gaps with held-out RMSE of 0.038 to 0.046 in normalized brightness, better than a model proportional to gap duration. The pulse is a sinusoidal group scale of ±11% whose phase restarts at the gap; its period differs by song, 4.0 to 5.1 seconds, for an unidentified reason.
+October 10, 2026. Retain a fitted, deterministic three-dot instrumental-gap indicator. The native Music Lyrics screen on the reference iPhone 16, reported iOS 27.0.1, exact build Unknown, shows three dots during instrumental gaps. They fill from left to right across the gap and the group pulses in scale. A model in which the fill completes a fixed 2.22 seconds before the gap ends reproduces all three measured gaps with held-out RMSE of 0.038 to 0.046 in normalized brightness, better than a model proportional to gap duration. The pulse is a sinusoidal group scale of ±11% whose phase restarts at the gap; its period differs by song, 4.0 to 5.1 seconds, for an unidentified reason.
 
 This is gate B5 of the [release and fidelity decisions](release-and-fidelity-decisions.md). Pause-state observations are recorded below. Gaps are supplied explicitly; automatic gap detection from lyric timing is not implemented.
 

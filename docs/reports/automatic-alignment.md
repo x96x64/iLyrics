@@ -2,7 +2,7 @@
 
 ## Decision and Scope
 
-**Go for a bounded, reviewed offline preparation prototype; no-go for unattended synchronization or completion of the mandatory product requirement.** Two candidates execute on Apple Silicon with supplied text and audio. TIFA is promising for accepted Japanese excerpts and improves some English onset failures, but neither candidate satisfies the predefined accuracy and coverage criteria. Full-song alignment, robust mismatch detection, and a distributable commercial model path remain unresolved.
+Go for a bounded, reviewed offline preparation prototype; no-go for unattended synchronization or completion of the mandatory product requirement. Two candidates execute on Apple Silicon with supplied text and audio. TIFA is promising for accepted Japanese excerpts and improves some English onset failures, but neither candidate satisfies the predefined accuracy and coverage criteria. Full-song alignment, robust mismatch detection, and a distributable commercial model path remain unresolved.
 
 The architecture is untimed local text and audio → isolated optional Python inference → reviewable timing artifact → bounded TTML → existing Swift renderer. No production renderer, parser, project schema, typography, motion, appearance, composition, or audio-encoding implementation changes. Project versions 1 to 3 and existing LRC/enhanced-LRC/TTML behavior remain intact. No provider lookup, transcription replacement, automatic acquisition, translation, material, symbol, or delivery refinement is introduced.
 

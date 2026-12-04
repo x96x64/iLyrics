@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-December 3, 2026. **In repeated choruses, vamps and outros that the recognizer barely hears, the global CTC path is the likelihood-optimal alignment under the model and is still several seconds wrong; re-placing runs of low-confidence English lines between firm lines with a duration prior reduces the share of line starts more than 1000 ms off from 26.2% to 18.7% across three English recordings.** The evidence is a set of private screen recordings of native Music on iPhone, so the numbers are development estimates, not a validated gate. Japanese alignment is not changed.
+December 3, 2026. In repeated choruses, vamps and outros that the recognizer barely hears, the global CTC path is the likelihood-optimal alignment under the model and is still several seconds wrong; re-placing runs of low-confidence English lines between firm lines with a duration prior reduces the share of line starts more than 1000 ms off from 26.2% to 18.7% across three English recordings. The evidence is a set of private screen recordings of native Music on iPhone, so the numbers are development estimates, not a validated gate. Japanese alignment is not changed.
 
 All constants are tuned on four private English recordings and are heuristics, not measurements of native Music or properties of singing.
 

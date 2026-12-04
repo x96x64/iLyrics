@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **The word fill now runs continuously through each line, and sustained-word emphasis is limited to the last word of a line lasting at least 1.5 seconds.** The maintainer observed, in the seventh Man in the Mirror video, that the fill paused briefly after each word and that emphasis appeared too often, including in the middle of lines.
+October 11, 2026. The word fill now runs continuously through each line, and sustained-word emphasis is limited to the last word of a line lasting at least 1.5 seconds. The maintainer observed, in the seventh Man in the Mirror video, that the fill paused briefly after each word and that emphasis appeared too often, including in the middle of lines.
 
 ## Emphasis Selection
 

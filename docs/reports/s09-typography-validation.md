@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**The shared Japanese base-size discrepancy is resolved for the measured sharp S08/S09 states; complete state-controlled typography remains a no-go.** The S08-selected public Core Text size 103.25 predicts both new S09 repetitions without adjustment, preserving the observed two-line structure with ink-width errors of 0 and +1 native pixel. All four recording exclusions retain that candidate. No screenshot-specific size is justified.
+The shared Japanese base-size discrepancy is resolved for the measured sharp S08/S09 states; complete state-controlled typography remains a no-go. The S08-selected public Core Text size 103.25 predicts both new S09 repetitions without adjustment, preserving the observed two-line structure with ink-width errors of 0 and +1 native pixel. All four recording exclusions retain that candidate. No screenshot-specific size is justified.
 
 A single fixed paragraph transform and line advance do not explain all observed states. Progressive appearance is accompanied by repeatable relative vertical differences and changing masks. Independent line registration can conceal this failure. The evidence supports a shared experimental base configuration, but not a complete shared state rule or native Music fidelity. Production rendering and all prior engineering reports remain unchanged. The architecture remains retained with qualifications; no evidence justifies Metal.
 
@@ -37,7 +37,7 @@ New video measurements use native top-left pixel coordinates and full-range Rec.
 
 Every decoded frame in PTS 4200 to 7100 is analyzed: 291 observations per recording. All expected lines must be unambiguously identified, with full cell support. Foreground extraction retains the 18-pixel Gaussian background subtraction, thresholds 15/25/35, and tests luminance cutoffs 80/100/125/145. Baseline cutoff 100 is selected from the earlier documented dim-S09 failure at 145, before this gate's fit. Candidate alpha cutoffs are 96/127/160.
 
-Measurements of ink and cell centroids are **image-derived observations**. Requested sizes, baseline proxies, spacing ratios, and registrations are **fitted reconstruction values**. Native-state explanations remain **inferences or hypotheses**. Numerical residuals below one pixel do not establish subpixel physical accuracy.
+Measurements of ink and cell centroids are image-derived observations. Requested sizes, baseline proxies, spacing ratios, and registrations are fitted reconstruction values. Native-state explanations remain inferences or hypotheses. Numerical residuals below one pixel do not establish subpixel physical accuracy.
 
 ## State Sequence and Stability
 
@@ -100,6 +100,6 @@ Analysis uses the existing Apple M4/macOS 27.0.1 environment, Swift 6.4, FFmpeg 
 
 ## Next Engineering Gate
 
-**Go for retaining one experimental Japanese base configuration; no-go for declaring the complete state-controlled typography gate or a temporal fidelity slice validated.** The prior 102-versus-103 discrepancy no longer warrants separate Japanese size constants. The remaining blocker is relative vertical glyph/line treatment during progressive appearance, not missing S09 repetition.
+Go for retaining one experimental Japanese base configuration; no-go for declaring the complete state-controlled typography gate or a temporal fidelity slice validated. The prior 102-versus-103 discrepancy no longer warrants separate Japanese size constants. The remaining blocker is relative vertical glyph/line treatment during progressive appearance, not missing S09 repetition.
 
 The smallest next experiment uses the existing V09/V10 recordings: compare corresponding sharp glyph outlines before, during, and after their appearance change with one held-out repetition, preserving a common paragraph origin. Test whether a bounded vertical treatment explains the residuals without changing base advances or independently shaping timed units. This is a typography diagnostic, not authorization to refine motion timing or introduce production animation. No additional capture is required immediately. A measured Lyrics vertical slice should follow only when that state distinction survives the common-origin and held-out checks; unresolved Latin wrapping and mixed-script semantics remain separate limits.

@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 11, 2026. **Lines whose word timing is unreliable now fill steadily across the whole line instead of word by word, and lines made only of interjections are omitted.** The maintainer observed that, in the second half of Man in the Mirror, ad-libs and exclamations were often filled too early or too late. Improving the alignment of passages dominated by ad-libs and backing vocals would require a new alignment method and evaluation; this change instead avoids presenting word timing where the alignment itself reports low confidence.
+October 11, 2026. Lines whose word timing is unreliable now fill steadily across the whole line instead of word by word, and lines made only of interjections are omitted. The maintainer observed that, in the second half of Man in the Mirror, ad-libs and exclamations were often filled too early or too late. Improving the alignment of passages dominated by ad-libs and backing vocals would require a new alignment method and evaluation; this change instead avoids presenting word timing where the alignment itself reports low confidence.
 
 ## Evidence
 

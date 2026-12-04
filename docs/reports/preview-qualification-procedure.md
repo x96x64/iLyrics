@@ -24,7 +24,7 @@ For Set A, the dataset's lyrics file is the input text. For Set B, each section 
 
 ## Measures
 
-A line's status is taken from the report: **aligned** lines have an estimate; **placed** and **omitted** lines are **unresolved**.
+A line's status is taken from the report: aligned lines have an estimate; placed and omitted lines are unresolved.
 
 Set B, per section line, excluding `*` sections from scoring:
 

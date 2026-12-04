@@ -2,13 +2,13 @@
 
 ## Outcome
 
-October 12, 2026. **Drawing the artwork itself remains the background model for real artwork, because it reproduces the reference captures better than a colour field; a colour field is used only for iLyrics's placeholder artwork.** The maintainer observed that the placeholder's music-note symbol showed through the blurred background of the demonstration image and asked whether the background could, like the native screen, carry the artwork's colours without its shapes.
+October 12, 2026. Drawing the artwork itself remains the background model for real artwork, because it reproduces the reference captures better than a colour field; a colour field is used only for iLyrics's placeholder artwork. The maintainer observed that the placeholder's music-note symbol showed through the blurred background of the demonstration image and asked whether the background could, like the native screen, carry the artwork's colours without its shapes.
 
 ## Candidates
 
 The [calibrated background](artwork-background-calibration.md) draws two orbiting, rotating copies of the artwork, blurs them, and adjusts saturation and brightness. Two replacements for the drawn artwork were tested:
 
-- a **colour field**: six colour clusters of the artwork (k-means at 32 × 32 pixels, deterministic), drawn as soft radial blobs over the mean colour, with blob counts in proportion to cluster shares and positions from a generator seeded by the artwork's pixels;
+- a colour field: six colour clusters of the artwork (k-means at 32 × 32 pixels, deterministic), drawn as soft radial blobs over the mean colour, with blob counts in proportion to cluster shares and positions from a generator seeded by the artwork's pixels;
 - the same field with smaller, more numerous blobs over the dominant colour, for more contrast.
 
 Each was calibrated with the existing appearance fit (`scripts/reference_validation/background.py appearance all 300`, with the Swift field written by `LyricsScreenProbe color-field`), on the same development captures and with the same 300 evaluations as the artwork model.

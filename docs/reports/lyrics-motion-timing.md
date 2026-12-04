@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 10, 2026. **The native Lyrics screen moves focus about 0.30 seconds before iLyrics's estimated line onsets, and lower lines follow the focused line with a distance-dependent delay.** Both behaviors were measured from a complete reference capture of the recording used for the [first real-song video](first-real-song-video.md). iLyrics now offers a focus lead and staggered motion as opt-in presentation options; existing scenes are unchanged.
+October 10, 2026. The native Lyrics screen moves focus about 0.30 seconds before iLyrics's estimated line onsets, and lower lines follow the focused line with a distance-dependent delay. Both behaviors were measured from a complete reference capture of the recording used for the [first real-song video](first-real-song-video.md). iLyrics now offers a focus lead and staggered motion as opt-in presentation options; existing scenes are unchanged.
 
 ## Reference Capture
 

@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**Retain a bounded spatially softened appearance model in the experimental Japanese slice.** It improves both reverse-recording holdouts without altering shaped coverage, line metrics, or the frozen vertical treatment. Native Music fidelity, exact compositing behavior, and native lyric timing remain unvalidated. Production `ilyrics`, export, focus motion, materials, and delivery policies are unchanged.
+Retain a bounded spatially softened appearance model in the experimental Japanese slice. It improves both reverse-recording holdouts without altering shaped coverage, line metrics, or the frozen vertical treatment. Native Music fidelity, exact compositing behavior, and native lyric timing remain unvalidated. Production `ilyrics`, export, focus motion, materials, and delivery policies are unchanged.
 
 The next narrow gate should address Latin typography integration, beginning with the existing S05 wrap-boundary ambiguity and held-out S02 to S05 layout checks. The Japanese candidate can remain a qualified experimental baseline. No additional physical recording is required for that immediate work.
 
@@ -118,4 +118,4 @@ Verification retains the Apple M4, macOS 27.0.1, Swift 6.4, macOS SDK 27, Python
 
 Originals, transcriptions, appearance-event annotations, masks, renderings, inspection sheets, and detailed diagnostics remain ignored. Public changes contain code, original synthetic text, numerical evidence, and documentation only. Historical commits, reports, profiles, and backup references are preserved; no release or tag is created.
 
-**Go for retaining the experimental softened appearance; no-go for claiming native appearance fidelity.** The Japanese slice is sufficiently bounded to support a separate Latin typography integration gate, first resolving its known wrapping sensitivity with existing references. Focus motion, dynamic materials, full-screen composition, Sing, and generalized lyric timing remain deferred. Further Japanese appearance work should first test residual boundary profiles across supported glyph interiors in the existing corpus without requesting new recordings or adding per-glyph corrections.
+Go for retaining the experimental softened appearance; no-go for claiming native appearance fidelity. The Japanese slice is sufficiently bounded to support a separate Latin typography integration gate, first resolving its known wrapping sensitivity with existing references. Focus motion, dynamic materials, full-screen composition, Sing, and generalized lyric timing remain deferred. Further Japanese appearance work should first test residual boundary profiles across supported glyph interiors in the existing corpus without requesting new recordings or adding per-glyph corrections.

@@ -2,7 +2,7 @@
 
 ## Decision and Scope
 
-**No-go for provisioning the selected checkpoint or proceeding to automatic full-song segmentation.** The technical candidate is CPJKU's pretrained `veracity` singing detector. Its source, configuration, checkpoint location, and repository identity are verifiable, but an explicit checkpoint-scoped license was not established. The published repository license is MIT; this study does not infer a weight license from that source-code license. Under the requested licensing gate, provisioning stops pending clarification. This is an unresolved permission question, not evidence that the authors prohibit research use.
+No-go for provisioning the selected checkpoint or proceeding to automatic full-song segmentation. The technical candidate is CPJKU's pretrained `veracity` singing detector. Its source, configuration, checkpoint location, and repository identity are verifiable, but an explicit checkpoint-scoped license was not established. The published repository license is MIT; this study does not infer a weight license from that source-code license. Under the requested licensing gate, provisioning stops pending clarification. This is an unresolved permission question, not evidence that the authors prohibit research use.
 
 The bounded model screen and baseline reproduction are complete. The requested new-model accuracy evaluation is not complete. No new detector was downloaded, installed, executed, or integrated. Its held-out metrics, boundary errors, additional-singer performance, and computational costs are unavailable. There is no measured improvement over the previous diagnostics and no failed-model accuracy claim. Existing mandatory review, timestamps, pronunciation overrides, corrections, TTML preparation, Swift rendering, and audiovisual export remain unchanged.
 
@@ -77,7 +77,7 @@ The [verification record](../alignment-data/v4/validation.json) records complete
 
 ## Next Mandatory Decision
 
-**Do not proceed to automatic full-song segmentation.** There is no new evidence that vocal boundaries or instrumental discrimination improved, and no additional lyric-correspondence detections were measured. Mandatory review remains in place; automatic synchronization is not complete.
+Do not proceed to automatic full-song segmentation. There is no new evidence that vocal boundaries or instrumental discrimination improved, and no additional lyric-correspondence detections were measured. Mandatory review remains in place; automatic synchronization is not complete.
 
 Resume this same bounded candidate, without restarting the survey: obtain checkpoint-scoped permission clarification; establish a minimal compatible CPU dependency plan and request approval for the concrete additional downloads; acquire and independently verify the additional-singer vocal labels; freeze the partitions; run the documented recipe and untouched comparators; then assess the prespecified criteria. If checkpoint permission cannot be established, record that terminal selection failure before requesting authorization for a different candidate. No user download approval substitutes for rights held by a model or recording owner.
 

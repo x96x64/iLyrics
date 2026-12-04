@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 11, 2026. **The weightless model templates are distributed in the repository under `share/ilyrics/templates`, after a pre-publication audit found and removed checkpoint-derived values that the HTDemucs template still contained.** The maintainer chose repository distribution over release assets so that a source checkout can install the alignment models without further downloads from this project.
+October 11, 2026. The weightless model templates are distributed in the repository under `share/ilyrics/templates`, after a pre-publication audit found and removed checkpoint-derived values that the HTDemucs template still contained. The maintainer chose repository distribution over release assets so that a source checkout can install the alignment models without further downloads from this project.
 
 ## Audit Finding
 

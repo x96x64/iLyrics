@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**Retain the experimental integration with qualifications.** A three-paragraph Latin/Japanese sequence now supports independent rational-time evaluation, two focus transitions, existing Japanese progressive appearance, explicit clipping, and a six-second audiovisual export. The experiment demonstrates composition and export integration; it does not establish native Music motion or full-screen fidelity.
+Retain the experimental integration with qualifications. A three-paragraph Latin/Japanese sequence now supports independent rational-time evaluation, two focus transitions, existing Japanese progressive appearance, explicit clipping, and a six-second audiovisual export. The experiment demonstrates composition and export integration; it does not establish native Music motion or full-screen fidelity.
 
 A finer critically damped reconstruction improves average held-out error over the archived coarse candidate. Residual peaks remain approximately nine to ten native pixels, and paragraph-anchor measurements remain appearance-dependent. The next corrective experiment should track corresponding Latin glyph outlines at native resolution through the existing transition before promoting its motion or line-spacing semantics.
 
@@ -119,4 +119,4 @@ The integration is usable as a narrow developer video experiment. Native motion 
 
 ## Next Engineering Gate
 
-**Go for retaining the deterministic composition and export path; no-go for a native motion-fidelity claim.** The smallest corrective experiment is native-resolution, common-origin outline tracking of the same Latin paragraph across the existing V01 to V03 transition. Hold out repetitions and compare corresponding glyph support to determine whether the approximately nine-pixel residual peaks reflect rigid motion mismatch, state-dependent geometry, or extraction bias. This requires no new capture initially. Progressive Latin appearance, dynamic materials, full-screen composition, and preliminary external-input integration should not be used to conceal that unresolved measurement question.
+Go for retaining the deterministic composition and export path; no-go for a native motion-fidelity claim. The smallest corrective experiment is native-resolution, common-origin outline tracking of the same Latin paragraph across the existing V01 to V03 transition. Hold out repetitions and compare corresponding glyph support to determine whether the approximately nine-pixel residual peaks reflect rigid motion mismatch, state-dependent geometry, or extraction bias. This requires no new capture initially. Progressive Latin appearance, dynamic materials, full-screen composition, and preliminary external-input integration should not be used to conceal that unresolved measurement question.

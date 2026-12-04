@@ -2,7 +2,7 @@
 
 ## Decision and Scope
 
-**Go for an offline preparation and timing-review milestone. Conditional go for a later, explicitly requested LRCLIB lookup experiment. No-go for unrestricted provider-to-video acquisition.** The primary architecture should accept legitimately supplied files, preserve provenance and permission evidence, validate compatibility and recording correspondence, and prepare immutable local inputs for the existing renderer. Provider lookup should be an optional preparation operation, never a rendering dependency.
+Go for an offline preparation and timing-review milestone. Conditional go for a later, explicitly requested LRCLIB lookup experiment. No-go for unrestricted provider-to-video acquisition. The primary architecture should accept legitimately supplied files, preserve provenance and permission evidence, validate compatibility and recording correspondence, and prepare immutable local inputs for the existing renderer. Provider lookup should be an optional preparation operation, never a rendering dependency.
 
 LRCLIB provides the strongest initial technical opportunity: documented anonymous access, application identification, line synchronization, and a newer word/segment representation. Its API permission does not license the underlying lyrics. Musixmatch documents synchronized data, but its public API terms prohibit incorporating that data into new audiovisual works. LyricFind offers relevant commercial products without a publicly established agreement for this CLI. No synchronized-text retrieval endpoint was identified in the reviewed public Apple Music API or MusicKit documentation. These findings support continued local-input development without requiring a commercial acquisition agreement.
 
@@ -10,7 +10,7 @@ This is a research and architecture-planning record, accessed 8 October 2026. It
 
 ## Methodology and Existing Foundation
 
-Evidence categories used below are **documented** provider/specification claims, **observed** public documentation or source behavior, **engineering inference**, **proposed requirements**, and **unknown**. Sources were official documentation, terms, specifications, repository code/licenses, and model cards. No authenticated API calls, catalog lyric lookups, audio uploads, model execution, or coverage sampling were performed. Documentation response examples were inspected for field structure; commercial text and source examples are not reproduced here. Availability, accuracy, and service latency have not been independently benchmarked.
+Evidence categories used below are documented provider/specification claims, observed public documentation or source behavior, engineering inference, proposed requirements, and unknown. Sources were official documentation, terms, specifications, repository code/licenses, and model cards. No authenticated API calls, catalog lyric lookups, audio uploads, model execution, or coverage sampling were performed. Documentation response examples were inspected for field structure; commercial text and source examples are not reproduced here. Availability, accuracy, and service latency have not been independently benchmarked.
 
 The repository began clean on `main`, with local and remote HEAD at `f91fdf5`. Existing experimental JSON versions 1 to 3, supplied audio, ordinary LRC, enhanced LRC, and the bounded TTML2 importer remain authoritative. See the [local-input report](local-input-integration.md), [configuration report](project-configuration.md), [enhanced-LRC report](enhanced-lrc-integration.md), and [TTML report](ttml-integration.md).
 
@@ -71,7 +71,7 @@ Across these providers, the reviewed sources do not establish consistently avail
 
 ## Permission Analysis
 
-Technical retrieval, provider contract, underlying lyric rights, audio rights, and software licensing are independent. The following matrix concerns this proposed workflow, not every possible licensed use. **Unresolved** means the reviewed material does not establish permission; it does not mean automatically forbidden. A contractual prohibition requires an applicable replacement authorization, not a confirmation checkbox.
+Technical retrieval, provider contract, underlying lyric rights, audio rights, and software licensing are independent. The following matrix concerns this proposed workflow, not every possible licensed use. Unresolved means the reviewed material does not establish permission; it does not mean automatically forbidden. A contractual prohibition requires an applicable replacement authorization, not a confirmation checkbox.
 
 | Operation | LRCLIB | Musixmatch Public API Terms | LyricFind | Apple Public Retrieval |
 | --- | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ Public interfaces and unofficial clients must be classified per adapter, not per
 
 ### Candidate Selection
 
-The proposed procedure separates **identity confidence**, **alignment confidence**, and **permission status**. Do not combine them into a single score that can conceal a failed permission check.
+The proposed procedure separates identity confidence, alignment confidence, and permission status. Do not combine them into a single score that can conceal a failed permission check.
 
 1. Collect supplied title, artist, album/release, version qualifiers, language, explicit/clean status, optional legitimate ISRC/provider IDs, and decoded audio duration. Future local-tag inspection must distinguish embedded tags from user assertions. Retain original values; normalized search keys must not rewrite displayed lyric text.
 2. Search only an explicitly selected provider. Display a bounded candidate list with IDs, release/version differences, duration deltas, available timing granularity, and restriction indicators. Title/artist similarity and popularity are ranking evidence, not sufficient selection rules.
@@ -126,7 +126,7 @@ Fallback order is: a better permitted record; a supplied compatible synchronized
 
 ## Optional Audio-Assisted Alignment
 
-**Acquisition** obtains existing text/data; **transcription** estimates text from audio; **forced alignment** locates supplied text; **refinement** adjusts existing timestamps. None grants text or recording rights. For already supplied lyrics, alignment is the relevant optional operation; transcription should not silently replace the authoritative text.
+Acquisition obtains existing text/data; transcription estimates text from audio; forced alignment locates supplied text; refinement adjusts existing timestamps. None grants text or recording rights. For already supplied lyrics, alignment is the relevant optional operation; transcription should not silently replace the authoritative text.
 
 | Tool | Documented Scope and Licensing | Japanese, Runtime, and Limitations |
 | --- | --- | --- |
