@@ -94,7 +94,7 @@ Side bearings explain why native ink edges are not identical to the paragraph or
 
 ## Measurement Sensitivity and Remaining Differences
 
-At the default candidate alpha threshold, changing contrast thresholds 15 to 35 leaves extracted widths unchanged and moves some vertical ink edges by one pixel. Lowering the luminance cutoff changes some edges by up to two pixels. This supports a provisional 0 to 2-pixel extraction-sensitivity allowance, not a final geometry tolerance or a complete uncertainty budget.
+At the default candidate alpha threshold, changing contrast thresholds 15 to 35 leaves extracted widths unchanged and moves some vertical ink edges by one pixel. Lowering the luminance cutoff changes some edges by up to two pixels. This supports a provisional 0- to 2-pixel extraction-sensitivity allowance, not a final geometry tolerance or a complete uncertainty budget.
 
 S05's third-line width is unchanged when the luminance cutoff decreases from 145 to 100, but IoU rises from 0.640 to 0.863. The default cutoff excludes parts of dim glyphs. It would be incorrect to attribute that entire discrepancy to font outlines. S09's second line is also threshold-sensitive; at size 103 its IoU ranges approximately 0.735 to 0.768 over contrast thresholds. Bright S08 is more stable: size-102 IoU ranges 0.923 to 0.928.
 

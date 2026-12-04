@@ -13,7 +13,7 @@ October 11, 2026. The fitted artwork background is recalibrated so that nearly n
 
 ## Fitting
 
-Appearance parameters were fitted by Nelder-Mead to seven statistics (lightness, mean chroma, spatial lightness deviation, top-to-bottom lightness difference, two spatial correlations, and 95th-percentile chroma) on songs A to C from recordings V01 to V10 and song D from V17, with leave-one-song-out folds. A first fit without a blur bound selected a 23-pixel blur, which left the artwork recognizable; the statistics are computed on 8-pixel blocks and do not penalize visible detail. The blur was therefore bounded below at 100 pixels, near the previous 110 to 139-pixel fits, and every fold settled at that bound.
+Appearance parameters were fitted by Nelder-Mead to seven statistics (lightness, mean chroma, spatial lightness deviation, top-to-bottom lightness difference, two spatial correlations, and 95th-percentile chroma) on songs A to C from recordings V01 to V10 and song D from V17, with leave-one-song-out folds. A first fit without a blur bound selected a 23-pixel blur, which left the artwork recognizable; the statistics are computed on 8-pixel blocks and do not penalize visible detail. The blur was therefore bounded below at 100 pixels, near the previous 110- to 139-pixel fits, and every fold settled at that bound.
 
 | Held-Out Song | Previous Model | Revised Model |
 | --- | ---: | ---: |

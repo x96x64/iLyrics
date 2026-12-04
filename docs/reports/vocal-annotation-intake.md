@@ -10,7 +10,7 @@ Supply one lawfully usable accompanied Japanese recording from a singer absent f
 
 Two distinct humans must first listen independently without text, word/phone labels, model predictions, or the other pass. Keep separate initial files. A later review compares both passes, retains disagreements and uncertainty, and resolves a disputed region only through listening-supported evidence. Never average endpoints to manufacture agreement. Follow the existing conventions for sung consonants, sustained vowels, backing/overlapping singing, humming, ad-libs, instruments, silence, breaths, spoken interjections, reverberation, and censored clip edges.
 
-The eventual held-out corpus needs at least four accompanied 20 to 60-second passages from two distinct singers, including the additional Japanese singer, twenty clear uncensored onset/offset pairs, and ten reviewed nonvocal gaps. Development and validation each require separate singer groups and at least two passages. Actual singer independence and checkpoint-training overlap require a separate audit; source-role reservations are not frozen partitions.
+The eventual held-out corpus needs at least four accompanied 20- to 60-second passages from two distinct singers, including the additional Japanese singer, twenty clear uncensored onset/offset pairs, and ten reviewed nonvocal gaps. Development and validation each require separate singer groups and at least two passages. Actual singer independence and checkpoint-training overlap require a separate audit; source-role reservations are not frozen partitions.
 
 ## Completed Record Fields
 
