@@ -7,7 +7,7 @@ dots dip downward and then rise, and it moved them by far more than the native a
 opened without delay while the scroll that carries the lines lagged by a per-pixel stagger. This report records the
 native measurement of 13 interlude entries, the model fitted to it, the change made in
 `Sources/LyricsScreenCore/Composition.swift` and `GapIndicator.swift`, and the residual error. The exit motion of
-commit 2c4ae26 is unchanged.
+commit b6d3d8f is unchanged.
 
 ## Method
 
