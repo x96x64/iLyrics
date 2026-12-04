@@ -27,6 +27,6 @@ Visual inspection of sampled frames confirmed line-by-line focus, inactive-line 
 
 ## Consequences
 
-These findings define the supported `ilyrics` command: one invocation from audio and lyrics to video, line-level timing export, explicit handling of unresolved lines, robust lossless decoding, stereo output, and the presentation features enabled by default where rights permit. The native Core ML port of separation and alignment remains a separate feasibility gate.
+These findings define the supported `ilyrics` command: one invocation from audio and lyrics to video, line-level timing export, explicit handling of unresolved lines, reliable lossless decoding, stereo output, and the presentation features enabled by default where rights permit. The native Core ML port of separation and alignment remains a separate feasibility gate.
 
 Neither release readiness nor native iOS 27 Music fidelity is established.
