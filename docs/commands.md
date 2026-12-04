@@ -63,7 +63,7 @@ Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vo
 | --- | --- | --- | --- |
 | `-o, --output FILE` | render, align | Output file; never overwritten unless `--force` | Required |
 | `--force` | render, align | Replace an existing output | Off |
-| `--title TEXT`, `--artist TEXT` | render | Header text | From the audio file's metadata |
+| `--title TEXT`, `--artist TEXT` | render | Header text, 1 to 80 characters | From the audio file's metadata |
 | `--artwork FILE` | render | Artwork image | Embedded artwork, else an original placeholder |
 | `--credits-label TEXT` | render | Label before the songwriters; a Japanese device shows "作成:" | `Written By:` |
 | `--credits TEXT` | render | Songwriters shown as "Written By:" after the last line | A `Written by:` line in plain lyrics, else none |
@@ -73,7 +73,7 @@ Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vo
 | `--no-marquee`, `--no-gaps` | render | Disable the title marquee or the instrumental-gap indicator | Enabled |
 | `--keep-ad-libs` | render, align | Keep untimed vocable-only lines | Off |
 | `--language en\|ja` | render, align | Language of plain lyrics; the first Japanese alignment installs the Japanese model | `en` |
-| `-j, --jobs N` | render | Parallel rendering workers | Active processor count |
+| `-j, --jobs N` | render | Parallel rendering workers, 1 to 64 | Active processor count |
 | `--fast` | render, align | GPU and Neural Engine inference; faster but not reproducible | Off: CPU, reproducible |
 | `--report FILE` | render, align | JSON report of estimates, placements, and timings | None |
 | `-q, --quiet` / `-v, --verbose` | render, align, models | Only warnings and errors, or additional details | Progress and notes |
