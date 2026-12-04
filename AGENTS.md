@@ -133,9 +133,8 @@ a commit message, review the body; the subject keeps the Conventional Commits fo
 (`type(scope): subject`, lowercase, imperative, at most 72 characters), and no finding may change that form. Review only
 the changed prose, comments and commit messages, and leave code, string literals, test data and lyrics data unchanged.
 Do not apply a finding that would change a fact, a number, a condition or the strength of a claim. When a finding
-conflicts with another rule in this file, such as ASCII quotes, title-case headings or the bold verdict sentence of a
-report, this file takes precedence. State in the completion report which text the review covered and which findings were
-not applied, and why.
+conflicts with another rule in this file, such as ASCII quotes or title-case headings, this file takes precedence.
+State in the completion report which text the review covered and which findings were not applied, and why.
 
 ## Conventions
 
