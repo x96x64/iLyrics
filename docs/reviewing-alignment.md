@@ -47,7 +47,7 @@ For example, this illustrative excerpt identifies a fallback line; it is not a c
 }
 ```
 
-This interval is 3.0–5.5 seconds. It does not establish that those words were sung there. `--keep-ad-libs` retains otherwise omitted vocables without making their timing reliable.
+This interval is 3.0 to 5.5 seconds. It does not establish that those words were sung there. `--keep-ad-libs` retains otherwise omitted vocables without making their timing reliable.
 
 ## Known Alignment Limitations
 
