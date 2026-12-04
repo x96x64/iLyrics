@@ -12,7 +12,7 @@ The version-1 override document has exactly these fields:
 
 - `version`: integer `1`.
 - `source_sha256`: SHA-256 of the original UTF-8 lyric file bytes, including its original line endings and optional BOM.
-- `overrides`: 1–64 ordered, nonoverlapping ranges. Each has exactly `paragraph`, `start_utf16`, `length_utf16`, `text`, `reading`, and `note`.
+- `overrides`: 1 to 64 ordered, nonoverlapping ranges. Each has exactly `paragraph`, `start_utf16`, `length_utf16`, `text`, `reading`, and `note`.
 
 Paragraph numbers are zero-based, following the existing blank-line separation policy. UTF-16 offsets address the complete displayed paragraph after file-delimiter handling. `text` must equal that exact range. A repeated phrase is selected by paragraph and range, never by an ambiguous text search. Ranges cannot cross explicit line breaks, split surrogate pairs or combining/variation sequences, or overlap. The supported range is deliberately restricted to contiguous Japanese text; this is not a general Unicode grapheme-segmentation API.
 

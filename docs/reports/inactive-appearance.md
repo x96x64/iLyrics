@@ -2,7 +2,7 @@
 
 ## Disposition
 
-**Retain an opt-in Latin inactive-appearance reconstruction with qualifications.** A compact blur-and-contrast transition improves held-out native-to-native appearance diagnostics across V01–V03. The experimental full-screen path now offers cached isolated paragraph blur and deterministic interpolation. Existing commands retain the archived opacity-only scene. Production rendering, typography, motion, Japanese appearance, controls, background, and delivery transforms remain unchanged.
+**Retain an opt-in Latin inactive-appearance reconstruction with qualifications.** A compact blur-and-contrast transition improves held-out native-to-native appearance diagnostics across V01 to V03. The experimental full-screen path now offers cached isolated paragraph blur and deterministic interpolation. Existing commands retain the archived opacity-only scene. Production rendering, typography, motion, Japanese appearance, controls, background, and delivery transforms remain unchanged.
 
 The reported stationary tail and interface changes are consistent with the authored benchmark schedule; no premature motion termination or unintended control disappearance was established. This gate does not validate native Music fidelity, native alpha, the exact blur kernel, or cross-script inactive behavior.
 
@@ -10,7 +10,7 @@ The reported stationary tail and interface changes are consistent with the autho
 
 The reference remains native Music on an iPhone 16 running reported iOS 27.0.1, build Unknown. Existing settings remain Default Display Zoom, Text Size 4/7 counting the smallest as 1/7, Bold Text off, Reduce Motion off, Reduce Transparency off, Increase Contrast off, Light appearance, and English system and Music languages.
 
-Original V01–V03 hashes match the existing private inventory. Actual presentation timestamps match the archived frame lists. Fresh full-range Rec.709-to-sRGB extraction reproduces the archived native RGB crops byte-for-byte. The archived v10 outline result also matches its committed numerical record. Original media remain unchanged. No new physical captures were required.
+Original V01 to V03 hashes match the existing private inventory. Actual presentation timestamps match the archived frame lists. Fresh full-range Rec.709-to-sRGB extraction reproduces the archived native RGB crops byte-for-byte. The archived v10 outline result also matches its committed numerical record. Original media remain unchanged. No new physical captures were required.
 
 Recordings retain their 1180×2556 native geometry, distinct from 1179×2556 screenshots. This experiment uses the established 1000×850 native crop and actual timestamps in units of 1/600 second. Sixty sampled frames per recording, approximately 50 ms apart, supply three middle-line windows: 180 regional observations per recording. Sampling does not imply a display-refresh measurement.
 
@@ -45,7 +45,7 @@ Blur candidates are 4, 6, 7, 8, and 10 native pixels. Duration candidates are 0.
 
 ## Held-Out Results and Sensitivity
 
-Errors are regional RMS differences on a 0–255 diagnostic scale, with equal weight per region and frame. They are not whole-screen similarity scores or final fidelity thresholds.
+Errors are regional RMS differences on a 0 to 255 diagnostic scale, with equal weight per region and frame. They are not whole-screen similarity scores or final fidelity thresholds.
 
 | Excluded Recording | Existing Ratio | Fitted Opacity Only | Blur and Contrast | Interpolated Blur and Contrast |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ Errors are regional RMS differences on a 0–255 diagnostic scale, with equal we
 
 All three primary exclusions select blur 8 pixels and duration 0.15 seconds. Interpolated training RMS is 6.985, 7.655, and 7.367 respectively. Held-out inactive-state RMS is 7.398, 5.782, and 6.507; transition-window RMS is 12.358, 9.307, and 9.660. Transition residuals remain larger than aggregate errors.
 
-Fitted inactive contrast gains range from 0.223 to 0.233 and active gains from 0.521 to 0.586. Their ratios range approximately 0.391–0.432. The renderer uses 0.42 as a bounded relative appearance choice; those gains do not identify native compositing alpha. Individual regional exploratory blur optima ranged from roughly 5 to the tested upper limit of 10 pixels, exposing spatial support and background confounding rather than establishing per-glyph blur settings.
+Fitted inactive contrast gains range from 0.223 to 0.233 and active gains from 0.521 to 0.586. Their ratios range approximately 0.391 to 0.432. The renderer uses 0.42 as a bounded relative appearance choice; those gains do not identify native compositing alpha. Individual regional exploratory blur optima ranged from roughly 5 to the tested upper limit of 10 pixels, exposing spatial support and background confounding rather than establishing per-glyph blur settings.
 
 Whole-region normalization yields held-out interpolated RMS 9.065, 6.239, and 7.125. Interior support yields 10.246, 7.440, and 8.290. The interpolated model retains 8 pixels and 0.15 seconds in all nine normalization/window exclusions. A noninterpolated interior fit selects 10 pixels once, which weakens exact kernel interpretation. Shifting phase by ±1/60 second changes primary held-out interpolated RMS by less than 0.10 levels. These phase shifts are sensitivity tests, not verified native event times.
 
@@ -65,7 +65,7 @@ The diagnostic interpolates precomputed integer-blur losses, whereas rendering i
 
 `InactiveTreatment` evaluates immutable appearance values directly from rational output time and ordered explicit focus events. It interpolates blur from 8 to 0 and relative opacity from 0.42 to 1 over 0.15 seconds. Outgoing transitions use the symmetric treatment; interrupted transitions preserve value continuity by evaluating preceding event segments analytically. Those outgoing and interruption semantics are synthetic contracts, not new native measurements.
 
-`ScreenRenderer` enables the treatment only through an explicit opt-in. It shapes paragraphs through the existing whole-paragraph path, then caches cropped Latin tiles at integer blur radii 0–8 using software Core Image. Forty-pixel padding bounds support. Fractional radii use additive interpolation inside an isolated transparency layer; source-over interpolation would incorrectly darken overlapping masks. No control or background pixels enter the blur. Viewport clipping and the existing fade apply afterward.
+`ScreenRenderer` enables the treatment only through an explicit opt-in. It shapes paragraphs through the existing whole-paragraph path, then caches cropped Latin tiles at integer blur radii 0 to 8 using software Core Image. Forty-pixel padding bounds support. Fractional radii use additive interpolation inside an isolated transparency layer; source-over interpolation would incorrectly darken overlapping masks. No control or background pixels enter the blur. Viewport clipping and the existing fade apply afterward.
 
 Latin static paragraphs are eligible; Japanese progressive masks, bounded vertical treatment, and opacity path remain unchanged. The cross-script visual difference is deliberate evidence scoping. No per-frame text shaping, blur-kernel creation, font-size change, paragraph-origin change, motion adjustment, new GPU readback, or production export modification is introduced. The separate 0.081-second critical-response motion parameter remains unchanged.
 

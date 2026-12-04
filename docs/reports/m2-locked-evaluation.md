@@ -45,7 +45,7 @@ The set comprises fourteen English recordings from [JamendoLyrics](https://huggi
 | EN-J13 | 53 | 49 / 18 | 4 | 46 / 186 | 157 / 644 | −153 |
 | EN-J14 | 46 | 39 / 7 | 7 | 40 / 108 | 161 / 757 | −158 |
 
-Errors use retained estimates. Seven unflagged errors exceeded two seconds across four songs, all within estimates that still overlapped their references. Preparation took 0.28–0.53 times recording duration, and peak process RSS was 2.65–3.03 GB, within the proposed operational targets. The host slept during EN-J10 through EN-J12; recorded process timers exclude sleep. The [numerical record](../alignment-data/v16/m2-evaluation.json) contains complete per-song statistics, licenses, and the freeze record.
+Errors use retained estimates. Seven unflagged errors exceeded two seconds across four songs, all within estimates that still overlapped their references. Preparation took 0.28 to 0.53 times recording duration, and peak process RSS was 2.65 to 3.03 GB, within the proposed operational targets. The host slept during EN-J10 through EN-J12; recorded process timers exclude sleep. The [numerical record](../alignment-data/v16/m2-evaluation.json) contains complete per-song statistics, licenses, and the freeze record.
 
 ## Interpretation
 

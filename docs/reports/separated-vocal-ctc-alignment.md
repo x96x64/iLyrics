@@ -40,14 +40,14 @@ The remaining failures are boundary and failure-detection problems rather than c
 
 1. Unflagged short-line displacement. A very short estimate for a multi-character line was accepted.
 2. Leading-audio absorption. EN-F01's first line began approximately 13.2 seconds early, absorbing introductory audio; it remained unflagged.
-3. Systematic early offsets. Median absolute offset error is 217–243 ms on every recording, while median absolute onset error is 48–50 ms. Signed development analysis shows that estimates end before the reference: median signed offset error is −243, −155, and −235 ms. This may reflect CTC emission timing on sustained final vowels or a difference in annotation convention; its cause is not established.
+3. Systematic early offsets. Median absolute offset error is 217 to 243 ms on every recording, while median absolute onset error is 48 to 50 ms. Signed development analysis shows that estimates end before the reference: median signed offset error is −243, −155, and −235 ms. This may reflect CTC emission timing on sustained final vowels or a difference in annotation convention; its cause is not established.
 4. Residual unresolved lines. EN-F02 retains 28 unresolved occurrences, mostly with weak lexical agreement.
 
 Against the prospective M2 targets, onset medians already satisfy the 100-ms condition, but onset p95, offset median, unresolved fraction on EN-F01 and EN-F02, and the absence of unflagged errors above two seconds do not. EN-F02 and EN-F03 have now been observed with this architecture and can no longer serve as unbiased holdouts.
 
 ## Performance and Verification
 
-Complete preparation took 164.3, 231.2, and 251.1 seconds, of which separation took 142.4, 197.4, and 220.1 seconds; CTC inference took 10.8–18.1 seconds. EN-F02 and EN-F03 ran concurrently with each other and with background-model fitting, so these are upper bounds. Peak RSS was 2.51–2.96 GB. The proposed operational target of at most twice the recording duration requires controlled measurement.
+Complete preparation took 164.3, 231.2, and 251.1 seconds, of which separation took 142.4, 197.4, and 220.1 seconds; CTC inference took 10.8 to 18.1 seconds. EN-F02 and EN-F03 ran concurrently with each other and with background-model fitting, so these are upper bounds. Peak RSS was 2.51 to 2.96 GB. The proposed operational target of at most twice the recording duration requires controlled measurement.
 
 All 196 Python tests passed. No downloads occurred. The [verification record](../alignment-data/v14/verification.json) lists sanitized measurements.
 

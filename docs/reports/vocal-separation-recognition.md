@@ -51,7 +51,7 @@ These errors are conditional on support filtering and compare supplied line anno
 
 ## Performance and Verification
 
-Separation took 109.4, 169.5, and 193.3 seconds of CPU time per recording; complete preparation took 161.8, 290.6, and 317.7 seconds. EN-F02 and EN-F03 ran concurrently with background-model fitting, so their timings are upper bounds rather than controlled measurements. Parent peak RSS was 2.30–2.48 GB, and the maximum Whisper child peak remained 0.67 GB; these are separate high-water marks.
+Separation took 109.4, 169.5, and 193.3 seconds of CPU time per recording; complete preparation took 161.8, 290.6, and 317.7 seconds. EN-F02 and EN-F03 ran concurrently with background-model fitting, so their timings are upper bounds rather than controlled measurements. Parent peak RSS was 2.30 to 2.48 GB, and the maximum Whisper child peak remained 0.67 GB; these are separate high-water marks.
 
 All 194 Python tests passed in the working tree and in a fresh public checkout without models, private media, or network access. In that checkout, requesting separation without dependencies returned exit status 3. The comprehensive allocated inventory after the runs was 17,122,041,856 bytes, below the 18,000,000,000-byte ceiling. The [verification record](../alignment-data/v13/verification.json) lists sanitized measurements.
 

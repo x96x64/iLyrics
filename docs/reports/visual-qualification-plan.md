@@ -31,7 +31,7 @@ The proposed thresholds are about twice the residuals measured during developmen
 | Title marquee | Start delay, period, displacement | 0.54-px RMS over two cycles | delay and period within 5%; displacement RMS ≤ 2 px |
 | Gap indicator | Appearance and exit times | about 0.4 s in, 0.15 s out | within ±0.1 s |
 | Background | Mean colour and luminance spread over the frame | fitted on one paused and several playing captures | mean ΔE₀₀ ≤ 6; luminance standard deviation within 20% |
-| Inactive lines | Blur and contrast diagnostics of non-focused lines | held-out improvement on V01–V03 | not worse than the development held-out errors |
+| Inactive lines | Blur and contrast diagnostics of non-focused lines | held-out improvement on V01 to V03 | not worse than the development held-out errors |
 
 Each property is reported per song and pooled. The preset qualifies when every property meets its threshold on the pooled measure and no song fails more than one property.
 

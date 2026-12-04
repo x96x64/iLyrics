@@ -87,7 +87,7 @@ Measurements used Apple M4, 16 GiB, macOS 27.0.1, isolated Python 3.12.14, Torch
 | EN-F02 | 45.156 | 32.549 | 0.109 | 8.538 | 1.206 / 0.671 |
 | EN-F03 | 55.242 | 46.889 | 0.092 | 3.471 | 1.407 / 0.671 |
 
-Parent and maximum-child high-water marks are measured separately, not as a simultaneous process-tree peak. Their sum is a conservative upper bound, not a measured combined peak. Load-time totals were 0.995, 1.171, and 1.490 seconds; preprocessing took 0.760–1.114 seconds and CTC initialization 2.423–3.047 seconds. Concurrent verification may influence timings; no performance improvement or comparative speed claim is made.
+Parent and maximum-child high-water marks are measured separately, not as a simultaneous process-tree peak. Their sum is a conservative upper bound, not a measured combined peak. Load-time totals were 0.995, 1.171, and 1.490 seconds; preprocessing took 0.760 to 1.114 seconds and CTC initialization 2.423 to 3.047 seconds. Concurrent verification may influence timings; no performance improvement or comparative speed claim is made.
 
 All 172 Python tests passed, including nine new tests for conversion, rejection, exact grids, nonmutation, missing dependencies, bounded refinement, overlap abstention, and correction provenance. All 61 Swift tests passed on rerun and in a fresh public-source checkout. The first working-tree run recorded one existing TTML raw-raster equality failure during concurrent verification; the unchanged rerun and fresh checkout passed. Its cause is not established, and no renderer code was changed to conceal it. Optimized builds and sequential/shuffled/repeated/fresh-renderer raw BGRA checks passed in both checkouts.
 

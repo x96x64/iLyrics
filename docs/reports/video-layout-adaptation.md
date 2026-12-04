@@ -22,11 +22,11 @@ Three 60-frame trials produced the following durations:
 
 | Prototype Path | Duration Range (Seconds per 60 Frames) |
 | --- | ---: |
-| Direct Output Drawing | 0.570–0.586 |
-| Logical Canvas, CPU Downsampling | 1.593–1.606 |
-| Logical Canvas, GPU Downsampling | 1.501–1.526 |
+| Direct Output Drawing | 0.570 to 0.586 |
+| Logical Canvas, CPU Downsampling | 1.593 to 1.606 |
+| Logical Canvas, GPU Downsampling | 1.501 to 1.526 |
 
-In the visible-glyph diagnostic window, direct and downsampled rendering had matching thresholded bounds. White-support intersection-over-union was 0.936 against CPU downsampling and 0.937 against GPU downsampling; mean absolute RGB differences were 1.743 and 1.849 on the 0–255 scale. Whole-frame mean absolute differences were 0.576 and 0.616. These are synthetic raster comparisons, not native-fidelity scores or a demonstration of complete production equivalence.
+In the visible-glyph diagnostic window, direct and downsampled rendering had matching thresholded bounds. White-support intersection-over-union was 0.936 against CPU downsampling and 0.937 against GPU downsampling; mean absolute RGB differences were 1.743 and 1.849 on the 0 to 255 scale. Whole-frame mean absolute differences were 0.576 and 0.616. These are synthetic raster comparisons, not native-fidelity scores or a demonstration of complete production equivalence.
 
 Direct rendering is feasible and promising for a simpler scene. The prototype does not reproduce the production renderer's cached native glyph layers, additive subpixel interpolation, inactive blur tiles, word-fill masks, emphasis glow, and transparency-layer behavior. Its speed advantage therefore cannot be extrapolated to complete-song export. Runtime symbol rendering and mask filtering also remain environment-dependent.
 
@@ -40,7 +40,7 @@ An immutable internal `LyricsCanvas` selects native or adapted geometry. Normal 
 
 The approved anchor rules preserve left offsets, move right anchors by 261 logical pixels, move centered anchors by 130.5 pixels, and move bottom anchors by four pixels. The same anchor resolver positions control rectangles and every runtime SF Symbol center, including More, transport, volume, bottom, translation, and compact singing controls. Symbol names, point sizes, weights, discs, opacity, and proportions remain unchanged. Project-owned icon shapes retain their proportions.
 
-Latin shaping width increases from 987 to 1248 logical pixels. Header bounds increase from 650 to 911 pixels. The marquee clip extends from x = 312–977 to x = 312–1238, increasing its width from 665 to 926 pixels. More moves from x = 1007 to x = 1268. The control-visible lyric viewport becomes `(72, 550, 1301, 954)`; the expanded viewport becomes `(72, 550, 1301, 2010)`.
+Latin shaping width increases from 987 to 1248 logical pixels. Header bounds increase from 650 to 911 pixels. The marquee clip extends from the span x = 312 to 977 to the span x = 312 to 1238, increasing its width from 665 to 926 pixels. More moves from x = 1007 to x = 1268. The control-visible lyric viewport becomes `(72, 550, 1301, 954)`; the expanded viewport becomes `(72, 550, 1301, 2010)`.
 
 Automatic text reflows at the wider width. Explicit breaks, paragraph order, text, and source-range coverage are retained. Fewer wrapped rows can change paragraph positions, secondary reserves, scroll distances, and the existing distance-dependent stagger delay. These are approved spatial consequences; the stagger formula and animation parameters are unchanged. Header overflow eligibility can change, but marquee delay, speed, easing, pause, copy gap, and fade widths remain unchanged.
 
@@ -74,9 +74,9 @@ The final comparison alternated preserved baseline and adapted optimized executa
 
 | Metric | Baseline Mean | Adapted Mean | Baseline Range | Adapted Range |
 | --- | ---: | ---: | ---: | ---: |
-| Export Duration (Seconds) | 27.375 | 32.831 | 26.997–27.861 | 32.248–33.268 |
-| Effective Throughput (Frames per Second) | 26.306 | 21.935 | 25.843–26.670 | 21.643–22.327 |
-| Peak Resident Memory (MiB) | 709.464 | 836.385 | 704.656–716.391 | 836.188–836.641 |
+| Export Duration (Seconds) | 27.375 | 32.831 | 26.997 to 27.861 | 32.248 to 33.268 |
+| Effective Throughput (Frames per Second) | 26.306 | 21.935 | 25.843 to 26.670 | 21.643 to 22.327 |
+| Peak Resident Memory (MiB) | 709.464 | 836.385 | 704.656 to 716.391 | 836.188 to 836.641 |
 
 Sample standard deviations were 0.442/0.526 seconds for duration, 0.422/0.353 frames per second for throughput, and 6.148/0.232 MiB for peak memory, respectively. Mean duration increased 19.93%, throughput decreased 16.62%, and peak resident memory increased 17.89%. This is a measured performance regression associated with the selected adaptation. Output cadence remains 60 fps; export throughput is a separate quantity.
 
@@ -92,7 +92,7 @@ Initial synthetic input attempts used a raw newline and excessive decimal precis
 
 ## Evidence Boundaries and Remaining Risks
 
-No V01–V17, N01–N10, IMG_0334–IMG_0339, real audio recording, or private lyric file was accessed. Development, consumed held-out, and reserved classifications were unchanged. No independent visual qualification was performed. No known background, typography, backing-synchronization, or other native visual difference is claimed to be corrected by this adaptation.
+No V01 to V17, N01 to N10, IMG_0334 to IMG_0339, real audio recording, or private lyric file was accessed. Development, consumed held-out, and reserved classifications were unchanged. No independent visual qualification was performed. No known background, typography, backing-synchronization, or other native visual difference is claimed to be corrected by this adaptation.
 
 Wider automatic wrapping and new spatial paths remain target-specific choices. Font and runtime symbol differences across hosts remain possible. The regression suite covers original synthetic structures rather than every permitted real input. Longer render workloads and cross-host performance remain unmeasured. The native layout remains available internally for regression and rollback through an additive change.
 

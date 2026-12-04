@@ -6,7 +6,7 @@ October 11, 2026. **Short words no longer fill in a single frame, and sustained 
 
 ## Measurements
 
-The native fill front of one focused line was traced at 60 fps in the V17 capture. It advances continuously, typically at 400–900 pixels per second, with brief faster steps across spaces. A two-letter word that iLyrics estimated at 0.04 s filled natively over about 0.12 s. With per-word linear fill, iLyrics filled such a word within two or three frames. The overall scroll motion was compared in the same way: native and iLyrics reach half of a scroll after 0.167 and 0.150 s and 90% after 0.317 and 0.333 s, so scroll timing was left unchanged.
+The native fill front of one focused line was traced at 60 fps in the V17 capture. It advances continuously, typically at 400 to 900 pixels per second, with brief faster steps across spaces. A two-letter word that iLyrics estimated at 0.04 s filled natively over about 0.12 s. With per-word linear fill, iLyrics filled such a word within two or three frames. The overall scroll motion was compared in the same way: native and iLyrics reach half of a scroll after 0.167 and 0.150 s and 90% after 0.317 and 0.333 s, so scroll timing was left unchanged.
 
 ## Implementation
 

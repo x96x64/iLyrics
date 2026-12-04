@@ -32,6 +32,6 @@ The optional video audit requires FFmpeg and NumPy; without a video argument, th
 python3 scripts/reference_validation/inactive_validation.py
 ```
 
-NumPy, Pillow, FFmpeg, the original V01–V03 inventory, and the established Latin outline workflow outputs are required. Missing principal inputs return JSON `status: unavailable`; integrity failures remain errors. The command verifies original hashes and presentation timestamps and reproduces the color-managed native crops before fitting. It uses archived common translation without local realignment. Derived rasters and observations remain under ignored `reference-private/analysis/inactive/`.
+NumPy, Pillow, FFmpeg, the original V01 to V03 inventory, and the established Latin outline workflow outputs are required. Missing principal inputs return JSON `status: unavailable`; integrity failures remain errors. The command verifies original hashes and presentation timestamps and reproduces the color-managed native crops before fitting. It uses archived common translation without local realignment. Derived rasters and observations remain under ignored `reference-private/analysis/inactive/`.
 
 The shared V01 sharp template is an inherited diagnostic reference, not an independently held-out glyph template. Only appearance parameter selection is held out. Results use nonlinear sRGB contrast proxies after explicit full-range Rec.709 interpretation, not measured opacity or physical luminance. Public numerical evidence is reviewed separately; the command does not publish private files automatically.

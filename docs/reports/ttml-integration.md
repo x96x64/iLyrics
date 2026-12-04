@@ -61,7 +61,7 @@ A fresh public checkout of implementation commit `2668cfa` without the private c
 
 ## Privacy, Limitations, and Next Gate
 
-Private references and diagnostics remain ignored. V01–V03 and V09/V10 hashes are unchanged; existing Latin measurements reproduce their baseline, and twenty archived Japanese appearance/coverage/state records remain byte-identical. These are nonregression checks, not new physical fitting. Historical reports/profiles and original-history backups remain preserved. Public additions contain original fixtures, code, tests, and sanitized evidence only.
+Private references and diagnostics remain ignored. V01 to V03 and V09/V10 hashes are unchanged; existing Latin measurements reproduce their baseline, and twenty archived Japanese appearance/coverage/state records remain byte-identical. These are nonregression checks, not new physical fitting. Historical reports/profiles and original-history backups remain preserved. Public additions contain original fixtures, code, tests, and sanitized evidence only.
 
 Go for this documented local TTML subset; no-go for universal TTML/provider compatibility or native Music fidelity. Important limits include explicit end requirements, fully timed span coverage, preserved-whitespace-only import, nonoverlapping intervals, no styling or provider extensions, and existing directional/color-glyph exclusions. The static background, original control placeholders, native-to-portrait `contain`, motion approximation, and synthetic timing visualization retain their prior qualifications.
 

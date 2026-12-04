@@ -4,7 +4,7 @@
 
 This experiment evaluates the architectural baseline in [the preserved planning study](../planning-study.md), not visual fidelity to native Music. The study is byte-for-byte unchanged (SHA-256 `efb317f976fb34ff729f82c3b911fee8381b70a9f74b3f56d4856c89f387f142`). Its historical placeholder command is superseded by `ilyrics`.
 
-The authored fixture is four seconds rather than the study's proposed 12–15 seconds. This deliberately smaller scene exercises the relevant timeline, typography, raster, audio, and export boundaries. All appearance and motion constants are synthetic. No physical iPhone captures or measurements were available. The 402×874 logical canvas is provisional geometry from the study, fitted uniformly into portrait output; it is not a measured device preset.
+The authored fixture is four seconds rather than the study's proposed 12 to 15 seconds. This deliberately smaller scene exercises the relevant timeline, typography, raster, audio, and export boundaries. All appearance and motion constants are synthetic. No physical iPhone captures or measurements were available. The 402×874 logical canvas is provisional geometry from the study, fitted uniformly into portrait output; it is not a measured device preset.
 
 ## Implementation
 

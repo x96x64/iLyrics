@@ -2,7 +2,7 @@
 
 ## Outcome and Scope
 
-October 9, 2026. **The artwork-derived background continues moving while playback is paused, and the existing model reproduces its measured motion statistics once comparisons use matched durations.** Six new captures isolate background motion from lyric scrolling. They also expose an evaluation error in the [background report](artwork-background.md): model sequences of 12 seconds were compared with reference sequences of 10–30 seconds, although the autocorrelation statistic depends on sequence length. With matched durations, refitted orbit and rotation reproduce the paused-capture statistics with held-out RMS z of 0.76, 2.16, and 1.45. The earlier conclusion that motion was not identified is superseded; that report remains unchanged as a historical record.
+October 9, 2026. **The artwork-derived background continues moving while playback is paused, and the existing model reproduces its measured motion statistics once comparisons use matched durations.** Six new captures isolate background motion from lyric scrolling. They also expose an evaluation error in the [background report](artwork-background.md): model sequences of 12 seconds were compared with reference sequences of 10 to 30 seconds, although the autocorrelation statistic depends on sequence length. With matched durations, refitted orbit and rotation reproduce the paused-capture statistics with held-out RMS z of 0.76, 2.16, and 1.45. The earlier conclusion that motion was not identified is superseded; that report remains unchanged as a historical record.
 
 The appearance parameters, Swift implementation, and opt-in status are unchanged. Native fidelity is not established.
 
@@ -26,7 +26,7 @@ Direct observations:
 | Orbit radius (× height) | 0.0865 | 0.0879 | 0.1383 | 0.0644 |
 | Orbit rate (rad/s) | 0.1233 | 0.1205 | 0.1210 | 0.1129 |
 | Rotation rate (rad/s) | −0.0259 | −0.0254 | −0.0405 | −0.0315 |
-| Held-out RMS z | — | 0.76 | 2.16 | 1.45 |
+| Held-out RMS z | n/a | 0.76 | 2.16 | 1.45 |
 
 Orbit rate is stable across folds and close to the original appearance fit; rotation is consistently negative, matching the measured rotation sign, which the original fit had reversed. One z unit equals the stated tolerance: 0.03, 0.05, and 0.08 for the three autocorrelations and 0.01 rad/s for rotation. The [sanitized motion profile](../reference-data/background/motion.json) contains targets, model statistics, and every fold.
 

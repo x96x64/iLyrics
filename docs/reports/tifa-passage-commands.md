@@ -6,7 +6,7 @@ This is an explicit research comparison with the existing full-song CTC path, no
 
 Use the existing isolated Python environment and pinned local TIFA assets. No download, installation, or network lookup occurs. Inputs are a local recording and complete untimed UTF-8 lyrics under the existing English full-song restrictions: ASCII English letters and contractions, at most 64 paragraphs, four explicit lines and 499 UTF-16 units per paragraph, and 6,000 normalized text labels. Blank lines identify paragraphs; repeated text retains distinct occurrence identities. Unsupported text fails explicitly. Japanese full-song alignment remains unavailable.
 
-Audio is limited to 256 MiB and 25 milliseconds–600 seconds. The worker decodes a separate mono 48-kHz PCM16 analysis file. Originals remain unchanged. Output requires a new directory with an existing parent; use an ignored private location. Both output records contain supplied lyrics and private acoustic predictions and must not enter Git.
+Audio is limited to 256 MiB and 25 milliseconds to 600 seconds. The worker decodes a separate mono 48-kHz PCM16 analysis file. Originals remain unchanged. Output requires a new directory with an existing parent; use an ignored private location. Both output records contain supplied lyrics and private acoustic predictions and must not enter Git.
 
 ## Candidate Search
 

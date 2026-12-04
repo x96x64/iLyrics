@@ -13,7 +13,7 @@ Every object rejects unknown fields; unsupported versions, null values, invalid 
 | `version` | Required integer `1` |
 | `inputs.audio`, `inputs.lyrics` | Required nonempty local paths; existing local audio and LRC contracts apply |
 | `inputs.artwork` | Optional local static image path; omission retains original generated artwork |
-| `metadata.title`, `metadata.artist` | Optional supplied strings; defaults `Local Lyrics` and `Supplied Recording`; 1–80 UTF-16 units, no control characters |
+| `metadata.title`, `metadata.artist` | Optional supplied strings; defaults `Local Lyrics` and `Supplied Recording`; 1 to 80 UTF-16 units, no control characters |
 | `timing.offsetMilliseconds` | Optional signed integer, default zero, within ±600000 ms; added to already validated LRC timing |
 | `timing.durationPolicy` | Only `audio-pad-frame`; default and inherited audio-endpoint policy |
 | `output.width`, `output.height`, `output.fps` | Only 1080, 1920, and 60 respectively; these are also the defaults |
@@ -30,7 +30,7 @@ Project files are limited to 64 KiB. Paths are limited to 4096 UTF-8 bytes witho
 
 Precedence is internal defaults, then explicit project fields. The output destination is a required CLI argument and is not a schema field; it resolves against the caller's working directory. There are no appearance or timing CLI overrides. No ambient configuration or network lookup is consulted.
 
-Positive project offsets delay lyrics; negative offsets advance them. The parser first validates the LRC's own offset, then the project offset is added exactly as rational milliseconds. Every resulting event must remain within 0–600 seconds and strictly before decoded audio end. Project offsets neither shift nor replace audio. Audio duration, final hold, explicit gaps, mono conversion, sample-rate conversion, AAC priming, and subframe silent padding retain the [local-input contract](local-input-subset.md). No trimming or audio-offset policy is added.
+Positive project offsets delay lyrics; negative offsets advance them. The parser first validates the LRC's own offset, then the project offset is added exactly as rational milliseconds. Every resulting event must remain within 0 to 600 seconds and strictly before decoded audio end. Project offsets neither shift nor replace audio. Audio duration, final hold, explicit gaps, mono conversion, sample-rate conversion, AAC priming, and subframe silent padding retain the [local-input contract](local-input-subset.md). No trimming or audio-offset policy is added.
 
 Ordinary LRC provides paragraph/line timing only. A `|` continuation supplies a visible explicit break without acquiring independent highlight timing. Both supplied lines are shaped together and share focus; no word, character, or second-line interval is inferred. The input schema does not resolve historical native source-break uncertainties.
 

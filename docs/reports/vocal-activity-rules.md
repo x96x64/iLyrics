@@ -25,7 +25,7 @@ Retained-estimate errors below use the estimates themselves. Earlier reports sco
 | EN-F02 | 43 / 44 | 29 / 50 | 0 / 1 | 254.1 / 743.5 | 496.8 / 2,160.1 |
 | EN-F03 | 41 / 41 | 1 / 13 | 0 / 0 | 600.7 / 1,339.0 | 600.7 / 1,359.0 |
 
-Median absolute onset error is 44–50 ms on every recording. Median absolute offset error remains 214–243 ms, with estimates ending early. On this development material, every recording satisfies the M1 conditions: raw availability is at least 97.2%, unresolved occurrences are fewer than the complete-sequence mixture baseline, and no retained estimate fails to overlap its reference. Because the rules were tuned on the same recordings, this is not an M1 pass. The [numerical record](../alignment-data/v15/evaluation.json) contains complete statistics.
+Median absolute onset error is 44 to 50 ms on every recording. Median absolute offset error remains 214 to 243 ms, with estimates ending early. On this development material, every recording satisfies the M1 conditions: raw availability is at least 97.2%, unresolved occurrences are fewer than the complete-sequence mixture baseline, and no retained estimate fails to overlap its reference. Because the rules were tuned on the same recordings, this is not an M1 pass. The [numerical record](../alignment-data/v15/evaluation.json) contains complete statistics.
 
 Against the prospective M2 boundary targets, onset medians satisfy 100 ms, onset p95 exceeds 250 ms on EN-F01 and EN-F03, offset medians exceed 100 ms everywhere, and EN-F01 and EN-F02 exceed 5% unresolved. These gaps define the remaining development work.
 

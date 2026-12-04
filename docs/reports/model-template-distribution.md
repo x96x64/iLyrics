@@ -31,7 +31,7 @@ The 25 HTDemucs tensors are convolution biases and group-normalization parameter
 | `wav2vec2-template.mlpackage` | 0.14 MB | Network structure |
 | `wav2vec2-skeleton.bin.zlib` | 0.37 MB | Zero-filled weights |
 | `wav2vec2-recipe.json` | 0.11 MB | Keys, digests, the pinned vocabulary digest, and a self-test |
-| `NOTICE.md` | — | Provenance and licenses |
+| `NOTICE.md` | n/a | Provenance and licenses |
 
 The wav2vec 2.0 self-test contains outputs of the converted model on a synthetic signal; the model is released under the Apache License, Version 2.0. Demucs is released under the MIT License; its checkpoint is still downloaded from Meta rather than redistributed, as decided by the maintainer.
 

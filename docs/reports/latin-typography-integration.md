@@ -22,7 +22,7 @@ The archived size-104.5, width-987 comparisons reproduced their complete compari
 
 Historical reproduction retained the original encoded-channel extraction. New measurements interpreted the embedded Display P3 profile and converted to sRGB before localized extraction. Neither encoded intensity nor mask membership is calibrated luminance or measured opacity.
 
-The candidate grid used public system-font selection with bold traits, sizes 103.5–105 in 0.25-pixel increments, and widths 983, 987, and 991 pixels. The locally resolved `.SFNS-Bold` name is environment provenance, not identification of the native iPhone Music font. No font files were copied or redistributed.
+The candidate grid used public system-font selection with bold traits, sizes 103.5 to 105 in 0.25-pixel increments, and widths 983, 987, and 991 pixels. The locally resolved `.SFNS-Bold` name is environment provenance, not identification of the native iPhone Music font. No font files were copied or redistributed.
 
 Two structure hypotheses were compared: inherited private input structure and explicitly supplied observed boundaries. Whole-paragraph Core Text shaping was preserved in both. Incorrect wrapping made a candidate ineligible. Case-balanced width error prevented longer paragraphs from dominating selection. Each case was subsequently excluded from selection and predicted without size retuning.
 
@@ -55,7 +55,7 @@ All exclusions across the 18 extraction variants retained size 104.25. Full-set 
 
 ## Common-Origin Geometry
 
-Visible ink, typographic advances, and fitted baselines were measured separately. First-line visible ink begins at y=716–718 across the four references. Baselines cannot be read directly from these ink bounds: punctuation, descenders, partial brightness, and raster support differ.
+Visible ink, typographic advances, and fitted baselines were measured separately. First-line visible ink begins at y=716 to 718 across the four references. Baselines cannot be read directly from these ink bounds: punctuation, descenders, partial brightness, and raster support differ.
 
 A case-balanced fit to the diagnostic baseline proxies produced one shared x origin of 96.083 pixels, first baseline of 791.165 pixels, and line advance of 125.479 pixels. These are reconstruction parameters. Individual paragraph fits gave advances from 123.5 to 129 pixels, indicating unresolved vertical or appearance-state variation. They do not establish paragraph spacing.
 

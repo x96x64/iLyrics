@@ -10,10 +10,10 @@ Word onsets on the seventeen human-annotated development recordings ([Word-Level
 
 | Line Similarity | Lines | Median Word Error | Words over 300 ms |
 | --- | ---: | ---: | ---: |
-| 0.7–1.0 | 358 | 37 ms | 1% |
-| 0.5–0.7 | 201 | 43 ms | 4% |
-| 0.4–0.5 | 66 | 44 ms | 7% |
-| 0.3–0.4 | 38 | 71 ms | 13% |
+| 0.7 to 1.0 | 358 | 37 ms | 1% |
+| 0.5 to 0.7 | 201 | 43 ms | 4% |
+| 0.4 to 0.5 | 66 | 44 ms | 7% |
+| 0.3 to 0.4 | 38 | 71 ms | 13% |
 | Below 0.3 | 36 | 64 ms | 14% |
 
 Lines flagged `uncertain_boundary` misplaced 17% of their words by more than 300 ms. In Man in the Mirror, 13 of the 15 lines below these thresholds lie in the second half, where ad-libs and a backing choir dominate the separated vocals.

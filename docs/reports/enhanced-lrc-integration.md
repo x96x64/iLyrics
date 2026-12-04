@@ -40,7 +40,7 @@ The original fixture supplies ten timed spans across Latin and Japanese two-line
 
 Localized decoded comparisons use disabled white support to select interiors. Values below are encoded RGB proxies after the same FFmpeg conversion, not physical luminance or measured alpha.
 
-| Second Line | Sample Times | Mean Proxy on a 0–255 Scale | Completed Bright Fraction |
+| Second Line | Sample Times | Mean Proxy on a 0 to 255 Scale | Completed Bright Fraction |
 | --- | --- | --- | --- |
 | Latin | 2.1, 2.4, 2.9, 3.15 s | 150.528, 184.383, 233.275, 251.924 | Below 5% initially; above 99% finally |
 | Japanese | 5.6, 6.15, 6.6, 6.95 s | 150.738, 186.615, 223.134, 251.375 | 0% initially; 100% finally |
@@ -64,7 +64,7 @@ These single runs establish no speedup. The enabled/disabled comparison exposes 
 
 All 53 Swift and 70 Python tests pass. Release builds and deterministic probes preserve ordinary input, version-1 configuration, Latin/Japanese geometry, appearance, motion, composition, and export regressions. New checks cover syntax, offsets, ordering, duplicates, duration conflicts, Unicode, cluster policy, limits, wrapped and explicit-break progression, event endpoints, disabled equivalence, fresh/reordered raw rasters, project compatibility, and complete media output. Fourteen CLI refusal cases exercise pre-export errors. The ligature probe and color-glyph discrepancy informed the retained support policy.
 
-V01–V03 and V09/V10 source hashes remain unchanged. Existing private Latin measurements reproduce their baseline; twenty archived Japanese appearance, coverage, and state/layout records remain byte-identical. These are nonregression checks, not new physical fits. Originals, transcriptions, masks, and source-bearing diagnostics remain ignored.
+V01 to V03 and V09/V10 source hashes remain unchanged. Existing private Latin measurements reproduce their baseline; twenty archived Japanese appearance, coverage, and state/layout records remain byte-identical. These are nonregression checks, not new physical fits. Originals, transcriptions, masks, and source-bearing diagnostics remain ignored.
 
 A fresh checkout of implementation commit `7e06a10` without private inputs passed 27 check groups, including all public tests, original scene exports, ordinary LRC, version-1 projects, and enabled/disabled enhanced-LRC exports. Thirteen private commands explicitly reported unavailable inputs. The checkout remained clean apart from ignored generated outputs. These results and sanitized measurements are recorded in [version-1 integration evidence](../enhanced-lrc-data/v1/validation.json). No private media, font files, credentials, or personal paths enter the new commits. Historical reports, profiles, attribution backups, production rendering, and audio conversion are preserved.
 

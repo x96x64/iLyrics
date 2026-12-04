@@ -18,7 +18,7 @@ Original media, source hashes, private text, crops, masks, and visual inspection
 
 ## Phase Selection and Measurement
 
-The new extraction covers PTS 4753–6819 in V09 and 4752–6819 in V10, with 208 decoded observations each. Every timestamp is an original PTS; elapsed time is computed using the verified 1/600 time base.
+The new extraction covers PTS 4753 to 6819 in V09 and 4752 to 6819 in V10, with 208 decoded observations each. Every timestamp is an original PTS; elapsed time is computed using the verified 1/600 time base.
 
 | Phase | V09 PTS | V10 PTS | Interpretation |
 | --- | ---: | ---: | --- |
@@ -28,7 +28,7 @@ The new extraction covers PTS 4753–6819 in V09 and 4752–6819 in V10, with 20
 | Second-line progression | 6071, 6240, 6420 | 6070, 6240, 6420 | First line bright; second line changing |
 | Later progression | 6600, 6779 | 6599, 6779 | Second line remains partly upcoming |
 
-These are observed appearance phases, not native lyric events. Phase pairs differ by at most one tick at the selected timestamps, but equivalent glyph appearance can differ more. Therefore the model uses each recording's observed brightness-crossing brackets rather than assuming equal PTS implies identical progress. Each crossing is bracketed by adjacent decoded frames, approximately 15–16.667 ms apart. The final glyph does not reach the baseline-195 crossing in V09 before extraction ends; that crossing is explicitly unavailable. V10 brackets it at PTS 6799–6809, after the last scored phase at 6779. No fully bright, stationary two-second paragraph interval is claimed. Blurred entry and departure remain outside the fitted domain.
+These are observed appearance phases, not native lyric events. Phase pairs differ by at most one tick at the selected timestamps, but equivalent glyph appearance can differ more. Therefore the model uses each recording's observed brightness-crossing brackets rather than assuming equal PTS implies identical progress. Each crossing is bracketed by adjacent decoded frames, approximately 15 to 16.667 ms apart. The final glyph does not reach the baseline-195 crossing in V09 before extraction ends; that crossing is explicitly unavailable. V10 brackets it at PTS 6799 to 6809, after the last scored phase at 6779. No fully bright, stationary two-second paragraph interval is claimed. Blurred entry and departure remain outside the fitted domain.
 
 Whole-paragraph shaping remains canonical. The unchanged `ReferenceProbe` uses the public bold system-font API, size 103.25, width 987, and the existing explicit observed break. The local Japanese fallback remains `.HiraKakuInterface-W6`; native font identity and authored-break semantics remain unknown. The original 128-pixel raster advance is retained for reproduction. A shared fitted advance correction is then applied to already shaped output; there is no independent line or character shaping.
 
@@ -51,7 +51,7 @@ y = 686 + b + line × (123 + d) + A × (1 + u) × exp(−u)
 u = max(0, elapsedSinceObservedBrightnessCrossing) / tau
 ```
 
-The response is the upcoming limit before the crossing or when the crossing is absent. Its four shared fitted parameters are origin correction `b`, advance correction `d`, amplitude `A`, and time constant `tau`. The time-constant grid spans 0.08–0.40 seconds in 0.01-second steps; linear least squares determines the other parameters, with amplitude bounded to 0–10 pixels. A threshold-195 crossing of mean supported interior intensity supplies the explicit event variable. This analytic form is an iLyrics reconstruction candidate, not identification of an Apple spring or animation implementation.
+The response is the upcoming limit before the crossing or when the crossing is absent. Its four shared fitted parameters are origin correction `b`, advance correction `d`, amplitude `A`, and time constant `tau`. The time-constant grid spans 0.08 to 0.40 seconds in 0.01-second steps; linear least squares determines the other parameters, with amplitude bounded to 0 to 10 pixels. A threshold-195 crossing of mean supported interior intensity supplies the explicit event variable. This analytic form is an iLyrics reconstruction candidate, not identification of an Apple spring or animation implementation.
 
 Parameters are fitted on one recording and evaluated on the other without geometric retuning, then reversed. The held-out recording supplies its own measured appearance events. These are conditional geometry predictions, not predictions of lyric timing from audio or text. Both repetitions informed exploratory protocol inspection; the reverse holdouts are not a blinded independent corpus experiment.
 
@@ -72,13 +72,13 @@ Each direction evaluates 150 glyph observations across ten phases. Position erro
 
 The corresponding settled first-baseline proxies are approximately 789.17 and 789.15 pixels. These are fitted registration values, not directly measured native baselines. The advance describes the underlying reconstruction after separating progressive vertical treatment; it does not invalidate the historical observation that independently registered apparent separations varied from 123 to 129 pixels.
 
-Held-out common-origin paragraph IoU is 0.892–0.934 for V09 → V10 and 0.873–0.936 for V10 → V09. Fixed geometry yields 0.681–0.832 and 0.674–0.831, respectively. Mean glyph IoU rises from 0.779/0.773 to 0.919/0.914; minimum glyph IoU rises from 0.440/0.441 to 0.821/0.800. The improvement is not confined to an aggregate score, although localized outline and raster differences remain. The earliest two sharp phases produce the weakest common-origin agreement.
+Held-out common-origin paragraph IoU is 0.892 to 0.934 for V09 → V10 and 0.873 to 0.936 for V10 → V09. Fixed geometry yields 0.681 to 0.832 and 0.674 to 0.831, respectively. Mean glyph IoU rises from 0.779/0.773 to 0.919/0.914; minimum glyph IoU rises from 0.440/0.441 to 0.821/0.800. The improvement is not confined to an aggregate score, although localized outline and raster differences remain. The earliest two sharp phases produce the weakest common-origin agreement.
 
-No horizontal scaling, tracking change, width adjustment, rewrapping, or new size was introduced. The S08/S09 base-size evidence and historical held-out width RMSE of 0–1 pixel are retained, including the S09 742/653-pixel ink widths and candidate width errors of 0/+1 pixel. Vertical treatment over the existing shaped support does not alter horizontal glyph advances. The new state response has only been tested on S09, not asserted as a universal S08, Latin, mixed-script, or CJK rule.
+No horizontal scaling, tracking change, width adjustment, rewrapping, or new size was introduced. The S08/S09 base-size evidence and historical held-out width RMSE of 0 to 1 pixel are retained, including the S09 742/653-pixel ink widths and candidate width errors of 0/+1 pixel. Vertical treatment over the existing shaped support does not alter horizontal glyph advances. The new state response has only been tested on S09, not asserted as a universal S08, Latin, mixed-script, or CJK rule.
 
 ## Contours and Appearance Bias
 
-Native-to-native comparisons from PTS 6240 to 6779 identify second-line integer contour shifts of approximately −1, −2, −3, −5, −3, −1, and 0 pixels, in the same spatial order in both recordings. Independently translated native masks retain IoU 0.932–0.998. Paired vertical contour crossings corroborate the displacement: the fourth window changes by −5.204 and −5.078 pixels on average, while the final upcoming window changes by only −0.008 and −0.016 pixels. The paired-edge method rejects columns with changed edge counts or ambiguous displacement and reports coverage rather than assigning zero motion to lost support.
+Native-to-native comparisons from PTS 6240 to 6779 identify second-line integer contour shifts of approximately −1, −2, −3, −5, −3, −1, and 0 pixels, in the same spatial order in both recordings. Independently translated native masks retain IoU 0.932 to 0.998. Paired vertical contour crossings corroborate the displacement: the fourth window changes by −5.204 and −5.078 pixels on average, while the final upcoming window changes by only −0.008 and −0.016 pixels. The paired-edge method rejects columns with changed edge counts or ambiguous displacement and reports coverage rather than assigning zero motion to lost support.
 
 First-line windows are substantially more stable but not uniformly stationary: the final first-line window still changes by approximately −0.743/−0.648 pixels in contour position. This qualifies a strict interpretation of "first line completed." Its brightness is complete before every outline has settled.
 
@@ -88,15 +88,15 @@ Across 600 fixed-outline appearance controls, contrast and tested blur produce z
 
 ## Sensitivity and Uncertainty
 
-Thresholds 0.35/0.50/0.65, global normalization, linear-light interpretation, added one-pixel blur, and four-/eight-/twelve-pixel background borders retain amplitudes approximately 5.72–6.03 pixels and time constants 0.18–0.20 seconds. Held-out position RMSE remains approximately 0.355–0.538 pixels; maxima remain below 1.50 pixels. Three registration windows, −8…8, −8…12, and −8…18 pixels, select the same displacement in all 300 primary observations.
+Thresholds 0.35/0.50/0.65, global normalization, linear-light interpretation, added one-pixel blur, and four-/eight-/twelve-pixel background borders retain amplitudes approximately 5.72 to 6.03 pixels and time constants 0.18 to 0.20 seconds. Held-out position RMSE remains approximately 0.355 to 0.538 pixels; maxima remain below 1.50 pixels. Three registration windows, −8…8, −8…12, and −8…18 pixels, select the same displacement in all 300 primary observations.
 
-Changing the brightness crossing from 195 to 180 or 210 expands the fitted time-constant band to 0.17–0.21 seconds. Held-out RMSE becomes 0.374–0.549 pixels, with maximum 1.561 pixels. Excluding the earliest two or three training phases retains amplitudes 5.99–6.05 pixels and time constants 0.19–0.20 seconds; evaluating all held-out phases gives maxima up to 1.694 pixels. The earliest sharp observations remain the principal residual limitation, consistent with incomplete focus settling or state correspondence error.
+Changing the brightness crossing from 195 to 180 or 210 expands the fitted time-constant band to 0.17 to 0.21 seconds. Held-out RMSE becomes 0.374 to 0.549 pixels, with maximum 1.561 pixels. Excluding the earliest two or three training phases retains amplitudes 5.99 to 6.05 pixels and time constants 0.19 to 0.20 seconds; evaluating all held-out phases gives maxima up to 1.694 pixels. The earliest sharp observations remain the principal residual limitation, consistent with incomplete focus settling or state correspondence error.
 
 These results support provisional investigation bands, not final fidelity requirements: approximately two pixels of local vertical residual over this sharp interval, roughly six pixels of bounded treatment, and approximately 123 pixels of reconstructed base advance. Crossing uncertainty, integer registration, phase selection, capture compression, and renderer rasterization limit precision. No native baseline, native font identity, exact highlight semantics, or private animation implementation has been established.
 
 ## Implementation and Verification
 
-Changes are limited to deterministic diagnostic fitting, outline-support analysis, reverse holdouts, synthetic tests, and new evidence records. `ReferenceProbe`, production sources, all historical reports, and v1–v4 data remain unchanged. The model is not integrated into production.
+Changes are limited to deterministic diagnostic fitting, outline-support analysis, reverse holdouts, synthetic tests, and new evidence records. `ReferenceProbe`, production sources, all historical reports, and v1 to v4 data remain unchanged. The model is not integrated into production.
 
 The release probe build, nine Swift tests, 39 Python tests, both existing deterministic probe checks, and the new synthetic outline-support check passed. Private validation reproduced the six historical comparisons, verified original hashes, and completed the common-origin and sensitivity experiments. Private source/model/difference sheets were inspected; no visual diagnostic is published. Commands are recorded in [Glyph-Outline Validation Commands](glyph-outline-commands.md).
 

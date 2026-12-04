@@ -8,7 +8,7 @@ Environment: Apple M4, macOS 27.0.1, coremltools 9.0 (about 16 MB of wheels, ins
 
 ## Recognition Model
 
-`facebook/wav2vec2-base-960h` (Apache-2.0) was traced with log-softmax output and converted to an ML program with a flexible input of 1–30 s at 16 kHz, matching the pipeline's 30-second windows and shorter final window. On 30-second and 13.7-second windows of separated vocals:
+`facebook/wav2vec2-base-960h` (Apache-2.0) was traced with log-softmax output and converted to an ML program with a flexible input of 1 to 30 s at 16 kHz, matching the pipeline's 30-second windows and shorter final window. On 30-second and 13.7-second windows of separated vocals:
 
 | Variant | Compute Units | Largest Log-Probability Difference | Frame Labels Agreeing | Time per 30 s |
 | --- | --- | ---: | ---: | ---: |

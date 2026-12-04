@@ -13,7 +13,7 @@ October 11, 2026. **The fitted artwork background is recalibrated so that nearly
 
 ## Fitting
 
-Appearance parameters were fitted by Nelder–Mead to seven statistics (lightness, mean chroma, spatial lightness deviation, top-to-bottom lightness difference, two spatial correlations, and 95th-percentile chroma) on songs A–C from recordings V01–V10 and song D from V17, with leave-one-song-out folds. A first fit without a blur bound selected a 23-pixel blur, which left the artwork recognizable; the statistics are computed on 8-pixel blocks and do not penalize visible detail. The blur was therefore bounded below at 100 pixels, near the previous 110–139-pixel fits, and every fold settled at that bound.
+Appearance parameters were fitted by Nelder-Mead to seven statistics (lightness, mean chroma, spatial lightness deviation, top-to-bottom lightness difference, two spatial correlations, and 95th-percentile chroma) on songs A to C from recordings V01 to V10 and song D from V17, with leave-one-song-out folds. A first fit without a blur bound selected a 23-pixel blur, which left the artwork recognizable; the statistics are computed on 8-pixel blocks and do not penalize visible detail. The blur was therefore bounded below at 100 pixels, near the previous 110 to 139-pixel fits, and every fold settled at that bound.
 
 | Held-Out Song | Previous Model | Revised Model |
 | --- | ---: | ---: |
@@ -22,7 +22,7 @@ Appearance parameters were fitted by Nelder–Mead to seven statistics (lightnes
 | C | 42.0 | 34.0 |
 | D | 136.1 | 102.8 |
 
-The adaptation constant c₀ was consistent across folds (7.4–9.0). Song D remains poorly predicted when held out: its lightness depends on fitting it directly, which indicates that the native background adapts to artwork luminance in a way the model does not represent. With all four songs, song D reaches lightness 25.5 against 33.0, mean chroma 2.5 against 2.4, and 95th-percentile chroma 8.8 against 7.4. The selected parameters are scale 1.385, blur 100.0, saturation 4.898, gain 0.3971, gradient 0.4239, lift 0.2212, and c₀ 7.83; the [numerical record](../reference-data/background/appearance.json) lists every fold.
+The adaptation constant c₀ was consistent across folds (7.4 to 9.0). Song D remains poorly predicted when held out: its lightness depends on fitting it directly, which indicates that the native background adapts to artwork luminance in a way the model does not represent. With all four songs, song D reaches lightness 25.5 against 33.0, mean chroma 2.5 against 2.4, and 95th-percentile chroma 8.8 against 7.4. The selected parameters are scale 1.385, blur 100.0, saturation 4.898, gain 0.3971, gradient 0.4239, lift 0.2212, and c₀ 7.83; the [numerical record](../reference-data/background/appearance.json) lists every fold.
 
 ## Implementation
 
