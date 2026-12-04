@@ -8,7 +8,7 @@ The October 11 amendment permits the single README demonstration image to show t
 
 ## Conclusion
 
-October 9, 2026. **No published Apple term explicitly grants the use of SF Symbols in standalone exported videos, and none was found that addresses that use specifically.** The applicable developer agreement licenses system-provided symbols solely for developing Applications for Apple platforms and prohibits trademark use. iLyrics can lawfully reference symbols through public APIs without redistributing them, but the rights status of symbols rasterized into user-generated videos remains unresolved. This assessment records engineering obligations and uncertainty; it is not legal advice.
+October 9, 2026. No published Apple term explicitly grants the use of SF Symbols in standalone exported videos, and none was found that addresses that use specifically. The applicable developer agreement licenses system-provided symbols solely for developing Applications for Apple platforms and prohibits trademark use. iLyrics can lawfully reference symbols through public APIs without redistributing them, but the rights status of symbols rasterized into user-generated videos remains unresolved. This assessment records engineering obligations and uncertainty; it is not legal advice.
 
 The maintainer has decided to resolve SF Symbols at runtime and enable them by default, subject to the constraints in this document. That decision does not establish permission; it allocates the residual risk to the person rendering and publishing a video, who must be informed accordingly.
 
