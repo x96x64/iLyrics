@@ -1,6 +1,6 @@
 # iLyrics
 
-iLyrics renders lyrics videos that reproduce the Lyrics screen of the Music app on iPhone, and synchronizes plain lyrics to a recording automatically. It runs entirely on your Mac: vocal separation and speech recognition run through Core ML, frames are drawn with Core Text and Core Graphics, and no network service is involved after the one-time model installation.
+iLyrics is a command-line tool that turns a recording and its plain lyrics into a lyrics video reproducing the Lyrics screen of the Music app on iPhone, with the lyrics synchronized to the recording automatically. It is meant for people who have an unprotected recording and its lyrics in English or Japanese.
 
 [![CI](https://github.com/x96x64/iLyrics/actions/workflows/ci.yml/badge.svg)](https://github.com/x96x64/iLyrics/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/ilyrics)](https://pypi.org/project/ilyrics/)
@@ -8,16 +8,16 @@ iLyrics renders lyrics videos that reproduce the Lyrics screen of the Music app 
 
 ## Overview
 
-iLyrics aligns plain lyrics to a recording and renders a video that reproduces the Lyrics screen of the Music app on iPhone. Alignment uses vocal separation and forced alignment with Core ML models, and rendering uses Core Text and AVFoundation. Everything runs on your Mac, and recordings, lyrics and videos never leave it; the only network access is the one-time model download.
+A run has two stages. Alignment separates the vocal stem from the recording and aligns the plain lyrics to it by forced alignment, using Core ML models for vocal separation and speech recognition. Rendering draws the frames with Core Text and Core Graphics and writes the video with AVFoundation. Both stages run on your Mac, and recordings, lyrics and videos never leave it; the only network access is the one-time model download. The first run that needs the alignment models installs them automatically. Lyrics that already carry timing skip alignment and are rendered as supplied, and plain lyrics can also be aligned on their own, so that the word-timed result can be inspected and corrected before rendering.
 
 ```bash
 ilyrics render song.m4a lyrics.txt -o video.mp4
 ```
 
 > [!IMPORTANT]
-> Automatic synchronization supports English and Japanese and may require manual correction. Backing choruses remain experimental and unsupported.
+> Automatic synchronization supports English and Japanese, and its timing may need manual correction. Backing choruses (background vocals) remain experimental and unsupported.
 >
-> All pooled third-qualification criteria for English synchronization were met on 80 unseen recordings, but three recordings failed the per-recording placement threshold of 80%; the complete locked qualification criteria were not met ([results](https://github.com/x96x64/iLyrics/blob/main/docs/reports/third-preview-qualification-results.md)). The visual preset was measured against unseen screen recordings of the Music app; the remaining weaknesses and known differences are listed under [Limitations](https://github.com/x96x64/iLyrics/blob/main/README.md#limitations). See [Requirements](https://github.com/x96x64/iLyrics/blob/main/README.md#requirements) and [Versioning and Changelog](https://github.com/x96x64/iLyrics/blob/main/README.md#versioning-and-changelog) for what is covered. iLyrics is not affiliated with, endorsed by, or sponsored by Apple.
+> English synchronization was tested on 80 unseen recordings in the third qualification. All criteria that were evaluated across the recordings together were met, but three recordings fell below the per-recording placement threshold of 80%, so the complete locked qualification criteria were not met ([results](https://github.com/x96x64/iLyrics/blob/main/docs/reports/third-preview-qualification-results.md)). The appearance of the video (the visual preset) was measured against unseen screen recordings of the Music app. The remaining weaknesses and known differences are listed under [Limitations](https://github.com/x96x64/iLyrics/blob/main/README.md#limitations), and [Requirements](https://github.com/x96x64/iLyrics/blob/main/README.md#requirements) and [Versioning and Changelog](https://github.com/x96x64/iLyrics/blob/main/README.md#versioning-and-changelog) state what is covered. iLyrics is not affiliated with, endorsed by, or sponsored by Apple.
 
 ## Features
 
@@ -36,7 +36,7 @@ ilyrics render song.m4a lyrics.txt -o video.mp4
 
 ## Installation
 
-iLyrics is published on [PyPI](https://pypi.org/project/ilyrics/), the only distribution channel. The wheel contains a prebuilt native binary and the model templates.
+iLyrics installs from [PyPI](https://pypi.org/project/ilyrics/), the only distribution channel, as a wheel that contains a prebuilt native binary and the model templates.
 
 Install with `pipx`, which keeps the tool and its environment separate from other Python projects (recommended):
 
@@ -70,7 +70,7 @@ With `pip`, run `pip uninstall ilyrics` instead of the second command.
 
 ### Alignment Models
 
-The first `render` or `align` of plain text installs the alignment models automatically. To install them in advance:
+The alignment models install automatically on the first `render` or `align` of plain text. To install them in advance:
 
 ```bash
 ilyrics models install
@@ -87,7 +87,7 @@ ilyrics models remove   # delete the installed models
 
 ## Quick Start
 
-Prepare an unprotected recording and a UTF-8 `lyrics.txt` containing the matching lead lyrics in sung order, one line per line, in English or, with `--language ja`, in Japanese. Replace the example paths below with your files. For a reproducible rendering check without a recording of your own, use the [supplied-timing example](https://github.com/x96x64/iLyrics/blob/main/docs/rendering-example.md); its generated tones do not test automatic synchronization.
+A first video needs an unprotected recording and a UTF-8 `lyrics.txt` containing the matching lead lyrics in sung order, one line per line, in English or, with `--language ja`, in Japanese. Replace the example paths below with your files. For a reproducible rendering check without a recording of your own, use the [supplied-timing example](https://github.com/x96x64/iLyrics/blob/main/docs/rendering-example.md); its generated tones do not test automatic synchronization.
 
 ```bash
 # 1. Check the environment
@@ -118,7 +118,7 @@ The complete option table and the environment variables are in the [command refe
 
 ## Troubleshooting
 
-Run `ilyrics doctor` first; it shows the installed version and checks each requirement, with the recovery step for any problem. If a message or behavior differs from this README, update to the latest release first.
+`ilyrics doctor` shows the installed version and checks each requirement, with the recovery step for any problem; run it first. If a message or behavior differs from this README, update to the latest release first.
 
 | Message | Remedy |
 | --- | --- |
@@ -157,7 +157,7 @@ You are likewise responsible for holding the rights to the recordings, lyrics, a
 
 ## Development and Contributing
 
-Issues and pull requests are welcome. [CONTRIBUTING.md](https://github.com/x96x64/iLyrics/blob/main/CONTRIBUTING.md) describes the setup, the tests, the commit conventions and the release procedure, and [AGENTS.md](https://github.com/x96x64/iLyrics/blob/main/AGENTS.md) records the engineering constraints, including determinism, evidence classification and the rules for private reference material. Please follow the [Code of Conduct](https://github.com/x96x64/iLyrics/blob/main/CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome, and [CONTRIBUTING.md](https://github.com/x96x64/iLyrics/blob/main/CONTRIBUTING.md) describes the setup, the tests, the commit conventions and the release procedure. [AGENTS.md](https://github.com/x96x64/iLyrics/blob/main/AGENTS.md) records the engineering constraints, including determinism, evidence classification and the rules for private reference material. Please follow the [Code of Conduct](https://github.com/x96x64/iLyrics/blob/main/CODE_OF_CONDUCT.md).
 
 ```bash
 swift build
