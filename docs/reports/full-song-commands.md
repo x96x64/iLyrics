@@ -10,7 +10,7 @@ Blank lines delimit paragraphs; single newlines are explicit within-paragraph br
 
 ## Estimate and Inspect
 
-The following commands are templates using locally supplied files:
+These commands are templates using locally supplied files:
 
 ```sh
 mkdir -p artifacts/personal-song
