@@ -31,7 +31,7 @@ joblib==1.6.0
 kiwisolver==1.5.1
 lazy-loader==0.6
 librosa==1.0.0
-lightning==2.5.5
+lightning==2.6.6
 lightning-utilities==0.15.3
 llvmlite==0.50.0
 locket==1.0.0
