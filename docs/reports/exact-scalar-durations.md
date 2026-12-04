@@ -23,7 +23,7 @@ Verification used Apple silicon, macOS 27.0.1, Apple Swift 6.4, and Command Line
 - Debug and optimized builds, whole-repository Swift formatting, and the diff check passed.
 - At report preparation, the complete supported Swift suite was still executing. Its subsequent result belongs in the pull-request verification record rather than a report-only follow-up commit.
 
-The preceding main commit, `685fdd63f563475ac2b4d083d0e61022a1ab8d08`, passed CI run [38834308176](https://github.com/x96x64/ilyrics/actions/runs/38834308176): 228 Swift tests and 219 Python tests, with no emitted signal retry, unexpected-signal termination, or crash-report group in the reviewed Swift log. That result qualifies the preceding source, not this follow-up. Follow-up CI results belong in the pull-request verification record.
+The preceding main commit, `e392961e0fb85dee265bff9a18f19a5d9c53f499`, passed CI run [38834308176](https://github.com/x96x64/ilyrics/actions/runs/38834308176): 228 Swift tests and 219 Python tests, with no emitted signal retry, unexpected-signal termination, or crash-report group in the reviewed Swift log. That result qualifies the preceding source, not this follow-up. Follow-up CI results belong in the pull-request verification record.
 
 ## Remaining Limits
 

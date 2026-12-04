@@ -2,7 +2,7 @@
 
 ## Purpose and Lock
 
-October 12, 2026. This procedure defines the third unseen English evaluation for the public preview, after the [second qualification](second-preview-qualification-results.md), and applies the [revised criteria](revised-preview-criteria.md). It is committed before the evaluation data is obtained. The evaluated system is `ilyrics` built from commit `e0ab92a`, which renames the project and keeps the version 3 vocal rules and twenty-minute support, run with default CPU inference as `ilyrics align AUDIO LYRICS -o OUT.ttml --report OUT.json`. Nothing in the pipeline, its options, or the criteria may change after the first recording is processed, and each recording is processed once. The maintainer decided that this evaluation concludes the preview qualification: its result, whether passed or narrowly failed, is the basis for the preview decision.
+October 12, 2026. This procedure defines the third unseen English evaluation for the public preview, after the [second qualification](second-preview-qualification-results.md), and applies the [revised criteria](revised-preview-criteria.md). It is committed before the evaluation data is obtained. The evaluated system is `ilyrics` built from commit `fe39d04`, which renames the project and keeps the version 3 vocal rules and twenty-minute support, run with default CPU inference as `ilyrics align AUDIO LYRICS -o OUT.ttml --report OUT.json`. Nothing in the pipeline, its options, or the criteria may change after the first recording is processed, and each recording is processed once. The maintainer decided that this evaluation concludes the preview qualification: its result, whether passed or narrowly failed, is the basis for the preview decision.
 
 ## Evaluation Set
 

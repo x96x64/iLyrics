@@ -2,7 +2,7 @@
 
 ## Purpose and Lock
 
-October 11, 2026. This procedure defines the second unseen English evaluation for the public preview, after the [first qualification](preview-qualification-results.md) failed. It is committed before the audio of the new set is obtained. The evaluated system is `ilyrics` built from commit `960944c`, which adds the version 3 neighbour acceptance and the packed CTC trace to version 0.1.0, run with default CPU inference as `ilyrics align AUDIO LYRICS -o OUT.ttml --report OUT.json`. Nothing in the pipeline, its options, or the criteria may change after the first recording of the new set is processed, and each recording is processed once.
+October 11, 2026. This procedure defines the second unseen English evaluation for the public preview, after the [first qualification](preview-qualification-results.md) failed. It is committed before the audio of the new set is obtained. The evaluated system is `ilyrics` built from commit `4d0e2c6`, which adds the version 3 neighbour acceptance and the packed CTC trace to version 0.1.0, run with default CPU inference as `ilyrics align AUDIO LYRICS -o OUT.ttml --report OUT.json`. Nothing in the pipeline, its options, or the criteria may change after the first recording of the new set is processed, and each recording is processed once.
 
 ## Evaluation Set
 

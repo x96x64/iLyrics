@@ -90,7 +90,7 @@ Release builds passed. The complete suite passed 20 Swift tests and 50 Python te
 
 All 20 archived V09/V10 Japanese phase comparisons reproduced coverage images, appearance images, and state JSON byte-for-byte. The earlier Japanese geometry and appearance evidence therefore remains unchanged. The original synthetic export regression also passed: 1080×1920, 60 fps, 240 frames, four seconds, Rec.709 video, and four seconds of 48 kHz mono AAC, including timestamp and audiovisual-marker checks.
 
-A fresh public checkout at implementation commit `151ba56`, without private references, passed release builds, both test suites, all deterministic checks, and all three synthetic slice fixture modes. Nine reference-dependent commands returned explicit `unavailable` states. Detailed commands are recorded in [Latin Integration Commands](latin-integration-commands.md).
+A fresh public checkout at implementation commit `bbb690d`, without private references, passed release builds, both test suites, all deterministic checks, and all three synthetic slice fixture modes. Nine reference-dependent commands returned explicit `unavailable` states. Detailed commands are recorded in [Latin Integration Commands](latin-integration-commands.md).
 
 Visual inspection of private source/rendering contact sheets confirmed the constrained line structures and width relationships. Vertical and outline differences remain visible. The reference mixes dim and bright progressive support; the static white rendering deliberately does not reproduce that appearance. The original synthetic Latin still showed readable punctuation and no clipping. These observations do not establish native fidelity.
 

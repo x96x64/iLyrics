@@ -10,7 +10,7 @@ The product's mandatory automatic synchronization requirement remains incomplete
 
 ## Reproduced Baseline
 
-Work began on clean `main` at `7ae124921f843a7e58929a3dddfc3d68bfe93821`, equal to fetched `origin/main`. The existing reports, input/provenance model, interval diagnostics, frozen thresholds, negative controls, correction path, tests, and history were inspected. Eighteen local model assets and nine original recording hashes passed verification. The original annotation manifest and four reserved excerpt identities also matched archived hashes.
+Work began on clean `main` at `ed5d4b9ed0b66ced0f2424e65249dd711d0160b7`, equal to fetched `origin/main`. The existing reports, input/provenance model, interval diagnostics, frozen thresholds, negative controls, correction path, tests, and history were inspected. Eighteen local model assets and nine original recording hashes passed verification. The original annotation manifest and four reserved excerpt identities also matched archived hashes.
 
 Fresh audio-only inference on all nine retained passages reproduced every semantic feature field exactly, including spectral activity, CTC activity, greedy output, audio identity, and provenance. Runtime and memory fields were excluded from equality. Recomputing the frozen evaluator reproduced all 76 control records; all 18 activity comparisons matched the historical localization record. No original recording, annotation, model output, threshold, or historical report was overwritten. The [reproduction record](../alignment-data/v4/baseline.json) contains sanitized identities and new operational measurements.
 

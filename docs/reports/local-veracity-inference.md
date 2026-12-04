@@ -4,7 +4,7 @@
 
 CPJKU veracity is technically executable on the existing Apple Silicon CPU environment. The pinned checkpoint loads safely; twelve synthetic preprocessing cases pass; nine historical singing excerpts produce reproducible exploratory predictions. Independent vocal-activity accuracy remains unavailable. Automatic acceptance, rejection, endpoint repair, and full-song segmentation remain disabled. Automatic synchronization remains mandatory and incomplete. No rendering, project-schema, pronunciation, correction, or audio-export behavior changed.
 
-The starting clean `main` was `00f4a8f7da2a6d7cb014e59563466e8b66d8c6e6`, equal to fetched `origin/main`. This October 8–9, 2026 gate follows the historical [readiness](veracity-evaluation-readiness.md) and [annotation preparation](checkpoint-permission-annotation-preparation.md) records. It changes the authorized experimental scope, not their historical findings: preliminary local inference may proceed without presenting missing independent annotations as validated ground truth.
+The starting clean `main` was `d4fb4fe9af673e12a3c6b61f10c5d7c64829c1d5`, equal to fetched `origin/main`. This October 8–9, 2026 gate follows the historical [readiness](veracity-evaluation-readiness.md) and [annotation preparation](checkpoint-permission-annotation-preparation.md) records. It changes the authorized experimental scope, not their historical findings: preliminary local inference may proceed without presenting missing independent annotations as validated ground truth.
 
 ## Licensing and Authorized Provisioning
 

@@ -2,7 +2,7 @@
 
 ## Outcome
 
-October 9, 2026. Work began on clean `main` at `3651146527ee215186a25cd535e68677347e7abc`, equal to fetched `origin/main`. The requested guidance, current inference evidence, annotation procedure, source records, tests, and history were inspected. Mandatory automatic synchronization remains incomplete. No model selection, licensing survey, provisioning, inference, or visual implementation was repeated.
+October 9, 2026. Work began on clean `main` at `cff05758d0ff3cba592ba4bbddd9a014f3eca9b7`, equal to fetched `origin/main`. The requested guidance, current inference evidence, annotation procedure, source records, tests, and history were inspected. Mandatory automatic synchronization remains incomplete. No model selection, licensing survey, provisioning, inference, or visual implementation was repeated.
 
 The revised [resource policy](evaluation-resource-policy.md) records the approved 15,000,000,000-byte storage ceiling and unchanged 2,000,000,000-byte cumulative download ceiling. The initial inventory exceeded the proposed 10 GB ceiling; explicit approval of 15 GB resolves that blocker. Independent annotations and an additional accompanied Japanese singer remain unavailable. There is no new detector accuracy or localization measurement.
 

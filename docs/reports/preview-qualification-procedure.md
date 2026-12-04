@@ -2,7 +2,7 @@
 
 ## Purpose and Lock
 
-October 11, 2026. This procedure defines the unseen English evaluation that decides whether automatic synchronization qualifies for the public preview (Stage 2 of the [roadmap](../roadmap-to-stable.md)). It is committed before any evaluation audio is downloaded. The evaluated system is the released `ilyrics` 0.1.0 (tag `v0.1.0`, commit `a5a999a`) with its default CPU inference, run as `ilyrics align AUDIO LYRICS -o OUT.ttml --report OUT.json`. Nothing in the pipeline, its options, or the criteria below may change after the first evaluated recording is processed. Each recording is processed once.
+October 11, 2026. This procedure defines the unseen English evaluation that decides whether automatic synchronization qualifies for the public preview (Stage 2 of the [roadmap](../roadmap-to-stable.md)). It is committed before any evaluation audio is downloaded. The evaluated system is the released `ilyrics` 0.1.0 (tag `v0.1.0`, commit `7b1a56c`) with its default CPU inference, run as `ilyrics align AUDIO LYRICS -o OUT.ttml --report OUT.json`. Nothing in the pipeline, its options, or the criteria below may change after the first evaluated recording is processed. Each recording is processed once.
 
 Improvements suggested by the results are developed on development data and require a new unseen set, as the roadmap requires.
 

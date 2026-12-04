@@ -8,7 +8,7 @@ This is a maintainer-approved video adaptation, not measured native iOS 27 iPhon
 
 ## Baseline and Evidence
 
-The baseline was main commit `3bf9357949e06f67e4265b44d39ae69356f08ccf`. Its contain transform fits the 2556-pixel height into 1920 pixels at scale 0.751173709. A 1179-pixel canvas consequently occupies 885.633803 output pixels, leaving 97.183099 pixels on each side. These are code-derived geometric calculations, not new device measurements. Both the CPU and GPU paths composite the contained scene over black before encoding.
+The baseline was main commit `2e939590ceb05194d5d88c569b432382e984c671`. Its contain transform fits the 2556-pixel height into 1920 pixels at scale 0.751173709. A 1179-pixel canvas consequently occupies 885.633803 output pixels, leaving 97.183099 pixels on each side. These are code-derived geometric calculations, not new device measurements. Both the CPU and GPU paths composite the contained scene over black before encoding.
 
 Original synthetic inputs were generated for the investigation: timed paragraphs with generated identifiers, one explicit break, secondary cues, an opening gap, synthetic audio, and an overflowing header. No source lyric text is reproduced in this report. Inputs, prototype source, raster evidence, export reports, binaries, and machine-specific logs remain ignored. Preserved pre-change binaries supplied the baseline exports and native-probe comparisons.
 
@@ -98,6 +98,6 @@ Wider automatic wrapping and new spatial paths remain target-specific choices. F
 
 ## History and Approval Status
 
-Code and tests are committed as `c4285b382e942d9fc3edd116a2b1ab74b9a84417`, `feat(render): adapt video layout to full-width 9:16`, with the required Codex co-author trailer. The complete staged diff was reviewed for scope and private material; it contained only layout source changes and original synthetic tests.
+Code and tests are committed as `a33cb1bc35616d78cac229902c1a7ee3c650b446`, `feat(render): adapt video layout to full-width 9:16`, with the required Codex co-author trailer. The complete staged diff was reviewed for scope and private material; it contained only layout source changes and original synthetic tests.
 
-This report is an uncommitted draft awaiting explicit maintainer approval. No other documentation was revised. The code commit has not been pushed. The final normal push and resulting Swift/Python CI verification remain pending approval and commitment of this report. The existing baseline [CI run 38379844655](https://github.com/x96x64/ilyrics/actions/runs/38379844655) passed both jobs at `3bf9357`; it is not CI evidence for the new commit. No tag, release, publication, force push, history rewrite, download, or deletion was performed.
+This report is an uncommitted draft awaiting explicit maintainer approval. No other documentation was revised. The code commit has not been pushed. The final normal push and resulting Swift/Python CI verification remain pending approval and commitment of this report. The existing baseline [CI run 38379844655](https://github.com/x96x64/ilyrics/actions/runs/38379844655) passed both jobs at `2e93959`; it is not CI evidence for the new commit. No tag, release, publication, force push, history rewrite, download, or deletion was performed.

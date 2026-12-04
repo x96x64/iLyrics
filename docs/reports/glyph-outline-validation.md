@@ -102,7 +102,7 @@ The release probe build, nine Swift tests, 39 Python tests, both existing determ
 
 An initial diagnostic run failed because a glyph window extended left of the probe image; explicit transparent padding corrected the coordinate handling. No result from that failed run is used. An auxiliary inspection script initially shadowed a standard-library module and was renamed within the private diagnostics. A cross-runtime exact-coefficient check differed at floating-point roundoff; the same-runtime check reproduced coefficients exactly. These failures did not require changes to the renderer or the physical evidence.
 
-A fresh public-only checkout at tooling commit `a8ca799` passed the release build, all nine Swift and 39 Python tests, both deterministic probe checks, and the synthetic outline check. All five reference-dependent commands returned explicit `unavailable` results. The checkout remained clean apart from ignored build outputs. Subsequent changes contain documentation and sanitized numerical evidence only.
+A fresh public-only checkout at tooling commit `bf89403` passed the release build, all nine Swift and 39 Python tests, both deterministic probe checks, and the synthetic outline check. All five reference-dependent commands returned explicit `unavailable` results. The checkout remained clean apart from ignored build outputs. Subsequent changes contain documentation and sanitized numerical evidence only.
 
 The analysis retains the existing Apple M4, macOS 27.0.1, Swift 6.4, FFmpeg 8.1.2, Python 3.12.14, NumPy 2.3.5, and Pillow 12.3.0 context. Public checks also run with the system Python. Toolchain linker search-path warnings persist, but all Swift tests execute successfully. Results remain environment-specific.
 

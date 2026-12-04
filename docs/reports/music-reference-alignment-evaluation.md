@@ -28,22 +28,22 @@ unresolved line between two accepted lines was spread over the whole gap, so one
 
 ## Changes
 
-Commit `28d99f1` lets the blanks at line boundaries absorb a frame at its best label score less one nat; lower costs
+Commit `6cfca6c` lets the blanks at line boundaries absorb a frame at its best label score less one nat; lower costs
 of 0.5 and 0.25 changed the median errors by at most 17 ms and lengthened the Jam tail, so one nat was kept. Commit
-`368f82f` makes the extractor write background vocals as a parenthesized phrase, the aligner's background syntax,
-and stops merging rows that are more than half a font size apart. Commit `1b51086` gives an interior unresolved run
-at most 2.5 s per line, against the neighbour with more vocal activity, and commit `10707e2` remeasures the interlude
+`c7b0e5a` makes the extractor write background vocals as a parenthesized phrase, the aligner's background syntax,
+and stops merging rows that are more than half a font size apart. Commit `4bd52e8` gives an interior unresolved run
+at most 2.5 s per line, against the neighbour with more vocal activity, and commit `588fb14` remeasures the interlude
 indicator, which is recorded separately in [Gap Indicator Remeasurement](gap-indicator-remeasurement.md).
 
 ## Results
 
 The table gives the median absolute line-start error in milliseconds with play-tap synchronization. The first column
-is commit `071f844` with the original extraction; the second is the final state with the corrected extraction. The
+is commit `8c4c2d9` with the original extraction; the second is the final state with the corrected extraction. The
 improvements for "Remember the Time" and "Heal the World" come mostly from the corrected lyric input, and the
 boundary change alone lowered "Remember the Time" from 144 to 114 ms on that input; for "Jam" the boundary change
 accounts for nearly all of the improvement, from 760 to 258 ms on the corrected input.
 
-| Recording | `071f844` | Final | Share over 500 ms, final |
+| Recording | `8c4c2d9` | Final | Share over 500 ms, final |
 | --- | ---: | ---: | ---: |
 | Jam | 776 | 266 | 0.39 |
 | Remember the Time | 752 | 114 | 0.41 |

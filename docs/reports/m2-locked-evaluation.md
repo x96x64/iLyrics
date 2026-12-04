@@ -6,7 +6,7 @@ October 10, 2026. **M2 does not pass.** The frozen separated-vocal CTC pipeline 
 
 A post-hoc diagnostic identifies the dominant coverage loss: 222 of the 229 lines rejected for weak lexical agreement had raw proposals at the correct occurrence. This finding defines the next development gate; it does not change the result recorded here.
 
-The locked set, lock procedure, and conditions are defined in the [revised qualification procedure](m2-qualification-procedure.md). The pipeline and rules were frozen at commit `dc91751`, as described in the [vocal-activity rules report](vocal-activity-rules.md). Production rendering, project formats, and the correction format are unchanged.
+The locked set, lock procedure, and conditions are defined in the [revised qualification procedure](m2-qualification-procedure.md). The pipeline and rules were frozen at commit `ddbd899`, as described in the [vocal-activity rules report](vocal-activity-rules.md). Production rendering, project formats, and the correction format are unchanged.
 
 ## Locked Set
 

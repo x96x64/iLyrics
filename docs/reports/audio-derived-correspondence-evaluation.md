@@ -4,7 +4,7 @@
 
 October 9, 2026. M1 does not pass. The approved multilingual Whisper small experiment generated useful coarse passage evidence, but failed the prospective 90% correct-region candidate-availability requirement on every recording. Bounded English CTC refinement retained only nineteen of 140 line estimates, compared with 53 in the frozen complete-sequence CTC baseline. Reliable automatic synchronization remains incomplete; advancement to M2 is not justified.
 
-Implementation commit `fa354bc` contains the acoustic adapter and public tests. This report continues the [model-free preparation](audio-derived-correspondence-preparation.md) and preserves the seven milestones in the [release plan](implementation-release-readiness.md). The production CLI, Swift renderer, project schemas, LRC/TTML importers, audiovisual exporter, TIFA/veracity experiments, pronunciation overrides, and correction format are unchanged. No automatic acceptance, timestamp repair, source-text replacement, software-license selection, release, or model redistribution occurred.
+Implementation commit `2063a61` contains the acoustic adapter and public tests. This report continues the [model-free preparation](audio-derived-correspondence-preparation.md) and preserves the seven milestones in the [release plan](implementation-release-readiness.md). The production CLI, Swift renderer, project schemas, LRC/TTML importers, audiovisual exporter, TIFA/veracity experiments, pronunciation overrides, and correction format are unchanged. No automatic acceptance, timestamp repair, source-text replacement, software-license selection, release, or model redistribution occurred.
 
 ## Approved Provisioning and Identity
 

@@ -2,7 +2,7 @@
 
 ## Captured Failure
 
-Main CI [38837151979](https://github.com/x96x64/ilyrics/actions/runs/38837151979), at `313a5d340cf4432e69af50054f026a00266dc518`, failed in two native processes on macOS 26.6.2 with Apple Swift 6.3.3 and Xcode 26.6. The FillDepartureTests process terminated with SIGSEGV during the extreme-lead rendering regression. The CLI child in `interruptedRenderLeavesNoPartialFiles` also terminated with SIGSEGV instead of cancellation status 130, leaving a temporary output. Neither failure is a passing cancellation test.
+Main CI [38837151979](https://github.com/x96x64/ilyrics/actions/runs/38837151979), at `04dee22e4604960581a833c433c598dca8f2ecdf`, failed in two native processes on macOS 26.6.2 with Apple Swift 6.3.3 and Xcode 26.6. The FillDepartureTests process terminated with SIGSEGV during the extreme-lead rendering regression. The CLI child in `interruptedRenderLeavesNoPartialFiles` also terminated with SIGSEGV instead of cancellation status 130, leaving a temporary output. Neither failure is a passing cancellation test.
 
 Both captured stacks lead through `objc_msgSend`, `NSData.getBytes`, AppleParavirtGPUMetalIOGPUFamily, MPS temporary-texture allocation, and `CIBlurProcessor`. The test-process caller is `InactiveTiles.init`; the CLI caller is `ArtworkBackdrop.image(at:)` during concurrent export. The stacks identify a shared blur-evaluation path, rather than the earlier Time arithmetic trap. They do not establish ownership of the underlying invalid-memory access or prove that every historical hosted crash had this cause. Raw reports remain outside Git; this record contains only sanitized symbols and environment context.
 

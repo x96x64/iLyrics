@@ -110,7 +110,7 @@ The unchanged architecture-spike determinism and export checks passed: 1080×192
 
 The initial sandboxed build could not write the Swift module cache and emitted a secondary SDK mismatch diagnostic; the permitted build succeeded without toolchain or source workarounds. A new synthetic measurement test exposed empty support handling, which now reports an unavailable interval. Its duration assertion was corrected to test the observed bracket rather than an unjustified exact midpoint. No failed run supplies retained measurements.
 
-A fresh public-only checkout at implementation commit `698ad18` passed all release builds, 17 Swift tests, 47 Python tests, existing probe checks, synthetic outline/slice/appearance checks, and softened synthetic rendering. All seven private-reference commands returned explicit `unavailable` results. The checkout remained clean apart from ignored generated outputs; subsequent changes contain only documentation and sanitized numerical evidence.
+A fresh public-only checkout at implementation commit `96812b8` passed all release builds, 17 Swift tests, 47 Python tests, existing probe checks, synthetic outline/slice/appearance checks, and softened synthetic rendering. All seven private-reference commands returned explicit `unavailable` results. The checkout remained clean apart from ignored generated outputs; subsequent changes contain only documentation and sanitized numerical evidence.
 
 Verification retains the Apple M4, macOS 27.0.1, Swift 6.4, macOS SDK 27, Python 3.12.14, NumPy 2.3.5, and Pillow 12.3.0 environment. Raster equality and numerical results are environment-specific.
 
