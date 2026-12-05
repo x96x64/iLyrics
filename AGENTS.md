@@ -70,7 +70,7 @@ files there. Public profiles may hold sanitized measurements, provenance, uncert
 generated outputs and machine-specific logs out of Git, and record benchmark hardware and toolchain without hostnames,
 serial numbers, device identifiers or personal paths.
 
-## Commits and Attribution
+## Commit and Pull Request Guidelines
 
 Commits follow Conventional Commits, enforced by commitlint (`commitlint.config.mjs`), with a specific subject that
 reads independently of the conversation. Write the subject in the imperative mood, in lowercase, without a final period,

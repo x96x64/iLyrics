@@ -35,7 +35,7 @@ This document is for maintainers. A release publishes the package `ilyrics` to P
    machine on Apple silicon (for example with tart or UTM) as well, especially when a release changes the binary's
    use of system frameworks.
 
-6. Commit with `chore(release): X.Y.Z`, then tag and push (see Commits and Attribution in `AGENTS.md` for how
+6. Commit with `chore(release): X.Y.Z`, then tag and push (see Commit and Pull Request Guidelines in `AGENTS.md` for how
    commits reach `main`):
 
    ```sh
