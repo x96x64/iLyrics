@@ -169,7 +169,7 @@ The public test suite uses only original synthetic fixtures and needs neither th
 
 ## Versioning and Changelog
 
-Releases follow [Semantic Versioning](https://semver.org/). From 1.0.0, a change that breaks the command-line options, the lyrics input syntax, or the report formats `ilyrics-alignment-report-1` and `ilyrics-render-report-1` requires a new major version. The rendered appearance is not part of this guarantee; it may change in any release that brings it closer to the native screen. Only the latest release receives fixes, and every change is listed in the [changelog](https://github.com/x96x64/iLyrics/blob/main/CHANGELOG.md).
+Releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). From 1.0.0, a change that breaks the command-line options, the lyrics input syntax, or the report formats `ilyrics-alignment-report-1` and `ilyrics-render-report-1` requires a new major version. The rendered appearance is not part of this guarantee; it may change in any release that brings it closer to the native screen. Only the latest release receives fixes, and every change is listed in the [changelog](https://github.com/x96x64/iLyrics/blob/main/CHANGELOG.md).
 
 ## Security
 
