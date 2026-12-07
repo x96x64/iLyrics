@@ -1,0 +1,163 @@
+{
+  "schema": "ilyrics.language-capabilities.v1",
+  "date": "2026-12-07",
+  "note": "Planning data, not runtime configuration. Apple evidence classes: confirmed (primary or official source read), reported (secondary source or user report), inferred (reasoned from other facts), unknown (no evidence found). Fixture lines are original synthetic text written for tests; none is a lyric, and none has been reviewed by a native speaker.",
+  "evidence_classes": ["confirmed", "reported", "inferred", "unknown"],
+  "statuses": ["supported", "experimental", "planned", "deferred"],
+  "fill_units": ["word", "grapheme"],
+  "segmentations": ["whitespace", "nltokenizer-word", "cfstringtokenizer-word"],
+  "languages": [
+    {
+      "code": "en", "name": "English", "script": "Latin", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "confirmed", "source": "Apple Newsroom, Apple Music Sing announcement, December 6, 2022; maintainer observation on iOS 27"},
+      "ilyrics_status": "supported",
+      "models": [{"id": "facebook/wav2vec2-base-960h", "license": "Apache-2.0 (unverified in this study)", "status": "installed by ilyrics"}],
+      "fixture": {"text": "a quiet window holds the morning light", "synthetic": true}
+    },
+    {
+      "code": "ja", "name": "Japanese", "script": "Japanese", "direction": "ltr",
+      "fill_unit": "grapheme", "segmentation": "cfstringtokenizer-word",
+      "apple_word_sync": {"evidence": "reported", "source": "Apple Support Community (Japan) thread 256114037 describes per-syllable movement"},
+      "ilyrics_status": "experimental",
+      "models": [{"id": "reazon-research/japanese-wav2vec2-large-rs35kh", "license": "Apache-2.0", "status": "installed by ilyrics --language ja"}],
+      "fixture": {"text": "静かな窓に朝の光", "synthetic": true}
+    },
+    {
+      "code": "es", "name": "Spanish", "script": "Latin", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; ES to EN lyrics translation reported for iOS 26"},
+      "ilyrics_status": "planned",
+      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "fixture": {"text": "una ventana tranquila guarda la luz", "synthetic": true}
+    },
+    {
+      "code": "fr", "name": "French", "script": "Latin", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "cfstringtokenizer-word",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; FR to EN translation reported for iOS 27"},
+      "ilyrics_status": "planned",
+      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-french", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "fixture": {"text": "une fenêtre calme garde la lumière", "synthetic": true}
+    },
+    {
+      "code": "de", "name": "German", "script": "Latin", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
+      "ilyrics_status": "planned",
+      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-german", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "fixture": {"text": "ein stilles Fenster hält das Licht", "synthetic": true}
+    },
+    {
+      "code": "it", "name": "Italian", "script": "Latin", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "cfstringtokenizer-word",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
+      "ilyrics_status": "planned",
+      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-italian", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "fixture": {"text": "una finestra calma tiene la luce", "synthetic": true}
+    },
+    {
+      "code": "pt", "name": "Portuguese", "script": "Latin", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
+      "ilyrics_status": "planned",
+      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "fixture": {"text": "uma janela calma guarda a luz", "synthetic": true}
+    },
+    {
+      "code": "vi", "name": "Vietnamese", "script": "Latin", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
+      "ilyrics_status": "deferred",
+      "models": [],
+      "fixture": {"text": "khung cửa yên lặng giữ ánh sáng", "synthetic": true}
+    },
+    {
+      "code": "ko", "name": "Korean", "script": "Hangul", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; Korean translation and romanization reported for iOS 26"},
+      "ilyrics_status": "planned",
+      "models": [{"id": "kresnik/wav2vec2-large-xlsr-korean", "license": "Apache-2.0", "status": "candidate"}],
+      "fixture": {"text": "조용한 창문이 아침 빛을 담아", "synthetic": true}
+    },
+    {
+      "code": "zh-Hans", "name": "Chinese (Simplified)", "script": "Han", "direction": "ltr",
+      "fill_unit": "grapheme", "segmentation": "nltokenizer-word",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; Pinyin pronunciation reported for iOS 26"},
+      "ilyrics_status": "planned",
+      "models": [],
+      "fixture": {"text": "安静的窗户留住晨光", "synthetic": true}
+    },
+    {
+      "code": "zh-Hant", "name": "Chinese (Traditional)", "script": "Han", "direction": "ltr",
+      "fill_unit": "grapheme", "segmentation": "nltokenizer-word",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
+      "ilyrics_status": "planned",
+      "models": [],
+      "fixture": {"text": "安靜的窗戶留住晨光", "synthetic": true}
+    },
+    {
+      "code": "yue", "name": "Cantonese", "script": "Han", "direction": "ltr",
+      "fill_unit": "grapheme", "segmentation": "nltokenizer-word",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; Jyutping pronunciation reported for iOS 26"},
+      "ilyrics_status": "deferred",
+      "models": [],
+      "fixture": {"text": "靜靜嘅窗留住晨光", "synthetic": true}
+    },
+    {
+      "code": "ru", "name": "Russian", "script": "Cyrillic", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
+      "ilyrics_status": "planned",
+      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-russian", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "fixture": {"text": "тихое окно хранит утренний свет", "synthetic": true}
+    },
+    {
+      "code": "uk", "name": "Ukrainian", "script": "Cyrillic", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
+      "ilyrics_status": "deferred",
+      "models": [],
+      "fixture": {"text": "тихе вікно зберігає ранкове світло", "synthetic": true}
+    },
+    {
+      "code": "ar", "name": "Arabic", "script": "Arabic", "direction": "rtl",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; Arabic romanization reported for iOS 27; RTL fill direction unobserved"},
+      "ilyrics_status": "deferred",
+      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-arabic", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "fixture": {"text": "نافذة هادئة تحفظ الضوء", "synthetic": true}
+    },
+    {
+      "code": "he", "name": "Hebrew", "script": "Hebrew", "direction": "rtl",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; RTL fill direction unobserved"},
+      "ilyrics_status": "deferred",
+      "models": [],
+      "fixture": {"text": "חלון שקט שומר את האור", "synthetic": true}
+    },
+    {
+      "code": "hi", "name": "Hindi", "script": "Devanagari", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; Hindi pronunciation reported for iOS 26"},
+      "ilyrics_status": "deferred",
+      "models": [],
+      "fixture": {"text": "शांत खिड़की सुबह की रोशनी रखती है", "synthetic": true}
+    },
+    {
+      "code": "pa", "name": "Punjabi", "script": "Gurmukhi", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "whitespace",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; Punjabi pronunciation reported for iOS 26"},
+      "ilyrics_status": "deferred",
+      "models": [],
+      "fixture": {"text": "ਸ਼ਾਂਤ ਖਿੜਕੀ ਸਵੇਰ ਦੀ ਰੋਸ਼ਨੀ ਰੱਖਦੀ ਹੈ", "synthetic": true}
+    },
+    {
+      "code": "th", "name": "Thai", "script": "Thai", "direction": "ltr",
+      "fill_unit": "word", "segmentation": "nltokenizer-word",
+      "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; dictionary segmentation of unspaced Thai on device is inferred, not tested"},
+      "ilyrics_status": "deferred",
+      "models": [],
+      "fixture": {"text": "หน้าต่างเงียบเก็บแสงเช้า", "synthetic": true}
+    }
+  ]
+}
