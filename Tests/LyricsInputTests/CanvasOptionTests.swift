@@ -33,6 +33,15 @@ import LyricsScreenCore
     @Test func creditsLabelFollowsTheUserInterfaceLanguage() {
         #expect(LocalScene.defaultCreditsLabel(uiLanguage: "en") == "Written By:")
         #expect(LocalScene.defaultCreditsLabel(uiLanguage: "ja") == "作成:")
+        // The five European labels are synthetic placeholders pending measurement on iOS 27.
+        let labels = [
+            "es": "Escrito por:", "fr": "Écrit par :", "de": "Geschrieben von:", "it": "Scritto da:",
+            "pt": "Escrito por:",
+        ]
+        for (code, label) in labels {
+            #expect(LocalScene.defaultCreditsLabel(uiLanguage: code) == label, "\(code)")
+            #expect(LocalScene.uiLanguages.contains(code))
+        }
     }
 
     @Test func optionsAreValidatedBeforeAnyWork() throws {
@@ -43,7 +52,7 @@ import LyricsScreenCore
         let base = ["render", audio, lyrics, "-o", f.path("v.mp4")]
         let cases: [([String], String)] = [
             (["--canvas", "square"], "--canvas takes video or iphone"),
-            (["--ui-language", "fr"], "--ui-language takes en or ja"),
+            (["--ui-language", "ru"], "--ui-language takes en, ja, es, fr, de, it, pt"),
             (["--canvas", "iphone", "--safe-area", "reels"], "cannot be combined"),
         ]
         for (extra, message) in cases {
@@ -52,7 +61,8 @@ import LyricsScreenCore
         }
         #expect(!FileManager.default.fileExists(atPath: f.path("v.mp4")))
         let help = try f.run(["render", "--help"])
-        #expect(help.stdout.contains("--canvas video|iphone") && help.stdout.contains("--ui-language en|ja"))
+        #expect(
+            help.stdout.contains("--canvas video|iphone") && help.stdout.contains("--ui-language en|ja|es|fr|de|it|pt"))
     }
 
     @Test func iphoneRenderExportsTheStandardSize() throws {

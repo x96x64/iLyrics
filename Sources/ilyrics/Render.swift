@@ -37,11 +37,12 @@ enum Render {
                                         is extended or cropped at the bottom (synthetic). Odd widths are encoded one
                                         pixel wider. MODEL is one of:
                                           \(IPhoneModel.slugs.joined(separator: " "))
-              --ui-language en|ja       Language of the credits label (default: en)
+              --ui-language en|ja|es|fr|de|it|pt
+                                        Language of the credits label (default: en)
               --no-marquee              Keep an overflowing title static
               --no-gaps                 Omit the instrumental-gap indicator
               --credits TEXT            Songwriters shown after the last line (default: a "Written by:" line in plain lyrics)
-              --credits-label TEXT      Label before the songwriters (default: "Written By:", or "作成:" with --ui-language ja)
+              --credits-label TEXT      Label before the songwriters (default: "Written By:", or the --ui-language label)
               --keep-ad-libs            Keep vocable-only lines that cannot be timed
               --language en|es|fr|de|it|pt|ja
                                         Language of untimed lyrics (default: en)
@@ -118,8 +119,8 @@ enum Render {
             throw UsageError(message: "--safe-area reels cannot be combined with --iphone")
         }
         let uiLanguage = options.values["ui-language"] ?? "en"
-        guard ["en", "ja"].contains(uiLanguage) else {
-            throw UsageError(message: "--ui-language takes en or ja")
+        guard LocalScene.uiLanguages.contains(uiLanguage) else {
+            throw UsageError(message: "--ui-language takes " + LocalScene.uiLanguages.joined(separator: ", "))
         }
         let language = try Align.language(options)
         let jobs = options.values["jobs"].map { Int($0) ?? 0 } ?? max(1, ProcessInfo.processInfo.activeProcessorCount)

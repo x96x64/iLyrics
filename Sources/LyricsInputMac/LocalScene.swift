@@ -27,11 +27,11 @@ public struct LocalPresentation: Sendable {
     public var collapsesGaps = false
     /// Word fill begins this long before each supplied word interval; focus timing is unaffected.
     public var fillLead: Time = Time(0)
-    /// Native word fill leads the sung onset by 0.22 s relative to iLyrics's estimates (docs/word-fill-lead.md).
+    /// Native word fill leads the sung onset by 0.22 s relative to iLyrics's estimates (docs/measurements.md).
     public static let measuredFillLead = Time(22, 100)
     /// Hide lower controls at this time and extend the lyrics to the bottom edge; nil keeps them visible.
     public var hideControls: Time?
-    /// Native controls disappear 3.78 s after playback starts in the reference capture (docs/reports/control-auto-hide.md).
+    /// Native controls disappear 3.78 s after playback starts in the reference capture (docs/measurements.md).
     public static let measuredControlHide = Time(379, 100)
     public init(
         background: ArtworkBackground? = nil, icons: ScreenIconSet = .original, minimumGap: Time? = nil,
@@ -51,15 +51,29 @@ public struct LocalPresentation: Sendable {
         self.hideControls = hideControls
     }
     /// Reference-measured presentation: 0.90-second focus lead and staggered motion
-    /// (docs/reports/lyrics-motion-timing.md, lead corrected in docs/reports/reference-clock-and-word-motion.md).
+    /// (docs/measurements.md).
     public static let measuredMotion = (focusLead: Time(9, 10), stagger: FocusStagger.measured)
 }
 
 /// A lyrics scene: paragraph focus, timing, and presentation for one recording.
 public final class LocalScene {
     static let wrapLimit = "Paragraph wraps to more than eight lines"
-    /// The default label before the songwriters for the `--ui-language` values `en` and `ja`.
-    public static func defaultCreditsLabel(uiLanguage: String) -> String { uiLanguage == "ja" ? "作成:" : "Written By:" }
+    /// The `--ui-language` values that select a credits label.
+    public static let uiLanguages = ["en", "ja", "es", "fr", "de", "it", "pt"]
+    /// The default label before the songwriters for a `--ui-language` value. The `en` and `ja` labels are the ones
+    /// observed; the `es`, `fr`, `de`, `it` and `pt` labels are synthetic placeholders pending measurement on
+    /// iOS 27, and the punctuation spacing of `fr` follows French typography, not a measurement.
+    public static func defaultCreditsLabel(uiLanguage: String) -> String {
+        switch uiLanguage {
+        case "ja": "作成:"
+        case "es": "Escrito por:"
+        case "fr": "Écrit par :"
+        case "de": "Geschrieben von:"
+        case "it": "Scritto da:"
+        case "pt": "Escrito por:"
+        default: "Written By:"
+        }
+    }
 
     /// Whether a paragraph of untimed text fits the screen's eight rows on `canvas`, checked before any alignment.
     public static func fits(_ text: String, canvas: LyricsCanvas) -> Bool {
@@ -217,7 +231,7 @@ public final class LocalScene {
             }
             paragraphs.append(.init(input: input, position: position, begin: entry.time, end: end))
             // Inter-paragraph spacing: settled development capture V17 places consecutive paragraphs a median 200.5 px
-            // apart against a 125-px line advance (docs/reports/paragraph-spacing.md).
+            // apart against a 125-px line advance (docs/measurements.md).
             position += Double(layout.lines.count) * input.parameters.lineAdvance + Self.paragraphSpacing
             if let bg = entry.background {
                 // Reserve the measured secondary offset and wrapped secondary lines, estimated from character count.

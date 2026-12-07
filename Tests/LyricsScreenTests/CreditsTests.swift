@@ -26,11 +26,13 @@ struct CreditsTests {
         return stride(from: 1, to: d.count, by: 4).map { d[$0] }
     }
     /// Difference with and without credits at a time: total ink, peak, and the number of rows that carry any ink.
-    private func ink(_ t: Time) throws -> (sum: Int, peak: Int, rows: Int, bytes: [UInt8]) {
+    private func ink(_ t: Time, credits: String = "Written By: Jane Roe, John Doe") throws -> (
+        sum: Int, peak: Int, rows: Int, bytes: [UInt8]
+    ) {
         let screen = try Self.screen()
         let plain = try ScreenRenderer(screen, calibratedInactive: true)
         let credited = try ScreenRenderer(screen, calibratedInactive: true)
-        credited.credits = "Written By: Jane Roe, John Doe"
+        credited.credits = credits
         let state = screen.evaluate(t)
         let a = try green(plain, state)
         let b = try green(credited, state)
@@ -67,5 +69,12 @@ struct CreditsTests {
         // 0.32 of white over the unchanged background: the peak lies below 0.32 * 255 plus rounding only when sharp.
         let focused = try ink(Time(7, 2))
         #expect(focused.peak > 0 && Double(focused.peak) <= 0.32 * 255 + 2)
+    }
+    /// The synthetic placeholder labels of the European interface languages draw their accents through the runtime
+    /// system font: a label with accents leaves ink that the same label without them does not.
+    @Test func accentedCreditLabelsDrawInk() throws {
+        let accented = try ink(Time(7, 2), credits: "Écrit par : Jane Roe")
+        let plain = try ink(Time(7, 2), credits: "Ecrit par : Jane Roe")
+        #expect(accented.sum > 0 && accented.bytes != plain.bytes)
     }
 }

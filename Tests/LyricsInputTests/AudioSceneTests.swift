@@ -121,6 +121,10 @@ struct AudioSceneTests {
         #expect(try credited.makeRenderer().credits == "Written By: Jane Roe")
         let labeled = try LocalScene(lyrics: input, audio: audio, credits: "Jane Roe", creditsLabel: "作成:")
         #expect(labeled.renderer.credits == "作成: Jane Roe")
+        let french = try LocalScene(
+            lyrics: input, audio: audio, credits: "Jane Roe",
+            creditsLabel: LocalScene.defaultCreditsLabel(uiLanguage: "fr"))
+        #expect(french.renderer.credits == "Écrit par : Jane Roe")
         let t = Time(2)
         let a = try plain.renderer.frame(t).dataProvider!.data! as Data
         let b = try credited.renderer.frame(t).dataProvider!.data! as Data
