@@ -148,7 +148,7 @@ public struct ParagraphInput: Codable, Sendable {
     public let text: String
     public let paragraphStyle: ParagraphStyle?
     public let canvasWidth: Int  // Native 1179/1180, or a synthetic video layout (LyricsCanvas).
-    /// Layout height, set only for a canvas that shares its width with another (`LyricsCanvas.iphone`).
+    /// Layout height, set only for a canvas that shares its width with another (`LyricsCanvas.phone`).
     public let canvasHeight: Int?
     public var canvas: LyricsCanvas { .forWidth(canvasWidth, height: canvasHeight) }
     public let breakEvidence: String
@@ -203,7 +203,7 @@ public struct ParagraphInput: Codable, Sendable {
             }
         }
         guard [1179, 1180, 1304, 1440].contains(canvasWidth),
-            canvasHeight == nil || (canvasWidth == 1179 && canvasHeight == LyricsCanvas.iphoneHeight),
+            canvasHeight.map { canvasWidth == 1179 && IPhoneModel.layoutHeights.contains($0) } ?? true,
             text.utf16.count < 500,
             structureValid, !text.isEmpty, !text.contains("\n\n"),
             !text.hasPrefix("\n"), !text.hasSuffix("\n"),
@@ -291,7 +291,7 @@ public struct ParagraphInput: Codable, Sendable {
         var parameters = self.parameters
         parameters.width += canvas.widthExtension - self.canvas.widthExtension
         var result = ParagraphInput(
-            text: text, canvasWidth: canvas.width, canvasHeight: canvas == .iphone ? canvas.height : nil,
+            text: text, canvasWidth: canvas.width, canvasHeight: canvas.isPhone ? canvas.height : nil,
             parameters: parameters, events: events, appearance: appearance, paragraphStyle: paragraphStyle,
             breakEvidence: breakEvidence, motion: motion)
         result.rightAligned = rightAligned

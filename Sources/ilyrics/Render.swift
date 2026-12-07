@@ -13,7 +13,7 @@ enum Render {
     static let help = """
         Usage: ilyrics render AUDIO LYRICS -o VIDEO.mp4 [options]
 
-        Renders a 1080×1920 Lyrics video (1206×2622 with --canvas iphone). Untimed lyrics (.txt) are aligned
+        Renders a 1080×1920 Lyrics video (1206×2622 with --canvas iphone, or the screen size of --iphone MODEL). Untimed lyrics (.txt) are aligned
         automatically first; timed lyrics (.ttml, .lrc, Enhanced LRC) are used as supplied.
 
         Options:
@@ -31,6 +31,12 @@ enum Render {
               --canvas video|iphone     Frame: video is the 9:16 layout; iphone fills 1206x2622, the screen aspect ratio
                                         of the iPhone 18 Pro (published specification; not with --safe-area reels)
                                         (default: video)
+              --iphone MODEL            Frame the video to the screen size of an iPhone: any model from the iPhone X
+                                        onward (implies --canvas iphone; not with --canvas video or --safe-area
+                                        reels). Sizes are Apple's published specifications, and the measured layout
+                                        is extended or cropped at the bottom (synthetic). Odd widths are encoded one
+                                        pixel wider. MODEL is one of:
+                                          \(IPhoneModel.slugs.joined(separator: " "))
               --ui-language en|ja       Language of the credits label (default: en)
               --no-marquee              Keep an overflowing title static
               --no-gaps                 Omit the instrumental-gap indicator
@@ -66,7 +72,7 @@ enum Render {
             arguments,
             valued: [
                 "output", "title", "artist", "artwork", "background", "controls", "safe-area", "jobs", "report",
-                "credits", "credits-label", "language", "canvas", "ui-language",
+                "credits", "credits-label", "language", "canvas", "ui-language", "iphone",
             ],
             flags: ["help", "force", "no-marquee", "no-gaps", "keep-ad-libs", "fast", "quiet", "verbose"],
             short: ["o": "output", "j": "jobs", "h": "help", "q": "quiet", "v": "verbose"])
@@ -95,8 +101,21 @@ enum Render {
         guard ["video", "iphone"].contains(canvasName) else {
             throw UsageError(message: "--canvas takes video or iphone")
         }
-        guard canvasName == "video" || safeArea == "none" else {
+        var model: IPhoneModel?
+        if let name = options.values["iphone"] {
+            guard let found = IPhoneModel.named(name) else {
+                throw UsageError(message: "--iphone takes one of: " + IPhoneModel.slugs.joined(separator: ", "))
+            }
+            guard options.values["canvas"] != "video" else {
+                throw UsageError(message: "--iphone cannot be combined with --canvas video")
+            }
+            model = found
+        }
+        guard canvasName == "video" || model != nil || safeArea == "none" else {
             throw UsageError(message: "--safe-area reels cannot be combined with --canvas iphone")
+        }
+        guard model == nil || safeArea == "none" else {
+            throw UsageError(message: "--safe-area reels cannot be combined with --iphone")
         }
         let uiLanguage = options.values["ui-language"] ?? "en"
         guard ["en", "ja"].contains(uiLanguage) else {
@@ -133,7 +152,7 @@ enum Render {
         let artist = headerLabel(options.values["artist"] ?? tags.artist ?? "Unknown Artist")
 
         let canvas = LyricsCanvas.selected(
-            reelsSafeArea: safeArea == "reels", iphone: canvasName == "iphone",
+            reelsSafeArea: safeArea == "reels", iphone: canvasName == "iphone", model: model,
             environment: ProcessInfo.processInfo.environment)
         // Untimed paragraphs that cannot fit the screen are reported before minutes of alignment.
         if !["ttml", "lrc"].contains(lyricsURL.pathExtension.lowercased()),
@@ -253,8 +272,9 @@ enum Render {
                 progress.indeterminate()
             }
         }
+        let size = model.flatMap { $0.canvas == canvas ? $0.exportSize : nil } ?? canvas.exportSize
         let metrics = try await Exporter.video(
-            width: canvas.exportSize.width, height: canvas.exportSize.height, to: temporary, frames: frames,
+            width: size.width, height: size.height, to: temporary, frames: frames,
             workers: renderers.map { r in { time, context in try r.draw(time, into: context) } },
             audioChannels: audio.channels, audioSample: { audio.interleavedSample($0) }, submitted: submitted)
         try finishOutput(temporary, to: output, force: options.has("force"), inputs: inputs)

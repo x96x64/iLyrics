@@ -5,15 +5,25 @@ public enum LyricsCanvas: Sendable, Equatable {
     /// The native iPhone canvas, the full-width 9:16 video, and the 9:16 video whose controls and lyrics keep a
     /// margin on both sides for players that crop the sides of a full-screen video.
     ///
-    /// `iphone` extends the measured iPhone 16 layout (1179 wide, no width extension) at the bottom to the screen
-    /// aspect ratio of the iPhone 18 Pro. The extension is synthetic, and the 1206 x 2622 size comes from Apple's
-    /// published specification, not from geometry measured on that device.
-    case native, video, reels, iphone
+    /// `phone` keeps the measured 1179-wide layout (no width extension) and extends it at the bottom, or crops it
+    /// at the bottom when the screen is shorter than 2556 layout pixels, to the aspect ratio of an iPhone model
+    /// from `IPhoneModel`. The adaptation is synthetic, and the pixel sizes come from Apple's published
+    /// specifications, not from geometry measured on those devices. `iphone` is the 1206 x 2622 default.
+    case native, video, reels
+    case phone(layoutHeight: Int)
+
+    /// The default iPhone canvas, 1206 x 2622 pixels.
+    public static var iphone: Self { .phone(layoutHeight: iphoneHeight) }
+    /// True for a canvas adapted to an iPhone screen size.
+    public var isPhone: Bool {
+        if case .phone = self { return true }
+        return false
+    }
 
     /// Width of the layout that holds every control and lyric line.
     public var width: Int {
         switch self {
-        case .native, .iphone: 1179
+        case .native, .phone: 1179
         case .video: 1440
         case .reels: 1304
         }
@@ -21,7 +31,7 @@ public enum LyricsCanvas: Sendable, Equatable {
     public var height: Int {
         switch self {
         case .native: 2556
-        case .iphone: Self.iphoneHeight
+        case .phone(let layoutHeight): layoutHeight
         case .video, .reels: 2560
         }
     }
@@ -38,16 +48,16 @@ public enum LyricsCanvas: Sendable, Equatable {
     public var bottomExtension: Double {
         switch self {
         case .native: 0
-        case .iphone: Double(Self.iphoneHeight - 2556)
+        case .phone(let layoutHeight): Double(layoutHeight - 2556)
         case .video, .reels: 4
         }
     }
-    /// The canvas of a layout `width` pixels wide; `height` tells `iphone` from `native`, which share a width.
+    /// The canvas of a layout `width` pixels wide; `height` tells `phone` from `native`, which share a width.
     public static func forWidth(_ width: Int, height: Int? = nil) -> Self {
         switch width {
         case 1440: .video
         case 1304: .reels
-        default: height == iphoneHeight ? .iphone : .native
+        default: height.map { $0 == 2556 ? .native : .phone(layoutHeight: $0) } ?? .native
         }
     }
 
@@ -61,19 +71,23 @@ public enum LyricsCanvas: Sendable, Equatable {
 
     /// The canvas a render uses: `product` (or `.reels` for the Reels safe area, or `.iphone` when `iphone` is set),
     /// unless `environment` selects the measurement canvas, in which case `.native` is used.
-    public static func selected(reelsSafeArea: Bool, iphone: Bool = false, environment: [String: String]) -> Self {
+    public static func selected(
+        reelsSafeArea: Bool, iphone: Bool = false, model: IPhoneModel? = nil, environment: [String: String]
+    ) -> Self {
         if environment[measurementVariable] == "native" { return .native }
+        if let model { return model.canvas }
         if iphone { return .iphone }
         return reelsSafeArea ? .reels : product
     }
 
     /// Encoded frame size of a render on this canvas: 1080 x 1920 for the video layouts, the 1180 x 2556 pixels of a
     /// native recording (the even-width encoding of the 1179-wide canvas) for `.native`, and the published
-    /// 1206 x 2622 pixels of the iPhone 18 Pro screen for `.iphone`.
+    /// 1206 x 2622 pixels of the iPhone 18 Pro screen for the default iPhone canvas. A render for a chosen model
+    /// exports `IPhoneModel.exportSize` instead.
     public var exportSize: (width: Int, height: Int) {
         switch self {
         case .native: (1180, 2556)
-        case .iphone: (1206, 2622)
+        case .phone: (1206, 2622)
         case .video, .reels: (1080, 1920)
         }
     }

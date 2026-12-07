@@ -52,7 +52,7 @@ public final class CompositionRenderer {
             x: (width - Double(image.width) * scale) / 2,
             y: (height - Double(composition.canvas.height) * scale) / 2, width: Double(image.width) * scale,
             height: Double(composition.canvas.height) * scale)
-        // A layout that misses the frame by less than one pixel (the rounded `iphone` height) fills it, so no
+        // A layout that misses the frame by less than one pixel (the rounded `phone` height) fills it, so no
         // black row or column remains.
         if width - target.width < 1, height - target.height < 1 {
             target = CGRect(x: 0, y: 0, width: width, height: height)
