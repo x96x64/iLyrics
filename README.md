@@ -1,6 +1,6 @@
 # iLyrics
 
-iLyrics is a command-line tool that turns a recording and its plain lyrics into a lyrics video reproducing the Lyrics screen of the Music app on iPhone, with the lyrics synchronized to the recording automatically. It is meant for people who have an unprotected recording and its lyrics in English or Japanese.
+iLyrics is a command-line tool that turns a recording and its plain lyrics into a lyrics video reproducing the Lyrics screen of the Music app on iPhone, with the lyrics synchronized to the recording automatically. It is meant for people who have an unprotected recording and its lyrics in a supported language.
 
 [![CI](https://github.com/x96x64/iLyrics/actions/workflows/ci.yml/badge.svg)](https://github.com/x96x64/iLyrics/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/ilyrics)](https://pypi.org/project/ilyrics/)
@@ -19,9 +19,9 @@ ilyrics render song.m4a lyrics.txt -o video.mp4
 ```
 
 > [!IMPORTANT]
-> Automatic synchronization supports English and Japanese, and its timing may need manual correction. Backing choruses (background vocals) remain experimental and unsupported.
+> Automatic synchronization supports a limited set of languages, listed under [Requirements](https://github.com/x96x64/iLyrics/blob/main/README.md#requirements), and its timing may need manual correction. Backing choruses (background vocals) remain experimental and unsupported.
 >
-> English synchronization was tested on 80 unseen recordings in the third qualification. All criteria that were evaluated across the recordings together were met, but three recordings fell below the per-recording placement threshold of 80%, so the complete locked qualification criteria were not met ([results](https://github.com/x96x64/iLyrics/blob/main/docs/reports/third-preview-qualification-results.md)). The appearance of the video (the visual preset) was measured against unseen screen recordings of the Music app. The remaining weaknesses and known differences are listed under [Limitations](https://github.com/x96x64/iLyrics/blob/main/README.md#limitations), and [Requirements](https://github.com/x96x64/iLyrics/blob/main/README.md#requirements) and [Versioning and Changelog](https://github.com/x96x64/iLyrics/blob/main/README.md#versioning-and-changelog) state what is covered. iLyrics is not affiliated with, endorsed by, or sponsored by Apple.
+> Synchronization with the default `--language en` was tested on 80 unseen recordings in the third qualification. All criteria that were evaluated across the recordings together were met, but three recordings fell below the per-recording placement threshold of 80%, so the complete locked qualification criteria were not met ([results](https://github.com/x96x64/iLyrics/blob/main/docs/reports/third-preview-qualification-results.md)). The appearance of the video (the visual preset) was measured against unseen screen recordings of the Music app. The remaining weaknesses and known differences are listed under [Limitations](https://github.com/x96x64/iLyrics/blob/main/README.md#limitations), and [Requirements](https://github.com/x96x64/iLyrics/blob/main/README.md#requirements) and [Versioning and Changelog](https://github.com/x96x64/iLyrics/blob/main/README.md#versioning-and-changelog) state what is covered. iLyrics is not affiliated with, endorsed by, or sponsored by Apple.
 
 ## Features
 
@@ -36,7 +36,7 @@ ilyrics render song.m4a lyrics.txt -o video.mp4
 - macOS 14 or later on Apple silicon; the prebuilt binary is built for arm64 only.
 - Python 3.8 or later with `pipx` or `pip` for the installation, or a Swift 6 toolchain (Xcode 16 or the Command Line Tools 16 or later) to build from source.
 - About 600 MB of disk space for the alignment models, and 8 GB of memory or more for complete songs.
-- An unprotected recording and lyrics in English, or in Japanese with `--language ja`.
+- An unprotected recording and lyrics in a supported language, selected with `--language en` (the default) or `--language ja`.
 
 ## Installation
 
@@ -82,7 +82,7 @@ ilyrics models install
 
 Installation downloads about 460 MB from the publishers: the [HTDemucs](https://github.com/facebookresearch/demucs) checkpoint from Meta and the [wav2vec 2.0](https://huggingface.co/facebook/wav2vec2-base-960h) weights from Hugging Face. iLyrics verifies each file against a pinned SHA-256 digest, rebuilds the Core ML models on your Mac from weightless templates in this repository, runs a self-test, and deletes the downloads. The installed models occupy about 590 MB in `~/Library/Application Support/iLyrics/Models`. iLyrics does not redistribute either set of weights.
 
-The first alignment of Japanese plain lyrics with `--language ja` installs a Japanese recognition model in the same way: about 1.3 GB of [ReazonSpeech wav2vec 2.0](https://huggingface.co/reazon-research/japanese-wav2vec2-large-rs35kh) weights from Hugging Face, which occupy about 1.2 GB once rebuilt.
+The first alignment of plain lyrics with `--language ja` installs a separate recognition model for that language in the same way: about 1.3 GB of [ReazonSpeech wav2vec 2.0](https://huggingface.co/reazon-research/japanese-wav2vec2-large-rs35kh) weights from Hugging Face, which occupy about 1.2 GB once rebuilt.
 
 ```bash
 ilyrics models status   # show the cache location and state
@@ -91,7 +91,7 @@ ilyrics models remove   # delete the installed models
 
 ## Quick Start
 
-A first video needs an unprotected recording and a UTF-8 `lyrics.txt` containing the matching lead lyrics in sung order, one line per line, in English or, with `--language ja`, in Japanese. Replace the example paths below with your files. For a reproducible rendering check without a recording of your own, use the [supplied-timing example](https://github.com/x96x64/iLyrics/blob/main/docs/rendering-example.md); its generated tones do not test automatic synchronization.
+A first video needs an unprotected recording and a UTF-8 `lyrics.txt` containing the matching lead lyrics in sung order, one line per line, in a supported language selected with `--language`. Replace the example paths below with your files. For a reproducible rendering check without a recording of your own, use the [supplied-timing example](https://github.com/x96x64/iLyrics/blob/main/docs/rendering-example.md); its generated tones do not test automatic synchronization.
 
 ```bash
 # 1. Check the environment
@@ -110,7 +110,7 @@ ilyrics models install | status | remove
 ilyrics doctor
 ```
 
-`render` produces a video. Plain text lyrics (`.txt`) are aligned first; timed lyrics (`.ttml`, `.lrc`) are used as supplied. `align` stops after synchronization and writes word-timed TTML, which you can inspect, correct, and render later. The title, artist, and artwork are read from the audio file's metadata; `--title`, `--artist`, and `--artwork` override them. `--canvas iphone` matches the frame to the screen aspect ratio of the iPhone 18 Pro, and `--ui-language` chooses between the English credit label "Written By:" and the Japanese "作成:". Exit status is 0 on success, 1 on a runtime failure, and 2 on a usage error.
+`render` produces a video. Plain text lyrics (`.txt`) are aligned first; timed lyrics (`.ttml`, `.lrc`) are used as supplied. `align` stops after synchronization and writes word-timed TTML, which you can inspect, correct, and render later. The title, artist, and artwork are read from the audio file's metadata; `--title`, `--artist`, and `--artwork` override them. `--canvas iphone` matches the frame to the screen aspect ratio of the iPhone 18 Pro, and `--ui-language` chooses the language of the credit label, "Written By:" or "作成:". Exit status is 0 on success, 1 on a runtime failure, and 2 on a usage error.
 
 ```bash
 # Align first, check or correct the timing, then render the corrected file
@@ -128,7 +128,7 @@ The complete option table and the environment variables are in the [command refe
 | --- | --- |
 | `model templates were not found` | Run iLyrics from the cloned repository or an installed package, or set `ILYRICS_TEMPLATES`. |
 | `model download failed` | Check the network connection and run `ilyrics models install` again; verified downloads are reused. |
-| `line N of FILE contains "…"` | Write the number or symbol as it is sung, or remove it. For Japanese lyrics, add `--language ja`. |
+| `line N of FILE contains "…"` | Write the number or symbol as it is sung, or remove it. For lyrics in another supported language, pass the matching `--language`. |
 | `FILE is empty`, `contains no lines to sing` | Add the lyrics, one sung line per line; section labels and `Written by:` lines are not lyrics. |
 | `the lyrics cannot be aligned` | Read the specific reason after the message and check the [input limits](https://github.com/x96x64/iLyrics/blob/main/docs/input-formats.md#limits-and-timing-validation). Shorten an overlong line or reduce an oversized input; adding section breaks does not reduce a whole-song limit. |
 | `Audio has N channels` | Mix the recording down to stereo. |
@@ -141,7 +141,7 @@ The complete option table and the environment variables are in the [command refe
 
 ## Limitations
 
-- Automatic synchronization supports English and Japanese. For Japanese synchronization with `--language ja`, lines that begin with English words may start late, line changes may come slightly early or late, and every forced alignment is accepted without the acoustic checks applied to English, so review the result before publishing. It was evaluated on one album only ([report](https://github.com/x96x64/iLyrics/blob/main/docs/reports/japanese-alignment.md)). Japanese typography and line wrapping have not been compared with the native screen. Other languages are not supported.
+- Automatic synchronization supports only the languages listed under [Requirements](https://github.com/x96x64/iLyrics/blob/main/README.md#requirements), and its quality differs by language. With `--language ja`, lines that begin with Latin-script words may start late, line changes may come slightly early or late, and every forced alignment is accepted without the acoustic checks applied with `--language en`, so review the result before publishing. It was evaluated on one album only ([report](https://github.com/x96x64/iLyrics/blob/main/docs/reports/japanese-alignment.md)). Typography and line wrapping of `--language ja` lyrics have not been compared with the native screen.
 - Backing choruses, including parenthesized phrases and standalone chorus-only lines written as ordinary lines, are experimental, unverified, and unsupported. Exclude them from `lyrics.txt`; lead-sung refrains, `[Chorus]` labels, and vocable-only lines remain permitted. See [Plain Text](https://github.com/x96x64/iLyrics/blob/main/docs/input-formats.md#plain-text) for observed issues and unchanged compatibility.
 - In the historical evaluation of commit `fe39d04`, 95.9% of 3,005 scored lines across 80 unseen recordings had an accepted interval overlapping the manual reference interval, 0.5% had accepted intervals without overlap, and 3.6% were unresolved; three recordings fell below 80% ([qualification results](https://github.com/x96x64/iLyrics/blob/main/docs/reports/third-preview-qualification-results.md)). This is a line-placement measure, not word-timing accuracy or a fresh evaluation of subsequent releases. Unresolved lines may receive fallback timing in the exported video. Accuracy is lower when several singers sing different words at once and for shouted or heavily processed vocals. Lines without reliable timing are placed rather than aligned and fill steadily rather than word by word; see [Reviewing an Alignment](https://github.com/x96x64/iLyrics/blob/main/docs/reviewing-alignment.md).
 - Some alignment errors are known and have no general remedy: spoken introductions can start 0.6 to 1.9 s early, repeated choruses with ad-libs that the lyrics omit can drift several seconds, and short shouted calls can be 0.6 to 1.9 s late. These were measured on a private seven-song corpus ([report](https://github.com/x96x64/iLyrics/blob/main/docs/reports/alignment-limitations.md)); review such passages in the alignment report.
