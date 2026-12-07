@@ -20,6 +20,17 @@ extension LyricsTextTests {
         #expect(unsupportedCharacter(in: "Привет") == "П")
     }
 
+    @Test func latinLettersWithoutDecompositionAreFolded() throws {
+        #expect(foldLatin("Straße STRAẞE") == "Strase STRASE")
+        #expect(foldLatin("cœur Œuvre ætas Ærø łódź ðþ") == "ceur Euvre etas Ero lodz dt")
+        #expect(foldLatin("Señor, ça, über") == "Senor, ca, uber")
+        for text in ["Straße", "cœur", "Æble", "ı"] {
+            #expect(foldLatin(text).utf16.count == text.utf16.count, "\(text)")
+            #expect(unsupportedCharacter(in: text) == nil, "\(text)")
+        }
+        #expect(try canonical("Die Straße") == "diestrase")
+    }
+
     @Test func numbersAreSpokenAsInLyrics() {
         let cases = [
             "7": "seven", "40": "forty", "101": "one hundred one", "1,000": "one thousand", "21": "twenty-one",

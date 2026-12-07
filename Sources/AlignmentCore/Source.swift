@@ -119,13 +119,17 @@ func words(in text: String) -> [Range<String.Index>] {
 }
 
 /// Latin letters with diacritics become their ASCII base letters (é → e) for alignment only; a letter is folded when
-/// it is one BMP scalar whose canonical decomposition is an ASCII letter followed by combining marks. Display text
-/// is never changed.
+/// it is one BMP scalar whose canonical decomposition is an ASCII letter followed by combining marks, or when
+/// `latinLetterFolds` names it. Display text is never changed.
 public func foldLatin(_ text: String) -> String {
     var scalars = String.UnicodeScalarView()
     for scalar in text.unicodeScalars {
         guard scalar.value > 127, scalar.value <= 0xFFFF, scalar.properties.isAlphabetic else {
             scalars.append(scalar)
+            continue
+        }
+        if let letter = latinLetterFolds[scalar] {
+            scalars.append(letter)
             continue
         }
         let parts = String(scalar).decomposedStringWithCanonicalMapping.unicodeScalars
@@ -139,3 +143,11 @@ public func foldLatin(_ text: String) -> String {
     }
     return String(scalars)
 }
+
+/// Latin letters without a canonical decomposition, each folded to the one ASCII letter nearest its sound in the
+/// languages that use it (ß → s, œ → e). One scalar always becomes one scalar, so that `words(in:)` can share UTF-16
+/// offsets between the folded and the original text. CTC alignment lets one s label span the long sound of ss.
+let latinLetterFolds: [Unicode.Scalar: Unicode.Scalar] = [
+    "ß": "s", "ẞ": "S", "æ": "e", "Æ": "E", "œ": "e", "Œ": "E", "ø": "o", "Ø": "O", "ł": "l", "Ł": "L",
+    "đ": "d", "Đ": "D", "ð": "d", "Ð": "D", "þ": "t", "Þ": "T", "ı": "i",
+]
