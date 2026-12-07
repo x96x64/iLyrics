@@ -68,7 +68,7 @@ def run(root,out,config,prior):
         # Exact reproduction also verifies new source extraction against prior analysis.
         prior_index={r['pts']:i for i,r in enumerate(prior['observations'][sid])}
         for pts in [record['measurement']['phase_pts']['sharp_dim'],6240,6779]:
-            old=root/'analysis/s09-state/current'/sid/'frames'/f'{prior_index[pts]+1:05d}.png'
+            old=root/'analysis/paragraph-state/current'/sid/'frames'/f'{prior_index[pts]+1:05d}.png'
             if not np.array_equal(np.asarray(Image.open(old)),np.asarray(Image.open(by_pts[pts]))):
                 raise ValueError('Color-managed extraction differs from the historical baseline')
             original=prior['observations'][sid][prior_index[pts]]['measurements']['25-100']
@@ -191,7 +191,7 @@ def run(root,out,config,prior):
 
 
 def main():
-    root=private_root(REPO/'reference-private');manifest=root/'s09-state-cases.json';prior_path=root/'analysis/s09-state/current/results.json'
+    root=private_root(REPO/'reference-private');manifest=root/'paragraph-state-cases.json';prior_path=root/'analysis/paragraph-state/current/results.json'
     if not all(p.is_file() for p in [manifest,prior_path,root/'typography-cases.json',REPO/'.build/release/ReferenceProbe']):
         print(json.dumps(dict(status='unavailable',reason='Private S09 protocol, prior diagnostics, known text, or release probe absent')));return
     config=json.loads(safe_path(root,manifest).read_text());prior=json.loads(safe_path(root,prior_path).read_text())

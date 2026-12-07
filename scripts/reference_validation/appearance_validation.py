@@ -19,7 +19,7 @@ def verify_baseline(expected, actual):
 
 def main():
     root=private_root(REPO/'reference-private')
-    paths=[root/'s09-state-cases.json',root/'analysis/s09-state/current/results.json',
+    paths=[root/'paragraph-state-cases.json',root/'analysis/paragraph-state/current/results.json',
            root/'analysis/glyph-outline/current/results.json',root/'analysis/lyrics-slice/current/results.json']
     if not all(p.is_file() for p in paths) or not (REPO/'.build/release/LyricsSliceProbe').is_file():
         print(json.dumps(dict(status='unavailable',reason='Private annotations, baseline diagnostics, or release probe absent')));return

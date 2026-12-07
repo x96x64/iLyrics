@@ -171,15 +171,15 @@ def run(root,out,config):
 
 
 def main():
-    root=private_root(REPO/'reference-private');path=root/'s09-state-cases.json'
+    root=private_root(REPO/'reference-private');path=root/'paragraph-state-cases.json'
     if not path.is_file():
-        print(json.dumps(dict(status='unavailable',reason='Private s09-state-cases.json is absent')));return
+        print(json.dumps(dict(status='unavailable',reason='Private paragraph-state-cases.json is absent')));return
     config=json.loads(safe_path(root,path).read_text())
     if any(not sid.isalnum() for sid in config['recordings']):raise ValueError('Invalid recording identifier')
     missing=[sid for sid,r in config['recordings'].items() if not safe_path(root,root/'recordings'/r['file']).is_file()]
     if missing or not (root/'typography-cases.json').is_file() or not (REPO/'.build/release/ReferenceProbe').is_file():
         print(json.dumps(dict(status='unavailable',reason='Private recordings, known text, or release probe absent',recording_ids=missing)));return
-    out=safe_path(root,root/'analysis/s09-state/current');out.mkdir(parents=True,exist_ok=True)
+    out=safe_path(root,root/'analysis/paragraph-state/current');out.mkdir(parents=True,exist_ok=True)
     print(json.dumps(run(root,out,config),indent=2))
 
 if __name__=='__main__':main()

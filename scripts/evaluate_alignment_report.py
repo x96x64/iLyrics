@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Score `ilyrics align` reports for the preview qualification (docs/reports/preview-qualification-procedure.md).
 
-  evaluate_preview.py jamendo REPORT.json LINES.csv WORDS.csv
-  evaluate_preview.py musdb-input SECTIONS.txt LYRICS.txt
-  evaluate_preview.py musdb REPORT.json SECTIONS.txt
-  evaluate_preview.py musdb-revised REPORT.json SECTIONS.txt
-  evaluate_preview.py jamendopp REPORT.json LYRICS.txt WORDS.csv
+  evaluate_alignment_report.py jamendo REPORT.json LINES.csv WORDS.csv
+  evaluate_alignment_report.py musdb-input SECTIONS.txt LYRICS.txt
+  evaluate_alignment_report.py musdb REPORT.json SECTIONS.txt
+  evaluate_alignment_report.py musdb-revised REPORT.json SECTIONS.txt
+  evaluate_alignment_report.py jamendopp REPORT.json LYRICS.txt WORDS.csv
 
 `musdb-revised` applies docs/reports/revised-preview-criteria.md: vocable-only sections are excluded from scoring and
 reported separately.

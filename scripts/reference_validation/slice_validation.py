@@ -27,7 +27,7 @@ def run(root,out,config,prior):
     from PIL import Image
     cases=json.loads((root/'typography-cases.json').read_text());text=cases['S09']['text']
     if [len(s) for s in text.split('\n')]!=[8,7]:raise ValueError('Inspected paragraph structure changed')
-    inventory=json.loads((root/'analysis/s09-state/current/results.json').read_text())
+    inventory=json.loads((root/'analysis/paragraph-state/current/results.json').read_text())
     results={};images={};background={};opacities={}
     for sid in ['V09','V10']:
         source=safe_path(root,root/'recordings'/config['recordings'][sid]['file'])
@@ -35,7 +35,7 @@ def run(root,out,config,prior):
         samples=[]
         index={v['pts']:i for i,v in enumerate(inventory['observations'][sid])}
         for pts in prior['phase_pts'][sid]:
-            image=Image.open(root/'analysis/s09-state/current'/sid/'frames'/f'{index[pts]+1:05d}.png')
+            image=Image.open(root/'analysis/paragraph-state/current'/sid/'frames'/f'{index[pts]+1:05d}.png')
             gray=np.asarray(image).astype(float).mean(2);images[(sid,pts)]=gray
             for row in prior['measurements']['baseline']:
                 if row['recording']!=sid or row['pts']!=pts:continue
@@ -95,8 +95,8 @@ def run(root,out,config,prior):
 
 
 def main():
-    root=private_root(REPO/'reference-private');manifest=root/'s09-state-cases.json';prior=root/'analysis/glyph-outline/current/results.json'
-    if not all(p.is_file() for p in [manifest,prior,root/'typography-cases.json',root/'analysis/s09-state/current/results.json',REPO/'.build/release/LyricsSliceProbe']):
+    root=private_root(REPO/'reference-private');manifest=root/'paragraph-state-cases.json';prior=root/'analysis/glyph-outline/current/results.json'
+    if not all(p.is_file() for p in [manifest,prior,root/'typography-cases.json',root/'analysis/paragraph-state/current/results.json',REPO/'.build/release/LyricsSliceProbe']):
         print(json.dumps(dict(status='unavailable',reason='Private S09 annotations, prior diagnostics, text, or release slice probe absent')));return
     config=json.loads(safe_path(root,manifest).read_text())
     if not all(safe_path(root,root/'recordings'/config['recordings'][s]['file']).is_file() for s in ['V09','V10']):

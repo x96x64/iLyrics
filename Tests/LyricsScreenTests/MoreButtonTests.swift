@@ -6,7 +6,7 @@ import TimelineCore
 import LyricsScreenMac
 
 /// Original fixtures only; no private references or stored system-symbol pixels.
-struct MoreTests {
+struct MoreButtonTests {
     static func screen(metadata: Bool = true) throws -> LyricsScreen {
         let base = try LyricsScreen.synthetic()
         return try LyricsScreen(

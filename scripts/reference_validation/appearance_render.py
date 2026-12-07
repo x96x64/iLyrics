@@ -25,7 +25,7 @@ def run(root,out,inventory,prior,baseline,fits):
             alpha=np.asarray(Image.open(dest/'appearance.png'))[:,:,3]/255
             state=json.loads((dest/'state.json').read_text());oldstate=json.loads((old/'state.json').read_text())
             if state['lines']!=oldstate['lines']:raise ValueError('Appearance changed shaping')
-            g=np.asarray(Image.open(root/'analysis/s09-state/current'/test/'frames'/f'{index[pts]+1:05d}.png')).mean(2)
+            g=np.asarray(Image.open(root/'analysis/paragraph-state/current'/test/'frames'/f'{index[pts]+1:05d}.png')).mean(2)
             glyphs=[]
             for line,count in enumerate([8,7]):
                 for cell in range(count):

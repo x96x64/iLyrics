@@ -26,7 +26,7 @@ def dataset(root,out,inv,prior,base,train,sid,threshold=.5,border=8,phase_shift=
     for index,ob in enumerate(inv['observations'][sid]):
         pts=ob['pts']
         if not min(prior['phase_pts'][sid])<=pts<=max(prior['phase_pts'][sid]):continue
-        gray=np.asarray(Image.open(root/'analysis/s09-state/current'/sid/'frames'/f'{index+1:05d}.png')).astype(float).mean(2)
+        gray=np.asarray(Image.open(root/'analysis/paragraph-state/current'/sid/'frames'/f'{index+1:05d}.png')).astype(float).mean(2)
         for line,count in enumerate([8,7]):
             advance=state['lines'][line]['width']/count
             for cell in range(count):
