@@ -12,7 +12,10 @@ import LyricsScreenMac
 extension AudioSceneTests {
     static func scene(gaps: Bool = true) throws -> LocalScene {
         let lyrics = try LRCParser.parse(
-            Data("[00:06.00]Morning carries quiet light\n[00:09.00]Paper rivers turn to gold\n".utf8))
+            Data(
+                // Shakespeare, "Richard III" (1592), opening soliloquy; public domain.
+                "[00:06.00]Now is the winter of our discontent\n[00:09.00]Made glorious summer by this sun of York\n"
+                    .utf8))
         let audio = LocalAudio(
             samples: Array(repeating: 0, count: 12 * 48_000), sourceRate: 48_000, sourceChannels: 1, sourceFormat: 0)
         var presentation = LocalPresentation(

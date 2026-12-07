@@ -22,9 +22,10 @@ extension LyricsTextTests {
 
     /// Without English number reading, every digit is reported, while folded Latin letters are still accepted.
     @Test func digitsAreRejectedWhenNumbersMustBeSpelledOut() {
-        #expect(unsupportedCharacter(in: "Tengo 40 años", spokenNumbers: false) == "4")
+        // Cervantes, "Don Quijote" (1605), chapter 1; public domain.
+        #expect(unsupportedCharacter(in: "cerca de 50 años", spokenNumbers: false) == "5")
         #expect(unsupportedCharacter(in: "à 3:00", spokenNumbers: false) == "3")
-        #expect(unsupportedCharacter(in: "Tengo cuarenta años", spokenNumbers: false) == nil)
+        #expect(unsupportedCharacter(in: "cerca de cincuenta años", spokenNumbers: false) == nil)
         #expect(unsupportedCharacter(in: "Die Straße, l'amour, coração", spokenNumbers: false) == nil)
     }
 

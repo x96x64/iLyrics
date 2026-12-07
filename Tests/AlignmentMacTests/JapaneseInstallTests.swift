@@ -21,8 +21,10 @@ struct JapaneseInstallTests {
 
 struct JapaneseReadingTests {
     @Test func systemTokenizerGivesHiraganaReadings() {
-        let words = JapaneseReadings.words("今日は雨が降る")
-        let readings = Dictionary(words.map { (String("今日は雨が降る"[$0.range]), $0.reading) }) { a, _ in a }
-        #expect(readings["降る"] == "ふる" && readings["雨"] == "あめ")
+        // Natsume Soseki, "Wagahai wa neko de aru" (1905), chapter 1; public domain.
+        let line = "名前はまだ無い"
+        let words = JapaneseReadings.words(line)
+        let readings = Dictionary(words.map { (String(line[$0.range]), $0.reading) }) { a, _ in a }
+        #expect(readings["名前"] == "なまえ" && readings["無い"] == "ない")
     }
 }

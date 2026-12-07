@@ -4,15 +4,16 @@ import Foundation
 
 /// Japanese alignment units of original text.
 struct JapaneseUnitTests {
-    let vocabulary = Set("今日はがるふ雨2".map(String.init))
+    let vocabulary = Set("今日名前はまだない2".map(String.init))
     func words(_ s: String, _ pairs: [(String, String)]) -> [(range: Range<String.Index>, reading: String)] {
         pairs.map { (s.range(of: $0.0)!, $0.1) }
     }
 
     @Test func knownCharactersAreUnitsAndUnknownWordsUseReadings() throws {
-        let line = "今日は雨が降る"
-        let units = try japaneseUnits(line, vocabulary: vocabulary, words: words(line, [("降る", "ふる")]))
-        #expect(units.map(\.labels) == [["今"], ["日"], ["は"], ["雨"], ["が"], ["ふ", "る"]])
+        // Natsume Soseki, "Wagahai wa neko de aru" (1905), chapter 1; public domain.
+        let line = "名前はまだ無い"
+        let units = try japaneseUnits(line, vocabulary: vocabulary, words: words(line, [("無い", "ない")]))
+        #expect(units.map(\.labels) == [["名"], ["前"], ["は"], ["ま"], ["だ"], ["な", "い"]])
         #expect(units.last!.startUTF16 == 5 && units.last!.lengthUTF16 == 2)
     }
 
