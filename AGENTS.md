@@ -39,8 +39,8 @@ python3 scripts/release_notes.py X.Y.Z
   a measured bottleneck.
 - Resolve SF Symbols and system fonts only at runtime through public APIs, as recorded in
   `docs/sf-symbols-rights-assessment.md`. Do not add proprietary Apple Music assets, extracted icons, private
-  frameworks, redistributed font files, commercial media or credentials. The three README stills of "Come Together
-  (2019 Mix)" are the only exception, granted once by the maintainer and recorded in the amendment of December 7,
+  frameworks, redistributed font files, commercial media or credentials. The README animation of "Come Together (2019
+  Mix)" is the only exception, granted once by the maintainer and recorded in the amendment of December 7,
   2026 in `docs/sf-symbols-rights-assessment.md`.
 
 ## Rendering and Evidence
