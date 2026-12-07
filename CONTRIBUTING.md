@@ -82,8 +82,9 @@ are not allowed to share. Report vulnerabilities as described in [SECURITY.md](S
 Write documentation in clear, formal English with ASCII quotes, and give titles and headings MLA headline-style title
 case, keeping the literal capitalization of commands, options, file names and code identifiers. Every section of the
 README, of this guide, of `SECURITY.md` and of the pages in `docs/` has at least three lines of text at desktop width,
-which is about 300 characters of prose. Files in `docs/reports/` and the data
-directories next to them are historical records and are not edited.
+which is about 300 characters of prose. Keep records minimal and consolidated: `docs/measurements.md`
+states durable conclusions only and is revised in place, superseded records and data are deleted and remain in Git
+history, and examples use short public-domain quotations that name their author and work, never song lyrics or titles.
 
 ## Releases
 

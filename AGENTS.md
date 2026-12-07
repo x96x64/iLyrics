@@ -16,8 +16,8 @@ swift build
 ```
 
 The project needs Swift 6 and macOS 14 or later, and it has no package dependencies. Core ML, AVFoundation and Core
-Text exist only on macOS, so nothing can be built or tested on Linux. Read `docs/planning-study.md` before an
-architectural change; it is a historical baseline, not an instruction to implement its whole roadmap.
+Text exist only on macOS, so nothing can be built or tested on Linux. Read `docs/measurements.md` before an
+architectural change; it is the consolidated record of decisions and evidence.
 
 ## Build and Test Commands
 
@@ -52,7 +52,7 @@ python3 scripts/release_notes.py X.Y.Z
 - The visual target is native Music on iPhone running iOS 27. Apple Music on the web, macOS Music, earlier iOS
   releases and third-party replicas are not references. Never present unmeasured iOS 27 behavior as measured; label
   synthetic constants and fixtures as synthetic.
-- Preserve the evidence classifications and measurements of `docs/planning-study.md` and validate architectural claims
+- Preserve the evidence classifications and measurements of `docs/measurements.md` and validate architectural claims
   with working evidence.
 
 ## Testing Instructions
@@ -126,9 +126,10 @@ procedure and the one-time setup.
 Write all documentation, reports, commit messages and completion reports in precise, formal English suitable for an
 engineering record, with ASCII quotes. Give titles and headings MLA headline-style title case, keeping the literal
 capitalization of iLyrics, Apple product names, APIs, commands, filenames, options and code identifiers. Every section
-has at least three lines, about 300 characters of prose. Preserve completed reports in `docs/reports/` and record later
-findings in new reports; the planning study and `docs/*-data` directories are historical too. Do not select a software
-license without a separate explicit decision.
+has at least three lines, about 300 characters of prose. Keep records minimal and consolidated: `docs/measurements.md`
+states durable conclusions only, and later findings revise it in place. Delete superseded records and data; Git history
+keeps them. Illustrate examples with short public-domain quotations that name their author and work, never with song
+lyrics or titles. Do not select a software license without a separate explicit decision.
 
 Before committing, pushing or otherwise publishing a change that adds or edits documentation, code comments or commit
 messages, review the changed text with the humanizer skill and apply its findings. Documentation includes Markdown files
