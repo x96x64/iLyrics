@@ -7,7 +7,7 @@ iLyrics is a command-line tool that turns a recording and its plain lyrics into 
 [![License](https://img.shields.io/github/license/x96x64/iLyrics)](https://github.com/x96x64/iLyrics/blob/main/LICENSE)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/come-together.gif" width="100%" alt="Three clips side by side: the instrumental-gap indicator and the playback controls during the introduction of Come Together, the word fill moving from Come together to Right now in the first chorus, and the word fill through the last line with the songwriter credit below it">
+  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/demo.gif" width="100%" alt="Three clips side by side: the instrumental-gap indicator and the playback controls during the introduction of Come Together, the word fill moving from Come together to Right now in the first chorus, and the word fill through the last line with the songwriter credit below it">
 </p>
 
 ## Overview
