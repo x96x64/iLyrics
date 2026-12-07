@@ -19,7 +19,7 @@
       "code": "ja", "name": "Japanese", "script": "Japanese", "direction": "ltr",
       "fill_unit": "grapheme", "segmentation": "cfstringtokenizer-word",
       "apple_word_sync": {"evidence": "reported", "source": "Apple Support Community (Japan) thread 256114037 describes per-syllable movement"},
-      "ilyrics_status": "experimental",
+      "ilyrics_status": "supported",
       "models": [{"id": "reazon-research/japanese-wav2vec2-large-rs35kh", "license": "Apache-2.0", "status": "installed by ilyrics --language ja"}],
       "fixture": {"text": "静かな窓に朝の光", "synthetic": true}
     },
