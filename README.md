@@ -6,6 +6,14 @@ iLyrics is a command-line tool that turns a recording and its plain lyrics into 
 [![PyPI](https://img.shields.io/pypi/v/ilyrics)](https://pypi.org/project/ilyrics/)
 [![License](https://img.shields.io/github/license/x96x64/iLyrics)](https://github.com/x96x64/iLyrics/blob/main/LICENSE)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/come-together-intro.png" width="32%" alt="The instrumental-gap indicator and the playback controls during the introduction">
+  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/come-together-lyrics.png" width="32%" alt="The word fill partway through the first chorus line of Come Together, with the next two lines below it">
+  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/come-together-credits.png" width="32%" alt="The word fill partway through the last line, with the songwriter credit Written By: Lennon-McCartney below it">
+</p>
+
+These three frames come from a video that iLyrics rendered from "Come Together (2019 Mix)" by The Beatles with `--canvas iphone` and `--no-marquee`, using automatic synchronization; the only manual edit removed a closing "oh" from one late line. The first frame comes from a second render with `--controls visible`, which keeps the playback controls on screen after the auto-hide delay. From left to right, they show the instrumental-gap indicator and the playback controls during the introduction, the word fill moving through the first line of the chorus, and the word fill moving through the last line with the songwriter credit below it. The title, artwork, and lyric excerpts appear under a one-time exception described in [SF Symbols and Rights](https://github.com/x96x64/iLyrics/blob/main/README.md#sf-symbols-and-rights).
+
 ## Overview
 
 A run has two stages. Alignment separates the vocal stem from the recording and aligns the plain lyrics to it by forced alignment, using Core ML models for vocal separation and speech recognition. Rendering draws the frames with Core Text and Core Graphics and writes the video with AVFoundation. Both stages run on your Mac, and recordings, lyrics and videos never leave it; the only network access is the one-time model download. The first run that needs the alignment models installs them automatically. Lyrics that already carry timing skip alignment and are rendered as supplied, and plain lyrics can also be aligned on their own, so that the word-timed result can be inspected and corrected before rendering.
@@ -151,7 +159,7 @@ Backing choruses and vocables: do not include backing choruses in `lyrics.txt`. 
 
 Control icons are SF Symbols, resolved at render time from the Mac running iLyrics; iLyrics never bundles or redistributes them. Apple's [SF Symbols license](https://developer.apple.com/support/terms/) does not expressly permit their use in exported videos, so you are responsible for how you use and publish the videos you create. The original icon set in this repository is used for tests. See [SF Symbols Rights Assessment](https://github.com/x96x64/iLyrics/blob/main/docs/sf-symbols-rights-assessment.md).
 
-The demonstration uses "The Star" by Jane Taylor (1806), which is in the public domain, with synthetic timing and no recording.
+The three frames at the top of this README show the SF Symbols that the command resolved at render time, together with the title, artist, artwork, and excerpts of the lyrics of "Come Together (2019 Mix)" by The Beatles. The maintainer authorized publishing that material as a one-time exception for these three images only. It does not extend to any other recording, lyrics, artwork, fixture, or test output, and it is not a claim of permission from the rights holders; see the [amendment of December 7, 2026](https://github.com/x96x64/iLyrics/blob/main/docs/sf-symbols-rights-assessment.md#amendment-of-december-7-2026-come-together-documentation-images).
 
 You are likewise responsible for holding the rights to the recordings, lyrics, and artwork you render. iLyrics does not download lyrics or audio.
 
