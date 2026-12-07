@@ -5,7 +5,7 @@ import TimelineCore
 ///
 /// Fill and unlit level were fitted to three iPhone 16 recordings on iOS 27.0.1 (docs/reports/gap-indicator.md); the
 /// pulse range and phase, the linear fades and the exit shrink were measured on seven iPhone 16 recordings on
-/// iOS 27.2.1 (docs/reports/gap-indicator-remeasurement.md, docs/reference-data/gap/indicator-ios-27-2-1.json), and
+/// iOS 27.2.1 (docs/reports/gap-indicator-remeasurement.md, docs/reference-data/gap-indicator.json), and
 /// the entry delay, the exit timing and the fill timing were measured again in
 /// docs/reports/interlude-and-inactive-line-rendering.md. Dots appear `delay` seconds after the gap begins (an opening
 /// gap already shows them), fill in order so that the third dot is full `lead` seconds before the dots vanish, and

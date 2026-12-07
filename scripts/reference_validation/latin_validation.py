@@ -13,7 +13,7 @@ def run(root,out,cases):
     from calibrate import render,compare
     from analyze import foreground,ink_bounds
     from typography_core import line_strings,select,leave_one_out
-    archived=json.loads((REPO/'docs/reference-data/v2/typography.json').read_text())
+    archived=json.loads((REPO/'docs/reference-data/typography-latin.json').read_text())
     hashes={sid:digest(safe_path(root,root/'screenshots'/cases[sid]['file'])) for sid in IDS}
     inventory=out/'source-hashes.json'
     if inventory.exists() and json.loads(inventory.read_text())!=hashes:raise ValueError('Private screenshot integrity mismatch')

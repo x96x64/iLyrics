@@ -29,7 +29,7 @@ def main():
  from PIL import Image,ImageFilter
  from outline_core import vertical_edges
  out=safe_path(root,root/'analysis/latin-outline');out.mkdir(exist_ok=True)
- prior=json.loads((old/'results.json').read_text());archived=json.loads((REPO/'docs/reference-data/v9/motion.json').read_text());archived.pop('evidence_status')
+ prior=json.loads((old/'results.json').read_text());archived=json.loads((REPO/'docs/reference-data/latin-motion.json').read_text());archived.pop('evidence_status')
  if prior!=archived:raise ValueError('Reproduce archived motion evidence before extending it')
  oldrows=json.loads((old/'observations.json').read_text());ptssets={};data={};reproduced={}
  for sid in ids:

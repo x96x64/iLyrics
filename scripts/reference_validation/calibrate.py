@@ -184,7 +184,7 @@ def reproduce(root, out):
     if status['status']!='measured':return status
     current=json.loads((out/'typography-results.json').read_text())
     masks=json.loads((out/'mask-results.json').read_text())
-    baseline=json.loads((REPO/'docs/reference-data/v1/results.json').read_text())['typography']
+    baseline=json.loads((REPO/'docs/reference-data/typography-baseline.json').read_text())['typography']
     differences=[]
     for sid,old in baseline.items():
         if current[sid]['native_ink_bounds']!=old['native_ink_bounds']:differences.append(sid+': bounds')

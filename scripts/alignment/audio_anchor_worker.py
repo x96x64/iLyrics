@@ -92,7 +92,7 @@ def infer(audio,lyrics,runtime,model,ctc,work,anchor_mode="word",separator=None)
     save(work/'correspondence.json',result)
     prepared=review_artifact(result);tick=time.perf_counter()
     # Existing verified speech model is used only after chronological correspondence.
-    for item in json.loads((Path(__file__).resolve().parents[2]/'docs/alignment-data/v1/model-assets.json').read_text()):
+    for item in json.loads((Path(__file__).resolve().parents[2]/'docs/alignment-data/model-assets.json').read_text()):
         if not item['asset'].startswith('wav2vec2/'):continue
         f=ctc/item['asset'].split('/',1)[1]
         if not f.is_file():raise Unavailable('Pinned local CTC dependency unavailable')

@@ -29,7 +29,7 @@ def _search(audio,src,model,vendor,work):
     from .full_song import text_targets
     text_targets(src) # Preserve the existing English input restriction.
     started=time.perf_counter();model=model.resolve();vendor=vendor.resolve()
-    manifest=Path(__file__).resolve().parents[2]/'docs/alignment-data/v1/model-assets.json'
+    manifest=Path(__file__).resolve().parents[2]/'docs/alignment-data/model-assets.json'
     for asset in json.loads(manifest.read_text()):
         if not asset['asset'].startswith('TIFA-1.0-ST/'):continue
         p=model/asset['asset'].split('/',1)[1]

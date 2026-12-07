@@ -27,7 +27,7 @@ def main():
     import tempfile
     synthetic=Path(tempfile.mkdtemp(prefix='screen-',dir=REPO/'artifacts'))/'native.png'
     record=json.loads(subprocess.check_output([str(binary),'native','4','1',str(synthetic)]))
-    profile=json.loads((REPO/'docs/reference-data/v1/profile.json').read_text())
+    profile=json.loads((REPO/'docs/reference-data/profile.json').read_text())
     geometry=compare_components(record['components'],profile);observations={}
     rendered=np.asarray(Image.open(synthetic).convert('RGB')).astype(float).mean(2);raster={}
     for name,box in [('title',[352,338,1002,396]),('artist',[352,398,1002,456])]+[(k,v['render_layout_bounds']) for k,v in geometry.items() if k in ['handle','progress','volume']]:

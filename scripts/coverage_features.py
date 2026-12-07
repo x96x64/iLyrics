@@ -18,7 +18,7 @@ from alignment.coverage import active_intervals
 
 
 def extract(audio, model, work):
-    manifest = Path(__file__).resolve().parents[1]/'docs/alignment-data/v1/model-assets.json'
+    manifest = Path(__file__).resolve().parents[1]/'docs/alignment-data/model-assets.json'
     for asset in json.loads(manifest.read_text()):
         if not asset['asset'].startswith('wav2vec2/'):continue
         path = model/asset['asset'].split('/',1)[1]

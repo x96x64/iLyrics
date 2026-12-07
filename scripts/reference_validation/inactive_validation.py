@@ -31,7 +31,7 @@ def main():
  from PIL import Image,ImageFilter
  from latin_outline import normalize,WINDOWS
  rows=json.loads(required[2].read_text())['normalized'];res=json.loads(required[3].read_text())
- archived=json.loads((REPO/'docs/reference-data/v10/motion.json').read_text());archived.pop('evidence_status')
+ archived=json.loads((REPO/'docs/reference-data/inactive-motion.json').read_text());archived.pop('evidence_status')
  if res!=archived:raise ValueError('Archived outline evidence mismatch')
  pts={s:sorted({r['pts'] for r in rows if r['source']==s}) for s in ids}
  raw={s:np.memmap(folder/(s+'-native.raw'),dtype='uint8',mode='r').reshape(-1,850,1000,3) for s in ids}

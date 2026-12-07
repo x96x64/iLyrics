@@ -17,7 +17,7 @@ def main():
  hashes={s:digest(root/inventory[s]['file']) for s in ids};hashfile=out/'source-hashes.json'
  if hashfile.exists() and json.loads(hashfile.read_text())!=hashes:raise ValueError('Source integrity mismatch')
  save(hashfile,hashes)
- archived=list(csv.DictReader((REPO/'docs/reference-data/v1/trajectories.csv').open()))
+ archived=list(csv.DictReader((REPO/'docs/reference-data/motion-trajectories.csv').open()))
  tracks={};results={};observations=[]
  for sid in ids:
   source=root/inventory[sid]['file'];metadata=probe(source,'-show_streams');video=next(s for s in metadata['streams'] if s['codec_type']=='video')

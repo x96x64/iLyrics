@@ -12,7 +12,7 @@ def main():
   key=(n,d);data=dest.read_bytes()
   if key in expected:assert expected[key]==(value,data)
   expected[key]=(value,data)
- profile=json.loads((root/'docs/reference-data/v1/profile.json').read_text())
+ profile=json.loads((root/'docs/reference-data/profile.json').read_text())
  assert all(v['edge_errors']==[0,0,0,0] for v in compare_components(value['components'],profile).values())
  assert expected[(0,1)][1]!=expected[(13,12)][1]
  print(json.dumps(dict(status='passed',states=len(expected),repeated_pngs='byte-identical',geometry='archived bounds preserved')))

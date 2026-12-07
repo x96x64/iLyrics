@@ -31,7 +31,7 @@ def main():
         for sid,path in zip(['V09','V10'],sources):
             if digest(path)!=inventory['metadata'][sid]['sha256']:raise ValueError('Original recording hash changed')
     verify()
-    archive=json.loads((REPO/'docs/reference-data/v6/slice-validation.json').read_text())
+    archive=json.loads((REPO/'docs/reference-data/slice-validation.json').read_text())
     verify_baseline(archive['comparisons'],baseline['comparisons'])
     from appearance_fit import run
     out=safe_path(root,root/'analysis/appearance/current');out.mkdir(parents=True,exist_ok=True)

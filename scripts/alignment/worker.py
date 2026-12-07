@@ -213,7 +213,7 @@ def infer(audio, src, engine, model, vendor, language, work, pronunciation=None)
     if engine == 'tifa' and (vendor is None or not (vendor / 'inference/api.py').is_file()):
         raise Unavailable('Pinned local TIFA source unavailable')
     import json
-    manifest = pathlib.Path(__file__).resolve().parents[2] / 'docs/alignment-data/v1/model-assets.json'
+    manifest = pathlib.Path(__file__).resolve().parents[2] / 'docs/alignment-data/model-assets.json'
     assets = json.loads(manifest.read_text())
     prefix = 'wav2vec2/' if engine == 'ctc' else 'TIFA-1.0-ST/'
     for asset in assets:

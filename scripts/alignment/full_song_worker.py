@@ -20,7 +20,7 @@ def infer(audio, src, model, work, separator=None):
     if not audio.is_file() or audio.stat().st_size>256*1024*1024:
         raise AlignmentError('Supply local audio no larger than 256 MiB')
     if not model.is_dir():raise Unavailable('Pinned local English CTC model unavailable')
-    for asset in json.loads((Path(__file__).resolve().parents[2]/'docs/alignment-data/v1/model-assets.json').read_text()):
+    for asset in json.loads((Path(__file__).resolve().parents[2]/'docs/alignment-data/model-assets.json').read_text()):
         if not asset['asset'].startswith('wav2vec2/'):continue
         p=model/asset['asset'].split('/',1)[1]
         if not p.is_file():raise Unavailable('Pinned local English CTC asset unavailable')

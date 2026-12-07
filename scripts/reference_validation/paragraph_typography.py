@@ -151,7 +151,7 @@ def run(root,out,config):
         except ValueError:result['sensitivity_fits'][key]=dict(status='unavailable',reason='Incomplete paragraph foreground support')
     result['spacing_holdout']={line:spacing_holdout(pairs) for line,pairs in spacing_pairs.items()}
     # Existing S08 observations are external evidence, not reselected against S09.
-    prior=json.loads((REPO/'docs/reference-data/v3/state-typography.json').read_text())
+    prior=json.loads((REPO/'docs/reference-data/state-typography.json').read_text())
     # Published per-recording RMSE is a sufficient statistic for the equal-recording loss.
     # Its positive sign is not a signed width observation.
     historical={sid:{name:dict(structure_matches=r['structure_matches'],width_error=[r['width_rmse']])
