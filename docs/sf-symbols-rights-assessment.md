@@ -47,6 +47,14 @@ All sources were accessed on October 9, 2026.
 
 The same runtime-only, no-redistribution policy applies to system fonts used for lyric and interface typography.
 
+## Amendment of December 7, 2026: Come Together Documentation Images
+
+The maintainer decided that the README shows three stills from a video that the `ilyrics` command rendered from "Come Together (2019 Mix)" by The Beatles with `--canvas iphone` and `--no-marquee`; the first still comes from a render that also used `--controls visible`. The stills are `docs/media/come-together-intro.png`, `docs/media/come-together-lyrics.png`, and `docs/media/come-together-credits.png`, each reduced to 603 × 1311 pixels. They contain the SF Symbols that the command resolved at runtime, as well as the title, the artist, the album artwork, and excerpts of the lyrics of a commercial recording.
+
+The maintainer explicitly authorized publishing the title, the artwork, and the lyric excerpts for these three images. This is a one-time exception. It does not extend to any other recording, lyrics, artwork, public fixture, golden image, test output, or continuous integration, which remain under the policies above and the rule against commercial media in `AGENTS.md`. The source audio, the plain lyrics, the alignment, and the full video stay in the ignored `reference-private/` directory and are not committed.
+
+The amendment records a decision of the maintainer. It makes no new legal assessment and claims no permission from Apple or from the rights holders of the recording, and the unresolved rights status above is unchanged. If a rights holder requests discontinuance, the three images will be removed from the README and the repository.
+
 ## Amendment of October 11, 2026: Documentation Image
 
 On December 3, 2026, the image was removed from the README at the maintainer's request and is no longer committed; the decision below is kept as a historical record.
