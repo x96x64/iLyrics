@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `ilyrics render --canvas iphone` exports 1206 x 2622 pixels, the screen aspect ratio of the iPhone 18 Pro in Apple's published specification (the size is not measured on that device); the layout is the measured iPhone 16 layout extended at the bottom, a synthetic adaptation, and the option cannot be combined with `--safe-area reels`. The default `--canvas video` is unchanged.
 - `ilyrics render --ui-language en|ja` selects the default credits label, "Written By:" or "作成:"; `--credits-label` still takes precedence.
+- Experimental synchronization of Spanish, French, German, Italian, and Portuguese plain lyrics with `--language es`, `fr`, `de`, `it`, or `pt`. The English recognition model aligns them after accented letters are folded, alignment prints a warning about the experimental status, and digits are rejected because numbers must be written out as they are sung. The timing has not been evaluated on recordings in these languages.
 
 ### Changed
 

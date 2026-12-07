@@ -74,7 +74,7 @@ Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vo
 | `--ui-language en\|ja` | render | Language of the credits label: "Written By:" or "作成:" | `en` |
 | `--no-marquee`, `--no-gaps` | render | Disable the title marquee or the instrumental-gap indicator | Enabled |
 | `--keep-ad-libs` | render, align | Keep untimed vocable-only lines | Off |
-| `--language en\|ja` | render, align | Language of plain lyrics; the first `ja` alignment installs a separate recognition model | `en` |
+| `--language en\|es\|fr\|de\|it\|pt\|ja` | render, align | Language of plain lyrics; the first `ja` alignment installs a separate recognition model, and `es`, `fr`, `de`, `it`, and `pt` are experimental and use the English model | `en` |
 | `-j, --jobs N` | render | Parallel rendering workers, 1 to 64 | Active processor count |
 | `--fast` | render, align | GPU and Neural Engine inference; faster but not reproducible | Off: CPU, reproducible |
 | `--report FILE` | render, align | JSON report of estimates, placements, and timings | None |
