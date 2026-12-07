@@ -277,7 +277,8 @@ enum Align {
             let code = c.unicodeScalars.map { String(format: "U+%04X", $0.value) }.joined(separator: " ")
             let advice: String
             if c.isNumber && c.isASCII && !spokenNumbers {
-                advice = "numbers are not read in --language \(language.rawValue) lyrics; write the number out as it is sung"
+                advice =
+                    "numbers are not read in --language \(language.rawValue) lyrics; write the number out as it is sung"
             } else if c.isNumber && c.isASCII {
                 advice =
                     "this way of writing a number is not supported; write it as it is sung, for example 3.5 as three point five"
