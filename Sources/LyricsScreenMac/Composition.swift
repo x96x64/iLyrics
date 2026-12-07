@@ -48,12 +48,16 @@ public final class CompositionRenderer {
         let scale = min(width / Double(composition.canvasWidth), height / Double(composition.canvas.height))
         let image = try native(composition.evaluate(time))
         context.interpolationQuality = .high
-        context.draw(
-            image,
-            in: CGRect(
-                x: (width - Double(image.width) * scale) / 2,
-                y: (height - Double(composition.canvas.height) * scale) / 2, width: Double(image.width) * scale,
-                height: Double(composition.canvas.height) * scale))
+        var target = CGRect(
+            x: (width - Double(image.width) * scale) / 2,
+            y: (height - Double(composition.canvas.height) * scale) / 2, width: Double(image.width) * scale,
+            height: Double(composition.canvas.height) * scale)
+        // A layout that misses the frame by less than one pixel (the rounded `iphone` height) fills it, so no
+        // black row or column remains.
+        if width - target.width < 1, height - target.height < 1 {
+            target = CGRect(x: 0, y: 0, width: width, height: height)
+        }
+        context.draw(image, in: target)
         // Reuse the existing output-space audiovisual test marker. It is not native UI.
         let t = Time(time.numerator % (4 * time.denominator), time.denominator)
         if Timeline.markerTimes.contains(where: { t >= $0 && t < $0 + Time(1, 20) }) {

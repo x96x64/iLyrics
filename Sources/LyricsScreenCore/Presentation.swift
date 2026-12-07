@@ -148,7 +148,9 @@ public struct ParagraphInput: Codable, Sendable {
     public let text: String
     public let paragraphStyle: ParagraphStyle?
     public let canvasWidth: Int  // Native 1179/1180, or a synthetic video layout (LyricsCanvas).
-    public var canvas: LyricsCanvas { .forWidth(canvasWidth) }
+    /// Layout height, set only for a canvas that shares its width with another (`LyricsCanvas.iphone`).
+    public let canvasHeight: Int?
+    public var canvas: LyricsCanvas { .forWidth(canvasWidth, height: canvasHeight) }
     public let breakEvidence: String
     public let parameters: ParagraphParameters
     public let appearance: SoftAppearance?
@@ -160,15 +162,18 @@ public struct ParagraphInput: Codable, Sendable {
     /// Package-generated focus departure; excluded from external input and serialization.
     package var fillDeadline: Time? = nil
     private enum CodingKeys: String, CodingKey {
-        case text, paragraphStyle, canvasWidth, breakEvidence, parameters, appearance, events, motion, rightAligned
+        case text, paragraphStyle, canvasWidth, canvasHeight, breakEvidence, parameters, appearance, events, motion,
+            rightAligned
     }
     public init(
-        text: String, canvasWidth: Int = 1179, parameters: ParagraphParameters = .init(), events: [AppearanceEvent],
+        text: String, canvasWidth: Int = 1179, canvasHeight: Int? = nil, parameters: ParagraphParameters = .init(),
+        events: [AppearanceEvent],
         appearance: SoftAppearance? = nil, paragraphStyle: ParagraphStyle? = nil,
         breakEvidence: String = "observed-structure-source-semantics-unknown", motion: WordMotion? = nil
     ) {
         self.text = text
         self.canvasWidth = canvasWidth
+        self.canvasHeight = canvasHeight
         self.breakEvidence = breakEvidence
         self.parameters = parameters
         self.events = events
@@ -197,7 +202,9 @@ public struct ParagraphInput: Codable, Sendable {
                     "Static paragraph integration; timed appearance and vertical treatment are unvalidated")
             }
         }
-        guard [1179, 1180, 1304, 1440].contains(canvasWidth), text.utf16.count < 500,
+        guard [1179, 1180, 1304, 1440].contains(canvasWidth),
+            canvasHeight == nil || (canvasWidth == 1179 && canvasHeight == LyricsCanvas.iphoneHeight),
+            text.utf16.count < 500,
             structureValid, !text.isEmpty, !text.contains("\n\n"),
             !text.hasPrefix("\n"), !text.hasSuffix("\n"),
             ["observed-structure-source-semantics-unknown", "supplied-explicit-structure"].contains(breakEvidence),
@@ -284,8 +291,9 @@ public struct ParagraphInput: Codable, Sendable {
         var parameters = self.parameters
         parameters.width += canvas.widthExtension - self.canvas.widthExtension
         var result = ParagraphInput(
-            text: text, canvasWidth: canvas.width, parameters: parameters, events: events,
-            appearance: appearance, paragraphStyle: paragraphStyle, breakEvidence: breakEvidence, motion: motion)
+            text: text, canvasWidth: canvas.width, canvasHeight: canvas == .iphone ? canvas.height : nil,
+            parameters: parameters, events: events, appearance: appearance, paragraphStyle: paragraphStyle,
+            breakEvidence: breakEvidence, motion: motion)
         result.rightAligned = rightAligned
         result.fillDeadline = fillDeadline
         return result

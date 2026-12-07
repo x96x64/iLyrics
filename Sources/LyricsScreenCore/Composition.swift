@@ -115,7 +115,7 @@ public struct LyricsComposition: Sendable {
     public let events: [FocusEvent]
     public let clocks: [PlaybackAnchor]
     public let canvasWidth: Int
-    public var canvas: LyricsCanvas { .forWidth(canvasWidth) }
+    public let canvas: LyricsCanvas
     public let tau: Double
     public let stagger: FocusStagger
     /// Stagger used while the focus segment in effect leaves a gap; rigid when `stagger` is rigid.
@@ -149,7 +149,7 @@ public struct LyricsComposition: Sendable {
         for p in paragraphs { try p.input.validate() }
         guard
             paragraphs.allSatisfy({
-                $0.input.canvasWidth == paragraphs[0].input.canvasWidth && $0.begin < $0.end && $0.position.isFinite
+                $0.input.canvas == paragraphs[0].input.canvas && $0.begin < $0.end && $0.position.isFinite
             }),
             zip(paragraphs, paragraphs.dropFirst()).allSatisfy({ $0.position < $1.position })
         else { throw ScreenError.invalid("Ordered paragraph layout required") }
@@ -197,6 +197,7 @@ public struct LyricsComposition: Sendable {
         self.events = sorted
         self.clocks = clocks
         self.canvasWidth = paragraphs[0].input.canvasWidth
+        canvas = paragraphs[0].input.canvas
         self.tau = tau
         segments = compiled
     }

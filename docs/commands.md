@@ -70,6 +70,7 @@ Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vo
 | `--background artwork\|static` | render | Background style | `artwork` |
 | `--controls auto-hide\|visible` | render | Lower controls | `auto-hide` |
 | `--safe-area none\|reels` | render | `reels` insets the header, lyrics, and lower controls by 51 video pixels on each side, the width that Instagram Reels crops on an iPhone with a 1179 × 2556 display ([measurement](reports/instagram-reels-safe-area.md)); the background still fills the frame | `none` |
+| `--canvas video\|iphone` | render | `iphone` exports 1206 × 2622 pixels, the screen aspect ratio of the iPhone 18 Pro in Apple's published specification (not measured on that device), with the measured iPhone 16 layout extended at the bottom; it cannot be combined with `--safe-area reels` | `video` (1080 × 1920) |
 | `--no-marquee`, `--no-gaps` | render | Disable the title marquee or the instrumental-gap indicator | Enabled |
 | `--keep-ad-libs` | render, align | Keep untimed vocable-only lines | Off |
 | `--language en\|ja` | render, align | Language of plain lyrics; the first Japanese alignment installs the Japanese model | `en` |

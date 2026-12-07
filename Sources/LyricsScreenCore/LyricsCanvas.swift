@@ -4,17 +4,30 @@ import Foundation
 public enum LyricsCanvas: Sendable, Equatable {
     /// The native iPhone canvas, the full-width 9:16 video, and the 9:16 video whose controls and lyrics keep a
     /// margin on both sides for players that crop the sides of a full-screen video.
-    case native, video, reels
+    ///
+    /// `iphone` extends the measured iPhone 16 layout (1179 wide, no width extension) at the bottom to the screen
+    /// aspect ratio of the iPhone 18 Pro. The extension is synthetic, and the 1206 x 2622 size comes from Apple's
+    /// published specification, not from geometry measured on that device.
+    case native, video, reels, iphone
 
     /// Width of the layout that holds every control and lyric line.
     public var width: Int {
         switch self {
-        case .native: 1179
+        case .native, .iphone: 1179
         case .video: 1440
         case .reels: 1304
         }
     }
-    public var height: Int { self == .native ? 2556 : 2560 }
+    public var height: Int {
+        switch self {
+        case .native: 2556
+        case .iphone: Self.iphoneHeight
+        case .video, .reels: 2560
+        }
+    }
+    /// Layout height of `iphone`: 1179 * 2622 / 1206 = 2563.3 rounded to whole pixels. The remaining 0.3 pixel is
+    /// absorbed by drawing the layout over the whole 1206 x 2622 frame, a vertical stretch of 0.01 percent.
+    public static let iphoneHeight = 2563
     /// Horizontal distance from the frame's left edge to the layout.
     ///
     /// Instagram Reels on an iPhone with a 1179 × 2556 display scales a 1080 × 1920 video to the height of the
@@ -22,12 +35,19 @@ public enum LyricsCanvas: Sendable, Equatable {
     /// 1440-pixel frame; the measurement is provisional, and other devices and players may crop differently.
     public var inset: Double { self == .reels ? 68 : 0 }
     public var widthExtension: Double { Double(width - 1179) }
-    public var bottomExtension: Double { self == .native ? 0 : 4 }
-    public static func forWidth(_ width: Int) -> Self {
+    public var bottomExtension: Double {
+        switch self {
+        case .native: 0
+        case .iphone: Double(Self.iphoneHeight - 2556)
+        case .video, .reels: 4
+        }
+    }
+    /// The canvas of a layout `width` pixels wide; `height` tells `iphone` from `native`, which share a width.
+    public static func forWidth(_ width: Int, height: Int? = nil) -> Self {
         switch width {
         case 1440: .video
         case 1304: .reels
-        default: .native
+        default: height == iphoneHeight ? .iphone : .native
         }
     }
 
@@ -39,16 +59,24 @@ public enum LyricsCanvas: Sendable, Equatable {
     /// on purpose: the product keeps `product`, and `native` is allowed for tests and measurement only.
     public static let measurementVariable = "ILYRICS_MEASUREMENT_CANVAS"
 
-    /// The canvas a render uses: `product` (or `.reels` for the Reels safe area), unless `environment` selects the
-    /// measurement canvas, in which case `.native` is used.
-    public static func selected(reelsSafeArea: Bool, environment: [String: String]) -> Self {
+    /// The canvas a render uses: `product` (or `.reels` for the Reels safe area, or `.iphone` when `iphone` is set),
+    /// unless `environment` selects the measurement canvas, in which case `.native` is used.
+    public static func selected(reelsSafeArea: Bool, iphone: Bool = false, environment: [String: String]) -> Self {
         if environment[measurementVariable] == "native" { return .native }
+        if iphone { return .iphone }
         return reelsSafeArea ? .reels : product
     }
 
-    /// Encoded frame size of a render on this canvas: 1080 x 1920 for the video layouts, and the 1180 x 2556 pixels
-    /// of a native recording (the even-width encoding of the 1179-wide canvas) for `.native`.
-    public var exportSize: (width: Int, height: Int) { self == .native ? (1180, 2556) : (1080, 1920) }
+    /// Encoded frame size of a render on this canvas: 1080 x 1920 for the video layouts, the 1180 x 2556 pixels of a
+    /// native recording (the even-width encoding of the 1179-wide canvas) for `.native`, and the published
+    /// 1206 x 2622 pixels of the iPhone 18 Pro screen for `.iphone`.
+    public var exportSize: (width: Int, height: Int) {
+        switch self {
+        case .native: (1180, 2556)
+        case .iphone: (1206, 2622)
+        case .video, .reels: (1080, 1920)
+        }
+    }
 
     /// The same anchors position component rectangles and runtime symbol ink centers.
     public func offset(for part: ScreenPart) -> (x: Double, y: Double) {

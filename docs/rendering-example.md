@@ -19,7 +19,7 @@ For a source checkout without an installed command, build with `swift build -c r
 
 ## Expected Result
 
-The output is a 1080 × 1920 H.264 video at 60 fps with stereo AAC audio. The generated audio lasts 10.003 seconds, producing 601 video frames, approximately 10.017 seconds. The command reports separation and alignment as skipped and does not install or run alignment models. The sound consists of tones and short markers; no voice sings the displayed words.
+The output is a 1080 × 1920 H.264 video at 60 fps with stereo AAC audio; with `--canvas iphone` it is 1206 × 2622 pixels, the screen aspect ratio of the iPhone 18 Pro in Apple's published specification, and the layout is the measured iPhone 16 layout extended at the bottom (a synthetic adaptation, not geometry measured on that device). The generated audio lasts 10.003 seconds, producing 601 video frames, approximately 10.017 seconds. The command reports separation and alignment as skipped and does not install or run alignment models. The sound consists of tones and short markers; no voice sings the displayed words.
 
 `Paper skies` has supplied timing from 0.5 to 2.5 seconds, and `Morning light` from 3 to 5.5 seconds. The renderer applies its normal focus and fill presentation to these intervals. The report has format `ilyrics-render-report-1` and contains export metrics without an `alignment` object. See [Input Formats](input-formats.md) and [Reviewing an Alignment](reviewing-alignment.md).
 

@@ -13,8 +13,8 @@ enum Render {
     static let help = """
         Usage: ilyrics render AUDIO LYRICS -o VIDEO.mp4 [options]
 
-        Renders a 1080×1920 Lyrics video. Untimed lyrics (.txt) are aligned automatically first; timed lyrics
-        (.ttml, .lrc, Enhanced LRC) are used as supplied.
+        Renders a 1080×1920 Lyrics video (1206×2622 with --canvas iphone). Untimed lyrics (.txt) are aligned
+        automatically first; timed lyrics (.ttml, .lrc, Enhanced LRC) are used as supplied.
 
         Options:
           -o, --output FILE             Output video (.mp4, required)
@@ -28,6 +28,9 @@ enum Render {
                                         Lower controls (default: auto-hide)
               --safe-area none|reels    Keep controls and lyrics clear of the sides that Instagram Reels crops
                                         (default: none)
+              --canvas video|iphone     Frame: video is the 9:16 layout; iphone fills 1206x2622, the screen aspect ratio
+                                        of the iPhone 18 Pro (published specification; not with --safe-area reels)
+                                        (default: video)
               --no-marquee              Keep an overflowing title static
               --no-gaps                 Omit the instrumental-gap indicator
               --credits TEXT            Songwriters shown after the last line (default: a "Written by:" line in plain lyrics)
@@ -61,7 +64,7 @@ enum Render {
             arguments,
             valued: [
                 "output", "title", "artist", "artwork", "background", "controls", "safe-area", "jobs", "report",
-                "credits", "credits-label", "language",
+                "credits", "credits-label", "language", "canvas",
             ],
             flags: ["help", "force", "no-marquee", "no-gaps", "keep-ad-libs", "fast", "quiet", "verbose"],
             short: ["o": "output", "j": "jobs", "h": "help", "q": "quiet", "v": "verbose"])
@@ -85,6 +88,13 @@ enum Render {
         let safeArea = options.values["safe-area"] ?? "none"
         guard ["none", "reels"].contains(safeArea) else {
             throw UsageError(message: "--safe-area takes none or reels")
+        }
+        let canvasName = options.values["canvas"] ?? "video"
+        guard ["video", "iphone"].contains(canvasName) else {
+            throw UsageError(message: "--canvas takes video or iphone")
+        }
+        guard canvasName == "video" || safeArea == "none" else {
+            throw UsageError(message: "--safe-area reels cannot be combined with --canvas iphone")
         }
         let language = try Align.language(options)
         let jobs = options.values["jobs"].map { Int($0) ?? 0 } ?? max(1, ProcessInfo.processInfo.activeProcessorCount)
@@ -117,7 +127,8 @@ enum Render {
         let artist = headerLabel(options.values["artist"] ?? tags.artist ?? "Unknown Artist")
 
         let canvas = LyricsCanvas.selected(
-            reelsSafeArea: safeArea == "reels", environment: ProcessInfo.processInfo.environment)
+            reelsSafeArea: safeArea == "reels", iphone: canvasName == "iphone",
+            environment: ProcessInfo.processInfo.environment)
         // Untimed paragraphs that cannot fit the screen are reported before minutes of alignment.
         if !["ttml", "lrc"].contains(lyricsURL.pathExtension.lowercased()),
             let raw = try? String(contentsOf: lyricsURL, encoding: .utf8)
