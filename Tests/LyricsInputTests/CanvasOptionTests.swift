@@ -4,7 +4,7 @@ import TimelineCore
 import LyricsInputMac
 import LyricsScreenCore
 
-/// The `--canvas` option of `render`, using original synthetic inputs only.
+/// The `--canvas` and `--ui-language` options of `render`, using original synthetic inputs only.
 @Suite(.serialized) struct CanvasOptionTests {
     @Test func iphoneCanvasHasThePublishedAspectRatioAndTheMeasuredLayoutWidth() {
         let canvas = LyricsCanvas.iphone
@@ -30,6 +30,11 @@ import LyricsScreenCore
         #expect(LyricsCanvas.selected(reelsSafeArea: false, iphone: true, environment: native) == .native)
     }
 
+    @Test func creditsLabelFollowsTheUserInterfaceLanguage() {
+        #expect(LocalScene.defaultCreditsLabel(uiLanguage: "en") == "Written By:")
+        #expect(LocalScene.defaultCreditsLabel(uiLanguage: "ja") == "作成:")
+    }
+
     @Test func optionsAreValidatedBeforeAnyWork() throws {
         let f = try CommandFixture()
         defer { f.remove() }
@@ -38,6 +43,7 @@ import LyricsScreenCore
         let base = ["render", audio, lyrics, "-o", f.path("v.mp4")]
         let cases: [([String], String)] = [
             (["--canvas", "square"], "--canvas takes video or iphone"),
+            (["--ui-language", "fr"], "--ui-language takes en or ja"),
             (["--canvas", "iphone", "--safe-area", "reels"], "cannot be combined"),
         ]
         for (extra, message) in cases {
@@ -46,7 +52,7 @@ import LyricsScreenCore
         }
         #expect(!FileManager.default.fileExists(atPath: f.path("v.mp4")))
         let help = try f.run(["render", "--help"])
-        #expect(help.stdout.contains("--canvas video|iphone"))
+        #expect(help.stdout.contains("--canvas video|iphone") && help.stdout.contains("--ui-language en|ja"))
     }
 
     @Test func iphoneRenderExportsTheStandardSize() throws {
@@ -54,7 +60,7 @@ import LyricsScreenCore
         defer { f.remove() }
         let result = try f.run(
             [
-                "render", try f.wav(), try f.lrc(), "-o", f.path("v.mp4"), "--canvas", "iphone",
+                "render", try f.wav(), try f.lrc(), "-o", f.path("v.mp4"), "--canvas", "iphone", "--ui-language", "ja",
                 "--report", f.path("r.json"),
             ])
         #expect(result.status == 0, "\(result.stderr)")

@@ -31,10 +31,11 @@ enum Render {
               --canvas video|iphone     Frame: video is the 9:16 layout; iphone fills 1206x2622, the screen aspect ratio
                                         of the iPhone 18 Pro (published specification; not with --safe-area reels)
                                         (default: video)
+              --ui-language en|ja       Language of the credits label (default: en)
               --no-marquee              Keep an overflowing title static
               --no-gaps                 Omit the instrumental-gap indicator
               --credits TEXT            Songwriters shown after the last line (default: a "Written by:" line in plain lyrics)
-              --credits-label TEXT      Label before the songwriters (default: "Written By:"; "作成:" on a Japanese device)
+              --credits-label TEXT      Label before the songwriters (default: "Written By:", or "作成:" with --ui-language ja)
               --keep-ad-libs            Keep vocable-only lines that cannot be timed
               --language en|ja          Language of untimed lyrics (default: en)
           -j, --jobs N                  Parallel rendering workers (default: processor count)
@@ -64,7 +65,7 @@ enum Render {
             arguments,
             valued: [
                 "output", "title", "artist", "artwork", "background", "controls", "safe-area", "jobs", "report",
-                "credits", "credits-label", "language", "canvas",
+                "credits", "credits-label", "language", "canvas", "ui-language",
             ],
             flags: ["help", "force", "no-marquee", "no-gaps", "keep-ad-libs", "fast", "quiet", "verbose"],
             short: ["o": "output", "j": "jobs", "h": "help", "q": "quiet", "v": "verbose"])
@@ -95,6 +96,10 @@ enum Render {
         }
         guard canvasName == "video" || safeArea == "none" else {
             throw UsageError(message: "--safe-area reels cannot be combined with --canvas iphone")
+        }
+        let uiLanguage = options.values["ui-language"] ?? "en"
+        guard ["en", "ja"].contains(uiLanguage) else {
+            throw UsageError(message: "--ui-language takes en or ja")
         }
         let language = try Align.language(options)
         let jobs = options.values["jobs"].map { Int($0) ?? 0 } ?? max(1, ProcessInfo.processInfo.activeProcessorCount)
@@ -227,7 +232,7 @@ enum Render {
                 lyrics: lyrics, audio: audio, artwork: artwork?.image ?? PlaceholderArtwork.image(),
                 highlighting: .enabled, presentation: presentation,
                 title: title, artist: artist, credits: credits,
-                creditsLabel: options.values["credits-label"] ?? "Written By:",
+                creditsLabel: options.values["credits-label"] ?? LocalScene.defaultCreditsLabel(uiLanguage: uiLanguage),
                 placeholderArtwork: artwork == nil)
         } catch let error as InputError { throw Failure(message: "\(lyricsURL.relativePath): \(error)") }
 

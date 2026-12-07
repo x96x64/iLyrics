@@ -58,6 +58,9 @@ public struct LocalPresentation: Sendable {
 /// A lyrics scene: paragraph focus, timing, and presentation for one recording.
 public final class LocalScene {
     static let wrapLimit = "Paragraph wraps to more than eight lines"
+    /// The default label before the songwriters for the `--ui-language` values `en` and `ja`.
+    public static func defaultCreditsLabel(uiLanguage: String) -> String { uiLanguage == "ja" ? "作成:" : "Written By:" }
+
     /// Whether a paragraph of untimed text fits the screen's eight rows on `canvas`, checked before any alignment.
     public static func fits(_ text: String, canvas: LyricsCanvas) -> Bool {
         let japanese = text.unicodeScalars.contains {
