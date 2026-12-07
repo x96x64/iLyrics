@@ -27,40 +27,40 @@
       "code": "es", "name": "Spanish", "script": "Latin", "direction": "ltr",
       "fill_unit": "word", "segmentation": "whitespace",
       "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; ES to EN lyrics translation reported for iOS 26"},
-      "ilyrics_status": "planned",
-      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "ilyrics_status": "experimental",
+      "models": [{"id": "facebook/wav2vec2-base-960h", "license": "Apache-2.0 (unverified in this study)", "status": "used by ilyrics --language es after folding letters to the English alphabet"}, {"id": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
       "fixture": {"text": "una ventana tranquila guarda la luz", "synthetic": true}
     },
     {
       "code": "fr", "name": "French", "script": "Latin", "direction": "ltr",
       "fill_unit": "word", "segmentation": "cfstringtokenizer-word",
       "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found; FR to EN translation reported for iOS 27"},
-      "ilyrics_status": "planned",
-      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-french", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "ilyrics_status": "experimental",
+      "models": [{"id": "facebook/wav2vec2-base-960h", "license": "Apache-2.0 (unverified in this study)", "status": "used by ilyrics --language fr after folding letters to the English alphabet"}, {"id": "jonatasgrosman/wav2vec2-large-xlsr-53-french", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
       "fixture": {"text": "une fenêtre calme garde la lumière", "synthetic": true}
     },
     {
       "code": "de", "name": "German", "script": "Latin", "direction": "ltr",
       "fill_unit": "word", "segmentation": "whitespace",
       "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
-      "ilyrics_status": "planned",
-      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-german", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "ilyrics_status": "experimental",
+      "models": [{"id": "facebook/wav2vec2-base-960h", "license": "Apache-2.0 (unverified in this study)", "status": "used by ilyrics --language de after folding letters to the English alphabet"}, {"id": "jonatasgrosman/wav2vec2-large-xlsr-53-german", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
       "fixture": {"text": "ein stilles Fenster hält das Licht", "synthetic": true}
     },
     {
       "code": "it", "name": "Italian", "script": "Latin", "direction": "ltr",
       "fill_unit": "word", "segmentation": "cfstringtokenizer-word",
       "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
-      "ilyrics_status": "planned",
-      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-italian", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "ilyrics_status": "experimental",
+      "models": [{"id": "facebook/wav2vec2-base-960h", "license": "Apache-2.0 (unverified in this study)", "status": "used by ilyrics --language it after folding letters to the English alphabet"}, {"id": "jonatasgrosman/wav2vec2-large-xlsr-53-italian", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
       "fixture": {"text": "una finestra calma tiene la luce", "synthetic": true}
     },
     {
       "code": "pt", "name": "Portuguese", "script": "Latin", "direction": "ltr",
       "fill_unit": "word", "segmentation": "whitespace",
       "apple_word_sync": {"evidence": "unknown", "source": "no per-language Apple statement found"},
-      "ilyrics_status": "planned",
-      "models": [{"id": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
+      "ilyrics_status": "experimental",
+      "models": [{"id": "facebook/wav2vec2-base-960h", "license": "Apache-2.0 (unverified in this study)", "status": "used by ilyrics --language pt after folding letters to the English alphabet"}, {"id": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese", "license": "Apache-2.0 (unverified in this study)", "status": "candidate"}],
       "fixture": {"text": "uma janela calma guarda a luz", "synthetic": true}
     },
     {

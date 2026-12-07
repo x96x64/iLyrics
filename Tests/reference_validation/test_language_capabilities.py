@@ -17,9 +17,12 @@ class LanguageCapabilityTests(unittest.TestCase):
 
     def test_current_support_matches_the_command_line(self):
         usable = {c for c, e in self.entries.items() if e['ilyrics_status'] in ('supported', 'experimental')}
-        self.assertEqual(usable, {'en', 'ja'})
+        self.assertEqual(usable, {'en', 'ja', 'es', 'fr', 'de', 'it', 'pt'})
         self.assertEqual(self.entries['en']['ilyrics_status'], 'supported')
         self.assertEqual(self.entries['ja']['ilyrics_status'], 'experimental')
+        for code in ('es', 'fr', 'de', 'it', 'pt'):
+            self.assertEqual(self.entries[code]['ilyrics_status'], 'experimental')
+            self.assertEqual(self.entries[code]['models'][0]['id'], 'facebook/wav2vec2-base-960h')
 
     def test_no_language_claims_confirmed_apple_sync_without_a_source(self):
         confirmed = {c for c, e in self.entries.items() if e['apple_word_sync']['evidence'] == 'confirmed'}
