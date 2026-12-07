@@ -4,7 +4,7 @@
 
 Current reference for iLyrics 1.5.0. The command is installed from PyPI, the only distribution channel (see the README), or built from source. `render`, `align`, `models`, and `doctor` are implemented, and the weightless model templates are distributed under `share/ilyrics/templates`. The command design was approved on October 11, 2026. The interface follows established tools such as ripgrep, fd, bat, GitHub CLI, Git, FFmpeg, and yt-dlp: one executable, verb subcommands, positional inputs, `-o` for the output, progress on standard error, and quiet machine-readable results on request.
 
-The October 11 design initially recorded template distribution as pending; completion was documented on October 13. See [Model Template Distribution](measurements.md#inputs-models-and-distribution) and the [roadmap's Stage 1 completion record](roadmap-to-stable.md#stage-1-experimental-source-release) for that history.
+The October 11 design initially recorded template distribution as pending; completion was documented on October 13. See [Inputs, Models and Distribution](measurements.md#inputs-models-and-distribution) and the [roadmap's Stage 1 completion record](roadmap-to-stable.md#stage-1-experimental-source-release) for that history.
 
 ## Synopsis
 
@@ -55,7 +55,7 @@ Two issues have been observed: backing cues sometimes disappear late or unevenly
 
 For plain-text alignment in `align` or `render`, existing recognition of parenthesized backing phrases, including parentheses-only lines, produces one nonfatal warning on standard error per invocation. It states that the feature is experimental, unverified, and unsupported and recommends excluding such chorus text. It does not quote lyrics or paths. It appears in every mode, including `--quiet`, which hides only progress and informational output. Section labels, ordinary lead lines, vocables, and timed formats do not trigger it. Chorus-only ordinary lines remain accepted without automatic vocal-role detection. The warning changes no option, exit status, alignment decision, or output.
 
-Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vocable-only lines were aligned correctly in the [third English qualification](measurements.md#alignment-accuracy); the sample was small and excluded from the main scored-line denominator. This does not establish broader chorus accuracy. Vocables without supported timing may be omitted; `--keep-ad-libs` retains them without guaranteeing accurate timing.
+Vocable-only lines such as "ooh" and "na-na" remain usable. All nine observed vocable-only lines were aligned correctly in the [alignment accuracy record](measurements.md#alignment-accuracy); the sample was small and excluded from the main scored-line denominator. This does not establish broader chorus accuracy. Vocables without supported timing may be omitted; `--keep-ad-libs` retains them without guaranteeing accurate timing.
 
 ## Options
 
@@ -109,4 +109,4 @@ If a process ends during replacement, the next installation or removal recovers 
 
 ## Rights
 
-SF Symbols are resolved at runtime from the user's Mac and never bundled, as recorded in [SF Symbols Rights Assessment](sf-symbols-rights-assessment.md). The README states that Apple's terms do not expressly license SF Symbols in exported videos; the command does not repeat this notice on every run. Model weights are downloaded from their publishers and rebuilt locally ([Native Model Installation and Decoding](measurements.md#inputs-models-and-distribution)).
+SF Symbols are resolved at runtime from the user's Mac and never bundled, as recorded in [SF Symbols Rights Assessment](sf-symbols-rights-assessment.md). The README states that Apple's terms do not expressly license SF Symbols in exported videos; the command does not repeat this notice on every run. Model weights are downloaded from their publishers and rebuilt locally ([Inputs, Models and Distribution](measurements.md#inputs-models-and-distribution)).
