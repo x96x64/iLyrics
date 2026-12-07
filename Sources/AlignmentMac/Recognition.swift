@@ -103,11 +103,16 @@ public func alignLyricsWithEvidence(
     neighbourAcceptance: Bool = false, language: LyricLanguage = .english,
     boundaryPenalty: Double? = nil
 ) throws -> (rows: [LineAlignment], evidence: AlignmentEvidence) {
+    let profile = language.profile
     let source = try LyricSource(lyrics)
-    let targets =
-        language == .japanese
-        ? try japaneseTextTargets(source, vocabulary: Set(model.vocabulary.keys), words: JapaneseReadings.words)
-        : try textTargets(source)
+    let targets: TextTargets
+    switch profile.segmentation {
+    case .whitespaceWords:
+        targets = try textTargets(source)
+    case .morphologicalReadings:
+        targets = try japaneseTextTargets(
+            source, vocabulary: Set(model.vocabulary.keys), words: JapaneseReadings.words)
+    }
     guard targets.tokens.allSatisfy({ model.vocabulary[$0] != nil }) else {
         throw AlignmentError.invalid("Text cannot be represented by the recognition model")
     }
@@ -128,15 +133,21 @@ public func alignLyricsWithEvidence(
         vocabulary: model.vocabulary, blank: model.blank)
     let activity = try VocalRules.activity(vocals)
     VocalRules.apply(&rows, level: activity.level, reference: activity.reference, neighbours: neighbourAcceptance)
-    if language != .japanese {
+    switch profile.gapRules {
+    case .wordSegments:
         SegmentalPlacement.replace(
             &rows, source: source, emissions: emissions, targets: targets, vocabulary: model.vocabulary,
             blank: model.blank, level: activity.level, reference: activity.reference)
+    case .japaneseUnits:
+        break
     }
     // Japanese acoustic scores on sung vocals are far below the English acceptance thresholds, yet the forced path is
     // usually well placed (maintainer review of the POPS evaluation, 2026-10-15), so every complete forced proposal
     // is accepted; word timing is kept only when it lies inside the line.
-    if language == .japanese {
+    switch profile.acceptance {
+    case .acousticRules:
+        break
+    case .acceptForcedProposals:
         for i in rows.indices where rows[i].estimate == nil && rows[i].proposal != nil {
             rows[i].estimate = rows[i].proposal
             let line = rows[i].proposal!
@@ -146,6 +157,11 @@ public func alignLyricsWithEvidence(
             }
             rows[i].wordEstimates = valid ? words : nil
         }
+    }
+    switch profile.gapRules {
+    case .wordSegments:
+        break
+    case .japaneseUnits:
         for i in rows.indices {
             VocalRules.refineJapanese(&rows[i])
         }
@@ -154,7 +170,7 @@ public func alignLyricsWithEvidence(
         rows,
         AlignmentEvidence(
             emissions: emissions, level: activity.level, reference: activity.reference,
-            vocabulary: model.vocabulary, blank: model.blank, japanese: language == .japanese)
+            vocabulary: model.vocabulary, blank: model.blank, japanese: profile.gapRules == .japaneseUnits)
     )
 }
 

@@ -69,8 +69,12 @@ enum Align {
         console.detail("  Decoded in \(elapsed(decodedAt.timeIntervalSince(started)))")
         let models = try await Models.ready(console)
         // Japanese shares the separation model and adds its own recognition model, installed on first use.
+        let profile = language.profile
         var recognizer = (model: models.recognizer, vocabulary: models.vocabulary)
-        if language == .japanese {
+        switch profile.recognizer {
+        case .english:
+            break
+        case .japanese:
             let templates = try Models.templates()
             if let found = try InstalledModels.existingJapanese(in: Models.directory, templates: templates) {
                 recognizer = (found.recognizer, found.vocabulary)
@@ -88,9 +92,16 @@ enum Align {
         // Inference can load weights lazily. Keep installation and removal outside the complete consumption window.
         let cacheLock = try ModelCacheLock(Models.directory, shared: true)
         defer { withExtendedLifetime(cacheLock) {} }
+        let languageModelPresent: Bool
+        switch profile.recognizer {
+        case .english:
+            languageModelPresent = true
+        case .japanese:
+            languageModelPresent =
+                try InstalledModels.existingJapanese(in: Models.directory, templates: Models.templates()) != nil
+        }
         guard try InstalledModels.existing(in: Models.directory, templates: Models.templates()) != nil,
-            try language != .japanese
-                || InstalledModels.existingJapanese(in: Models.directory, templates: Models.templates()) != nil
+            languageModelPresent
         else {
             throw Failure(message: "alignment models changed before use; run the command again")
         }
@@ -205,7 +216,7 @@ enum Align {
         }
         // Readings from the system tokenizer can change between macOS versions, so the ones used are recorded.
         var readings = [[String: Any]]()
-        if language == .japanese {
+        if profile.segmentation == .morphologicalReadings {
             let source = try LyricSource(Data(normalized.text.utf8))
             let vocabulary = Set(model.vocabulary.keys)
             for line in source.lines {
@@ -229,8 +240,8 @@ enum Align {
                 "alignment": alignedAt.timeIntervalSince(separatedAt),
             ],
         ]
-        if language == .japanese {
-            report["language"] = "ja"
+        if profile.segmentation == .morphologicalReadings {
+            report["language"] = language.rawValue
             report["readings"] = readings
         }
         return Result(
@@ -254,7 +265,7 @@ enum Align {
         }
         let lines = normalized.text.components(separatedBy: "\n").filter { !$0.isEmpty }
         // Japanese lines are checked while their alignment units are formed.
-        for (k, line) in lines.enumerated() where language == .english {
+        for (k, line) in lines.enumerated() where language.profile.segmentation == .whitespaceWords {
             guard let c = unsupportedCharacter(in: line) else { continue }
             let number = k < normalized.sourceLines.count ? normalized.sourceLines[k] : k + 1
             let code = c.unicodeScalars.map { String(format: "U+%04X", $0.value) }.joined(separator: " ")
