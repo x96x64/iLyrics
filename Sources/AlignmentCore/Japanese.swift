@@ -4,6 +4,11 @@ import Foundation
 public enum LyricLanguage: String, Sendable, CaseIterable {
     case english = "en"
     case japanese = "ja"
+    case spanish = "es"
+    case french = "fr"
+    case german = "de"
+    case italian = "it"
+    case portuguese = "pt"
 }
 
 /// One display span of a Japanese lyric line that receives its own timing.

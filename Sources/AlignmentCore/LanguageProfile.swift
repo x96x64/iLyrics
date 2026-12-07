@@ -48,6 +48,16 @@ public struct LanguageProfile: Equatable, Sendable {
         case japaneseUnits
     }
 
+    /// How digits in a lyric line are aligned.
+    public enum Numbers: String, Sendable {
+        /// Supported number forms are aligned as the English words that `SpokenNumbers` gives for them.
+        case englishWords
+        /// A run of digits that the recognition model knows is aligned digit by digit.
+        case recognizerDigits
+        /// Digits are rejected, and the lyrics must spell each number as it is sung.
+        case spelledOut
+    }
+
     public let language: LyricLanguage
     public let fillUnit: FillUnit
     public let segmentation: Segmentation
@@ -55,6 +65,7 @@ public struct LanguageProfile: Equatable, Sendable {
     public let recognizer: Recognizer
     public let acceptance: Acceptance
     public let gapRules: GapRules
+    public let numbers: Numbers
 }
 
 extension LyricLanguage {
@@ -64,11 +75,18 @@ extension LyricLanguage {
         case .english:
             LanguageProfile(
                 language: self, fillUnit: .word, segmentation: .whitespaceWords, direction: .leftToRight,
-                recognizer: .english, acceptance: .acousticRules, gapRules: .wordSegments)
+                recognizer: .english, acceptance: .acousticRules, gapRules: .wordSegments, numbers: .englishWords)
         case .japanese:
             LanguageProfile(
                 language: self, fillUnit: .grapheme, segmentation: .morphologicalReadings, direction: .leftToRight,
-                recognizer: .japanese, acceptance: .acceptForcedProposals, gapRules: .japaneseUnits)
+                recognizer: .japanese, acceptance: .acceptForcedProposals, gapRules: .japaneseUnits,
+                numbers: .recognizerDigits)
+        case .spanish, .french, .german, .italian, .portuguese:
+            // These languages have no recognition model of their own yet. Their words are folded to the English
+            // model's alphabet and aligned by it, so timing can be less accurate than for English lyrics.
+            LanguageProfile(
+                language: self, fillUnit: .word, segmentation: .whitespaceWords, direction: .leftToRight,
+                recognizer: .english, acceptance: .acousticRules, gapRules: .wordSegments, numbers: .spelledOut)
         }
     }
 }

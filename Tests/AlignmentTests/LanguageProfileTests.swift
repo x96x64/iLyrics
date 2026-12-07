@@ -14,6 +14,7 @@ struct LanguageProfileTests {
         #expect(profile.recognizer == .english)
         #expect(profile.acceptance == .acousticRules)
         #expect(profile.gapRules == .wordSegments)
+        #expect(profile.numbers == .englishWords)
     }
 
     @Test func japaneseKeepsTheReadingPipeline() {
@@ -25,6 +26,25 @@ struct LanguageProfileTests {
         #expect(profile.recognizer == .japanese)
         #expect(profile.acceptance == .acceptForcedProposals)
         #expect(profile.gapRules == .japaneseUnits)
+        #expect(profile.numbers == .recognizerDigits)
+    }
+
+    /// Spanish, French, German, Italian and Portuguese are aligned by the English model after their letters are
+    /// folded, so they share the English word pipeline but must spell numbers out, because `SpokenNumbers` reads
+    /// digits as English words.
+    @Test func latinLanguagesUseTheEnglishModelWithSpelledOutNumbers() {
+        let languages: [LyricLanguage] = [.spanish, .french, .german, .italian, .portuguese]
+        #expect(languages.map(\.rawValue) == ["es", "fr", "de", "it", "pt"])
+        for language in languages {
+            let profile = language.profile
+            #expect(profile.fillUnit == .word)
+            #expect(profile.segmentation == .whitespaceWords)
+            #expect(profile.direction == .leftToRight)
+            #expect(profile.recognizer == .english)
+            #expect(profile.acceptance == .acousticRules)
+            #expect(profile.gapRules == .wordSegments)
+            #expect(profile.numbers == .spelledOut)
+        }
     }
 
     @Test func everyProfileNamesItsLanguage() {

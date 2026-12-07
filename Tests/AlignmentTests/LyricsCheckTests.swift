@@ -20,6 +20,14 @@ extension LyricsTextTests {
         #expect(unsupportedCharacter(in: "Привет") == "П")
     }
 
+    /// Without English number reading, every digit is reported, while folded Latin letters are still accepted.
+    @Test func digitsAreRejectedWhenNumbersMustBeSpelledOut() {
+        #expect(unsupportedCharacter(in: "Tengo 40 años", spokenNumbers: false) == "4")
+        #expect(unsupportedCharacter(in: "à 3:00", spokenNumbers: false) == "3")
+        #expect(unsupportedCharacter(in: "Tengo cuarenta años", spokenNumbers: false) == nil)
+        #expect(unsupportedCharacter(in: "Die Straße, l'amour, coração", spokenNumbers: false) == nil)
+    }
+
     @Test func latinLettersWithoutDecompositionAreFolded() throws {
         #expect(foldLatin("Straße STRAẞE") == "Strase STRASE")
         #expect(foldLatin("cœur Œuvre ætas Ærø łódź ðþ") == "ceur Euvre etas Ero lodz dt")

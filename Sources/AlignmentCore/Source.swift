@@ -83,12 +83,13 @@ public func canonical(_ text: String) throws -> String {
     return result
 }
 
-/// The first character of a lyric line that alignment cannot use, or nil. English alignment accepts ASCII letters,
-/// Latin letters with diacritics (folded for alignment), apostrophes, punctuation, and whitespace; digits, letters of
-/// other scripts, and symbols such as $ or + are rejected so that the user can be told exactly what to change.
-public func unsupportedCharacter(in line: String) -> Character? {
+/// The first character of a lyric line that alignment cannot use, or nil. Alignment with the English model accepts
+/// ASCII letters, Latin letters with diacritics (folded for alignment), apostrophes, punctuation, and whitespace;
+/// digits, letters of other scripts, and symbols such as $ or + are rejected so that the user can be told exactly
+/// what to change. With `spokenNumbers` false, every digit is rejected.
+public func unsupportedCharacter(in line: String, spokenNumbers: Bool = true) -> Character? {
     // Supported numbers are checked in their spoken form; any digit left over belongs to an unsupported form.
-    for character in SpokenNumbers.expand(line) {
+    for character in spokenNumbers ? SpokenNumbers.expand(line) : line {
         for scalar in character.unicodeScalars {
             let folded = foldLatin(String(scalar)).unicodeScalars.first!
             if folded.isASCII, folded.properties.isAlphabetic { continue }
