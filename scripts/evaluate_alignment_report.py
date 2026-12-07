@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score `ilyrics align` reports for the preview qualification (docs/reports/preview-qualification-procedure.md).
+"""Score `ilyrics align` reports for the preview qualification (docs/measurements.md).
 
   evaluate_alignment_report.py jamendo REPORT.json LINES.csv WORDS.csv
   evaluate_alignment_report.py musdb-input SECTIONS.txt LYRICS.txt
@@ -7,7 +7,7 @@
   evaluate_alignment_report.py musdb-revised REPORT.json SECTIONS.txt
   evaluate_alignment_report.py jamendopp REPORT.json LYRICS.txt WORDS.csv
 
-`musdb-revised` applies docs/reports/revised-preview-criteria.md: vocable-only sections are excluded from scoring and
+`musdb-revised` applies docs/measurements.md: vocable-only sections are excluded from scoring and
 reported separately.
 
 Outputs JSON numbers only; lyric text is read for matching and never printed.
@@ -170,7 +170,7 @@ def musdb(report_path, sections_path, revised=False):
 
 
 def jamendopp(report_path, lyrics_path, words_path):
-    """Third qualification (docs/reports/third-preview-qualification-procedure.md): line intervals from word timing."""
+    """Third qualification (docs/measurements.md): line intervals from word timing."""
     report = load_report(report_path)
     words = [(float(r['word_start']) * US, float(r['word_end']) * US) for r in csv.DictReader(open(words_path))]
     lines, cursor = [], 0

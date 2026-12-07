@@ -1,5 +1,5 @@
 """Visual qualification of focus motion, word fill, the gap indicator, and inactive lines
-(docs/reports/visual-qualification-plan.md), by comparing each held-out capture with iLyrics's rendering of the same
+(docs/measurements.md), by comparing each held-out capture with iLyrics's rendering of the same
 song (render_heldout.sh) on a common song clock.
 
 The capture's song clock starts when its transport symbol changes from play to pause (qualify_autohide.py); the

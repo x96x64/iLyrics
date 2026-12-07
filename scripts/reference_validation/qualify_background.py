@@ -1,4 +1,4 @@
-"""Visual qualification of the background (docs/reports/visual-qualification-plan.md).
+"""Visual qualification of the background (docs/measurements.md).
 
 Compares each held-out capture with iLyrics's background for the same artwork, using the phase-independent block
 statistics of background.py: mean CIELAB colour (CIEDE2000 difference, threshold 6) and spatial lightness spread sL

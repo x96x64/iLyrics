@@ -5,7 +5,7 @@ import Foundation
 /// The global CTC path is likelihood-optimal, but in sustained or repeated material (choir vamps, layered refrains)
 /// the recognizer emits blank for most frames, so the path attaches a line's characters to scattered stray peaks, a
 /// line stretches over several seconds, and the error carries through every following repeated line until a firm
-/// line resets it (docs/reports/repeated-section-diagnosis.md). Lines with none of the repetition or weakness flags
+/// line resets it (docs/measurements.md). Lines with none of the repetition or weakness flags
 /// are firm anchors. Each maximal run of other lines between two firm lines is re-placed by a dynamic program over
 /// line boundaries on a coarse frame grid. A line's score is its forced CTC log-likelihood inside the segment, less a
 /// squared log-ratio penalty from its expected duration, and the gaps between lines cost a little where the vocal

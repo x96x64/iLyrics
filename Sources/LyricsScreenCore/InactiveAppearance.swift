@@ -10,7 +10,7 @@ public struct InactiveAppearance: Equatable, Sendable {
 /// Distance-dependent appearance of lines that do not hold focus, for every script.
 ///
 /// Native Music on iPhone (iOS 27.2.1, reference-private measurements summarized in
-/// docs/reports/interlude-and-inactive-line-rendering.md) blurs and dims a line by its signed distance from the
+/// docs/measurements.md) blurs and dims a line by its signed distance from the
 /// focused line. A layout pixel equals a native recording pixel at the same relative layout (the lyric font size is
 /// 103.25 layout px in both), so the constants below are in layout pixels as measured by same-line matching: the sharp
 /// active crop of a line, re-blurred, fitted to the crop of the same line while inactive. The opacities were calibrated

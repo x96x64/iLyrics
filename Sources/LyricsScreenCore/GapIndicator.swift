@@ -3,11 +3,11 @@ import TimelineCore
 
 /// Three-dot instrumental-gap indicator, evaluated from elapsed media time within a supplied gap.
 ///
-/// Fill and unlit level were fitted to three iPhone 16 recordings on iOS 27.0.1 (docs/reports/gap-indicator.md); the
+/// Fill and unlit level were fitted to three iPhone 16 recordings on iOS 27.0.1 (docs/measurements.md); the
 /// pulse range and phase, the linear fades and the exit shrink were measured on seven iPhone 16 recordings on
-/// iOS 27.2.1 (docs/reports/gap-indicator-remeasurement.md, docs/reference-data/gap-indicator.json), and
+/// iOS 27.2.1 (docs/measurements.md, docs/reference-data/gap-indicator.json), and
 /// the entry delay, the exit timing and the fill timing were measured again in
-/// docs/reports/interlude-and-inactive-line-rendering.md. Dots appear `delay` seconds after the gap begins (an opening
+/// docs/measurements.md. Dots appear `delay` seconds after the gap begins (an opening
 /// gap already shows them), fill in order so that the third dot is full `lead` seconds before the dots vanish, and
 /// vanish `exitLead` seconds before the gap end after a linear fade, while the group pulses between 1 - 2 * amplitude
 /// and 1 of its largest size. The pulse period varies by song and within a song, 4.3-5.7 s; `period` is a median
@@ -72,7 +72,7 @@ public struct GapIndicator: Equatable, Sendable {
     /// 0.18, 0.05 and 0.02 at 0.1, 0.167, 0.2, 0.3 and 0.35 s after the start are matched to within 0.03 by 0.0625 s.
     public static let exitTau = 0.0625
     /// Time constant of the critically damped scroll that enters a gap. Fitted to the rows below the gap in 13 native
-    /// entries (iOS 27.2.1): 0.060 to 0.066 s, equal to the exit constant; see docs/reports/interlude-entry-motion.md.
+    /// entries (iOS 27.2.1): 0.060 to 0.066 s, equal to the exit constant; see docs/measurements.md.
     public static let entryTau = 0.0625
     /// Measured native geometry (iOS 27.2.1): the largest diameter, the center spacing at the largest and smallest
     /// pulse, the fixed middle-dot center x, and the focused center y.

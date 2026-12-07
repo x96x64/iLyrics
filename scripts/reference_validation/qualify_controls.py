@@ -1,7 +1,7 @@
-"""Visual qualification of control symbol positions (docs/reports/visual-qualification-plan.md).
+"""Visual qualification of control symbol positions (docs/measurements.md).
 
 Measures the ink-bounds centre of each plain control symbol in the held-out paused screenshots with the method of
-docs/reports/control-symbols.md (a fixed window around the measured centre, thresholded 70 code values above its
+docs/measurements.md (a fixed window around the measured centre, thresholded 70 code values above its
 20th-percentile luminance) and compares it with the centre that iLyrics aligns each symbol's ink bounds to.
 Threshold: 3 native pixels. Prints numbers only. Usage: qualify_controls.py SCREENSHOT.PNG [...]
 """

@@ -26,7 +26,7 @@ public struct ControlSymbol: Equatable, Sendable {
     public let knockout: Bool
 }
 
-/// Existing controls fit eight private iPhone 16 screenshots (docs/reports/control-symbols.md).
+/// Existing controls fit eight private iPhone 16 screenshots (docs/measurements.md).
 /// More uses permitted development recordings; measured ink extents vary by at most one pixel.
 /// The Sing glyph has no public symbol equivalent; `music.mic` is a disclosed approximation.
 public enum ControlSymbols {

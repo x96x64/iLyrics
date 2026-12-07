@@ -98,10 +98,10 @@ public struct ArtworkBackground: Equatable, Sendable {
         return total / Double(n)
     }
 
-    /// Current parameter set; see docs/reports/artwork-background.md for its provenance.
+    /// Current parameter set; see docs/measurements.md for its provenance.
     /// Appearance from docs/reference-data/background/fit.json (fold "all"); orbit and rotation refitted to
     /// paused-playback recordings with matched durations (docs/reference-data/background/motion.json).
-    /// Spread adaptation fitted on development captures A to D (docs/reports/background-spread-adaptation.md).
+    /// Spread adaptation fitted on development captures A to D (docs/measurements.md).
     public static let fitted = try! ArtworkBackground(
         scale: 1.385, orbit: 0.0865, orbitRate: 0.1233, rotationRate: -0.0259,
         blur: 100.0, saturation: 4.898, gain: 0.3971, gradient: 0.4239, lift: 0.2212, chromaHalf: 7.83,

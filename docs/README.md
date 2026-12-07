@@ -14,6 +14,6 @@ Start with the [README](../README.md) for installation, a quick start, and the k
 - [SF Symbols and System Font Rights Assessment](sf-symbols-rights-assessment.md): the runtime-only symbol policy
 - [Roadmap to the Stable Release](roadmap-to-stable.md): the preserved release-stage record and its decisions
 
-## Historical Records
+## Evidence Record
 
-The [Technical Planning Study](planning-study.md) is the original architectural baseline, preserved verbatim; it is not the current user reference. The [engineering reports](reports/) record measurements, decisions, and their limitations in the order the work was done, one file per report. They are historical records: later reports supersede earlier conclusions where they say so, and they are not revised afterwards. Commands in older reports refer to development probes that were removed after commit `aba816f`, when the command, then named `ilyric` and now `ilyrics`, replaced them. The [report index](reports/README.md) lists every report with its date, where it states one, and a one-line summary.
+The [Measurement and Decision Record](measurements.md) is the single consolidated record of the evidence behind iLyrics: measured, inferred, synthetic and unknown statements, key constants and open uncertainties. It replaces the former planning study and the per-experiment reports, which were removed and remain available in Git history. Commands in those older documents refer to development probes that were removed when the command, then named `ilyric` and now `ilyrics`, replaced them. The `reference-data` and `alignment-data` directories hold only the files that scripts still read.

@@ -1,4 +1,4 @@
-"""Visual qualification of control auto-hide (docs/reports/visual-qualification-plan.md).
+"""Visual qualification of control auto-hide (docs/measurements.md).
 
 In each held-out capture, finds when playback starts (the transport symbol changes from play to pause) and when the
 lower controls disappear (the transport region loses its ink), at 30 frames per second over the first 20 seconds.

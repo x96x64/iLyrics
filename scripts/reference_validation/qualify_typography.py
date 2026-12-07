@@ -1,4 +1,4 @@
-"""Visual qualification of typography (docs/reports/visual-qualification-plan.md).
+"""Visual qualification of typography (docs/measurements.md).
 
 Samples each held-out capture once per second, recognizes the focused paragraph's lines with the macOS Vision text
 recognizer (LyricsScreenProbe ocr), and compares their wrapping and ink widths with iLyrics's layout of the same

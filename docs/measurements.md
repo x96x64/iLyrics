@@ -1,0 +1,169 @@
+# Measurement and Decision Record
+
+## Purpose and Conventions
+
+This file is the single consolidated record of the evidence behind iLyrics. It keeps only durable conclusions: measured
+facts, key constants, decisions and open uncertainties. Earlier per-experiment reports, the planning study and the
+superseded data sets were removed in favor of this record and remain available in Git history. Each statement carries
+one evidence class: measured (taken from a private capture or a controlled run), inferred (derived from measured
+values), synthetic (an original fixture or a project-chosen constant) or unknown (not established).
+
+Recordings are named by generic identifiers such as `en-sample-1`; the files behind them stay in the ignored
+`reference-private/` directory and are never published. Numbers that were fitted on development captures are
+development estimates, not qualification results, unless a section says otherwise.
+
+## Architecture Decisions
+
+The deterministic architecture is retained: a platform-independent domain and timeline core, and a macOS backend built
+on Core Text, Core Graphics, Core Image and AVFoundation. The renderer evaluates explicit rational timestamps into
+immutable presentation snapshots, so any frame can be reproduced without prior frames. Physical references exposed
+large differences from the first synthetic spike (type size and weight, wrapping, alignment, focus timing and
+background variation), but none that conflicts with deterministic reconstruction. Metal was not needed by any
+measurement and is justified only by a demonstrated bottleneck.
+
+Fidelity is defined against a named device profile, never as pixel identity across devices, system versions and fonts.
+Public Apple documentation establishes the behavior of synchronized lyrics but no numerical typography, motion or
+material parameters (documented fact), so every numerical parameter below comes from captures. Text is shaped as whole
+paragraphs before any timed fill is applied, because splitting words into separately laid-out items changes kerning,
+ligatures and wrapping. Output is a single explicit transform from device points to video pixels.
+
+## Reference Device and Capture Conditions
+
+The empirical reference is an iPhone 16 reported to run iOS 27.0.1 (reported), with Default Display Zoom, text size 4
+of 7, Bold Text, Reduce Motion, Reduce Transparency and Increase Contrast off, Light appearance, and English system
+and Music languages. Its exact build is unknown. Later gap and interlude measurements come from recordings that report
+iOS 27.2.1, also with an unknown build. Native screenshots are 1179 x 2556 pixels and recordings are 1180 x 2556
+pixels. An iPhone 16 Pro canvas, any iPhone 18 Pro geometry and externally researched build metadata are not measured
+geometry.
+
+Videos are rendered on a 1440 x 2560 logical canvas scaled uniformly by 0.75 to 1080 x 1920 (a maintainer-approved
+adaptation, synthetic). Typography wrapping measured on the native geometry does not transfer to this wider layout.
+Instagram Reels crops 51 px from each side of a 1080 x 1920 video on a 1179 x 2556 display (measured on one
+screenshot), which `--safe-area reels` accounts for. Recording clocks must be checked: one capture clock was 0.6 s
+off, which changed the apparent focus lead from 0.30 s to 0.90 s (measured).
+
+## Typography and Layout
+
+A public system-font Core Text model reproduces ordinary Latin ink geometry. Size 104.25 native pixels was selected for
+Latin in every case-exclusion and extraction-sensitivity variant, and size 103.25 for Japanese; both predicted held-out
+states without screenshot-specific adjustment (measured, fitted). Japanese ink-width errors were 0 and +1 native pixel
+on the held-out states. Common-origin vertical residuals remain larger for Latin than for Japanese.
+
+Paragraph spacing between consecutive single-line paragraphs is about 200 px on the native screen; the renderer uses
+75 px between paragraphs (measured on one development capture, replacing a provisional 110 px). Background vocals use
+about 0.7 of the lead size, are not blurred and are lit by their own fill (measured on one recording); iLyrics shows
+them as a secondary line that fills across its lead line's interval (inferred approximation). Songwriter credits behave
+as the lowest line of the list, with focused opacity 0.32 and a first baseline 163 px below the last background-vocal
+baseline (measured on one recording). Native automatic wrapping is not reproduced exactly: 70 of 83 focused paragraphs
+wrapped identically in the held-out comparison, and 116 of 129 lines matched ink width within 6 px.
+
+## Motion and Timing
+
+Native focus moves about 0.90 s before the estimated onset of a line, and lower lines follow with a distance-dependent
+delay (measured on one capture after clock correction). Word fill has a soft edge, a small lift for every sung word and
+extra scale, lift and glow for sustained words (measured); iLyrics limits sustained emphasis to the last word of a line
+that lasts at least 1.5 s and fills lines with unreliable word timing steadily instead (project decisions, synthetic).
+Word fill lagged native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and
+repeats with a period of 13.45 s for a 942 px scroll (measured on one overflowing title).
+
+The three-dot gap indicator fills left to right and completes 2.22 s before the gap ends, with a sinusoidal group
+pulse of +/-11% whose period was 4.0 to 5.1 s and varied by song for an unidentified reason (measured on iOS 27.0.1,
+three gaps, held-out RMSE 0.038 to 0.046 in normalized brightness). On iOS 27.2.1 the entry motion into an interlude
+was measured over 13 entries; the lines below the dots move far less than the earlier model, and the entry delay is
+0.060 to 0.066 s, equal to the exit constant. Control auto-hide happens 3.78 s after playback starts, and the lyrics
+then extend to the bottom edge (measured, within 0.08 s). Latin transitions remain an approximation with residual peaks
+of nine to ten native pixels.
+
+## Background and Appearance
+
+The native Lyrics background is a heavily blurred, moving color field derived from the artwork and darker toward the
+bottom. iLyrics reconstructs it from two enlarged, rotating, orbiting artwork layers, a large Gaussian blur, a
+saturation and gain transfer, a lift term and vertical darkening, all evaluated from explicit time. Drawing the artwork
+itself reproduced the captures better than a color field, so a color field is used only for placeholder artwork. The
+paused background keeps moving; orbit and rotation refitted with matched durations reproduce the paused statistics
+with held-out RMS z of 0.76, 2.16 and 1.45 (measured, fitted). Appearance parameters were fitted on development
+captures and adapted to the artwork's spread; they did not generalize cleanly to a second capture set.
+
+Native Music on iOS 27.2.1 draws no measurable dark drop shadow behind lyrics (darkening beside active lines averaged
+0.1 level against 2.3 levels for the former synthetic shadow), so none is drawn by default. A blur-and-contrast
+transition for inactive Latin lines improved held-out native-to-native diagnostics; native alpha, the exact blur kernel
+and cross-script behavior are unknown. A spatially softened progressive appearance for Japanese improved both
+reverse-recording holdouts; native compositing behavior is unknown.
+
+## Controls and Symbols
+
+Ten control symbols were reproduced by resolving public SF Symbols at runtime with fitted point sizes, weights,
+opacities and ink centers; every rendered ink bound lies within 2 native pixels of the median reference bound (measured
+on eight screenshots). Held-out centers of seven plain control symbols differed by at most 0.5 px. Symbols are resolved
+only on the rendering Mac and are never stored in the repository, as described in
+[the rights assessment](sf-symbols-rights-assessment.md). The top-right More button uses a runtime `ellipsis`
+resolved through public AppKit APIs; publishable fixtures use a project-owned icon.
+
+## Alignment Accuracy
+
+Automatic English alignment uses separated vocals, a wav2vec 2.0 CTC model, complete-sequence forced alignment and
+vocal-activity rules. Development cross-validation over seventeen human-annotated recordings gave 703 correct
+placements among 705 accepted of 777 lines, with a median onset error of 42 ms and a median offset error of 65 ms
+(development estimate). Word onsets derived from the forced character spans had a median error of 42 ms, with 92.6%
+within 200 ms over 4,365 words; dividing a line by character count gave 175 ms and 53.7% (development estimate). The
+locked evaluation on fourteen unseen recordings failed its criteria with the earlier rules: 406 of 637 lines placed
+correctly, 231 unresolved and none displaced.
+
+The final public qualification used 80 unseen JamendoLyrics++ recordings. Every pooled criterion was met: 95.9% of
+3,005 scored lines had an accepted interval overlapping the manual reference, 0.5% were accepted without overlap and
+3.6% were unresolved. Three recordings fell below the 80% per-recording threshold, one because of an unsupported
+apostrophe character, so the locked criteria are narrowly not met (measured). Earlier qualifications on 45 and 96
+recordings failed because acceptance rules left too many lines unresolved; neighbour acceptance raised development
+placement from 87.5% to 93.0% with 1.2% wrong placement.
+
+Japanese alignment with `--language ja` uses a ReazonSpeech wav2vec 2.0 model and accepts every forced alignment. A
+speech-trained XLSR fine-tune recognized too little singing. The result was judged usable by the maintainer after
+reviewing rendered videos on one album; no quantitative criterion was defined or met. Spanish, French, German, Italian
+and Portuguese are aligned by the English model after folding accented letters; their timing is unevaluated (unknown).
+
+## Alignment Limitations and Rejected Approaches
+
+On a private seven-song corpus, spoken introductions start 0.6 to 1.9 s early, repeated choruses with ad-libs absent
+from the lyrics drift several seconds, and short shouted calls are 0.6 to 1.9 s late (measured against a reference with
+an estimated, unapplied -0.35 s offset). In repeated sections the global CTC path is likelihood-optimal and still
+several seconds wrong; re-placing low-confidence runs with a duration prior cut line starts more than 1000 ms off from
+26.2% to 18.7% on three recordings (development heuristic). Attempts to tune placement costs worsened the corpus overall.
+
+Several approaches were measured and rejected. Text-conditioned passage search, multilingual Whisper anchors (correct
+region availability below 90% on every recording), segment-level anchors, separated-vocal Whisper anchors, independent
+acoustic coverage diagnostics and realignment between anchors (one section of 225 improved) did not provide reliable
+verification. A singing detector was not provisioned because its checkpoint license was not established. Unattended
+synchronization is therefore not offered, and timing review remains mandatory.
+
+## Inputs, Models and Distribution
+
+Lyrics acquisition from providers is not part of rendering. The supported inputs are supplied plain text, LRC,
+enhanced LRC, TTML and the strict experimental project format. Music cache acquisition was assessed as a no-go: no
+matching lyric entries were found in the limited view inspected, and conversion rights are unestablished (unknown).
+Backing text without its own interval is shown only while its lead line has focus (a maintainer-directed policy).
+
+Both neural models convert to Core ML with output matching PyTorch and run two to four times faster. The Swift pipeline
+reproduced the Python reference exactly on a five-minute recording (72 of 72 line estimates and 501 of 501 word
+boundaries). The HTDemucs weights carry no license statement, so only weightless templates are distributed under
+`share/ilyrics/templates`; the weights are rebuilt on the user's Mac from the official checkpoint. Performance figures
+are in [How It Works](how-it-works.md).
+
+## Visual Qualification
+
+On six held-out captures and screenshots, controls met every threshold (position, auto-hide delay) and the title marquee
+met its timing thresholds but not its displacement threshold (6.6 px RMS against 2 px). Mean background color was 6.29
+CIEDE2000 against a threshold of 6 and the lightness spread differed by 33% against 20%; a second capture set gave 6.48
+and 35%. Focus delay, word fill median and 90% scroll time were within thresholds, while only 64% of word-fill
+crossings fell within 0.25 s against a required 90%. Gap indicator timing and inactive-line sharpness (10.54 against
+7.40) failed. The visual preset therefore does not meet the approved thresholds (measured).
+
+## Open Uncertainties
+
+The exact iOS build of the reference device is unknown. Native behavior is unmeasured for translations, Sing mode,
+landscape layouts, other languages, inactive-line alpha and blur kernel, cross-script inactive appearance, the opening
+motion of the gap slot, and the cause of the per-song pulse period. Latin and Japanese typography have not been
+compared with the native screen for the wider video layout, and Japanese wrapping is unvalidated.
+
+Alignment quality is unevaluated for Spanish, French, German, Italian and Portuguese, and for anything but the English
+corpora and one Japanese album. No automatic detector verifies lyric correspondence. Locked criteria have never been
+fully met, so every alignment must be reviewed before publication.

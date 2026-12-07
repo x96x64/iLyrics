@@ -53,7 +53,7 @@ This interval is 3.0 to 5.5 seconds. It does not establish that those words were
 
 Some passages are placed less reliably than ordinary sung lines. Spoken introductions, repeated choruses with ad-libs that the lyrics omit, and one-word shouted calls can start from 0.6 s to several seconds away from the recording; repeated choruses are typically flagged `repeated_occurrence_requires_review`, and shouted calls `weak_*`. The `missing_line` warning covers only singing that the recognizer hears as words of the lyrics, so unlisted ad-libs and shouts may pass without a warning.
 
-Check such passages in the report and correct them in the TTML. The figures and rejected remedies are recorded in the [alignment limitations report](reports/alignment-limitations.md), which is based on a private seven-song corpus.
+Check such passages in the report and correct them in the TTML. The figures and rejected remedies are recorded in the [alignment limitations record](measurements.md#alignment-limitations-and-rejected-approaches), which is based on a private seven-song corpus.
 
 ## Correct the TTML
 

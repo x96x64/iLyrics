@@ -76,7 +76,7 @@ public struct FocusSegment: Sendable {
 }
 /// Staggered focus motion: a paragraph laid out below the focus target follows the focus segment
 /// with a delay that grows with its layout distance. Measured on the reference Lyrics screen
-/// (docs/reports/lyrics-motion-timing.md); zero values reproduce rigid motion.
+/// (docs/measurements.md); zero values reproduce rigid motion.
 public struct FocusStagger: Equatable, Sendable {
     public let secondsPerPixel, interceptSeconds, maximumSeconds: Double
     public init(secondsPerPixel: Double, interceptSeconds: Double, maximumSeconds: Double) throws {
@@ -98,7 +98,7 @@ public struct FocusStagger: Equatable, Sendable {
     }
     /// Seconds by which each further paragraph starts later when the focus moves from a line into an interlude. The
     /// onsets of the paragraphs below the gap were 0.10, 0.15, 0.20 and 0.25 s after that of the line that was left
-    /// (13 entries, 3 songs with six or more rows below; iOS 27.2.1, docs/reports/interlude-entry-motion.md): one step
+    /// (13 entries, 3 songs with six or more rows below; iOS 27.2.1, docs/measurements.md): one step
     /// per paragraph, whatever its height, and the first paragraph after the gap counts the dots as one more.
     public static let entryStep = 0.05
     /// Upper bound of the entry delay; the measured onsets reach 0.35 s at the sixth paragraph below the gap.
@@ -126,7 +126,7 @@ public struct LyricsComposition: Sendable {
     /// Ascending layout positions of every paragraph and gap, used to rank a slot below the focus target.
     private let slotPositions: [Double]
     /// When set, a gap's layout slot stays closed until focus reaches the gap, opens while it holds focus,
-    /// and closes again afterwards, so no blank slot is shown in advance (docs/reports/gap-slot-collapse.md).
+    /// and closes again afterwards, so no blank slot is shown in advance (docs/measurements.md).
     public let collapsesGaps: Bool
     private let gapWindows: [(open: Double, close: Double)]
     private let segments: [FocusSegment]
@@ -170,7 +170,7 @@ public struct LyricsComposition: Sendable {
         var enteringFlags = [false]
         for event in sorted.dropFirst() {
             let initial = compiled.last!.evaluate(event.time)
-            // The scroll that leaves an interlude is faster than the default (docs/reports/interlude-and-inactive-line-rendering.md).
+            // The scroll that leaves an interlude is faster than the default (docs/measurements.md).
             let leaving = previousGap && event.gap == nil
             let entering = !previousGap && event.gap != nil
             leavingFlags.append(leaving)

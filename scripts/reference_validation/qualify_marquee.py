@@ -1,4 +1,4 @@
-"""Visual qualification of the title marquee (docs/reports/visual-qualification-plan.md).
+"""Visual qualification of the title marquee (docs/measurements.md).
 
 Tracks the horizontal displacement of the header title in a held-out capture by cross-correlating its column profile
 with the resting title, then compares the start delay, the cycle period, and the displacement curve with iLyrics's

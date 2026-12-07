@@ -21,7 +21,7 @@ public final class ArtworkBackdrop {
     let spread: Double, meanColour: [Double]
 
     /// With `abstract`, the layers draw a colour field derived from the artwork instead of the artwork itself. The
-    /// calibration against the reference captures preferred the artwork itself (docs/reports/background-colour-field.md),
+    /// calibration against the reference captures preferred the artwork itself (docs/measurements.md),
     /// so the field is used only for iLyrics's own placeholder artwork, whose symbol would otherwise show through.
     public init(
         _ model: ArtworkBackground, artwork: CGImage, canvasWidth: Int, canvasHeight: Int, abstract: Bool = false

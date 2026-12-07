@@ -2,7 +2,7 @@ import Foundation
 import TimelineCore
 
 /// Background vocals drawn as a smaller line under their associated paragraph.
-/// Size and offset were measured on the reference capture (docs/reports/background-vocals.md).
+/// Size and offset were measured on the reference capture (docs/measurements.md).
 public struct SecondaryLine: Equatable, Sendable {
     public let text: String
     public let begin, end: Time

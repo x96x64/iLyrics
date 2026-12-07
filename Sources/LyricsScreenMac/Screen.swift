@@ -15,7 +15,7 @@ public final class ScreenRenderer {
     private let tileCache: TileCache
     private let dynamicBackdrop: ArtworkBackdrop?
     /// Optional constant soft lyric shadow. The default is nil: native Music shows no measurable shadow
-    /// (docs/reports/lyric-shadow-measurement.md), and `LyricShadow.candidate` is an opt-in synthetic value.
+    /// (docs/measurements.md), and `LyricShadow.candidate` is an opt-in synthetic value.
     public let lyricShadow: LyricShadow?
     public let icons: ScreenIconSet
     private let symbols = SystemSymbols()

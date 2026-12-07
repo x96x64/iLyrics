@@ -236,7 +236,7 @@ func japaneseWordProposals(
     }
 }
 
-/// Version 2 vocal rules for separated-vocal CTC (docs/reports/separated-vocal-acceptance.md).
+/// Version 2 vocal rules for separated-vocal CTC (docs/measurements.md).
 public enum VocalRules {
     public static let frameMicroseconds = 20000
     public static let onsetActivityDB = 30.0, offsetActivityDB = 20.0
@@ -266,7 +266,7 @@ public enum VocalRules {
 
     /// Version 3 neighbour acceptance: a rejected line whose nearest lines are both accepted by the version 2 evidence,
     /// or one of them is and its similarity is at least this, is accepted when its rate is at most `neighbourRate`
-    /// (docs/reports/neighbour-acceptance.md).
+    /// (docs/measurements.md).
     public static let neighbourSimilarity = 0.05, neighbourRate = 1_000_000
 
     /// Acceptance from separated-stem evidence and activity-refined boundaries (Python `apply_vocal_rules`). With
