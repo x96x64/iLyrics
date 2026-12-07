@@ -26,6 +26,11 @@ enum Align {
         }
         let normalized = NormalizedLyrics(raw)
         try checkLyrics(raw, normalized, name: lyrics.relativePath, language: language)
+        if language != .english, language.profile.recognizer == .english {
+            console.warning(
+                "Synchronization of --language \(language.rawValue) lyrics is experimental: they are aligned by the English recognition model, so review the timing before publishing."
+            )
+        }
         if !normalized.background.isEmpty
             || normalized.dropped.contains(where: { $0.hasSuffix(" (background vocals without a preceding line)") })
         {
@@ -266,15 +271,19 @@ enum Align {
         let lines = normalized.text.components(separatedBy: "\n").filter { !$0.isEmpty }
         // Japanese lines are checked while their alignment units are formed.
         for (k, line) in lines.enumerated() where language.profile.segmentation == .whitespaceWords {
-            guard let c = unsupportedCharacter(in: line) else { continue }
+            let spokenNumbers = language.profile.numbers == .englishWords
+            guard let c = unsupportedCharacter(in: line, spokenNumbers: spokenNumbers) else { continue }
             let number = k < normalized.sourceLines.count ? normalized.sourceLines[k] : k + 1
             let code = c.unicodeScalars.map { String(format: "U+%04X", $0.value) }.joined(separator: " ")
             let advice: String
-            if c.isNumber && c.isASCII {
+            if c.isNumber && c.isASCII && !spokenNumbers {
+                advice = "numbers are not read in --language \(language.rawValue) lyrics; write the number out as it is sung"
+            } else if c.isNumber && c.isASCII {
                 advice =
                     "this way of writing a number is not supported; write it as it is sung, for example 3.5 as three point five"
             } else if c.isLetter || c.isNumber {
-                advice = "only English lyrics can be aligned by default; add --language ja for Japanese lyrics"
+                advice =
+                    "only Latin-script lyrics can be aligned with --language en, es, fr, de, it, or pt; add --language ja for Japanese lyrics"
             } else {
                 advice = "remove it or write it as it is sung"
             }
@@ -294,7 +303,7 @@ enum Align {
     static func language(_ options: Options) throws -> LyricLanguage {
         guard let value = options.values["language"] else { return .english }
         guard let language = LyricLanguage(rawValue: value) else {
-            throw UsageError(message: "--language takes en or ja")
+            throw UsageError(message: "--language takes en, es, fr, de, it, pt, or ja")
         }
         return language
     }
@@ -311,7 +320,7 @@ enum Align {
           -o, --output FILE   Output TTML file (required)
               --force         Replace an existing output
               --keep-ad-libs  Keep vocable-only lines that cannot be timed
-              --language en|ja
+              --language en|es|fr|de|it|pt|ja
                               Language of the lyrics (default: en)
               --fast          GPU and Neural Engine inference; faster but not reproducible
               --report FILE   Write a JSON report of estimates, placements, and timings

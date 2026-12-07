@@ -37,7 +37,8 @@ enum Render {
               --credits TEXT            Songwriters shown after the last line (default: a "Written by:" line in plain lyrics)
               --credits-label TEXT      Label before the songwriters (default: "Written By:", or "作成:" with --ui-language ja)
               --keep-ad-libs            Keep vocable-only lines that cannot be timed
-              --language en|ja          Language of untimed lyrics (default: en)
+              --language en|es|fr|de|it|pt|ja
+                                        Language of untimed lyrics (default: en)
           -j, --jobs N                  Parallel rendering workers (default: processor count)
               --fast                    GPU and Neural Engine alignment; faster but not reproducible
               --report FILE             Write a JSON report of alignment and export

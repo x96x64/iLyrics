@@ -39,6 +39,27 @@ extension CommandSafetyTests {
         #expect(!FileManager.default.fileExists(atPath: f.path("cache")))
     }
 
+    /// Lyrics in a language aligned by the English model must spell numbers out, and other scripts are rejected,
+    /// before any model is accessed. Synthetic text.
+    @Test func latinLanguageLyricsAreCheckedBeforeModelWork() throws {
+        let f = try CommandFixture()
+        defer { f.remove() }
+        _ = try f.wav()
+        _ = try f.write("Tengo 40 años\n", to: "digits.txt")
+        _ = try f.write("Привет\n", to: "cyrillic.txt")
+        let environment = ["ILYRICS_MODELS": f.path("cache"), "ILYRICS_TEMPLATES": f.path("missing-templates")]
+        let cases: [([String], String)] = [
+            (["digits.txt", "--language", "es"], "numbers are not read in --language es lyrics"),
+            (["cyrillic.txt", "--language", "de"], "only Latin-script lyrics can be aligned"),
+        ]
+        for (arguments, message) in cases {
+            let result = try f.run(
+                ["align", "tone.wav", arguments[0], "-o", "out.ttml"] + arguments.dropFirst(), environment: environment)
+            #expect(result.status == 1 && result.stderr.contains(message), "\(result.stderr)")
+            #expect(!FileManager.default.fileExists(atPath: f.path("out.ttml")))
+        }
+    }
+
     @Test func alignmentSafetyErrorsPrecedeFilenameWarningAndLeaveNoOutputs() throws {
         let f = try CommandFixture()
         defer { f.remove() }
