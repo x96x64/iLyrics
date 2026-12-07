@@ -56,8 +56,9 @@ with a baseline 138 internal px below the lead; they are not blurred and are lit
 recording). iLyrics shows them as a secondary line that fills across its lead line's interval (inferred
 approximation). Songwriter credits behave as the lowest line of the list; their first baseline sits 163 px below the
 last background-vocal baseline (observed visually on one recording, not measured numerically), and their focused
-opacity of 0.32 is synthetic, scaled from an already synthetic opacity profile. Native automatic wrapping is not reproduced exactly: 70 of 83 focused paragraphs
-wrapped identically in the held-out comparison, and 116 of 129 lines matched ink width within 6 px.
+opacity of 0.32 is synthetic, scaled from an already synthetic opacity profile. Native automatic wrapping is not
+reproduced exactly: 70 of 83 focused paragraphs wrapped identically in the held-out comparison, and 116 of 129 lines
+matched ink width within 6 px.
 
 ## Motion and Timing
 
@@ -73,9 +74,9 @@ pulse of +/-11% whose period was 4.0 to 5.1 s and varied by song for an unidenti
 three gaps, held-out RMSE 0.038 to 0.046 in normalized brightness). On iOS 27.2.1 the entry motion into an interlude
 was measured over 13 entries; the lines below the dots move far less than the earlier model, with a time constant of
 0.060 to 0.066 s, equal to the exit time constant of 0.0625 s that the renderer uses for both directions. The dots are
-42 px wide at a 67 px pitch and appear 0.87 s after the previous line leaves focus (measured). Control auto-hide happens 3.78 s after playback starts, and the lyrics
-then extend to the bottom edge (measured, within 0.08 s). Latin transitions remain an approximation with residual peaks
-of nine to ten native pixels.
+42 px wide at a 67 px pitch and appear 0.87 s after the previous line leaves focus (measured). Control auto-hide
+happens 3.78 s after playback starts, and the lyrics then extend to the bottom edge (measured, within 0.08 s). Latin
+transitions remain an approximation with residual peaks of nine to ten native pixels.
 
 The renderer also depends on reconstruction parameters that are fitted or chosen rather than measured directly: line
 advances of 125.5 px for Latin and 123 px for Japanese, a focus response time constant of 0.081 s, an inactive relative
@@ -155,8 +156,9 @@ Backing text without its own interval is shown only while its lead line has focu
 Both neural models convert to Core ML with output matching PyTorch and run two to four times faster. The Swift pipeline
 reproduced the Python reference exactly on the separated vocals of a five-minute recording (72 of 72 line estimates and
 501 of 501 word boundaries), so the comparison covers only the stages after source separation. The locked alignment
-model ends words early, with signed median offset errors of -45 to -390 ms by song (measured). The HTDemucs weights carry no license statement, so only weightless templates are distributed under
-`share/ilyrics/templates`; the weights are rebuilt on the user's Mac from the official checkpoint. Performance figures
+model ends words early, with signed median offset errors of -45 to -390 ms by song (measured). The HTDemucs weights
+carry no license statement, so only weightless templates are distributed under `share/ilyrics/templates`; the weights
+are rebuilt on the user's Mac from the official checkpoint. Performance figures
 are in [How It Works](how-it-works.md).
 
 ## Visual Qualification
