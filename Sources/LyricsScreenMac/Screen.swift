@@ -269,7 +269,7 @@ public final class ScreenRenderer {
         secondaryLines[i] = lines
         return lines
     }
-    /// Songwriter credits, measured visually on one native Music (iOS 27) recording (en-come-together, sampled every
+    /// Songwriter credits, measured visually on one native Music (iOS 27) recording (en-sample-3, sampled every
     /// 3 to 6 s): background-vocal size and weight, focused opacity 0.32, first baseline 163 px below the last
     /// background-vocal baseline, or at the background-vocal position without one. The credits are the lowest line of
     /// the list: with calibrated inactive lines they take the inactive treatment of a virtual line one position below

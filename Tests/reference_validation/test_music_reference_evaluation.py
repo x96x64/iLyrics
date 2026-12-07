@@ -110,7 +110,7 @@ class MatchingTests(unittest.TestCase):
         self.assertEqual(ev.utf16_prefix('ab', 1), 'a')
 
     def test_background_vocals_are_not_part_of_the_reference_text(self):
-        self.assertEqual(ev.strip_background('Remember the time? (Do you, do you?)'), 'Remember the time?')
+        self.assertEqual(ev.strip_background('To be, or not to be? (that is the question)'), 'To be, or not to be?')
         self.assertEqual(ev.strip_background('Plain line'), 'Plain line')
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'lines.csv').write_text(
