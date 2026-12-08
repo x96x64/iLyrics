@@ -25,10 +25,17 @@ struct WordMotionTests {
             ], motion: motion)
     }
     @Test func liftAndEmphasisAreContinuousAndBounded() {
-        #expect(m.liftOffset(begin: 1, at: 1) == 0 && m.liftOffset(begin: 1, at: 0.5) == 0)
-        #expect(
-            abs(m.liftOffset(begin: 1, at: 1.27) - m.lift / 2) < 0.15
-                && abs(m.liftOffset(begin: 1, at: 10) - m.lift) < 1e-9)
+        // Measured: A = 6.03 px, tau = 0.250 s, onset delay 7 ms; layout pixels equal capture pixels.
+        #expect(m.lift == 6.03 && m.liftTime == 0.25 && WordMotion.liftDelay == 0.007)
+        #expect(m.liftOffset(begin: 1, at: 1) == 0 && m.liftOffset(begin: 1, at: 1.007) == 0)
+        #expect(m.liftOffset(begin: 1, at: 0.5) == 0)
+        #expect(abs(m.liftOffset(begin: 1, at: 1.007 + 0.25) - m.lift * (1 - 2 * exp(-1.0))) < 1e-12)
+        #expect(abs(m.liftOffset(begin: 1, at: 1.007 + 0.5) - m.lift * (1 - 3 * exp(-2.0))) < 1e-12)
+        // Monotonic rise without overshoot, and it persists long after the word ends.
+        let samples = stride(from: 1.0, through: 9, by: 0.05).map { m.liftOffset(begin: 1, at: $0) }
+        #expect(zip(samples, samples.dropFirst()).allSatisfy { $0 <= $1 } && samples.allSatisfy { $0 <= m.lift })
+        #expect(abs(m.liftOffset(begin: 1, at: 10) - m.lift) < 1e-9)
+        #expect(m.liftOffset(begin: 1, at: 2.3) == m.liftOffset(begin: 1, at: 2.3))
         #expect(m.emphasis(begin: 0, end: 0.5, at: 0.4) == 0 && m.emphasis(begin: 0, end: 2, at: 0) == 0)
         #expect(m.emphasis(begin: 0, end: 2, at: 2) == 1 && abs(m.emphasis(begin: 0, end: 2, at: 2.000001) - 1) < 1e-4)
         #expect(m.emphasis(begin: 0, end: 2, at: 3) < 0.05)

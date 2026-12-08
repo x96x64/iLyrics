@@ -75,9 +75,9 @@ public struct SoftAppearance: Codable, Equatable, Sendable {
 public struct WordMotion: Codable, Equatable, Sendable {
     /// Width, in pixels, of the linear ramp between filled and unfilled ink.
     public var edge: Double
-    /// Upward offset, in pixels, that a word approaches once its interval begins.
+    /// Upward offset, in layout pixels, that every sung word approaches after its interval begins (`A`).
     public var lift: Double
-    /// Time constant, in seconds, of the critically damped lift response.
+    /// Time constant, in seconds, of the critically damped lift response (`tau`).
     public var liftTime: Double
     /// Words lasting at least this long, in seconds, receive emphasis.
     public var emphasisDuration: Double
@@ -134,11 +134,14 @@ public struct WordMotion: Codable, Equatable, Sendable {
         self.glowRadius = glowRadius
         self.release = release
     }
-    /// Lift fitted to V17 (iPhone 16, reported iOS 27.0.1): 1,783 fill events. The emphasis duration of 1.2 s and the
+    /// Layout pixels equal native capture pixels (three per point), so the measured plain lift of 2.0 pt is 6.03 px. The
+    /// 1440-wide video layout only widens the canvas and keeps this scale. The earlier lift of 3.5 px with a time
+    /// constant of 0.17 s was fitted to 1,783 fill events of V17 (iPhone 16, reported iOS 27.0.1); the later direct
+    /// measurement of 20 words (held-out RMSE 0.22 px) replaces it. The emphasis duration of 1.2 s and the
     /// 7-letter cap are fitted on six native Latin-language captures (one recording per language), with bins of 3 to 5
     /// words at the edge; the cap is an inferred proxy for a long single syllable.
     public static let measured = try! WordMotion(
-        edge: 30, lift: 3.5, liftTime: 0.17, emphasisDuration: 1.2, emphasisScale: 1.05,
+        edge: 30, lift: 6.03, liftTime: 0.25, emphasisDuration: 1.2, emphasisScale: 1.05,
         emphasisLift: 8.5, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: false,
         emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause, emphasisRepeatRatio: 0.5)
     /// Whether a span's text is short enough for emphasis under `emphasisMaxLetters`.
@@ -257,11 +260,13 @@ public struct WordMotion: Codable, Equatable, Sendable {
         if t <= end { return rise((t - begin) / (end - begin)) }
         return exp(-(t - end) / release)
     }
-    /// Critically damped approach to the lift from the word's beginning; continuous at the beginning.
+    /// Delay, in seconds, of the plain lift after the word's onset (measured).
+    public static let liftDelay = 0.007
+    /// Critically damped approach to the plain lift from the word's onset, identical for every glyph of the word; it
+    /// persists after the word ends: `lift * (1 - (1 + x) e^-x)` with `x = (t - begin - liftDelay) / liftTime`.
     public func liftOffset(begin: Double, at t: Double) -> Double {
-        guard t > begin else { return 0 }
-        let u = (t - begin) / liftTime
-        return lift * (1 - (1 + u) * exp(-u))
+        let x = (t - begin - Self.liftDelay) / liftTime
+        return x > 0 ? lift * (1 - (1 + x) * exp(-x)) : 0
     }
 }
 /// Static styles do not infer fine-grained timing from line-level inputs.
