@@ -129,9 +129,9 @@ engineering record, with ASCII quotes. Give titles and headings MLA headline-sty
 capitalization of iLyrics, Apple product names, APIs, commands, filenames, options and code identifiers. Every section
 has at least three lines, about 300 characters of prose. Keep records minimal and consolidated: `docs/measurements.md`
 states durable conclusions only, and later findings revise it in place. Delete superseded records and data; Git history
-keeps them. Illustrate examples with short public-domain quotations that name their author and work, with the
-authorized lyrics of "Come Together", or with public-domain lyrics, and never with other song lyrics or titles. Do not select a software license without a separate explicit
-decision.
+keeps them. Illustrate examples with short public-domain quotations that name their author and work, with the authorized
+lyrics of "Come Together", or with public-domain lyrics, and never with other song lyrics or titles. Do not select a
+software license without a separate explicit decision.
 
 Before committing, pushing or otherwise publishing a change that adds or edits documentation, code comments or commit
 messages, review the changed text with the humanizer skill and apply its findings. Documentation includes Markdown files
