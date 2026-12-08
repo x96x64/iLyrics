@@ -7,7 +7,7 @@ iLyrics is a command-line tool that turns a recording and its plain lyrics into 
 [![License](https://img.shields.io/github/license/x96x64/iLyrics)](https://github.com/x96x64/iLyrics/blob/main/LICENSE)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/demo.gif" width="100%" alt="Three clips side by side: the instrumental-gap indicator and the playback controls during the introduction of Come Together, the word fill moving from Come together to Right now in the first chorus, and the word fill through the last line with the songwriter credit below it">
+  <img src="https://raw.githubusercontent.com/x96x64/iLyrics/main/docs/media/demo.gif" width="100%" alt="Three clips side by side: the instrumental-gap indicator and the playback controls during the introduction of Let It Be, the word fill moving through And when the broken-hearted people in the second verse, and the last line Let it be with its emphasized be above the songwriter credit">
 </p>
 
 ## Overview
@@ -156,7 +156,7 @@ Backing choruses and vocables: do not include backing choruses in `lyrics.txt`. 
 
 Control icons are SF Symbols, resolved at render time from the Mac running iLyrics; iLyrics never bundles or redistributes them. Apple's [SF Symbols license](https://developer.apple.com/support/terms/) does not expressly permit their use in exported videos, so you are responsible for how you use and publish the videos you create. The original icon set in this repository is used for tests. See [SF Symbols Rights Assessment](https://github.com/x96x64/iLyrics/blob/main/docs/sf-symbols-rights-assessment.md).
 
-The animation at the top of this README shows the SF Symbols that the command resolved at render time, together with the title, artist, artwork, and excerpts of the lyrics of "Come Together (2019 Mix)" by The Beatles. The maintainer authorized publishing that material as a one-time exception for this animation only. It does not extend to any other recording, lyrics, artwork, fixture, or test output, and it is not a claim of permission from the rights holders; see the [amendment of December 7, 2026](https://github.com/x96x64/iLyrics/blob/main/docs/sf-symbols-rights-assessment.md#amendment-of-december-7-2026-come-together-documentation-images).
+The animation at the top of this README shows the SF Symbols that the command resolved at render time, together with the title, artist, artwork, and excerpts of the lyrics of "Let It Be (2021 Mix)" by The Beatles; the documentation examples, fixtures, and tests use the same lyrics. The maintainer authorized publishing that material as a one-time exception. It does not extend to any other recording, lyrics, or artwork, and it is not a claim of permission from the rights holders; see the [amendment of December 9, 2026](https://github.com/x96x64/iLyrics/blob/main/docs/sf-symbols-rights-assessment.md#amendment-of-december-9-2026-let-it-be-documentation-animation-and-lyrics).
 
 You are likewise responsible for holding the rights to the recordings, lyrics, and artwork you render. iLyrics does not download lyrics or audio.
 
