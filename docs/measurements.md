@@ -146,8 +146,12 @@ which then entered the aligned lyrics; and German lyrics that spelled numerals o
 German extraction had not missed lines: the gaps were instrumental passages with no active line, and the song has 24
 lines. The alignment lyrics are still derived from the extraction, with German numerals spelled out by hand. Spanish
 remains partly extraction-limited: four lines keep onsets out of reading order after re-estimation, and the recording
-crossfaded into the next track 27 s before the end, so its last lines were shown during the transition and the
-remainder is unmeasured. The German track in Music lasts about 233 s and the purchased file 228.6 s, so the two may
+crossfaded into the next track 27 s before the end. A second recording covering the last 62 s measured the final 19
+lines, 11 of them shared with the first, at 165 / 102 (2042 / 2016). Its offset from the elapsed-time label put the
+shared onsets a median 319 ms earlier than the first recording did, so only bias-corrected figures are comparable. The
+90th percentiles come from three lines the alignment placed 1.7 to 3.4 s off, one of which the extraction also left out
+of reading order. That recording has two such lines, neither among the first recording's four, which suggests that the
+extraction causes them. The German track in Music lasts about 233 s and the purchased file 228.6 s, so the two may
 be different masters (inferred from the remaining-time label). No conclusion about accuracy in these languages
 follows from five recordings.
 
@@ -204,6 +208,6 @@ motion of the gap slot, and the cause of the per-song pulse period. Latin and Ja
 compared with the native screen for the wider video layout, and Japanese wrapping is unvalidated.
 
 Alignment quality is unevaluated for anything but the English corpora and one Japanese album; Spanish, French, German,
-Italian and Portuguese have been checked on one recording each, with Spanish still partly extraction-limited and a
-possible version mismatch for German. No automatic detector verifies
-lyric correspondence. Locked criteria have never been fully met, so every alignment must be reviewed before publication.
+Italian and Portuguese have been checked on one recording each, Spanish on two, with Spanish still partly
+extraction-limited and a possible version mismatch for German. No automatic detector verifies lyric correspondence.
+Locked criteria have never been fully met, so every alignment must be reviewed before publication.
