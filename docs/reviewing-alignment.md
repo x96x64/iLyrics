@@ -40,7 +40,7 @@ For example, this illustrative excerpt identifies a fallback line; it is not a c
 ```json
 {
   "line": 2,
-  "text": "Morning light",
+  "text": "Come together",
   "status": "placed",
   "interval_us": [3000000, 5500000],
   "words": null
@@ -63,16 +63,16 @@ Make a copy so the original automatic result remains available:
 cp lyrics.ttml lyrics-reviewed.ttml
 ```
 
-In a text editor, locate the paragraph by its text. If listening establishes that an illustrative `Morning light` line should run from 3.2 to 5.7 seconds, change:
+In a text editor, locate the paragraph by its text. If listening establishes that an illustrative `Come together` line should run from 3.2 to 5.7 seconds, change:
 
 ```xml
-<p begin="3s" end="5.5s">Morning light</p>
+<p begin="3s" end="5.5s">Come together</p>
 ```
 
 to:
 
 ```xml
-<p begin="3.2s" end="5.7s">Morning light</p>
+<p begin="3.2s" end="5.7s">Come together</p>
 ```
 
 The exact values must come from your recording. For a word-timed paragraph, span `begin` and `end` values are relative to the paragraph's start. Moving the paragraph with unchanged span values moves all its words together. Changing the paragraph's duration may require changing its span intervals so that they still fit. Keep paragraphs and spans ordered and non-overlapping, preserve spaces inside spans, and avoid adding formatting whitespace between spans. See the [TTML rules](input-formats.md#ttml).

@@ -40,7 +40,7 @@ def verify(packages):
     with wave.open(str(root / 'tone.wav'), 'wb') as f:
         f.setparams((1, 2, rate, 0, 'NONE', 'not compressed'))
         f.writeframes(tone * 2)
-    (root / 'lyrics.lrc').write_text('[00:00.100]Paper boats\n[00:01.000]Quiet water\n')
+    (root / 'lyrics.lrc').write_text('[00:00.100]Come together\n[00:01.000]Right now\n')
     video_verifier = root / 'verify-video'
     run(['swiftc', '-parse-as-library', Path(__file__).with_name('verify_video.swift'), '-o', video_verifier])
     baseline = None
@@ -62,7 +62,7 @@ def verify(packages):
             'FAIL Alignment models: not installed'], doctor.stdout
         out, report = root / f'{channel}.mp4', root / f'{channel}.json'
         run(['ilyrics', 'render', root / 'tone.wav', root / 'lyrics.lrc', '-o', out,
-             '--jobs', '2', '--title', 'Paper Boats', '--artist', 'Original Fixture', '--report', report], env)
+             '--jobs', '2', '--title', 'Example Song', '--artist', 'Original Fixture', '--report', report], env)
         details = json.loads(report.read_text())
         assert out.stat().st_size > 0
         assert details['frames'] == 120
