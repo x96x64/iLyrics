@@ -33,10 +33,10 @@ import LyricsScreenCore
     @Test func creditsLabelFollowsTheUserInterfaceLanguage() {
         #expect(LocalScene.defaultCreditsLabel(uiLanguage: "en") == "Written By:")
         #expect(LocalScene.defaultCreditsLabel(uiLanguage: "ja") == "作成:")
-        // The five European labels are synthetic placeholders pending measurement on iOS 27.
+        // All five labels were measured on iOS 27 (one device).
         let labels = [
-            "es": "Escrito por:", "fr": "Écrit par :", "de": "Geschrieben von:", "it": "Scritto da:",
-            "pt": "Escrito por:",
+            "es": "De:", "fr": "Écriture\u{00A0}:", "de": "Text von:", "it": "Scritto da:",
+            "pt": "Autoria:",
         ]
         for (code, label) in labels {
             #expect(LocalScene.defaultCreditsLabel(uiLanguage: code) == label, "\(code)")

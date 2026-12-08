@@ -70,11 +70,11 @@ struct CreditsTests {
         let focused = try ink(Time(7, 2))
         #expect(focused.peak > 0 && Double(focused.peak) <= 0.32 * 255 + 2)
     }
-    /// The synthetic placeholder labels of the European interface languages draw their accents through the runtime
+    /// The credit labels of the European interface languages draw their accents through the runtime
     /// system font: a label with accents leaves ink that the same label without them does not.
     @Test func accentedCreditLabelsDrawInk() throws {
-        let accented = try ink(Time(7, 2), credits: "Écrit par : Jane Roe")
-        let plain = try ink(Time(7, 2), credits: "Ecrit par : Jane Roe")
+        let accented = try ink(Time(7, 2), credits: "Écriture : Jane Roe")
+        let plain = try ink(Time(7, 2), credits: "Ecriture : Jane Roe")
         #expect(accented.sum > 0 && accented.bytes != plain.bytes)
     }
 }

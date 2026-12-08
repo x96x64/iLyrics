@@ -60,17 +60,19 @@ public final class LocalScene {
     static let wrapLimit = "Paragraph wraps to more than eight lines"
     /// The `--ui-language` values that select a credits label.
     public static let uiLanguages = ["en", "ja", "es", "fr", "de", "it", "pt"]
-    /// The default label before the songwriters for a `--ui-language` value. The `en` and `ja` labels are the ones
-    /// observed; the `es`, `fr`, `de`, `it` and `pt` labels are synthetic placeholders pending measurement on
-    /// iOS 27, and the punctuation spacing of `fr` follows French typography, not a measurement.
+    /// The default label before the songwriters for a `--ui-language` value, read from native Music on iOS 27 on one
+    /// iPhone 16 with the interface set to each language. `es` was checked under Latin American and Spain Spanish and
+    /// `pt` under Brazilian and Portugal Portuguese; the labels are identical, so no regional codes exist. The space
+    /// before the colon of `fr` was seen but its code point was not verified; U+00A0 keeps the colon from wrapping
+    /// alone.
     public static func defaultCreditsLabel(uiLanguage: String) -> String {
         switch uiLanguage {
         case "ja": "作成:"
-        case "es": "Escrito por:"
-        case "fr": "Écrit par :"
-        case "de": "Geschrieben von:"
+        case "es": "De:"
+        case "fr": "Écriture\u{00A0}:"
+        case "de": "Text von:"
         case "it": "Scritto da:"
-        case "pt": "Escrito por:"
+        case "pt": "Autoria:"
         default: "Written By:"
         }
     }
