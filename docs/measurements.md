@@ -78,6 +78,13 @@ was measured over 13 entries; the lines below the dots move far less than the ea
 happens 3.78 s after playback starts, and the lyrics then extend to the bottom edge (measured, within 0.08 s). Latin
 transitions remain an approximation with residual peaks of nine to ten native pixels.
 
+Native word fill pauses between words. On five Latin-language native captures (one recording each of German, Spanish,
+French, Italian and Portuguese; 900 within-line word gaps), 18% of gaps exceeded 0.15 s and 3% exceeded 0.3 s, and
+within a word the wipe was close to uniform, with a median per-character speed coefficient of variation of 0.10
+(measured). iLyrics therefore holds the fill front at the previous word end for gaps of at least 0.15 s and keeps it
+from entering the next word before that word begins; shorter gaps stay bridged to avoid stutter (the 0.15 s threshold
+is synthetic). Japanese and English were not compared against native fill.
+
 The renderer also depends on reconstruction parameters that are fitted or chosen rather than measured directly: line
 advances of 125.5 px for Latin and 123 px for Japanese, a focus response time constant of 0.081 s, an inactive relative
 opacity of 0.42 chosen within fitted contrast ratios of 0.391 to 0.432, and inactive blur sigmas of 7.5, 10.2 and
@@ -154,6 +161,17 @@ of reading order. That recording has two such lines, neither among the first rec
 extraction causes them. The German track in Music lasts about 233 s and the purchased file 228.6 s, so the two may
 be different masters (inferred from the remaining-time label). No conclusion about accuracy in these languages
 follows from five recordings.
+
+Word ends were the end of the last CTC character span, which cut held vowels and soft final consonants short. On the
+five native captures above the signed median end error was -44 ms, 35% of words ended more than 100 ms early, and 31
+words were more than 0.3 s short, mostly vowel-final words in Italian and Portuguese (measured). Interior word ends now
+extend while the separated-vocal activity stays within 20 dB of the line reference, the threshold of the line offset;
+stricter thresholds of 6, 10 and 14 dB reduced pauses further but raised the front error (fitted on these five
+captures). With the simulated front, fill advancing while native was paused fell from 99.4% to 83.4% of pause samples,
+early-ending words from 35% to 12% and words more than 0.3 s short from 31 to 17. The signed median end error became
++36 ms, mean front error was unchanged (1.000 against 1.001 characters), and word onsets and line acceptance did not
+change (measured on the same captures that fitted the threshold). Japanese units were previously always stretched to
+the next unit and now follow the same activity rule; this was not compared against native fill.
 
 The credit labels of the `--ui-language` option were read from frames of native Music on iOS 27 on one iPhone 16
 with the interface language set in turn: French "Écriture :", German "Text von:", Italian "Scritto da:" and
