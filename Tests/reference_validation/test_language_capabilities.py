@@ -54,7 +54,7 @@ class LanguageCapabilityTests(unittest.TestCase):
         self.assertEqual(script('ש'), 'Hebrew')
         self.assertIsNone(script(' '))
         self.assertIsNone(script('7'))
-        self.assertEqual(scripts('Love 愛してる'), {'Latin', 'Han', 'Hiragana'})
+        self.assertEqual(scripts('Come 空は'), {'Latin', 'Han', 'Hiragana'})
 
     def test_graphemes_keep_marks_with_their_base(self):
         self.assertEqual(graphemes('éa'), ['é', 'a'])
@@ -62,7 +62,7 @@ class LanguageCapabilityTests(unittest.TestCase):
         self.assertEqual(graphemes('ਸ਼ਾਂਤ'), ['ਸ਼ਾਂ', 'ਤ'])
         self.assertEqual(graphemes('น้ำ'), ['น้ำ'])
         self.assertEqual(graphemes('👩‍🎤'), ['👩‍🎤'])
-        self.assertEqual(graphemes('光の'), ['光', 'の'])
+        self.assertEqual(graphemes('空は'), ['空', 'は'])
 
     def test_validation_reports_problems(self):
         broken = copy.deepcopy(self.table)

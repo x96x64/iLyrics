@@ -12,9 +12,9 @@ from alignment.pronunciation import validate_overrides, read_overrides, pfml, su
 from alignment.endpoints import endpoint, quality_gate, rms_frames, fit_review_threshold, confusion
 
 
-def fixture(text='光が戻る。\n\n光が戻る。', paragraph=1, selected='光', reading='ヒカリ'):
+def fixture(text='やよいの空は。\n\nやよいの空は。', paragraph=1, selected='空', reading='ソラ'):
     src=source(text.encode())
-    doc=dict(version=1,source_sha256=src['sha256'],overrides=[dict(paragraph=paragraph,start_utf16=0,
+    doc=dict(version=1,source_sha256=src['sha256'],overrides=[dict(paragraph=paragraph,start_utf16=len(text[:text.index(selected)].encode('utf-16-le'))//2,
         length_utf16=len(selected.encode('utf-16-le'))//2,text=selected,reading=reading,note='Original synthetic reading')])
     return src,doc
 
@@ -27,8 +27,8 @@ def convert(text):
 class RefinementTests(unittest.TestCase):
     def test_occurrence_and_source_identity(self):
         src,doc=fixture();value=pfml(src,doc,convert)
-        self.assertTrue(value.startswith('光が戻る。\n<word'))
-        self.assertEqual(src['paragraphs'],['光が戻る。','光が戻る。'])
+        self.assertTrue(value.startswith('やよいの空は。\nやよいの<word'))
+        self.assertEqual(src['paragraphs'],['やよいの空は。','やよいの空は。'])
         bad=copy.deepcopy(doc);bad['source_sha256']='0'*64
         with self.assertRaises(AlignmentError):validate_overrides(src,bad)
         bad=copy.deepcopy(doc);bad['overrides'][0]['text']='海'
@@ -45,7 +45,7 @@ class RefinementTests(unittest.TestCase):
 
     def test_unsupported_ranges_and_readings(self):
         for text in ['👩\u200d💻','❤️','A','海\n光']:
-            src,doc=fixture(text,0,text,'ヒカリ')
+            src,doc=fixture(text,0,text,'ソラ')
             with self.assertRaises(AlignmentError):validate_overrides(src,doc)
         src,doc=fixture()
         for key,val in [('reading',''),('reading','light'),('start_utf16',True),('paragraph',8),('note','')]:
@@ -73,7 +73,7 @@ class RefinementTests(unittest.TestCase):
         validate(r)
         with self.assertRaises(AlignmentError):to_ttml(r)
         for i in range(2):r=review(r,i,note='Synthetic acceptance')
-        self.assertEqual(to_ttml(r).count('光が戻る。'),2)
+        self.assertEqual(to_ttml(r).count('やよいの空は。'),2)
         changed=copy.deepcopy(r);changed['engine']['pronunciation_overrides']['overrides'][0]['text']='別'
         with self.assertRaises(AlignmentError):validate(changed)
 
@@ -125,7 +125,7 @@ class RefinementTests(unittest.TestCase):
         self.assertEqual(v['overrides'][0]['paragraph'],1)
         self.assertEqual(v['overrides'][0]['reading'],'コーラス')
         self.assertEqual(src['paragraphs'][1],'コーラス。')
-        self.assertIsNone(suggest_long_vowels(src,[dict(text='別の歌')]))
+        self.assertIsNone(suggest_long_vowels(src,[dict(text='見わたす')]))
         self.assertIsNone(suggest_long_vowels(src,[dict(text='コーラスコーラス')]))
 
     def test_example_and_optional_evaluation_availability(self):

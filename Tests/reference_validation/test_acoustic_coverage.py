@@ -15,10 +15,10 @@ from evaluate_acoustic_coverage import freeze, score
 
 class CoverageTests(unittest.TestCase):
     def fixture(self):
-        a=make_result(source(b'Quiet light.\n\nQuiet light.'),'a'*64,6000000,
+        a=make_result(source(b'Right now.\n\nRight now.'),'a'*64,6000000,
                       dict(identity='synthetic',language='en',precision_us=20000),
-                      [dict(text='Quiet light.',begin_us=1000000,end_us=2000000),dict(text='Quiet light.',begin_us=3000000,end_us=4000000)])
-        f=dict(version=1,audio_sha256='a'*64,duration_us=6000000,greedy_text='QUIET LIGHT QUIET LIGHT',
+                      [dict(text='Right now.',begin_us=1000000,end_us=2000000),dict(text='Right now.',begin_us=3000000,end_us=4000000)])
+        f=dict(version=1,audio_sha256='a'*64,duration_us=6000000,greedy_text='RIGHT NOW RIGHT NOW',
                spectral_activity_us=[[1000000,2000000],[3000000,4000000]],ctc_activity_us=[[1000000,2000000],[3000000,4000000]],
                provenance={'source_conditioning':'audio only; no supplied text'})
         return a,f
@@ -55,9 +55,9 @@ class CoverageTests(unittest.TestCase):
         self.assertIsNone(coverage([],[[10,90]],100)['score'])
 
     def test_lexical_repeat_omission_order(self):
-        self.assertEqual(lexical_disagreement('Quiet light, quiet light.','QUIET LIGHT QUIET LIGHT'),0)
-        self.assertGreater(lexical_disagreement('Quiet light.','QUIET LIGHT QUIET LIGHT'),0)
-        self.assertGreater(lexical_disagreement('Light quiet.','QUIET LIGHT'),0)
+        self.assertEqual(lexical_disagreement('Right now, right now.','RIGHT NOW RIGHT NOW'),0)
+        self.assertGreater(lexical_disagreement('Right now.','RIGHT NOW RIGHT NOW'),0)
+        self.assertGreater(lexical_disagreement('Light quiet.','RIGHT NOW'),0)
         self.assertIsNone(lexical_disagreement('Light',''))
         with self.assertRaises(AlignmentError):lexical_disagreement('光','LIGHT')
         with self.assertRaises(AlignmentError):lexical_disagreement('a'*1501,'a')

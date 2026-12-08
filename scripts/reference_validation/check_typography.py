@@ -12,7 +12,7 @@ from typography_core import line_strings
 def main():
     root=Path('artifacts/typography-tests');root.mkdir(parents=True,exist_ok=True)
     binary=Path('.build/release/ReferenceProbe')
-    original=dict(text='Quiet light ffi e\u0301 😀\n静かな光と Sample',width=720,size=60,
+    original=dict(text='Right now ffi e\u0301 😀\nさくらと Sample',width=720,size=60,
                   lineAdvance=80,font='system-bold')
     def run(name, **changes):
         value=dict(original,**changes);request=root/'input.json';request.write_text(json.dumps(value))
@@ -35,7 +35,7 @@ def main():
     assert spaced['lines'][0]['baseline']==first['lines'][0]['baseline']
     assert spaced['lines'][1]['baseline']-first['lines'][1]['baseline']==11
     assert spaced['lines'][1]['width']==first['lines'][1]['width']
-    auto,_=run('automatic',text='Quiet light under the open sky',width=300)
+    auto,_=run('automatic',text='Come together over me',width=300)
     assert auto['lines'][0]['detail']['breakKind']=='automatic'
     assert all(l['detail']['breakKind']!='explicit' for l in auto['lines'])
     for index,options in enumerate([dict(fontSelection='emphasized'),dict(language='ja'),

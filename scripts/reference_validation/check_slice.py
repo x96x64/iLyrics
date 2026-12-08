@@ -7,7 +7,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'artifacts/slice-check'
 OUT.mkdir(parents=True,exist_ok=True)
-text='丸い窓に点を描く\n白い紙を横に置く'
+text='さくらさくら\n見わたすかぎり'
 events=[];index=0
 for order,c in enumerate(text):
     if c!='\n':events.append(dict(start=index,length=1,begin=dict(numerator=order,denominator=4),end=dict(numerator=order+1,denominator=4),verticalEvent=dict(numerator=order,denominator=4)))

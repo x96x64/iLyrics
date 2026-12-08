@@ -10,7 +10,7 @@ out=root/'artifacts/reference-probe-test';out.mkdir(parents=True,exist_ok=True)
 p=dict(model='critical',onset=.2,duration=.08,offset=1080,amplitude=-320)
 expected={}
 for i in [0,120,240,600,240,0,600,120]:
-    request=dict(text='Original timing study\n静かな光と Sample',width=987,size=104,
+    request=dict(text='Original timing study\nさくらと Sample',width=987,size=104,
                  lineAdvance=128,font='system-bold',numerator=i,denominator=600,
                  motion=p,anchorOffset=60)
     path=out/'input.json';path.write_text(json.dumps(request))

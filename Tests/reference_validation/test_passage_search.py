@@ -59,7 +59,7 @@ class PassageSearchTests(unittest.TestCase):
         self.assertIn('invalid_score',assess(nan,60000000)['reasons'])
 
     def raw(self):
-        src=source(b'Bright wind\nSoft river\n\nBright wind\nSoft river\n')
+        src=source(b'Come together\nRight now\n\nCome together\nRight now\n')
         a=candidate('a',1000000,2000000);a['lines'].append([2500000,3500000])
         b=candidate('b',41000000,42000000);b['lines'].append([42500000,43500000])
         return dict(format='ilyrics-tifa-candidates-1',source=src,audio=dict(sha256='a'*64,duration_us=60000000),
@@ -73,7 +73,7 @@ class PassageSearchTests(unittest.TestCase):
         out=review(result,[dict(line=i,note='Synthetic review assertion') for i in range(4)])
         out=review(out,[dict(line=0,interval_us=[1000123,1999999],note='Synthetic exact correction')])
         self.assertEqual(result['lines'][0]['estimate'],out['lines'][0]['estimate'])
-        self.assertIn('1.000123s',to_ttml(out));self.assertIn('Bright wind<br/>Soft river',to_ttml(out))
+        self.assertIn('1.000123s',to_ttml(out));self.assertIn('Come together<br/>Right now',to_ttml(out))
         self.assertEqual(unassigned_audio(out)[-1],[43500000,60000000])
         self.assertEqual(validate(json.loads(json.dumps(out)))['proposal_sha256'],out['proposal_sha256'])
 
@@ -89,7 +89,7 @@ class PassageSearchTests(unittest.TestCase):
         self.assertEqual(validate(legacy)['format'],'ilyric-full-song-experiment-1')
 
     def test_ambiguous_export_requires_explicit_resolution(self):
-        raw=self.raw();raw['source']=source(b'Bright wind\nSoft river\n');raw['groups']=raw['groups'][:1]
+        raw=self.raw();raw['source']=source(b'Come together\nRight now\n');raw['groups']=raw['groups'][:1]
         result=prepare(raw);self.assertTrue(all(r['estimate'] is None for r in result['lines']))
         self.assertTrue(all(r['correspondence']['state']=='ambiguous' for r in result['lines']))
         with self.assertRaises(AlignmentError):review(result,[dict(line=0,note='No supported interval')])
@@ -97,8 +97,8 @@ class PassageSearchTests(unittest.TestCase):
         self.assertIn('<p ',to_ttml(corrected))
 
     def test_context_mapping_retains_occurrences_and_skipped_outer_words(self):
-        text='Bright wind\n\nBright wind\nSoft river\n\nBright wind'
-        words=['Bright','wind','Bright','wind','Soft','river','Bright','wind']
+        text='Come together\n\nCome together\nRight now\n\nCome together'
+        words=['Come','together','Come','together','Right','now','Come','together']
         times=[(0,0),(0,0),(100,200),(200,300),(400,500),(500,600),(0,0),(0,0)]
         units=[dict(text=t,begin_us=a,end_us=b) for t,(a,b) in zip(words,times)]
         values,owners,center,flags=central_lines(text,1,units,1000)

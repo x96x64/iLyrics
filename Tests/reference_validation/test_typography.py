@@ -11,8 +11,8 @@ def record(errors, matches=True):
 
 class TypographyTests(unittest.TestCase):
     def test_utf16_ranges_preserve_clusters_and_explicit_breaks(self):
-        self.assertEqual(line_strings('A😀e\u0301\n静かな光',[
-            dict(start=0,length=6),dict(start=6,length=4)]),['A😀e\u0301','静かな光'])
+        self.assertEqual(line_strings('A😀e\u0301\n見わたす',[
+            dict(start=0,length=6),dict(start=6,length=4)]),['A😀e\u0301','見わたす'])
 
     def test_wrap_mismatch_is_ineligible_even_with_perfect_widths(self):
         records={'a':{'small':record([0],False),'large':record([2])},

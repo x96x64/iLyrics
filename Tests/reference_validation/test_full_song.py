@@ -133,7 +133,7 @@ class FullSongTests(unittest.TestCase):
 
 
 class VocalRules(unittest.TestCase):
-    def rows(self,proposals,text='Bright wind',support=-1.0,similarity=0.8):
+    def rows(self,proposals,text='Come together',support=-1.0,similarity=0.8):
         from alignment.full_song import text_targets
         from alignment.core import source
         rows=text_targets(source(text.encode()))[0]
@@ -152,9 +152,9 @@ class VocalRules(unittest.TestCase):
 
     def test_rate_bounds_withhold_estimates(self):
         from alignment.full_song import apply_vocal_rules,MINIMUM_US_PER_CHARACTER,MAXIMUM_US_PER_CHARACTER
-        short=self.rows([[0,MINIMUM_US_PER_CHARACTER*10-20000]]);apply_vocal_rules(short,[0.0]*400,0.0)
+        short=self.rows([[0,MINIMUM_US_PER_CHARACTER*12-20000]]);apply_vocal_rules(short,[0.0]*400,0.0)
         self.assertIsNone(short[0]['estimate']);self.assertIn('implausible_duration',short[0]['flags'])
-        long=self.rows([[0,MAXIMUM_US_PER_CHARACTER*10+20000]]);apply_vocal_rules(long,[0.0]*400,0.0)
+        long=self.rows([[0,MAXIMUM_US_PER_CHARACTER*12+20000]]);apply_vocal_rules(long,[0.0]*400,0.0)
         self.assertIsNone(long[0]['estimate']);self.assertIn('implausible_rate',long[0]['flags'])
 
     def test_onset_moves_past_leading_inactivity_only(self):
@@ -173,7 +173,7 @@ class VocalRules(unittest.TestCase):
         loud=[-5.0]*200
         rows=self.rows([[0,1000000]]);apply_vocal_rules(rows,loud,0.0)
         self.assertEqual(rows[0]['estimate'][1],1000000+MAXIMUM_OFFSET_EXTENSION_US)
-        two=self.rows([[0,1000000],[1100000,2000000]],text='Bright wind\nSoft river');apply_vocal_rules(two,loud,0.0)
+        two=self.rows([[0,1000000],[1100000,2000000]],text='Come together\nRight now');apply_vocal_rules(two,loud,0.0)
         self.assertEqual(two[0]['estimate'][1],1100000)
 
     def test_inactive_estimates_are_withheld(self):
@@ -183,7 +183,7 @@ class VocalRules(unittest.TestCase):
 
     def test_slow_lines_are_flagged_but_kept(self):
         from alignment.full_song import apply_vocal_rules
-        rows=self.rows([[0,500000],[600000,1100000],[1200000,4000000]],text='Bright wind\nSoft river\nBright wind')
+        rows=self.rows([[0,500000],[600000,1100000],[1200000,4000000]],text='Come together\nRight now\nCome together')
         apply_vocal_rules(rows,[0.0]*400,0.0)
         self.assertIn('uncertain_boundary',rows[2]['flags']);self.assertIsNotNone(rows[2]['estimate'])
         self.assertNotIn('uncertain_boundary',rows[0]['flags'])
