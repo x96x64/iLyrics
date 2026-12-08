@@ -17,7 +17,7 @@ from alignment.core import source
 from alignment.full_song import (apply_vocal_rules, owned_frames, path, proposals, text_targets, vocal_activity_db,
                                  windows)
 
-LYRICS = "Come together right now\nHe say, I know you\n\nCome together right now\nOver me, over me\n\nRight now\n"
+LYRICS = "Mother Mary comes to me\nSpeaking words of wisdom\n\nWhisper words of wisdom\nLet it be, let it be\n\nWhisper words of wisdom\n"
 LABELS = ['<pad>', '|', "'"] + [chr(c) for c in range(ord('A'), ord('Z') + 1)]
 
 
@@ -57,8 +57,8 @@ def main(out):
     win = windows(16000 * 70)
     owned = [owned_frames(w, (w['end_sample'] - w['start_sample'] - 400) // 320 + 1, 0 if i == 0 else None)
              if i == 0 else None for i, w in enumerate(win)]
-    pairs = [('cometogetherrightnow', 'cometogetherrightnow'), ('cometogetherrightnow', 'cometogethrrightno'),
-             ('overmeoverme', 'ovrmeoverme'), ('rightnow', ''), ('', ''), ('abcabba', 'cbabac')]
+    pairs = [('whisperwordsofwisdom', 'whisperwordsofwisdom'), ('whisperwordsofwisdom', 'whisperwordsofwisdm'),
+             ('letitbeletitbe', 'letbeletitbe'), ('letitbe', ''), ('', ''), ('abcabba', 'cbabac')]
     fixture = dict(
         lyrics=LYRICS, labels=LABELS, duration_us=duration,
         emissions=base64.b64encode(emissions.astype('<f8').tobytes()).decode(), frames=frames,
