@@ -8,9 +8,11 @@ Two maintenance tools compare an alignment with the lyric timing shown by native
 
 `swift -O scripts/extract_music_reference.swift VIDEO OUTDIR` analyzes a recording of the full-screen lyrics view. It estimates the offset between recording time and song time from the elapsed-time label, selects the active line by OCR, and measures the brightness of each character box on every frame to find per-character onsets. `OUTDIR` receives `chars.json`, `lines.csv`, `words.csv` and `sync.json`, with times in song time. `swift scripts/extract_music_reference.swift --self-test` checks the pure logic without a recording.
 
-## Lyric Language
+## Lyric Language and Rejected Segments
 
 `--language CODE` (`en`, `es`, `fr`, `de`, `it`, `pt` or `ja`) names the language of the lyrics. Active lines are still found by Japanese and English OCR, which returns a box for each character but misreads Latin diacritics, for example a capital O with circumflex as "0", "ß" as "B" and "ü" as "ii". For a Latin language, the representative frame of each line is read again in that language, which reads these letters correctly but returns one box per word, so only its text is used: its characters are aligned with the detection characters by edit distance, ignoring case and diacritics, and take their boxes. Where one letter was read as two, the merged box is measured as the mean of the two traces. Without the option, the text is that of the detection OCR.
+
+Two kinds of segment are rejected because they carry no measurable wipe. A segment in which fewer than half of the characters show a measurable rise is dropped; in the recordings of December 8, 2026 every such segment repeated the line before it, either the last line, which stays lit until the track ends, or a fragment split off a line by a detection dropout. Within a line, onsets that break reading order by more than 34 ms, the complement of the longest run in order, are re-estimated from their neighbors like low-contrast characters, because they were measured while the line was still moving into place, and the line is flagged. Analysis stops when the artwork changes, which also covers a crossfade into the next track; the lines shown during the transition are kept and should be read with care.
 
 ## Background Vocals
 

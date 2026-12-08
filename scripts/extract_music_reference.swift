@@ -141,6 +141,30 @@ func offsetEstimates(from samples: [LabelSample]) -> [OffsetEstimate] {
     return out
 }
 
+/// Indices of characters whose onsets break reading order: the complement of a longest run of onsets that never
+/// falls by more than `tolerance`. A wipe moves in reading order, so an onset outside that run was measured while
+/// the line was still scrolling into place or blurred, and the caller re-estimates it from its neighbors. NaN entries
+/// are skipped and never reported. Ties are broken toward the earliest characters.
+func outOfOrderIndices(_ onsets: [Double], tolerance: Double = 0.034) -> Set<Int> {
+    let idx = onsets.indices.filter { !onsets[$0].isNaN }
+    guard idx.count > 1 else { return [] }
+    var length = [Int](repeating: 1, count: idx.count)
+    var previous = [Int](repeating: -1, count: idx.count)
+    for b in idx.indices {
+        for a in 0..<b where onsets[idx[a]] <= onsets[idx[b]] + tolerance && length[a] + 1 > length[b] {
+            length[b] = length[a] + 1
+            previous[b] = a
+        }
+    }
+    var k = length.indices.max { length[$0] < length[$1] || (length[$0] == length[$1] && $0 > $1) }!
+    var kept = Set<Int>()
+    while k >= 0 {
+        kept.insert(idx[k])
+        k = previous[k]
+    }
+    return Set(idx).subtracting(kept)
+}
+
 /// OCR languages that re-read the text of each extracted line for a lyric language code, or an empty list when the
 /// detection OCR (Japanese, then English) already reads that language; nil for an unsupported code. The detection OCR
 /// returns a box for every character but misreads Latin diacritics (a capital O with circumflex as "0", "ß" as "B"),
@@ -269,6 +293,11 @@ func selfTest() -> Bool {
     let ranges = wordRanges(text: "Got to be a joker, he")
     check(ranges.count == 6 && ranges[4] == 8..<14, "word ranges \(ranges)")
     check(wordRanges(text: "  ").isEmpty, "blank")
+    check(outOfOrderIndices([1.0, 1.1, 1.2, 1.3]).isEmpty, "monotonic onsets")
+    check(outOfOrderIndices([1.0, 1.1, 1.13, 1.12]).isEmpty, "jitter within tolerance")
+    check(outOfOrderIndices([2.0, 1.0, 1.1, 1.2]) == [0], "early outlier \(outOfOrderIndices([2.0, 1.0, 1.1, 1.2]))")
+    check(outOfOrderIndices([1.0, 1.1, 0.5, 1.2, .nan, 1.3]) == [2], "late dip, NaN skipped")
+    check(outOfOrderIndices([1.0, 0.9]) == [1], "tie keeps the earlier character")
     check(labelLanguages(for: "de") == ["de-DE", "en-US"] && labelLanguages(for: "ja") == [], "languages")
     check(labelLanguages(for: "en") == ["en-US"] && labelLanguages(for: "xx") == nil, "unknown language")
     let chars: (String) -> [String] = { $0.filter { !$0.isWhitespace }.map { String($0) } }
@@ -278,6 +307,7 @@ func selfTest() -> Bool {
     check(umlaut == [[0], [1, 2], [3], [4], [5]], "ii read for ü \(String(describing: umlaut))")
     check(transferMap(source: chars("fur"), target: chars("für")) == [[0], [1], [2]], "u read for ü")
     check(transferMap(source: chars("Krieger"), target: chars("Feuerwerk")) == nil, "unrelated rows")
+    check(isCreditRow("Text von: A, B") && isCreditRow("Écriture : A") && !isCreditRow("Dentro de mi"), "credit rows")
     check(similarity("abcd", "abcd") == 1 && similarity("abcd", "wxyz") == 0, "similarity")
     print(failures == 0 ? "self-test passed" : "self-test failed: \(failures)")
     return failures == 0
@@ -584,6 +614,14 @@ struct ActiveLine {
 /// Detection OCR languages; `labelLanguages(for:)` re-reads the text of Latin languages.
 let recognitionLanguages = ["ja-JP", "en-US"]
 
+/// Credit labels of native Music on iOS 27 that precede the songwriter names after the last lyric line, in the
+/// interface languages measured so far (`docs/measurements.md`).
+func isCreditRow(_ text: String) -> Bool {
+    let lower = text.lowercased()
+    let prefixes = ["作成", "written by", "de:", "écriture", "ecriture", "text von", "scritto da", "autoria"]
+    return prefixes.contains { lower.hasPrefix($0) }
+}
+
 let lyricsTop = 500.0
 let lyricsBottom = 2450.0
 
@@ -601,7 +639,7 @@ func detectActiveLine(_ pb: CVPixelBuffer, time: Double, controlsVisible: Bool, 
         // Player badge shown below the progress bar when the controls reappear.
         guard !row.text.contains("ロスレス"), !row.text.lowercased().contains("lossless") else { continue }
         // Songwriter credits shown after the last lyric line.
-        guard !row.text.hasPrefix("作成"), !row.text.lowercased().hasPrefix("written by") else { continue }
+        guard !isCreditRow(row.text) else { continue }
         guard row.box.y0 > lyricsTop + 4, row.box.y1 < bottom - 4 else { continue }
         rows.append(row)
     }
@@ -1138,6 +1176,19 @@ func main() async throws {
         for c in timings.indices where !timings[c].valid || ranges[c] < 0.4 * typical {
             timings[c].valid = false
         }
+        // A line that is already lit when it becomes active, such as the last line while the song ends or a fragment
+        // split off a line by a detection dropout, has no wipe to measure.
+        let measured = timings.filter { $0.valid }.count
+        if timings.count >= 4, 2 * measured < timings.count {
+            print(
+                "  dropped segment at recording \(fmt(seg.startTime)) s: no measurable wipe "
+                    + "(\(measured) of \(timings.count) chars)")
+            continue
+        }
+        // Onsets out of reading order were measured while the line was still moving into place.
+        let disordered = outOfOrderIndices(timings.map { $0.valid ? $0.onset : .nan })
+        for c in disordered { timings[c].valid = false }
+        if !disordered.isEmpty { flags.append("\(disordered.count) out-of-order chars re-estimated") }
         let validIdx = timings.indices.filter { timings[$0].valid }
         // A line whose characters all light at once is a scroll transient, not a wipe.
         let validOnsets = validIdx.map { timings[$0].onset }
