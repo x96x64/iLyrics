@@ -89,13 +89,14 @@ critically damped curve above and g(x) = x e^(1-x) is a unit bump (measured, fit
 8.83 px 0.71 s after T_k and settles at 6.03 px; single words peaked near 9.2 px, a difference left unexplained. The
 scale is applied uniformly about the ink centre of the letter, although native may stretch vertically only (unmeasured).
 The glow is a smooth ramp that starts 0.45 s after onset and rises over 1 s, gated by the fill of the letter
-(qualitative); its 0.3 s release after the word ends is synthetic. Punctuation and symbols take the plain lift only
-(measured on Latin text). Japanese and other scripts use the same wave per character, by analogy (inferred, not
-measured). A word that qualifies directly is always emphasized, but emphasis added by repetition or by a tail is limited
-to one word per line, the one with the longest effective duration and the later one on a tie (project decision,
-synthetic).
-Word fill lagged native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and
-repeats with a period of 13.45 s for a 942 px scroll (measured on one overflowing title).
+(qualitative). For a word shorter than 1.45 s, the delay and the rise shrink in proportion, so the glow reaches its peak
+by the end of the word, as native glows on every emphasized word (observed; the proportional compression is synthetic).
+Its 0.3 s release after the word ends is synthetic. Punctuation and symbols take the plain lift only (measured on Latin
+text). Japanese and other scripts use the same wave per character, by analogy (inferred, not measured). A word that
+qualifies directly is always emphasized, but emphasis added by repetition or by a tail is limited to one word per line,
+the one with the longest effective duration and the later one on a tie (project decision, synthetic). Word fill lagged
+native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and repeats with a period
+of 13.45 s for a 942 px scroll (measured on one overflowing title).
 
 The three-dot gap indicator fills left to right and completes 2.22 s before the gap ends, with a sinusoidal group
 pulse of +/-11% whose period was 4.0 to 5.1 s and varied by song for an unidentified reason (measured on iOS 27.0.1,
