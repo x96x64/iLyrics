@@ -17,7 +17,7 @@ from alignment.core import source
 from alignment.full_song import (apply_vocal_rules, owned_frames, path, proposals, text_targets, vocal_activity_db,
                                  windows)
 
-LYRICS = "Paper skies above\nWe don't look down\n\nPaper skies above\nHum along, hum along\n\nQuiet rooms\n"
+LYRICS = "Come together right now\nHe say, I know you\n\nCome together right now\nOver me, over me\n\nRight now\n"
 LABELS = ['<pad>', '|', "'"] + [chr(c) for c in range(ord('A'), ord('Z') + 1)]
 
 
@@ -57,8 +57,8 @@ def main(out):
     win = windows(16000 * 70)
     owned = [owned_frames(w, (w['end_sample'] - w['start_sample'] - 400) // 320 + 1, 0 if i == 0 else None)
              if i == 0 else None for i, w in enumerate(win)]
-    pairs = [('paperskiesabove', 'paperskiesabove'), ('paperskiesabove', 'papskiesabov'), ('humalong', 'hmalonghum'),
-             ('quietrooms', ''), ('', ''), ('abcabba', 'cbabac')]
+    pairs = [('cometogetherrightnow', 'cometogetherrightnow'), ('cometogetherrightnow', 'cometogethrrightno'),
+             ('overmeoverme', 'ovrmeoverme'), ('rightnow', ''), ('', ''), ('abcabba', 'cbabac')]
     fixture = dict(
         lyrics=LYRICS, labels=LABELS, duration_us=duration,
         emissions=base64.b64encode(emissions.astype('<f8').tobytes()).decode(), frames=frames,
