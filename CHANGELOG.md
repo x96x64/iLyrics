@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The word fill now pauses between words as native Music does, instead of advancing through every gap. Gaps of at least 0.15 s (a synthetic threshold) hold the fill at the previous word end, and shorter gaps stay bridged. Measured on five native captures, 18% of within-line word gaps exceeded 0.15 s; on the same captures the fill advancing while native was paused fell from 99.4% to 83.4% of pause samples.
+- Held vowels and soft final consonants fill over their full length, so the next word no longer starts early. Word ends extend while the separated vocal stays active, in every language including Japanese, whose units were previously always stretched to the next one. On the five captures, words ending more than 100 ms early fell from 35% to 12% and words more than 0.3 s short from 31 to 17, with word onsets and line acceptance unchanged.
+
 ## [1.6.0] - 2026-12-08
 
 ### Added
