@@ -130,7 +130,7 @@ public func alignLyricsWithEvidence(
     }
     var rows = try proposals(
         source, duration: durationMicroseconds, emissions: emissions, targets: targets, spans: spans,
-        vocabulary: model.vocabulary, blank: model.blank)
+        vocabulary: model.vocabulary, blank: model.blank, bridgesJapaneseUnits: false)
     let activity = try VocalRules.activity(vocals)
     VocalRules.apply(&rows, level: activity.level, reference: activity.reference, neighbours: neighbourAcceptance)
     switch profile.gapRules {
@@ -165,6 +165,12 @@ public func alignLyricsWithEvidence(
         for i in rows.indices {
             VocalRules.refineJapanese(&rows[i])
         }
+    }
+    // Words end where the vocals stop, not where the forced character ends, so that the fill can pause between words.
+    for i in rows.indices {
+        VocalRules.extendWordEnds(
+            &rows[i], level: activity.level, reference: activity.reference,
+            bridgesWithoutActivity: profile.gapRules == .japaneseUnits)
     }
     return (
         rows,

@@ -47,7 +47,7 @@ public struct LineAlignment: Equatable, Sendable {
 /// Forced line proposals with speech-model diagnostics (Python `proposals`).
 public func proposals(
     _ source: LyricSource, duration: Int, emissions: [[Double]], targets: TextTargets,
-    spans: [[Int]]?, vocabulary: [String: Int], blank: Int = 0
+    spans: [[Int]]?, vocabulary: [String: Int], blank: Int = 0, bridgesJapaneseUnits: Bool = true
 ) throws -> [LineAlignment] {
     // Special tokens such as <unk> are not text; greedy decoding skips them before the lexical comparison.
     let alphabet = Dictionary(
@@ -90,7 +90,7 @@ public func proposals(
                 ? spans[indices[indices.count - 1] + 1][0] * gridMicroseconds : duration
             let words = japaneseWordProposals(
                 units, labelUnits: indices.map { unitOf[$0]! }, indices: indices, spans: spans, duration: duration,
-                bounds: [previous, next], text: line.text)
+                bounds: [previous, next], text: line.text, bridgesAlignedUnits: bridgesJapaneseUnits)
             row.words = words
             if let lo = words.map({ $0.interval[0] }).min(), let hi = words.map({ $0.interval[1] }).max() {
                 proposal = [min(proposal[0], lo), max(proposal[1], hi)]
@@ -177,7 +177,7 @@ let japaneseLatinSyllableMicroseconds = 450_000
 /// before the first aligned character, within `bounds`, and trailing ones end after the last.
 func japaneseWordProposals(
     _ units: [JapaneseUnit], labelUnits: [Int], indices: [Int], spans: [[Int]], duration: Int,
-    bounds: [Int]? = nil, text: String = ""
+    bounds: [Int]? = nil, text: String = "", bridgesAlignedUnits: Bool = true
 ) -> [WordSpan] {
     var intervals = [Int: [Int]]()
     for (k, u) in labelUnits.enumerated() {
@@ -210,7 +210,10 @@ func japaneseWordProposals(
         if let known = intervals[u] {
             // Bridge only to an adjacent aligned unit; a following Latin unit keeps the gap for itself.
             let next = intervals[u + 1].map { $0[0] }
-            result[u] = [known[0], max(known[1], min(next ?? known[1], known[1] + 1_000_000))]
+            // Without bridging, `VocalRules.extendWordEnds` extends the unit while the vocals stay active.
+            result[u] = [
+                known[0], bridgesAlignedUnits ? max(known[1], min(next ?? known[1], known[1] + 1_000_000)) : known[1],
+            ]
         }
     }
     // Leading Latin units, right to left from the first aligned unit.
@@ -240,6 +243,11 @@ func japaneseWordProposals(
 public enum VocalRules {
     public static let frameMicroseconds = 20000
     public static let onsetActivityDB = 30.0, offsetActivityDB = 20.0
+    /// Activity threshold, in dB below the reference level, for word-end extension only. Fitted on five Latin
+    /// reference captures (one recording per language), not measured physics. Stricter values (6, 10, 14 dB) lowered
+    /// the pause advance of the fill but raised the pooled MAE above the acceptance bound, so it equals the line
+    /// offset threshold.
+    public static let wordEndActivityDB = offsetActivityDB
     public static let maximumOffsetExtension = 600_000
     public static let microsecondsPerCharacter = 40_000...400_000
     public static let minimumSupport = -3.5, minimumSimilarity = 0.15, uncertainRateRatio = 1.75
@@ -385,6 +393,32 @@ public enum VocalRules {
         row.flags.append("japanese_split_units")
         row.wordEstimates = words
         row.estimate = [words[0].interval[0], words[words.count - 1].interval[1]]
+    }
+
+    /// Word-end extension, in the sense of the native fill: a word whose forced end falls before the next word begins
+    /// ends where the separated vocals stop being active (level above the offset threshold, the line-offset signal),
+    /// at the latest at the next word's begin and at the line offset. Continuous activity therefore ends the word at
+    /// the next begin, and silence leaves the forced end. Only interior words move; the last word ends at the line
+    /// offset. Without activity frames the word is left unchanged, or, with `bridgesWithoutActivity`, extended to
+    /// the next begin (the former Japanese behavior). Frame f covers [f * 20 ms, (f + 1) * 20 ms).
+    public static func extendWordEnds(
+        _ row: inout LineAlignment, level: [Double], reference: Double, bridgesWithoutActivity: Bool = false
+    ) {
+        guard let line = row.estimate, var words = row.wordEstimates, words.count > 1 else { return }
+        let threshold = reference - wordEndActivityDB
+        for k in 0..<(words.count - 1) {
+            let end = words[k].interval[1]
+            let limit = min(words[k + 1].interval[0], line[1])
+            guard end < limit else { continue }
+            if level.isEmpty {
+                if bridgesWithoutActivity { words[k].interval[1] = limit }
+                continue
+            }
+            var frame = (end + frameMicroseconds - 1) / frameMicroseconds
+            while frame < level.count && frame * frameMicroseconds < limit && level[frame] > threshold { frame += 1 }
+            words[k].interval[1] = min(limit, max(end, frame * frameMicroseconds))
+        }
+        row.wordEstimates = words
     }
 
     /// Clamp forced word spans into the refined line interval (Python `word_estimates`).
