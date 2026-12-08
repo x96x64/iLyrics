@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Sustained-word emphasis now follows the native rule measured on six iOS 27 captures in Latin languages. Words of at most 7 letters held 1.2 s or longer are emphasized anywhere in a line, where only a final word held 1.5 s was before. Longer words are not emphasized. The 1.2 s threshold and the 7-letter cap (`WordMotion.emphasisMaxLetters`) are fitted on bins of 3 to 5 words at the edge and are a proxy for a long single syllable (inferred).
+
 ## [1.7.0] - 2026-12-08
 
 ### Fixed
