@@ -130,7 +130,8 @@ placement from 87.5% to 93.0% with 1.2% wrong placement.
 Japanese alignment with `--language ja` uses a ReazonSpeech wav2vec 2.0 model and accepts every forced alignment. A
 speech-trained XLSR fine-tune recognized too little singing. The result was judged usable by the maintainer after
 reviewing rendered videos on one album; no quantitative criterion was defined or met. Spanish, French, German, Italian
-and Portuguese are aligned by the English model after folding accented letters; their timing is unevaluated (unknown).
+and Portuguese are aligned by the English model after folding accented letters; their timing has had only the first
+check below.
 
 A first check of this experimental path used one recording per language (`es-sample-1`, `fr-sample-1`,
 `de-sample-1`, `it-sample-1`, `pt-sample-1`), with reference lines extracted from native Music on iOS 27. Each
@@ -195,6 +196,6 @@ landscape layouts, other languages, inactive-line alpha and blur kernel, cross-s
 motion of the gap slot, and the cause of the per-song pulse period. Latin and Japanese typography have not been
 compared with the native screen for the wider video layout, and Japanese wrapping is unvalidated.
 
-Alignment quality is unevaluated for Spanish, French, German, Italian and Portuguese, and for anything but the English
-corpora and one Japanese album. No automatic detector verifies lyric correspondence. Locked criteria have never been
-fully met, so every alignment must be reviewed before publication.
+Alignment quality is unevaluated for anything but the English corpora and one Japanese album; Spanish, French, German,
+Italian and Portuguese have had only one extraction-limited check on one recording each. No automatic detector verifies
+lyric correspondence. Locked criteria have never been fully met, so every alignment must be reviewed before publication.
