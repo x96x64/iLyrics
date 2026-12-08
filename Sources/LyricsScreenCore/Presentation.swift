@@ -90,23 +90,27 @@ public struct WordMotion: Codable, Equatable, Sendable {
     public var smoothing: Double = 0
     /// Emphasize only the last word of a paragraph; the native screen does not emphasize words mid-line.
     public var emphasisFinalOnly = false
-    /// Continue a word's fill until the next word begins, so the fill never pauses inside a line.
-    public var bridgesGaps = false
+    /// Shortest gap, in seconds, between a word's end and the next word's begin at which the fill pauses. A shorter
+    /// gap is bridged, so that the fill continues until the next word begins and does not stutter; a gap of at least
+    /// this length holds the front at the word's end until the next word begins. 0 never bridges.
+    public var minimumPause: Double = 0
     public init(
         edge: Double, lift: Double, liftTime: Double, emphasisDuration: Double, emphasisScale: Double,
         emphasisLift: Double, emphasisGlow: Double, glowRadius: Double, release: Double, smoothing: Double = 0,
-        emphasisFinalOnly: Bool = false, bridgesGaps: Bool = false
+        emphasisFinalOnly: Bool = false, minimumPause: Double = 0
     ) throws {
         guard
             [edge, lift, liftTime, emphasisDuration, emphasisScale, emphasisLift, emphasisGlow, glowRadius, release]
                 .allSatisfy(\.isFinite),
             (0...200).contains(edge), (0...20).contains(lift), (0.01...2).contains(liftTime), emphasisDuration > 0,
             (1...1.3).contains(emphasisScale), (0...40).contains(emphasisLift), (0...1).contains(emphasisGlow),
-            (0...60).contains(glowRadius), (0.01...3).contains(release), smoothing.isFinite, (0...1).contains(smoothing)
+            (0...60).contains(glowRadius), (0.01...3).contains(release), smoothing.isFinite,
+            (0...1).contains(smoothing),
+            minimumPause.isFinite, (0...10).contains(minimumPause)
         else { throw ScreenError.invalid("Word motion") }
         self.smoothing = smoothing
         self.emphasisFinalOnly = emphasisFinalOnly
-        self.bridgesGaps = bridgesGaps
+        self.minimumPause = minimumPause
         self.edge = edge
         self.lift = lift
         self.liftTime = liftTime
@@ -121,7 +125,9 @@ public struct WordMotion: Codable, Equatable, Sendable {
     public static let measured = try! WordMotion(
         edge: 30, lift: 3.5, liftTime: 0.17, emphasisDuration: 1.5, emphasisScale: 1.05,
         emphasisLift: 8.5, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: true,
-        bridgesGaps: true)
+        minimumPause: Self.defaultMinimumPause)
+    /// Default `minimumPause`: 0.15 s. This is a synthetic tuning value, not a measured property of native Music.
+    public static let defaultMinimumPause = 0.15
     /// Emphasis strength in [0, 1]: rises over the word's interval and decays after it.
     public func emphasis(begin: Double, end: Double, at t: Double) -> Double {
         guard end - begin >= emphasisDuration, t > begin else { return 0 }

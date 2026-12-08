@@ -7,6 +7,12 @@ import LyricsScreenMac
 
 struct WordMotionTests {
     let m = WordMotion.measured
+    /// Measured motion without lift, so that equal fronts give equal pixels.
+    var still: WordMotion {
+        var motion = m
+        motion.lift = 0
+        return motion
+    }
     static func input(_ motion: WordMotion?) -> ParagraphInput {
         // Original fixture: a short word followed by a sustained word.
         .suppliedTimed(
@@ -92,7 +98,21 @@ struct WordMotionTests {
                 emphasisGlow: 0, glowRadius: 0, release: 0.1, smoothing: 2)
         }
     }
-    @Test func onlyLineFinalSustainedWordsAreEmphasizedAndGapsAreBridged() throws {
+    /// Two words of 1 s each; the second begins `gap` seconds after the first ends at 2 s.
+    func twoWords(gap: Time, motion: WordMotion? = nil) -> ParagraphInput {
+        let nextBegin = Time(2) + gap
+        return .suppliedTimed(
+            text: "Bright skyline", japanese: false,
+            events: [
+                AppearanceEvent(
+                    start: 0, length: 7, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil),
+                AppearanceEvent(
+                    start: 7, length: 7, begin: ParagraphTime(nextBegin.numerator, nextBegin.denominator),
+                    end: ParagraphTime(nextBegin.numerator + nextBegin.denominator, nextBegin.denominator),
+                    verticalEvent: nil),
+            ], motion: motion ?? m)
+    }
+    @Test func onlyLineFinalSustainedWordsAreEmphasized() throws {
         // Two 2-second words with a 1-second gap: only the final one is emphasized.
         let input = ParagraphInput.suppliedTimed(
             text: "Bright skyline", japanese: false,
@@ -105,16 +125,73 @@ struct WordMotionTests {
         let s = input.evaluate(Time(3))
         #expect(s.spans[0].scale == 1 && s.spans[0].glow == 0)
         #expect(input.evaluate(Time(6)).spans[1].scale == m.emphasisScale)
-        // During the gap the first word is still filling rather than pausing.
-        var plain = m
-        plain.bridgesGaps = false
-        let bridged = try ParagraphLayout(input)
-        let paused = try ParagraphLayout(
-            ParagraphInput.suppliedTimed(text: "Bright skyline", japanese: false, events: input.events, motion: plain))
-        let a = try bridged.raw(Time(7, 2))
-        let b = try paused.raw(Time(7, 2))
-        let c = try bridged.raw(Time(37, 10))
-        #expect(a != b && a != c)
+    }
+    @Test func defaultMinimumPauseIsNamedAndMeasuredMotionUsesIt() {
+        #expect(WordMotion.defaultMinimumPause == 0.15 && m.minimumPause == 0.15)
+        #expect(throws: ScreenError.self) {
+            try WordMotion(
+                edge: 30, lift: 0, liftTime: 0.1, emphasisDuration: 1, emphasisScale: 1, emphasisLift: 0,
+                emphasisGlow: 0, glowRadius: 0, release: 0.1, minimumPause: -1)
+        }
+    }
+    @Test func gapShorterThanMinimumPauseIsBridged() throws {
+        // A 0.1 s gap: the front runs on to the next begin at 2.1 s, unlike a front that ends at 2 s (minimumPause 0).
+        var plain = still
+        plain.minimumPause = 0
+        let bridged = try ParagraphLayout(twoWords(gap: Time(1, 10), motion: still))
+        let paused = try ParagraphLayout(twoWords(gap: Time(1, 10), motion: plain))
+        // The bridged word is still filling at 1.9 s, where a front that ends at 2 s has finished sooner.
+        #expect(try bridged.raw(Time(19, 10)) != paused.raw(Time(19, 10)))
+        #expect(try bridged.raw(Time(2)) != paused.raw(Time(2)))
+    }
+    @Test func longerGapHoldsTheFrontAtThePreviousWordEnd() throws {
+        // A 1 s gap: from just after the word end until the next begin the picture does not change, and the
+        // smoothing window does not carry the next word's ramp into the hold.
+        let layout = try ParagraphLayout(twoWords(gap: Time(1), motion: still))
+        let held = try layout.raw(Time(21, 10))
+        for t in [Time(5, 2), Time(29, 10), Time(299, 100), Time(2999, 1000)] {
+            #expect(try layout.raw(t) == held)
+        }
+        #expect(try layout.raw(Time(31, 10)) != held)
+        // The same holds for a gap just at the minimum pause.
+        let edge = try ParagraphLayout(twoWords(gap: Time(15, 100), motion: still))
+        let edgeHeld = try edge.raw(Time(211, 100))
+        #expect(try edge.raw(Time(2149, 1000)) == edgeHeld)
+    }
+    @Test func boundariesAreHalfOpenAndRandomAccessIsDeterministic() throws {
+        let layout = try ParagraphLayout(twoWords(gap: Time(1), motion: still))
+        let times = [Time(2), Time(3), Time(29, 10), Time(4), Time(1)]
+        let first = try times.map { try layout.raw($0) }
+        let again = try ParagraphLayout(twoWords(gap: Time(1), motion: still))
+        // Evaluate in reverse order on a fresh layout: no previous-frame state may matter.
+        let second = try times.reversed().map { try again.raw($0) }.reversed()
+        #expect(first == Array(second))
+        // Just before the next begin the front is exactly at the hold; the centered smoothing window may lead
+        // only from the begin itself, so a later time has moved on.
+        #expect(try layout.raw(Time(2999, 1000)) == layout.raw(Time(29, 10)))
+        #expect(try layout.raw(Time(31, 10)) != layout.raw(Time(3)))
+        // The line end is reached and held once the smoothing window has passed the last word end.
+        #expect(try layout.raw(Time(41, 10)) == layout.raw(Time(5)))
+    }
+    @Test func japaneseAndLineLevelSpansUseTheSamePause() throws {
+        let line = ParagraphInput.suppliedTimed(
+            text: "Bright skyline", japanese: false,
+            events: [
+                AppearanceEvent(
+                    start: 0, length: 14, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil)
+            ], motion: still)
+        let layout = try ParagraphLayout(line)
+        #expect(try layout.raw(Time(21, 10)) == layout.raw(Time(5)))
+        let japanese = ParagraphInput.suppliedTimed(
+            text: "今日は", japanese: true,
+            events: [
+                AppearanceEvent(
+                    start: 0, length: 2, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil),
+                AppearanceEvent(
+                    start: 2, length: 1, begin: ParagraphTime(3), end: ParagraphTime(4), verticalEvent: nil),
+            ], motion: still)
+        let jp = try ParagraphLayout(japanese)
+        #expect(try jp.raw(Time(21, 10)) == jp.raw(Time(2999, 1000)))
     }
     @Test func lineLevelSpansAreNeverEmphasized() {
         let line = ParagraphInput.suppliedTimed(

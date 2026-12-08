@@ -33,6 +33,8 @@ public final class ParagraphLayout {
     /// Fill-front knots along the paragraph's advance: each timed event fills its advance between its times.
     private var frontKnots: [(time: Double, position: Double)] = []
     private var eventStart: [Double] = [], eventAdvance: [Double] = []
+    /// Begin time of each event in seconds, nil for an untimed event; the front never passes a word's start before it.
+    private var eventBegin: [Double?] = []
     /// Average of the piecewise-linear front over [t - w/2, t + w/2], evaluated exactly from the knots.
     private func smoothedFront(_ time: Time, window requestedWindow: Double) -> Double {
         let k = frontKnots
@@ -62,7 +64,9 @@ public final class ParagraphLayout {
         for (a, b) in zip(points, points.dropLast(0).dropFirst()) where b > a {
             area += (value(a) + value(b)) / 2 * (b - a)
         }
-        return area / w
+        // A word that has not begun is not filled: the box average must not carry the next word's ramp into a hold.
+        let upcoming = eventBegin.indices.first(where: { eventBegin[$0].map { $0 > t } ?? false })
+        return upcoming.map { min(area / w, eventStart[$0]) } ?? area / w
     }
     public init(_ input: ParagraphInput) throws {
         try input.validate()
@@ -228,13 +232,16 @@ public final class ParagraphLayout {
                 let advance = storage.filter { $0.event == e }.reduce(0.0) { $0 + $1.right - $1.left }
                 eventStart.append(position)
                 eventAdvance.append(advance)
+                eventBegin.append(event.begin.map { Time($0.numerator, $0.denominator).seconds })
                 if let b = event.begin, let f = event.end {
                     let begin = Time(b.numerator, b.denominator).seconds
                     var end = Time(f.numerator, f.denominator).seconds
-                    // Bridging lets the fill run on to the next word's start instead of pausing in the gap.
-                    if input.motion?.bridgesGaps == true, e + 1 < input.events.count, let nb = input.events[e + 1].begin
+                    // A gap shorter than the minimum pause is bridged; a longer one holds the front at this word's end.
+                    if let pause = input.motion?.minimumPause, pause > 0, e + 1 < input.events.count,
+                        let nb = input.events[e + 1].begin
                     {
-                        end = max(end, Time(nb.numerator, nb.denominator).seconds)
+                        let nextBegin = Time(nb.numerator, nb.denominator).seconds
+                        if nextBegin - end < pause { end = max(end, nextBegin) }
                     }
                     frontKnots.append((begin, position))
                     frontKnots.append((end, position + advance))
@@ -307,7 +314,7 @@ public final class ParagraphLayout {
             }
             if !coverage, let motion = input.motion {
                 var moving = span
-                if motion.smoothing > 0 || motion.bridgesGaps, let e = layer.event, !frontKnots.isEmpty,
+                if motion.smoothing > 0 || motion.minimumPause > 0, let e = layer.event, !frontKnots.isEmpty,
                     eventAdvance[e] > 0
                 {
                     // A smoothed paragraph front replaces abrupt per-word fills; endpoints remain exact.
