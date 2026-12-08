@@ -132,6 +132,24 @@ speech-trained XLSR fine-tune recognized too little singing. The result was judg
 reviewing rendered videos on one album; no quantitative criterion was defined or met. Spanish, French, German, Italian
 and Portuguese are aligned by the English model after folding accented letters; their timing is unevaluated (unknown).
 
+A first check of this experimental path used one recording per language (`es-sample-1`, `fr-sample-1`,
+`de-sample-1`, `it-sample-1`, `pt-sample-1`), with reference lines extracted from native Music on iOS 27. Each
+figure is a bias-corrected absolute error, in milliseconds, with the median first and the 90th percentile in
+parentheses, for line onset and then word onset. Spanish matched 53 of 53 lines, 138 / 142 (2571 / 4568); French
+44 of 46, 82 / 120 (6881 / 5646); German 16 of 27, 110 / 51 (374 / 175); Italian 51 of 51, 54 / 57 (207 / 174);
+Portuguese 43 of 43 from a live recording, 80 / 63 (1125 / 421). These are measured on one recording each. The
+Spanish, French and German results are extraction-limited: the Spanish extraction had 15 non-monotonic lines and
+the recording ended early in a crossfade, the French OCR misread a capital O with circumflex in two lines, and the
+German lyrics spelled numerals out, which broke text matching for 11 lines, while extraction captured only 27 lines.
+No conclusion about accuracy in these languages follows from five recordings.
+
+The credit labels of the `--ui-language` option were read from frames of native Music on iOS 27 on one iPhone 16
+with the interface language set in turn: French "Écriture :", German "Text von:", Italian "Scritto da:" and
+Portuguese "Autoria:" (measured on one device). Spanish "De:" and Portuguese "Autoria:" were identical under both
+the Latin American and Spain Spanish interfaces and under both the Brazilian and Portugal Portuguese interfaces,
+so the option needs no regional variant codes. The French space before the colon was seen, but its code point was
+not verified.
+
 ## Alignment Limitations and Rejected Approaches
 
 On a private seven-song corpus, spoken introductions start 0.6 to 1.9 s early, repeated choruses with ad-libs absent
