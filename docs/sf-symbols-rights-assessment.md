@@ -55,6 +55,14 @@ The maintainer explicitly authorized publishing the title, the artwork, and the 
 
 The amendment records a decision of the maintainer. It makes no new legal assessment and claims no permission from Apple or from the rights holders of the recording, and the unresolved rights status above is unchanged. If a rights holder requests discontinuance, the animation will be removed from the README and the repository.
 
+## Amendment of December 8, 2026: Lyrics in Examples and Fixtures
+
+The maintainer decided that the examples of timed and plain lyrics in `docs/input-formats.md` use the lyrics of "Come Together" by The Beatles, with section labels, a `Written by: Lennon-McCartney` line, and short excerpts whose timestamps are illustrative and not measured. The English lyrics of the public fixtures under `fixtures/` and of the tests use the same text instead of invented lyric-like text. The Japanese fixtures use the traditional song "Sakura Sakura" (さくらさくら), which is in the public domain.
+
+The maintainer explicitly authorized the use of the "Come Together" lyrics for these examples and fixtures. This is a one-time authorization. It does not extend to the title or artwork outside the earlier amendment, to any recording, to any other lyrics, golden image, or test output, or to documentation other than the examples named above, and the rule against commercial media in `AGENTS.md` otherwise remains. The audio of the recording and the full plain lyrics stay in the ignored `reference-private/` directory.
+
+The amendment records a decision of the maintainer. It makes no new legal assessment and claims no permission from the rights holders of the song, and the rights status above is unchanged. If a rights holder requests discontinuance, the lyrics will be replaced by public-domain text in the examples and fixtures.
+
 ## Amendment of October 11, 2026: Documentation Image
 
 On December 3, 2026, the image was removed from the README at the maintainer's request and is no longer committed; the decision below is kept as a historical record.

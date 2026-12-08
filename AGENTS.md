@@ -40,8 +40,9 @@ python3 scripts/release_notes.py X.Y.Z
 - Resolve SF Symbols and system fonts only at runtime through public APIs, as recorded in
   `docs/sf-symbols-rights-assessment.md`. Do not add proprietary Apple Music assets, extracted icons, private
   frameworks, redistributed font files, commercial media or credentials. The README animation of "Come Together (2019
-  Mix)" is the only exception, granted once by the maintainer and recorded in the amendment of December 7,
-  2026 in `docs/sf-symbols-rights-assessment.md`.
+  Mix)" and the use of the lyrics of "Come Together" in documentation examples and English fixtures are the only
+  exceptions, granted once by the maintainer and recorded in the amendments of December 7 and December 8, 2026 in
+  `docs/sf-symbols-rights-assessment.md`; public-domain lyrics may also be used.
 
 ## Rendering and Evidence
 
@@ -128,8 +129,9 @@ engineering record, with ASCII quotes. Give titles and headings MLA headline-sty
 capitalization of iLyrics, Apple product names, APIs, commands, filenames, options and code identifiers. Every section
 has at least three lines, about 300 characters of prose. Keep records minimal and consolidated: `docs/measurements.md`
 states durable conclusions only, and later findings revise it in place. Delete superseded records and data; Git history
-keeps them. Illustrate examples with short public-domain quotations that name their author and work, never with song
-lyrics or titles. Do not select a software license without a separate explicit decision.
+keeps them. Illustrate examples with short public-domain quotations that name their author and work, with the
+authorized lyrics of "Come Together", or with public-domain lyrics, and never with other song lyrics or titles. Do not select a software license without a separate explicit
+decision.
 
 Before committing, pushing or otherwise publishing a change that adds or edits documentation, code comments or commit
 messages, review the changed text with the humanizer skill and apply its findings. Documentation includes Markdown files
