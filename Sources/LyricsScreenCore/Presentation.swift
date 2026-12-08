@@ -158,7 +158,9 @@ public struct WordMotion: Codable, Equatable, Sendable {
     /// Scale of an emphasized glyph about its wave time: shift and time of the bump (measured).
     public static let waveScaleShift = -0.103, waveScaleTime = 0.611
     /// The glow rises smoothly from 0.45 s to 1.45 s after the word's onset (measured qualitatively, 15 to 29 gray
-    /// levels over a background of 65 to 80 within about 1 s; the shape is a synthetic choice).
+    /// levels over a background of 65 to 80 within about 1 s; the shape is a synthetic choice). A word shorter than
+    /// 1.45 s compresses both in proportion, so that every emphasized word reaches the full glow by its end, as native
+    /// emphasis glows on every emphasized word (observed; the compression is synthetic).
     public static let glowDelay = 0.45, glowRise = 1.0
     /// Whether a span's text is short enough for emphasis under `emphasisMaxLetters`.
     public func allowsEmphasis(forLetters text: String) -> Bool {
@@ -316,11 +318,13 @@ public struct WordMotion: Codable, Equatable, Sendable {
         1 + (emphasisScale - 1) * Self.bump((u - Self.waveScaleShift) / Self.waveScaleTime)
     }
     /// Glow strength in [0, 1] of an emphasized word: a smooth rise from `glowDelay` after the onset over `glowRise`
-    /// seconds, held until the word ends and then released with `release`. The release after the word is
-    /// unmeasured (native scrolling hides it) and synthetic.
+    /// seconds, both compressed in proportion for a word shorter than their sum, held until the word ends and then
+    /// released with `release`. The release after the word is unmeasured (native scrolling hides it) and synthetic.
     public func glowStrength(begin: Double, end: Double, at t: Double) -> Double {
+        let compression = min(1, max(0, end - begin) / (Self.glowDelay + Self.glowRise))
         func rise(_ time: Double) -> Double {
-            let v = min(1, max(0, (time - begin - Self.glowDelay) / Self.glowRise))
+            guard compression > 0 else { return 0 }
+            let v = min(1, max(0, (time - begin - Self.glowDelay * compression) / (Self.glowRise * compression)))
             return v * v * (3 - 2 * v)
         }
         return t <= end ? rise(t) : rise(end) * exp(-(t - end) / release)

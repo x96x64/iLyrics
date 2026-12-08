@@ -48,6 +48,16 @@ struct EmphasisWaveTests {
         #expect(m.waveScale(since: -0.103) == 1 && m.waveScale(since: -1) == 1)
         #expect(abs(m.waveScale(since: 30) - 1) < 1e-9 && samples.allSatisfy { $0.scale >= 1 })
     }
+    @Test func shortEmphasizedWordsReachTheFullGlowByTheirEnd() {
+        // A 0.6 s word compresses the 0.45 s delay and 1 s rise in proportion.
+        let scale = 0.6 / 1.45
+        #expect(m.glowStrength(begin: 1, end: 1.6, at: 1 + 0.45 * scale) == 0)
+        #expect(m.glowStrength(begin: 1, end: 1.6, at: 1.3) > 0)
+        #expect(m.glowStrength(begin: 1, end: 1.6, at: 1.6) == 1)
+        #expect(abs(m.glowStrength(begin: 1, end: 1.6, at: 1.6 + m.release) - exp(-1)) < 1e-12)
+        #expect(m.glowStrength(begin: 1, end: 1, at: 1.2) == 0)
+    }
+
     @Test func glowRisesMonotonicallyFromTheDelayAndReleasesAfterTheWord() {
         #expect(m.glowStrength(begin: 1, end: 3, at: 1.449) == 0 && m.glowStrength(begin: 1, end: 3, at: 1.45) == 0)
         let rise = stride(from: 1.4, through: 3, by: 0.01).map { m.glowStrength(begin: 1, end: 3, at: $0) }
