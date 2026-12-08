@@ -47,6 +47,16 @@ This document is for maintainers. A release publishes the package `ilyrics` to P
    binary, runs the core tests on macOS, builds the wheel, publishes it to PyPI with Trusted Publishing, and creates
    the GitHub Release with the wheel attached and the notes written by `scripts/release_notes.py` (see Release Notes).
 8. Check that `pipx install ilyrics==X.Y.Z` provides `ilyrics --version`.
+9. Purge the cached PyPI badge of the README. GitHub serves README images through its camo proxy, and badge.fury.io
+   redirects to a CloudFront image cached for three days (`max-age=259200`), so the repository page can show the
+   previous version for up to three days after a release. Once PyPI lists `X.Y.Z`, run:
+
+   ```sh
+   curl -X PURGE https://camo.githubusercontent.com/0085e6611927b777b1d1f845f77ff8eb86c7a8e77eb6b9ec39fae3fc59d633af/68747470733a2f2f62616467652e667572792e696f2f70792f696c79726963732e737667
+   ```
+
+   Then reload the repository page and bypass the browser cache. If the badge URL in `README.md` changes, take the new
+   camo URL from the `src` of the badge on the repository page.
 
 Packaged binaries are ad hoc-signed. Apple Developer ID signing and notarization are not provided. A binary
 installed by `pip` or `pipx` is not quarantined by Gatekeeper, because a browser did not download it.
