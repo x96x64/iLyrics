@@ -246,6 +246,16 @@ public final class LocalScene {
                     SecondaryLine.firstLineSpace + estimate * input.parameters.lineAdvance * SecondaryLine.sizeRatio
             }
         }
+        // Emphasis of a repeated phrase is decided once from the whole lyrics, so random access stays deterministic.
+        if let motion = presentation.wordMotion {
+            let repeated = motion.repeatedEmphasis(in: paragraphs.map(\.input))
+            paragraphs = zip(paragraphs, repeated).map { paragraph, indices in
+                guard !indices.isEmpty else { return paragraph }
+                var input = paragraph.input
+                input.repeatedEmphasis = indices
+                return .init(input: input, position: paragraph.position, begin: paragraph.begin, end: paragraph.end)
+            }
+        }
         let composition = try LyricsComposition(
             paragraphs: paragraphs, events: events, gaps: gaps, stagger: presentation.stagger,
             collapsesGaps: presentation.collapsesGaps)

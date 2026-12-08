@@ -94,6 +94,11 @@ public struct WordMotion: Codable, Equatable, Sendable {
     /// receives emphasis; nil or 0 sets no cap. A proxy for the native rule, which presumably emphasizes a long single
     /// syllable: iLyrics has word spans, not syllables.
     public var emphasisMaxLetters: Int?
+    /// Fraction of the longest qualifying occurrence of a repeated phrase (the word and up to two preceding words of its
+    /// line) at which another occurrence is emphasized too; nil or 0 disables the propagation. Aligned durations vary
+    /// between repetitions of one sung phrase, whereas native timing is annotated consistently. This is a synthetic
+    /// project decision, not a measured native value.
+    public var emphasisRepeatRatio: Double?
     /// Shortest gap, in seconds, between a word's end and the next word's begin at which the fill pauses. A shorter
     /// gap is bridged, so that the fill continues until the next word begins and does not stutter; a gap of at least
     /// this length holds the front at the word's end until the next word begins. 0 never bridges.
@@ -101,7 +106,8 @@ public struct WordMotion: Codable, Equatable, Sendable {
     public init(
         edge: Double, lift: Double, liftTime: Double, emphasisDuration: Double, emphasisScale: Double,
         emphasisLift: Double, emphasisGlow: Double, glowRadius: Double, release: Double, smoothing: Double = 0,
-        emphasisFinalOnly: Bool = false, emphasisMaxLetters: Int? = nil, minimumPause: Double = 0
+        emphasisFinalOnly: Bool = false, emphasisMaxLetters: Int? = nil, minimumPause: Double = 0,
+        emphasisRepeatRatio: Double? = nil
     ) throws {
         guard
             [edge, lift, liftTime, emphasisDuration, emphasisScale, emphasisLift, emphasisGlow, glowRadius, release]
@@ -110,11 +116,13 @@ public struct WordMotion: Codable, Equatable, Sendable {
             (1...1.3).contains(emphasisScale), (0...40).contains(emphasisLift), (0...1).contains(emphasisGlow),
             (0...60).contains(glowRadius), (0.01...3).contains(release), smoothing.isFinite,
             (0...1).contains(smoothing),
-            minimumPause.isFinite, (0...10).contains(minimumPause), emphasisMaxLetters.map { $0 >= 0 } ?? true
+            minimumPause.isFinite, (0...10).contains(minimumPause), emphasisMaxLetters.map { $0 >= 0 } ?? true,
+            emphasisRepeatRatio.map { $0.isFinite && (0...1).contains($0) } ?? true
         else { throw ScreenError.invalid("Word motion") }
         self.smoothing = smoothing
         self.emphasisFinalOnly = emphasisFinalOnly
         self.emphasisMaxLetters = emphasisMaxLetters
+        self.emphasisRepeatRatio = emphasisRepeatRatio
         self.minimumPause = minimumPause
         self.edge = edge
         self.lift = lift
@@ -132,17 +140,116 @@ public struct WordMotion: Codable, Equatable, Sendable {
     public static let measured = try! WordMotion(
         edge: 30, lift: 3.5, liftTime: 0.17, emphasisDuration: 1.2, emphasisScale: 1.05,
         emphasisLift: 8.5, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: false,
-        emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause)
+        emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause, emphasisRepeatRatio: 0.5)
     /// Whether a span's text is short enough for emphasis under `emphasisMaxLetters`.
     public func allowsEmphasis(forLetters text: String) -> Bool {
         guard let cap = emphasisMaxLetters, cap > 0 else { return true }
         return text.reduce(0) { $0 + ($1.isLetter ? 1 : 0) } <= cap
     }
+    /// Longest tail, in seconds, that extends a word: half of `emphasisDuration`. A tail is a short vocalization that
+    /// continues the held word; a longer run of connected spans is ordinary singing, and counting it would emphasize
+    /// every connected word before a sustained final word. This is a synthetic project decision, not a measurement.
+    public var maximumTailDuration: Double { emphasisDuration / 2 }
+    /// Per paragraph, the indices of events whose emphasis the whole lyrics decide, so that evaluation of one
+    /// paragraph needs no neighbor and random access stays deterministic. A word span has a tail: the spans that
+    /// follow it up to the end of its line, when every gap from the word to the line end is shorter than
+    /// `minimumPause` (sung connected) and the tail holds at most `emphasisMaxLetters` letters and lasts at most `maximumTailDuration`; otherwise the tail is
+    /// empty. A word's effective duration runs from its beginning to the end of its tail. Word occurrences are
+    /// grouped by phrase: the word and up to two preceding spans of its line, compared case-folded and by letters
+    /// only. A group qualifies when an occurrence reaches `emphasisDuration`; then every occurrence that reaches it,
+    /// or is at least `emphasisRepeatRatio` times as long as the longest one (no propagation when the ratio is nil
+    /// or 0), is returned together with its tail. Only word spans the plain rule may emphasize take part
+    /// (`emphasisMaxLetters`, `emphasisFinalOnly`); a line-level span never does.
+    public func repeatedEmphasis(in inputs: [ParagraphInput]) -> [Set<Int>] {
+        var result = [Set<Int>](repeating: [], count: inputs.count)
+        let ratio = emphasisRepeatRatio ?? 0
+        func normalized(_ s: String) -> String { String(s.lowercased().filter(\.isLetter)) }
+        func letters(_ s: String) -> Int { s.reduce(0) { $0 + ($1.isLetter ? 1 : 0) } }
+        struct Occurrence {
+            let paragraph, index: Int
+            let duration: Double
+            let tail: [Int]
+        }
+        var groups: [String: [Occurrence]] = [:]
+        for (p, input) in inputs.enumerated() where input.motion != nil && input.paragraphStyle?.timed == true {
+            let text = input.text as NSString
+            let events = input.events
+            let japanese = input.paragraphStyle == .japaneseTimed
+            func spanText(_ e: AppearanceEvent) -> String? {
+                guard e.start >= 0, e.length > 0, e.start + e.length <= text.length else { return nil }
+                return text.substring(with: NSRange(location: e.start, length: e.length))
+            }
+            func isWord(_ span: String) -> Bool {
+                japanese ? events.count > 1 : span.split(whereSeparator: \.isWhitespace).count == 1
+            }
+            func seconds(_ t: ParagraphTime) -> Double { Time(t.numerator, t.denominator).seconds }
+            for (index, e) in events.enumerated() {
+                guard let begin = e.begin, let end = e.end, let span = spanText(e) else { continue }
+                guard isWord(span), !(emphasisFinalOnly && index != events.count - 1),
+                    allowsEmphasis(forLetters: span)
+                else { continue }
+                let word = normalized(span)
+                guard !word.isEmpty else { continue }
+                let newline = text.range(of: "\n", options: .backwards, range: NSRange(location: 0, length: e.start))
+                let lineStart = newline.location == NSNotFound ? 0 : newline.upperBound
+                var parts: [String] = []
+                var previous = index - 1
+                while previous >= 0, parts.count < 2, events[previous].start >= lineStart {
+                    parts.append(normalized(spanText(events[previous]) ?? ""))
+                    previous -= 1
+                }
+                let key = ([String(parts.count)] + parts.reversed() + [word]).joined(separator: "\u{1f}")
+                // The tail: every following span of the line, connected to the word and short in letters.
+                let following = text.range(
+                    of: "\n", range: NSRange(location: e.start, length: text.length - e.start))
+                let lineEnd = following.location == NSNotFound ? text.length : following.location
+                var tail: [Int] = []
+                var last = end
+                var tailLetters = 0
+                var connected = !emphasisFinalOnly
+                var next = index + 1
+                while connected, next < events.count, events[next].start < lineEnd {
+                    let q = events[next]
+                    guard let qBegin = q.begin, let qEnd = q.end, let qText = spanText(q), isWord(qText),
+                        seconds(qBegin) - seconds(last) < minimumPause
+                    else {
+                        connected = false
+                        break
+                    }
+                    tailLetters += letters(qText)
+                    tail.append(next)
+                    last = qEnd
+                    next += 1
+                }
+                if !connected || (emphasisMaxLetters ?? 0) > 0 && tailLetters > emphasisMaxLetters!
+                    || tail.first.map({ seconds(last) - seconds(events[$0].begin!) > maximumTailDuration + 1e-9 })
+                        == true
+                {
+                    tail = []
+                }
+                let reach = tail.isEmpty ? end : last
+                groups[key, default: []].append(
+                    Occurrence(paragraph: p, index: index, duration: seconds(reach) - seconds(begin), tail: tail))
+            }
+        }
+        for occurrences in groups.values {
+            guard occurrences.contains(where: { $0.duration + 1e-9 >= emphasisDuration }),
+                let longest = occurrences.map(\.duration).max()
+            else { continue }
+            for o in occurrences
+            where o.duration + 1e-9 >= emphasisDuration || (ratio > 0 && o.duration + 1e-9 >= ratio * longest) {
+                result[o.paragraph].insert(o.index)
+                result[o.paragraph].formUnion(o.tail)
+            }
+        }
+        return result
+    }
     /// Default `minimumPause`: 0.15 s. This is a synthetic tuning value, not a measured property of native Music.
     public static let defaultMinimumPause = 0.15
     /// Emphasis strength in [0, 1]: rises over the word's interval and decays after it.
-    public func emphasis(begin: Double, end: Double, at t: Double) -> Double {
-        guard end - begin >= emphasisDuration, t > begin else { return 0 }
+    /// `propagated` waives the duration threshold for a span decided by `repeatedEmphasis`.
+    public func emphasis(begin: Double, end: Double, at t: Double, propagated: Bool = false) -> Double {
+        guard propagated ? end > begin : end - begin >= emphasisDuration, t > begin else { return 0 }
         let rise = { (u: Double) -> Double in
             let v = min(1, max(0, u))
             return v * v * (3 - 2 * v)
@@ -179,6 +286,9 @@ public struct ParagraphInput: Codable, Sendable {
     public var rightAligned: Bool?
     /// Package-generated focus departure; excluded from external input and serialization.
     package var fillDeadline: Time? = nil
+    /// Indices of events whose emphasis the whole lyrics decide (`WordMotion.repeatedEmphasis`): repeated phrases and
+    /// held tails. Computed once from the whole lyrics, excluded from external input and serialization.
+    package var repeatedEmphasis: Set<Int> = []
     private enum CodingKeys: String, CodingKey {
         case text, paragraphStyle, canvasWidth, canvasHeight, breakEvidence, parameters, appearance, events, motion,
             rightAligned
@@ -293,7 +403,7 @@ public struct ParagraphInput: Codable, Sendable {
                 let k =
                     !single || (motion.emphasisFinalOnly && index != events.count - 1)
                         || !motion.allowsEmphasis(forLetters: spanText)
-                    ? 0 : motion.emphasis(begin: a, end: b, at: t)
+                    ? 0 : motion.emphasis(begin: a, end: b, at: t, propagated: repeatedEmphasis.contains(index))
                 displacement -= motion.liftOffset(begin: a, at: t) + motion.emphasisLift * k
                 scale = 1 + (motion.emphasisScale - 1) * k
                 glow = motion.emphasisGlow * k
@@ -314,6 +424,7 @@ public struct ParagraphInput: Codable, Sendable {
             breakEvidence: breakEvidence, motion: motion)
         result.rightAligned = rightAligned
         result.fillDeadline = fillDeadline
+        result.repeatedEmphasis = repeatedEmphasis
         return result
     }
     /// Fitted static reconstruction, conditional on observed line structure.
