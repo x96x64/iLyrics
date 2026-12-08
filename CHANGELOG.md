@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-08
+
 ### Added
 
 - `ilyrics render --canvas iphone` exports 1206 x 2622 pixels, the screen aspect ratio of the iPhone 18 Pro in Apple's published specification (the size is not measured on that device); the layout is the measured iPhone 16 layout extended at the bottom, a synthetic adaptation, and the option cannot be combined with `--safe-area reels`. The default `--canvas video` is unchanged.
@@ -194,7 +196,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The `render`, `align`, `models`, and `doctor` commands: synchronization of plain lyrics with HTDemucs and wav2vec 2.0 through Core ML, and a 1080 × 1920, 60-frame-per-second Lyrics video.
 - Plain, TTML, LRC, and Enhanced-LRC lyrics, stereo audio, high-resolution Apple Lossless input, and placeholder artwork.
 
-[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/x96x64/iLyrics/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/x96x64/iLyrics/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/x96x64/iLyrics/compare/v1.3.2...v1.4.0
 [1.3.2]: https://github.com/x96x64/iLyrics/compare/v1.3.1...v1.3.2
