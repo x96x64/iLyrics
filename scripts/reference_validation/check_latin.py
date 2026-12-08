@@ -8,7 +8,7 @@ from analyze import REPO
 out=REPO/'artifacts/latin-check';out.mkdir(parents=True,exist_ok=True)
 fixtures={
     'single':'AVATAR office.',
-    'explicit':'A careful draft—\nwith room to revise.',
+    'explicit':'Come together—\nright now.',
     'automatic':'An office proof pairs AV and To, then checks punctuation and spacing.',
     'clusters':'office, affinity; A\u0301VA — “quoted” punctuation.'}
 for name,text in fixtures.items():

@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "source_sha256": "b1913b777c9463288b8e0a9f0a09d893a67dd0a2816bbdbdce51b2ad55152ed4",
+  "source_sha256": "b7662acac84745598d00e3eda5fb672ef130f0dd0ffc6e2f63ccea7a13b614a6",
   "overrides": [
     {
       "paragraph": 1,
-      "start_utf16": 0,
+      "start_utf16": 4,
       "length_utf16": 1,
-      "text": "海",
-      "reading": "ウミ",
+      "text": "空",
+      "reading": "ソラ",
       "note": "Original synthetic occurrence-specific reading"
     }
   ]
