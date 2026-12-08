@@ -22,71 +22,37 @@ Normalization splits sections into balanced groups of at most four lines and few
 
 Plain lyrics are UTF-8 text with one sung line per line and blank lines between sections, as they appear in most lyrics sources.
 
-The following example uses the lyrics of "Come Together" by The Beatles, which the maintainer authorized for this purpose once, with the most common section labels and the songwriter line:
+The following example uses excerpts of the lyrics of "Let It Be" by The Beatles, which the maintainer authorized for this purpose, with the most common section labels and the songwriter line:
 
 ```text
 [Verse 1]
-Here come old flat-top
-He come grooving up slowly
-He got ju-ju eyeball
-He one holy roller
-He got hair down to his knee
-Got to be a joker
-He just do what he please
+When I find myself in times of trouble
+Mother Mary comes to me
+Speaking words of wisdom
+Let it be
+
+[Chorus]
+Let it be, let it be
+Let it be, let it be
+Whisper words of wisdom
+Let it be
 
 [Verse 2]
-He wear no shoeshine
-He got toe-jam football
-He got monkey finger
-He shoot Coca-Cola
-He say, "I know you, you know me"
-One thing I can tell you is
-You got to be free
+And when the broken-hearted people
+Living in the world agree
+There will be an answer
+Let it be
 
 [Chorus]
-Come together
-Right now
-Over me
-
-[Verse 3]
-He bag production
-He got walrus gumboot
-He got Ono sideboard
-He one spinal cracker
-He got feet down below his knee
-Hold you in his armchair
-You can feel his disease
-
-[Chorus]
-Come together
-Right now
-Over me
-Right
-
-[Verse 4]
-He roller-coaster
-He got early warning
-He got muddy water
-He one mojo filter
-He say, "One and one and one is three"
-Got to be good-looking
-'Cause he's so hard to see
-
-[Chorus]
-Come together
-Right now
-Over me
+Let it be, let it be
+Let it be, let it be
+Yeah, there will be an answer
+Let it be
 
 [Outro]
-Come together, yeah
-Come together, yeah
-Come together, yeah
-Come together, yeah
-Come together, yeah
-Come together, yeah
-Come together, yeah
-Come together, yeah
-Come together, yeah
+Let it be, let it be
+Let it be, yeah
+Let it be
 
 Written by: Lennon-McCartney
 ```
@@ -107,8 +73,8 @@ See [Backing Choruses and Vocables](commands.md#backing-choruses-and-vocables) f
 ## LRC
 
 ```text
-[00:12.000]Here come old flat-top
-[00:14.500]He come grooving up slowly
+[00:12.000]Mother Mary comes to me
+[00:14.500]Speaking words of wisdom
 [00:18.000]
 ```
 
@@ -121,12 +87,12 @@ One `[offset:N]` tag shifts all events by the signed integer number of milliseco
 ## Enhanced LRC
 
 ```text
-[00:12.000]<00:12.000>Here <00:12.600>come <00:13.100>old <00:13.600>flat-top<00:14.400>
-[00:14.500]<00:14.500>He <00:14.900>come <00:15.300>grooving <00:16.000>up <00:16.400>slowly<00:17.600>
+[00:12.000]<00:12.000>Mother <00:12.500>Mary <00:13.000>comes <00:13.400>to <00:13.800>me<00:14.400>
+[00:14.500]<00:14.500>Speaking <00:15.300>words <00:16.000>of <00:16.400>wisdom<00:17.600>
 [00:18.000]
 ```
 
-Every timed physical line must start with an angle-bracket boundary and end with an explicit terminal boundary. A boundary ends the preceding segment and starts the next. These times are absolute media times, not offsets from the paragraph start. Preserve spaces inside the segments, as after `Here` above. Boundaries must increase strictly; missing final boundaries, square-bracket word timing, and mixed timed/untimed continuations within one paragraph are rejected. No final word duration is inferred.
+Every timed physical line must start with an angle-bracket boundary and end with an explicit terminal boundary. A boundary ends the preceding segment and starts the next. These times are absolute media times, not offsets from the paragraph start. Preserve spaces inside the segments, as after `Mother` above. Boundaries must increase strictly; missing final boundaries, square-bracket word timing, and mixed timed/untimed continuations within one paragraph are rejected. No final word duration is inferred.
 
 Word intervals must fit between the paragraph start and the next event or audio endpoint. `|` continuations are supported when every physical line in that timed paragraph has complete timing. Segment boundaries must not split a grapheme or shaped text cluster. Timed color-glyph and unsupported right-to-left runs are rejected. This is a bounded dialect, not support for every Enhanced-LRC extension.
 
@@ -135,8 +101,8 @@ Word intervals must fit between the paragraph start and the next event or audio 
 ```xml
 <tt xmlns="http://www.w3.org/ns/ttml" xml:space="preserve">
   <body><div>
-    <p begin="12s" end="14.4s"><span begin="0s" end="0.6s">Here </span><span begin="0.6s" end="2.4s">come old flat-top</span></p>
-    <p begin="14.5s" end="17.6s">He come grooving up slowly</p>
+    <p begin="12s" end="14.4s"><span begin="0s" end="0.6s">Mother </span><span begin="0.6s" end="2.4s">Mary comes to me</span></p>
+    <p begin="14.5s" end="17.6s">Speaking words of wisdom</p>
   </div></body>
 </tt>
 ```
