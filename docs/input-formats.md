@@ -1,6 +1,6 @@
 # Lyrics Input Formats
 
-This reference describes the input accepted by iLyrics 1.7.0. Earlier experimental parser contracts and probe commands were removed from the repository and remain in Git history; use this document with the current `ilyrics` command.
+This reference describes the input accepted by iLyrics 1.8.0. Earlier experimental parser contracts and probe commands were removed from the repository and remain in Git history; use this document with the current `ilyrics` command.
 
 ## Format Selection and Language Support
 
