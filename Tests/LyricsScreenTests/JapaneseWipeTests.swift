@@ -36,7 +36,7 @@ struct JapaneseWipeTests {
         ]
         let input = ParagraphInput.suppliedTimed(text: "見わたす", japanese: true, events: two, motion: .measured)
         let s = input.evaluate(Time(2))
-        #expect(s.spans[0].scale == WordMotion.measured.emphasisScale && s.spans[1].scale == 1)
+        #expect(s.spans[0].glyphs.count == 2 && s.spans[1].glyphs.isEmpty)
     }
     @Test func lineOnlyTimingWipesAndASingleJapaneseSpanIsNotEmphasized() throws {
         let single = ParagraphInput.suppliedTimed(

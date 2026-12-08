@@ -75,15 +75,17 @@ public struct SoftAppearance: Codable, Equatable, Sendable {
 public struct WordMotion: Codable, Equatable, Sendable {
     /// Width, in pixels, of the linear ramp between filled and unfilled ink.
     public var edge: Double
-    /// Upward offset, in layout pixels, that every sung word approaches after its interval begins (`A`).
+    /// Upward offset, in layout pixels, that every sung word approaches after its interval begins (`A`); an emphasized
+    /// glyph settles at this offset too.
     public var lift: Double
     /// Time constant, in seconds, of the critically damped lift response (`tau`).
     public var liftTime: Double
     /// Words lasting at least this long, in seconds, receive emphasis.
     public var emphasisDuration: Double
-    /// Peak scale, additional lift in pixels, and glow opacity of an emphasized word.
+    /// Peak scale of an emphasized glyph, the amplitude in pixels of its additional lift bump (`B`), and the peak glow
+    /// opacity of an emphasized word.
     public var emphasisScale, emphasisLift, emphasisGlow: Double
-    /// Glow blur radius in pixels and emphasis release time constant in seconds.
+    /// Glow blur radius in pixels and the time constant in seconds with which the glow releases after the word ends.
     public var glowRadius, release: Double
     /// Width in seconds of a centered moving average applied to the paragraph's fill front, so that
     /// very short words fill over at least this long instead of at once; 0 keeps per-word linear fill.
@@ -137,13 +139,27 @@ public struct WordMotion: Codable, Equatable, Sendable {
     /// Layout pixels equal native capture pixels (three per point), so the measured plain lift of 2.0 pt is 6.03 px. The
     /// 1440-wide video layout only widens the canvas and keeps this scale. The earlier lift of 3.5 px with a time
     /// constant of 0.17 s was fitted to 1,783 fill events of V17 (iPhone 16, reported iOS 27.0.1); the later direct
-    /// measurement of 20 words (held-out RMSE 0.22 px) replaces it. The emphasis duration of 1.2 s and the
-    /// 7-letter cap are fitted on six native Latin-language captures (one recording per language), with bins of 3 to 5
-    /// words at the edge; the cap is an inferred proxy for a long single syllable.
+    /// measurement of 20 words (held-out RMSE 0.22 px) replaces it. The emphasis amplitudes and wave constants are fitted
+    /// to 15 to 17 emphasized words of native captures (1180 x 2556 px at 60 fps). The emphasis duration of 1.2 s and
+    /// the 7-letter cap are fitted on six native Latin-language captures, with bins of 3 to 5 words at the edge; the cap
+    /// is an inferred proxy for a long single syllable. The glow peak and radius are earlier calibrations.
     public static let measured = try! WordMotion(
-        edge: 30, lift: 6.03, liftTime: 0.25, emphasisDuration: 1.2, emphasisScale: 1.05,
-        emphasisLift: 8.5, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: false,
+        edge: 30, lift: 6.03, liftTime: 0.25, emphasisDuration: 1.2, emphasisScale: 1.081,
+        emphasisLift: 3.96, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: false,
         emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause, emphasisRepeatRatio: 0.5)
+    /// Delay, in seconds, of the plain lift after the word's onset (measured).
+    public static let liftDelay = 0.007
+    /// The wave starts `0.083 + 0.208 * duration` seconds after the word's onset and steps `0.451 * duration / n +
+    /// 0.021` seconds from one letter to the next (measured, 15 words). Times are those at which a glyph reaches 2 px.
+    public static let waveOffset = 0.083, waveOffsetPerSecond = 0.208
+    public static let waveStep = 0.021, waveStepPerSecond = 0.451
+    /// Lift of an emphasized glyph about its wave time: shift `u0`, critically damped time `tauL` and bump time `tb`.
+    public static let waveLiftShift = -0.057, waveLiftTime = 0.206, waveBumpTime = 0.482
+    /// Scale of an emphasized glyph about its wave time: shift and time of the bump (measured).
+    public static let waveScaleShift = -0.103, waveScaleTime = 0.611
+    /// The glow rises smoothly from 0.45 s to 1.45 s after the word's onset (measured qualitatively, 15 to 29 gray
+    /// levels over a background of 65 to 80 within about 1 s; the shape is a synthetic choice).
+    public static let glowDelay = 0.45, glowRise = 1.0
     /// Whether a span's text is short enough for emphasis under `emphasisMaxLetters`.
     public func allowsEmphasis(forLetters text: String) -> Bool {
         guard let cap = emphasisMaxLetters, cap > 0 else { return true }
@@ -249,24 +265,60 @@ public struct WordMotion: Codable, Equatable, Sendable {
     }
     /// Default `minimumPause`: 0.15 s. This is a synthetic tuning value, not a measured property of native Music.
     public static let defaultMinimumPause = 0.15
-    /// Emphasis strength in [0, 1]: rises over the word's interval and decays after it.
-    /// `propagated` waives the duration threshold for a span decided by `repeatedEmphasis`.
-    public func emphasis(begin: Double, end: Double, at t: Double, propagated: Bool = false) -> Double {
-        guard propagated ? end > begin : end - begin >= emphasisDuration, t > begin else { return 0 }
-        let rise = { (u: Double) -> Double in
-            let v = min(1, max(0, u))
+    /// Whether a word interval is emphasized: it lasts `emphasisDuration`, or `propagated` waives the threshold for a
+    /// span decided by `repeatedEmphasis`.
+    public func qualifies(begin: Double, end: Double, propagated: Bool = false) -> Bool {
+        propagated ? end > begin : end - begin >= emphasisDuration
+    }
+    /// Critically damped approach to the plain lift from the word's onset, identical for every glyph of the word; it
+    /// persists after the word ends. `lift * (1 - (1 + x) e^-x)` with `x = (t - begin - liftDelay) / liftTime`.
+    public func liftOffset(begin: Double, at t: Double) -> Double {
+        lift * Self.criticallyDamped((t - begin - Self.liftDelay) / liftTime)
+    }
+    /// `1 - (1 + x) e^-x` for positive `x`, else 0.
+    static func criticallyDamped(_ x: Double) -> Double { x > 0 ? 1 - (1 + x) * exp(-x) : 0 }
+    /// `x e^(1 - x)` for positive `x`, else 0; peaks at 1 for `x = 1`.
+    static func bump(_ x: Double) -> Double { x > 0 ? x * exp(1 - x) : 0 }
+    /// Time at which the wave reaches letter `index` of `count` in a word, in seconds: the word's onset plus
+    /// `waveOffset + waveOffsetPerSecond * duration + index * (waveStepPerSecond * duration / count + waveStep)`.
+    public func waveTime(begin: Double, end: Double, index: Int, count: Int) -> Double {
+        let duration = end - begin
+        let step = Self.waveStepPerSecond * duration / Double(max(1, count)) + Self.waveStep
+        return begin + Self.waveOffset + Self.waveOffsetPerSecond * duration + Double(index) * step
+    }
+    /// Lift in pixels of an emphasized glyph `u` seconds after its wave time; it replaces the plain lift, peaks at about
+    /// 8.8 px with these constants (the measured curves of single words peak near 9.2 px) and settles at `lift`.
+    public func waveLift(since u: Double) -> Double {
+        lift * Self.criticallyDamped((u - Self.waveLiftShift) / Self.waveLiftTime)
+            + emphasisLift * Self.bump((u - Self.waveLiftShift) / Self.waveBumpTime)
+    }
+    /// Scale of an emphasized glyph `u` seconds after its wave time, about the glyph's own center.
+    public func waveScale(since u: Double) -> Double {
+        1 + (emphasisScale - 1) * Self.bump((u - Self.waveScaleShift) / Self.waveScaleTime)
+    }
+    /// Glow strength in [0, 1] of an emphasized word: a smooth rise from `glowDelay` after the onset over `glowRise`
+    /// seconds, held until the word ends and then released with `release`. The release after the word is
+    /// unmeasured (native scrolling hides it) and synthetic.
+    public func glowStrength(begin: Double, end: Double, at t: Double) -> Double {
+        func rise(_ time: Double) -> Double {
+            let v = min(1, max(0, (time - begin - Self.glowDelay) / Self.glowRise))
             return v * v * (3 - 2 * v)
         }
-        if t <= end { return rise((t - begin) / (end - begin)) }
-        return exp(-(t - end) / release)
+        return t <= end ? rise(t) : rise(end) * exp(-(t - end) / release)
     }
-    /// Delay, in seconds, of the plain lift after the word's onset (measured).
-    public static let liftDelay = 0.007
-    /// Critically damped approach to the plain lift from the word's onset, identical for every glyph of the word; it
-    /// persists after the word ends: `lift * (1 - (1 + x) e^-x)` with `x = (t - begin - liftDelay) / liftTime`.
-    public func liftOffset(begin: Double, at t: Double) -> Double {
-        let x = (t - begin - Self.liftDelay) / liftTime
-        return x > 0 ? lift * (1 - (1 + x) * exp(-x)) : 0
+    /// Per grapheme cluster of an emphasized word, its lift, scale and glow at `t`. Letters (the `n` clusters that are
+    /// letters, ideographs or kana) follow the wave; any other cluster follows the plain lift alone.
+    public func glyphs(for text: String, begin: Double, end: Double, at t: Double) -> [GlyphPresentation] {
+        let count = text.reduce(0) { $0 + ($1.isLetter ? 1 : 0) }
+        let plain = liftOffset(begin: begin, at: t)
+        let glow = emphasisGlow * glowStrength(begin: begin, end: end, at: t)
+        var index = 0
+        return text.map { character in
+            guard character.isLetter else { return GlyphPresentation(lift: plain, scale: 1, glow: 0, isLetter: false) }
+            let u = t - waveTime(begin: begin, end: end, index: index, count: count)
+            index += 1
+            return GlyphPresentation(lift: waveLift(since: u), scale: waveScale(since: u), glow: glow, isLetter: true)
+        }
     }
 }
 /// Static styles do not infer fine-grained timing from line-level inputs.
@@ -376,6 +428,25 @@ public struct ParagraphInput: Codable, Sendable {
             _ = try e.verticalEvent?.validated()
         }
     }
+    /// Whether event `index` is emphasized: a single word (a span of several words is a line-level fallback; Japanese
+    /// has no separators, so a span counts only when the line has several spans) that `WordMotion` allows and that is
+    /// long enough or decided by `repeatedEmphasis`, and that holds at least one letter.
+    package func emphasizes(_ index: Int) -> Bool {
+        guard let motion, events.indices.contains(index), let begin = events[index].begin, let end = events[index].end
+        else { return false }
+        let e = events[index]
+        guard e.start >= 0, e.length > 0, e.start + e.length <= (text as NSString).length else { return false }
+        let spanText = (text as NSString).substring(with: NSRange(location: e.start, length: e.length))
+        let words = spanText.split(whereSeparator: \.isWhitespace).count
+        let single = paragraphStyle == .japaneseTimed ? events.count > 1 : words == 1
+        guard single, !(motion.emphasisFinalOnly && index != events.count - 1),
+            motion.allowsEmphasis(forLetters: spanText),
+            spanText.contains(where: \.isLetter)
+        else { return false }
+        return motion.qualifies(
+            begin: Time(begin.numerator, begin.denominator).seconds, end: Time(end.numerator, end.denominator).seconds,
+            propagated: repeatedEmphasis.contains(index))
+    }
     public func evaluate(_ time: Time) -> ParagraphSnapshot {
         let p = parameters
         let states = events.enumerated().map { index, e -> SpanPresentation in
@@ -393,29 +464,21 @@ public struct ParagraphInput: Codable, Sendable {
             let age = e.verticalEvent.map { time.seconds(since: Time($0.numerator, $0.denominator)) }
             let u = max(0, age ?? 0) / p.tau
             var displacement = p.amplitude * (1 + u) * exp(-u)
-            var scale = 1.0
-            var glow = 0.0
+            var glyphs: [GlyphPresentation] = []
             if let motion, let begin = e.begin, let end = e.end {
                 let a = Time(begin.numerator, begin.denominator).seconds
                 let b = Time(end.numerator, end.denominator).seconds
-                let t = time.seconds
-                // Only a single word is emphasized; a span covering several words is a line-level fallback.
-                let spanText = (text as NSString).substring(with: NSRange(location: e.start, length: e.length))
-                let words = spanText.split(whereSeparator: \.isWhitespace).count
-                // Japanese has no word separators: a span is emphasized only when the line has several spans, because a
-                // single span is a line-level fallback (LRC).
-                let single = paragraphStyle == .japaneseTimed ? events.count > 1 : words == 1
-                let k =
-                    !single || (motion.emphasisFinalOnly && index != events.count - 1)
-                        || !motion.allowsEmphasis(forLetters: spanText)
-                    ? 0 : motion.emphasis(begin: a, end: b, at: t, propagated: repeatedEmphasis.contains(index))
-                displacement -= motion.liftOffset(begin: a, at: t) + motion.emphasisLift * k
-                scale = 1 + (motion.emphasisScale - 1) * k
-                glow = motion.emphasisGlow * k
+                displacement -= motion.liftOffset(begin: a, at: time.seconds)
+                if emphasizes(index) {
+                    let spanText = (text as NSString).substring(with: NSRange(location: e.start, length: e.length))
+                    glyphs = motion.glyphs(for: spanText, begin: a, end: b, at: time.seconds)
+                }
             }
+            let scale = glyphs.map(\.scale).max() ?? 1
+            let glow = glyphs.map(\.glow).max() ?? 0
             return SpanPresentation(
                 start: e.start, length: e.length, progress: progress,
-                displacement: displacement, phase: phase, scale: scale, glow: glow)
+                displacement: displacement, phase: phase, scale: scale, glow: glow, glyphs: glyphs)
         }
         return ParagraphSnapshot(time: time, spans: states)
     }
@@ -493,15 +556,30 @@ public struct ParagraphInput: Codable, Sendable {
             appearance: softened ? SoftAppearance() : nil)
     }
 }
+/// Lift (pixels upward), scale about the glyph's own center and glow opacity of one grapheme cluster of an emphasized
+/// word at one instant. A cluster that is not a letter, ideograph or kana follows the plain lift only.
+public struct GlyphPresentation: Equatable, Codable, Sendable {
+    public let lift, scale, glow: Double
+    public let isLetter: Bool
+    public init(lift: Double, scale: Double, glow: Double, isLetter: Bool) {
+        self.lift = lift
+        self.scale = scale
+        self.glow = glow
+        self.isLetter = isLetter
+    }
+}
 public struct SpanPresentation: Equatable, Codable, Sendable {
     public let start, length: Int
     public let progress, displacement: Double
     public let phase: Double?
-    /// Word emphasis about the word's ink center, and glow opacity; 1 and 0 without word motion.
+    /// Largest glyph scale and glow opacity of the span, 1 and 0 without emphasis; `glyphs` holds the detail.
     public var scale = 1.0, glow = 0.0
+    /// One entry per grapheme cluster of an emphasized span, in order; empty for any other span. `displacement` stays
+    /// the plain lift, which a glyph of `glyphs` replaces.
+    public var glyphs: [GlyphPresentation] = []
     public init(
         start: Int, length: Int, progress: Double, displacement: Double, phase: Double?, scale: Double = 1,
-        glow: Double = 0
+        glow: Double = 0, glyphs: [GlyphPresentation] = []
     ) {
         self.start = start
         self.length = length
@@ -510,6 +588,7 @@ public struct SpanPresentation: Equatable, Codable, Sendable {
         self.phase = phase
         self.scale = scale
         self.glow = glow
+        self.glyphs = glyphs
     }
 }
 public struct ParagraphSnapshot: Equatable, Sendable {

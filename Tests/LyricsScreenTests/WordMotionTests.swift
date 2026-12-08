@@ -24,21 +24,23 @@ struct WordMotionTests {
                     start: 6, length: 3, begin: ParagraphTime(14, 10), end: ParagraphTime(34, 10), verticalEvent: nil),
             ], motion: motion)
     }
-    @Test func liftAndEmphasisAreContinuousAndBounded() {
+    @Test func plainLiftIsCriticallyDampedFromTheOnset() {
         // Measured: A = 6.03 px, tau = 0.250 s, onset delay 7 ms; layout pixels equal capture pixels.
         #expect(m.lift == 6.03 && m.liftTime == 0.25 && WordMotion.liftDelay == 0.007)
         #expect(m.liftOffset(begin: 1, at: 1) == 0 && m.liftOffset(begin: 1, at: 1.007) == 0)
         #expect(m.liftOffset(begin: 1, at: 0.5) == 0)
-        #expect(abs(m.liftOffset(begin: 1, at: 1.007 + 0.25) - m.lift * (1 - 2 * exp(-1.0))) < 1e-12)
-        #expect(abs(m.liftOffset(begin: 1, at: 1.007 + 0.5) - m.lift * (1 - 3 * exp(-2.0))) < 1e-12)
+        let x = 1.0
+        #expect(abs(m.liftOffset(begin: 1, at: 1.007 + 0.25) - m.lift * (1 - 2 * exp(-x))) < 1e-12)
+        #expect(abs(m.liftOffset(begin: 1, at: 1.007 + 0.5) - m.lift * (1 - 3 * exp(-2))) < 1e-12)
         // Monotonic rise without overshoot, and it persists long after the word ends.
         let samples = stride(from: 1.0, through: 9, by: 0.05).map { m.liftOffset(begin: 1, at: $0) }
         #expect(zip(samples, samples.dropFirst()).allSatisfy { $0 <= $1 } && samples.allSatisfy { $0 <= m.lift })
         #expect(abs(m.liftOffset(begin: 1, at: 10) - m.lift) < 1e-9)
         #expect(m.liftOffset(begin: 1, at: 2.3) == m.liftOffset(begin: 1, at: 2.3))
-        #expect(m.emphasis(begin: 0, end: 0.5, at: 0.4) == 0 && m.emphasis(begin: 0, end: 2, at: 0) == 0)
-        #expect(m.emphasis(begin: 0, end: 2, at: 2) == 1 && abs(m.emphasis(begin: 0, end: 2, at: 2.000001) - 1) < 1e-4)
-        #expect(m.emphasis(begin: 0, end: 2, at: 3) < 0.05)
+    }
+    @Test func emphasisThresholdAndRangeAreValidated() {
+        #expect(!m.qualifies(begin: 0, end: 0.5) && m.qualifies(begin: 0, end: 2))
+        #expect(m.qualifies(begin: 0, end: 0.5, propagated: true) && !m.qualifies(begin: 1, end: 1, propagated: true))
         #expect(throws: ScreenError.self) {
             try WordMotion(
                 edge: -1, lift: 0, liftTime: 0.1, emphasisDuration: 1, emphasisScale: 1, emphasisLift: 0,
@@ -49,9 +51,13 @@ struct WordMotionTests {
         let i = Self.input(m)
         try i.validate()
         let s = i.evaluate(Time(34, 10))
-        #expect(s.spans[0].scale == 1 && s.spans[0].glow == 0 && abs(s.spans[0].displacement + m.lift) < 0.01)
-        #expect(s.spans[1].scale == m.emphasisScale && s.spans[1].glow == m.emphasisGlow)
-        #expect(abs(s.spans[1].displacement + m.liftOffset(begin: 1.4, at: 3.4) + m.emphasisLift) < 1e-9)
+        #expect(s.spans[0].glyphs.isEmpty && s.spans[0].scale == 1 && s.spans[0].glow == 0)
+        #expect(abs(s.spans[0].displacement + m.lift) < 0.01)
+        #expect(s.spans[1].glyphs.count == 3 && s.spans[1].glyphs.allSatisfy(\.isLetter))
+        #expect(s.spans[1].scale > 1 && s.spans[1].glow > 0 && s.spans[1].glow <= m.emphasisGlow)
+        let time = m.waveTime(begin: 1.4, end: 3.4, index: 2, count: 3)
+        #expect(abs(s.spans[1].glyphs[2].lift - m.waveLift(since: 3.4 - time)) < 1e-12)
+        #expect(abs(s.spans[1].displacement + m.liftOffset(begin: 1.4, at: 3.4)) < 1e-9)
         #expect(Self.input(nil).evaluate(Time(34, 10)).spans[1].scale == 1)
         #expect(throws: ScreenError.self) {
             try ParagraphInput(text: "A\nB", events: [], paragraphStyle: .latinStatic, motion: m).validate()
@@ -143,40 +149,36 @@ struct WordMotionTests {
         let input = Self.pair("Come", "now", first: Time(2), second: Time(2), motion: m)
         try input.validate()
         let s = input.evaluate(Time(3))
-        #expect(s.spans[0].scale == m.emphasisScale && s.spans[0].glow == m.emphasisGlow)
+        #expect(!s.spans[0].glyphs.isEmpty && s.spans[0].glow > 0)
         #expect(s.spans[1].scale == 1 && s.spans[1].glow == 0)
-        #expect(input.evaluate(Time(6)).spans[1].scale == m.emphasisScale)
+        #expect(!input.evaluate(Time(6)).spans[1].glyphs.isEmpty)
         var finalOnly = m
         finalOnly.emphasisFinalOnly = true
         let kept = Self.pair("Come", "now", first: Time(2), second: Time(2), motion: finalOnly)
-        #expect(kept.evaluate(Time(3)).spans[0].scale == 1 && kept.evaluate(Time(6)).spans[1].scale == m.emphasisScale)
+        #expect(kept.evaluate(Time(3)).spans[0].glyphs.isEmpty && !kept.evaluate(Time(6)).spans[1].glyphs.isEmpty)
     }
     @Test func emphasisThresholdIsHalfOpenAtTheDuration() {
         #expect(m.emphasisDuration == 1.2)
-        #expect(m.emphasis(begin: 0, end: 1.19, at: 1.19) == 0)
-        #expect(m.emphasis(begin: 0, end: 1.2, at: 1.2) == 1)
+        #expect(!m.qualifies(begin: 0, end: 1.19) && m.qualifies(begin: 0, end: 1.2))
         let at = Self.pair("Come", "now", first: Time(6, 5), second: Time(1), motion: m)
         let below = Self.pair("Come", "now", first: Time(119, 100), second: Time(1), motion: m)
-        #expect(at.evaluate(Time(11, 5)).spans[0].scale == m.emphasisScale)
-        #expect(below.evaluate(Time(219, 100)).spans[0].scale == 1)
+        #expect(!at.evaluate(Time(11, 5)).spans[0].glyphs.isEmpty)
+        #expect(below.evaluate(Time(219, 100)).spans[0].glyphs.isEmpty)
     }
     @Test func letterCapCountsLettersOnly() {
         #expect(m.emphasisMaxLetters == 7)
-        func scale(_ word: String) -> Double {
-            Self.pair(word, "x", first: Time(2), second: Time(1), motion: m).evaluate(Time(3)).spans[0].scale
+        func emphasized(_ word: String) -> Bool {
+            !Self.pair(word, "x", first: Time(2), second: Time(1), motion: m).evaluate(Time(3)).spans[0].glyphs.isEmpty
         }
-        #expect(scale("seventh") == m.emphasisScale)
-        #expect(scale("eighthly") == 1)
-        #expect(
-            scale("\"sevens,\"") == m.emphasisScale && scale("don't-go-away!") == 1
-                && scale("it's...") == m.emphasisScale)
+        #expect(emphasized("seventh") && !emphasized("eighthly"))
+        #expect(emphasized("\"sevens,\"") && !emphasized("don't-go-away!") && emphasized("it's..."))
         var uncapped = m
         uncapped.emphasisMaxLetters = nil
         var zero = m
         zero.emphasisMaxLetters = 0
         for motion in [uncapped, zero] {
             let input = Self.pair("eighthly", "x", first: Time(2), second: Time(1), motion: motion)
-            #expect(input.evaluate(Time(3)).spans[0].scale == m.emphasisScale)
+            #expect(!input.evaluate(Time(3)).spans[0].glyphs.isEmpty)
         }
         #expect(throws: ScreenError.self) {
             try WordMotion(
@@ -274,6 +276,6 @@ struct WordMotionTests {
                 AppearanceEvent(
                     start: 0, length: 13, begin: ParagraphTime(1), end: ParagraphTime(4), verticalEvent: nil)
             ], motion: m)
-        #expect(line.evaluate(Time(4)).spans[0].scale == 1 && line.evaluate(Time(4)).spans[0].glow == 0)
+        #expect(line.evaluate(Time(4)).spans[0].glyphs.isEmpty && line.evaluate(Time(4)).spans[0].glow == 0)
     }
 }

@@ -106,8 +106,8 @@ struct RepeatedEmphasisTests {
         for i in inputs.indices { inputs[i].repeatedEmphasis = sets[i] }
         // The second line's word runs 1.4 to 2.3 s; it is emphasized at its end although shorter than 1.2 s.
         let end = Time(23, 10)
-        #expect(inputs[1].evaluate(end).spans[1].scale == m.emphasisScale)
-        #expect(inputs[1].evaluate(end).spans[0].scale == 1)
+        #expect(!inputs[1].evaluate(end).spans[1].glyphs.isEmpty)
+        #expect(inputs[1].evaluate(end).spans[0].glyphs.isEmpty)
         let times = [Time(5), Time(23, 10), Time(1), Time(15, 10), Time(23, 10)]
         let forward = times.map { inputs[1].evaluate($0) }
         let backward = times.reversed().map { inputs[1].evaluate($0) }.reversed()

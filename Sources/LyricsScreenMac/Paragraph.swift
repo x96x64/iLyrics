@@ -13,8 +13,13 @@ private struct Layer {
     let image: CGImage
     let line: Int
     let event: Int?
+    /// Index of the grapheme cluster within an emphasized event, drawn alone so that it moves on its own; nil for a
+    /// layer that holds a whole event.
+    var cluster: Int? = nil
     var left, right: Double
     var rasterX = 0.0, precedingAdvance = 0.0, totalAdvance = 0.0
+    /// Vertical center of the ink, in rows from the top of the image; scaling is about this point.
+    var inkMidY = 0.0
 }
 /// Shape once, cache source-range masks, and render immutable presentation state.
 /// This scoped implementation rejects timing boundaries that split shaped clusters.
@@ -141,43 +146,70 @@ public final class ParagraphLayout {
                 let inkEnd = explicit ? start + length - 1 : start + length
                 let supportEnd = min(b, inkEnd)
                 if a >= supportEnd { continue }
-                let context = Self.context(width: Int(ceil(p.width)), height: height)
-                context.textPosition = CGPoint(x: 0, y: Double(height) - p.size)
-                for run in runs {
-                    var indices = [CFIndex](repeating: 0, count: CTRunGetGlyphCount(run))
-                    CTRunGetStringIndices(run, CFRange(location: 0, length: 0), &indices)
-                    for (glyph, index) in indices.enumerated() where index >= a && index < supportEnd {
-                        // Draw the existing shaped glyph, preserving its run position and font.
-                        CTRunDraw(run, context, CFRange(location: glyph, length: 1))
+                // An emphasized word is drawn one grapheme cluster at a time, every other event as a whole.
+                var ranges: [(Int, Int, Int?)] = [(a, supportEnd, nil)]
+                if timed && input.emphasizes(eventIndex) {
+                    ranges = []
+                    var offset = event.start
+                    for (cluster, character) in (input.text as NSString)
+                        .substring(with: NSRange(location: event.start, length: event.length)).enumerated()
+                    {
+                        let next = offset + String(character).utf16.count
+                        if max(offset, a) < min(next, supportEnd) {
+                            ranges.append((max(offset, a), min(next, supportEnd), cluster))
+                        }
+                        offset = next
                     }
                 }
-                let left = CTLineGetOffsetForStringIndex(line, a, nil)
-                let right = CTLineGetOffsetForStringIndex(line, supportEnd, nil)
-                guard right > left else {
-                    throw ScreenError.invalid("Only inspected left-to-right support is implemented")
-                }
-                let image = context.makeImage()!
-                if timed {
-                    // Crop only cached raster storage; typographic advances remain explicit.
-                    let bytes = image.dataProvider!.data! as Data
-                    var lo = image.width
-                    var hi = 0
-                    for y in 0..<image.height {
-                        for x in 0..<image.width where bytes[y * image.bytesPerRow + x * 4 + 3] > 0 {
-                            lo = min(lo, x)
-                            hi = max(hi, x + 1)
+                for (a, supportEnd, cluster) in ranges {
+                    let context = Self.context(width: Int(ceil(p.width)), height: height)
+                    context.textPosition = CGPoint(x: 0, y: Double(height) - p.size)
+                    for run in runs {
+                        var indices = [CFIndex](repeating: 0, count: CTRunGetGlyphCount(run))
+                        CTRunGetStringIndices(run, CFRange(location: 0, length: 0), &indices)
+                        for (glyph, index) in indices.enumerated() where index >= a && index < supportEnd {
+                            // Draw the existing shaped glyph, preserving its run position and font.
+                            CTRunDraw(run, context, CFRange(location: glyph, length: 1))
                         }
                     }
-                    if lo >= hi {
-                        lo = max(0, Int(floor(left)))
-                        hi = min(image.width, max(lo + 1, Int(ceil(right))))
+                    let left = CTLineGetOffsetForStringIndex(line, a, nil)
+                    let right = CTLineGetOffsetForStringIndex(line, supportEnd, nil)
+                    // A cluster without advance, such as a space that ends a line, has no ink to move.
+                    if cluster != nil && right <= left { continue }
+                    guard right > left else {
+                        throw ScreenError.invalid("Only inspected left-to-right support is implemented")
                     }
-                    let cropped = image.cropping(to: CGRect(x: lo, y: 0, width: hi - lo, height: image.height))!
-                    var layer = Layer(image: cropped, line: lineIndex, event: eventIndex, left: left, right: right)
-                    layer.rasterX = Double(lo)
-                    storage.append(layer)
-                } else {
-                    storage.append(Layer(image: image, line: lineIndex, event: eventIndex, left: left, right: right))
+                    let image = context.makeImage()!
+                    if timed {
+                        // Crop only cached raster storage; typographic advances remain explicit.
+                        let bytes = image.dataProvider!.data! as Data
+                        var lo = image.width
+                        var hi = 0
+                        var top = image.height
+                        var bottom = 0
+                        for y in 0..<image.height {
+                            for x in 0..<image.width where bytes[y * image.bytesPerRow + x * 4 + 3] > 0 {
+                                lo = min(lo, x)
+                                hi = max(hi, x + 1)
+                                top = min(top, y)
+                                bottom = max(bottom, y + 1)
+                            }
+                        }
+                        if lo >= hi {
+                            lo = max(0, Int(floor(left)))
+                            hi = min(image.width, max(lo + 1, Int(ceil(right))))
+                        }
+                        let cropped = image.cropping(to: CGRect(x: lo, y: 0, width: hi - lo, height: image.height))!
+                        var layer = Layer(
+                            image: cropped, line: lineIndex, event: eventIndex, cluster: cluster, left: left,
+                            right: right)
+                        layer.rasterX = Double(lo)
+                        layer.inkMidY = top < bottom ? Double(top + bottom) / 2 : Double(image.height) / 2
+                        storage.append(layer)
+                    } else {
+                        storage.append(
+                            Layer(image: image, line: lineIndex, event: eventIndex, left: left, right: right))
+                    }
                 }
             }
             start += length
@@ -322,7 +354,8 @@ public final class ParagraphLayout {
                     moving = SpanPresentation(
                         start: span.start, length: span.length,
                         progress: min(1, max(0, (front - eventStart[e]) / eventAdvance[e])),
-                        displacement: span.displacement, phase: span.phase, scale: span.scale, glow: span.glow)
+                        displacement: span.displacement, phase: span.phase, scale: span.scale, glow: span.glow,
+                        glyphs: span.glyphs)
                 }
                 drawMoving(
                     layer, moving, motion, top: p.originY + Double(layer.line) * p.lineAdvance + span.displacement,
@@ -362,23 +395,30 @@ public final class ParagraphLayout {
         }
         return context.makeImage()!
     }
-    /// Soft-edged fill, continuous lift, emphasis scale about the ink center, and glow behind filled ink.
+    /// Soft-edged fill, continuous lift, and for an emphasized word the wave: each glyph lifts, scales about its own
+    /// ink center and glows on its own, the glow weighted by how much of the glyph is filled.
     private func drawMoving(
-        _ layer: Layer, _ span: SpanPresentation, _ motion: WordMotion, top: Double, into context: CGContext
+        _ layer: Layer, _ span: SpanPresentation, _ motion: WordMotion, top requestedTop: Double,
+        into context: CGContext
     ) {
         let p = input.parameters
         let width = Double(layer.image.width)
         let height = Double(maskHeight)
+        let glyph = layer.cluster.flatMap { span.glyphs.indices.contains($0) ? span.glyphs[$0] : nil }
+        // A glyph carries its own lift, which replaces the span's plain lift.
+        let top = glyph.map { p.originY + Double(layer.line) * p.lineAdvance - $0.lift } ?? requestedTop
+        let scale = glyph?.scale ?? span.scale
         // Nearest-neighbor sampling would snap a slowly scaling word to different pixels each frame.
         let previousQuality = context.interpolationQuality
-        context.interpolationQuality = span.scale != 1 ? .high : previousQuality
+        context.interpolationQuality = scale != 1 ? .high : previousQuality
         defer { context.interpolationQuality = previousQuality }
         let base = CGRect(
             x: p.originX + layer.rasterX, y: Double(input.canvas.height) - top - height, width: width, height: height)
-        // Scale about the ink center so neighboring words keep their positions.
+        // Scale about the ink center so neighboring words keep their positions; the image's first row is its top.
+        let centerY = base.maxY - (layer.cluster == nil ? height / 2 : layer.inkMidY)
         let rect = CGRect(
-            x: base.midX - width * span.scale / 2, y: base.midY - height * span.scale / 2, width: width * span.scale,
-            height: height * span.scale)
+            x: base.midX - width * scale / 2, y: centerY + (base.minY - centerY) * scale, width: width * scale,
+            height: height * scale)
         // The ramp starts fully before the word and ends fully after it, so endpoints are exact.
         let front =
             span.progress <= 0
@@ -399,13 +439,17 @@ public final class ParagraphLayout {
             space: CGColorSpaceCreateDeviceGray(), bitmapInfo: [],
             provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil, shouldInterpolate: true,
             intent: .defaultIntent)!
-        if span.glow > 0 && motion.glowRadius > 0 {
+        // Whole-word layers keep the word's fill progress; a glyph glows with its own filled fraction.
+        let filled =
+            glyph == nil ? span.progress : bytes.reduce(0.0) { $0 + Double($1) } / (255 * Double(bytes.count))
+        let glow = glyph?.glow ?? span.glow
+        if glow > 0 && motion.glowRadius > 0 {
             // Draw only the shadow: the glyphs land outside the canvas and the shadow is offset back.
             let away = Double(input.canvasWidth) * 4
             context.saveGState()
             context.setShadow(
                 offset: CGSize(width: -away, height: 0), blur: motion.glowRadius,
-                color: CGColor(gray: 1, alpha: span.glow * span.progress))
+                color: CGColor(gray: 1, alpha: glow * filled))
             context.draw(layer.image, in: rect.offsetBy(dx: away, dy: 0))
             context.restoreGState()
         }
