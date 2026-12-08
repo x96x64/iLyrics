@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- A phrase sung repeatedly is now emphasized consistently. Occurrences of the same word with the same up to two preceding words in the line are emphasized together once one of them is held 1.2 s, as long as they are at least half as long as the longest one; aligned durations vary between repetitions, whereas native timing is annotated. A held word also carries a short connected tail: the spans after it to the end of the line, within 0.15 s of each other, of at most 7 letters and 0.6 s, count toward its duration and are emphasized with it. The 0.5 ratio and the 0.6 s tail bound are synthetic project decisions.
+- The last word of a line now continues through sung vocalization that the lyrics do not write, so a held final word is no longer cut short and its fill and emphasis cover the whole vocalization. The extension follows the same vocal-activity threshold as interior words, lasts at most 1 s (a synthetic bound) and stops before the next line begins. On five native captures the mean front error rose from 1.001 to 1.028 characters and the 90th percentile of the end error from 460 to 477 ms.
+
 ## [1.8.0] - 2026-12-08
 
 ### Changed
