@@ -78,6 +78,22 @@ decision; the ratio of 0.5 is synthetic). A held word also carries a short conne
 end of the line without a gap of 0.15 s or more, with at most 7 letters and at most 0.6 s in total, count toward its
 duration and are emphasized with it (project decision, synthetic). iLyrics fills lines with unreliable word timing
 steadily instead (project decision, synthetic).
+Word motion was refitted on native captures, where capture pixels equal layout pixels and one is 1/3 pt. Every sung word
+rises by L(t) = A(1 - (1 + x)e^-x) with x = (t - t0)/tau, A = 6.03 px (2.01 pt), tau = 0.25 s and t0 = onset + 0.007 s,
+and it stays raised after the word ends (measured). The earlier lift of 3.5 px with a time constant of 0.17 s was fitted
+to 1,783 fill events of V17 (iPhone 16, reported iOS 27.0.1); a direct measurement of 20 words (held-out RMSE 0.22 px)
+replaces it. A sustained word does not move as one body. Each letter k of n rises as a wave: its time is T_k = onset +
+0.083 s + 0.208 d + k(0.451 d/n + 0.021 s) for a word of duration d, its lift is A CD((u - u0)/0.206) + 3.96 g((u -
+u0)/0.482) with u = t - T_k and u0 = -0.057 s, and its scale is 1 + 0.081 g((u + 0.103)/0.611), where CD is the
+critically damped curve above and g(x) = x e^(1-x) is a unit bump (measured, fitted per word). The fitted lift peaks at
+8.83 px 0.71 s after T_k and settles at 6.03 px; single words peaked near 9.2 px, a difference left unexplained. The
+scale is applied uniformly about the ink centre of the letter, although native may stretch vertically only (unmeasured).
+The glow is a smooth ramp that starts 0.45 s after onset and rises over 1 s, gated by the fill of the letter
+(qualitative); its 0.3 s release after the word ends is synthetic. Punctuation and symbols take the plain lift only
+(measured on Latin text). Japanese and other scripts use the same wave per character, by analogy (inferred, not
+measured). A word that qualifies directly is always emphasized, but emphasis added by repetition or by a tail is limited
+to one word per line, the one with the longest effective duration and the later one on a tie (project decision,
+synthetic).
 Word fill lagged native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and
 repeats with a period of 13.45 s for a 942 px scroll (measured on one overflowing title).
 
