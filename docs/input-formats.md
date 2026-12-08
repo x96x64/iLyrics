@@ -22,16 +22,73 @@ Normalization splits sections into balanced groups of at most four lines and few
 
 Plain lyrics are UTF-8 text with one sung line per line and blank lines between sections, as they appear in most lyrics sources.
 
-The following is an original non-chorus example:
+The following example uses the lyrics of "Come Together" by The Beatles, which the maintainer authorized for this purpose once, with the most common section labels and the songwriter line:
 
 ```text
 [Verse 1]
-A compass rests beside the window
-Morning gathers on the road
+Here come old flat-top
+He come grooving up slowly
+He got ju-ju eyeball
+He one holy roller
+He got hair down to his knee
+Got to be a joker
+He just do what he please
 
-[Bridge]
-Footsteps cross the empty station
-Daylight reaches every stone
+[Verse 2]
+He wear no shoeshine
+He got toe-jam football
+He got monkey finger
+He shoot Coca-Cola
+He say, "I know you, you know me"
+One thing I can tell you is
+You got to be free
+
+[Chorus]
+Come together
+Right now
+Over me
+
+[Verse 3]
+He bag production
+He got walrus gumboot
+He got Ono sideboard
+He one spinal cracker
+He got feet down below his knee
+Hold you in his armchair
+You can feel his disease
+
+[Chorus]
+Come together
+Right now
+Over me
+Right
+
+[Verse 4]
+He roller-coaster
+He got early warning
+He got muddy water
+He one mojo filter
+He say, "One and one and one is three"
+Got to be good-looking
+'Cause he's so hard to see
+
+[Chorus]
+Come together
+Right now
+Over me
+
+[Outro]
+Come together, yeah
+Come together, yeah
+Come together, yeah
+Come together, yeah
+Come together, yeah
+Come together, yeah
+Come together, yeah
+Come together, yeah
+Come together, yeah
+
+Written by: Lennon-McCartney
 ```
 
 - Section labels in brackets, such as `[Chorus]`, are ignored.
@@ -50,10 +107,12 @@ See [Backing Choruses and Vocables](commands.md#backing-choruses-and-vocables) f
 ## LRC
 
 ```text
-[00:00.500]Paper skies
-[00:03.000]Morning light
-[00:06.000]
+[00:12.000]Here come old flat-top
+[00:14.500]He come grooving up slowly
+[00:18.000]
 ```
+
+The timestamps in this and the following examples are illustrative and were not measured on a recording.
 
 Each timestamp starts a paragraph; an empty timestamped entry starts a gap. A paragraph lasts until the next event, or the audio endpoint for the last entry. Timestamps use two or more minute digits, two second digits below 60, and optionally one to three decimal places. Repeated timestamps on one entry repeat that text. Out-of-order events are sorted; conflicting text at the same effective time is rejected.
 
@@ -62,12 +121,12 @@ One `[offset:N]` tag shifts all events by the signed integer number of milliseco
 ## Enhanced LRC
 
 ```text
-[00:00.500]<00:00.500>Paper <00:01.500>skies<00:02.500>
-[00:03.000]<00:03.000>Morning <00:04.500>light<00:05.500>
-[00:06.000]
+[00:12.000]<00:12.000>Here <00:12.600>come <00:13.100>old <00:13.600>flat-top<00:14.400>
+[00:14.500]<00:14.500>He <00:14.900>come <00:15.300>grooving <00:16.000>up <00:16.400>slowly<00:17.600>
+[00:18.000]
 ```
 
-Every timed physical line must start with an angle-bracket boundary and end with an explicit terminal boundary. A boundary ends the preceding segment and starts the next. These times are absolute media times, not offsets from the paragraph start. Preserve spaces inside the segments, as after `Paper` above. Boundaries must increase strictly; missing final boundaries, square-bracket word timing, and mixed timed/untimed continuations within one paragraph are rejected. No final word duration is inferred.
+Every timed physical line must start with an angle-bracket boundary and end with an explicit terminal boundary. A boundary ends the preceding segment and starts the next. These times are absolute media times, not offsets from the paragraph start. Preserve spaces inside the segments, as after `Here` above. Boundaries must increase strictly; missing final boundaries, square-bracket word timing, and mixed timed/untimed continuations within one paragraph are rejected. No final word duration is inferred.
 
 Word intervals must fit between the paragraph start and the next event or audio endpoint. `|` continuations are supported when every physical line in that timed paragraph has complete timing. Segment boundaries must not split a grapheme or shaped text cluster. Timed color-glyph and unsupported right-to-left runs are rejected. This is a bounded dialect, not support for every Enhanced-LRC extension.
 
@@ -76,8 +135,8 @@ Word intervals must fit between the paragraph start and the next event or audio 
 ```xml
 <tt xmlns="http://www.w3.org/ns/ttml" xml:space="preserve">
   <body><div>
-    <p begin="0.5s" end="2.5s"><span begin="0s" end="1s">Paper </span><span begin="1s" end="2s">skies</span></p>
-    <p begin="3s" end="5.5s">Morning light</p>
+    <p begin="12s" end="14.4s"><span begin="0s" end="0.6s">Here </span><span begin="0.6s" end="2.4s">come old flat-top</span></p>
+    <p begin="14.5s" end="17.6s">He come grooving up slowly</p>
   </div></body>
 </tt>
 ```
@@ -86,7 +145,7 @@ The importer accepts a bounded content-and-timing subset, not arbitrary TTML pre
 
 - Require UTF-8 XML, the TTML namespace above, `xml:space="preserve"` on the root, and one `tt/body/div` hierarchy containing `p` elements. An XML declaration, if present, must declare XML 1.0 and UTF-8 if it names an encoding.
 - Paragraphs contain text and optional `br`, or timed direct `span` elements and optional `br`. In a timed paragraph, all displayed text, including spaces, must belong to spans. Do not indent or insert line breaks between spans inside a paragraph; use `br` for displayed line breaks. Nested spans are unsupported.
-- Each paragraph and lead span requires `begin` and exactly one of `end` or `dur`. Both `begin` and `end` are relative to the parent's beginning. In the example, the first span runs from 0.5 to 1.5 seconds of the audio. `dur` is a duration from the element's own beginning.
+- Each paragraph and lead span requires `begin` and exactly one of `end` or `dur`. Both `begin` and `end` are relative to the parent's beginning. In the example, the first span runs from 12.0 to 12.6 seconds of the audio. `dur` is a duration from the element's own beginning.
 - Supported times are `hh:mm:ss[.fraction]` and decimal offsets using `h`, `m`, `s`, or `ms`, with at most six decimal places. Only media time and parallel containers are supported. Frame, tick, wall-clock, and sequential-container timing are unsupported.
 - Paragraphs and lead spans must be in order, have positive duration, and not overlap their peers. Children must fit inside their parents. No invalid timing is silently repaired. Empty paragraphs are explicit gaps; paragraph ends end focus.
 - Bounded `xml:id` and `xml:lang` attributes are accepted as information. `ttm:agent="v2"` on a paragraph selects the second singer. One `span` with `ttm:role="x-bg"` per paragraph is accepted for the existing experimental backing-vocal feature; this does not change its unsupported status. The `ttm` namespace is `http://www.w3.org/ns/ttml#metadata`.
