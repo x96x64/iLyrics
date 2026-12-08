@@ -10,14 +10,14 @@ The native pipeline reproduces the original Python research implementation exact
 
 ## Performance
 
-Measured with iLyrics 1.1.0 on an Apple M4 (10 cores, 16 GB) with a 4 min 54 s recording decoded from 176.4-kHz Apple Lossless:
+Measured with the iLyrics 1.8.0 release build on an Apple M4 (10 cores, 16 GB) under macOS 27.2.1 with Swift 6.4.2, using the default canvas. The recording lasts 4 min 3 s, was decoded from 48-kHz, 24-bit FLAC, and has 55 plain lyric lines. Each step was run twice, and a range shows the two runs; peak memory is the maximum resident set size reported by `/usr/bin/time -l`.
 
 | Step | Time |
 | --- | ---: |
-| Decoding | 6 s |
-| Vocal separation | 39 s |
-| Recognition and alignment | 11 s |
-| Rendering and encoding (17,629 frames) | 5 min 59 s |
-| Complete `render` of plain lyrics | 6 min 58 s |
+| Decoding | 2.5 s |
+| Vocal separation | 31 to 32 s |
+| Recognition and alignment | 9 s (8.8 to 9.4 s) |
+| Rendering and encoding (14,591 frames) | 4 min 51 s to 4 min 57 s |
+| Complete `render` of plain lyrics | 5 min 41 s to 5 min 55 s |
 
-Peak memory was 2.3 GB for the complete `render`. Rendering scales with processor cores; use `--jobs` to limit it. `--fast` shortens separation and recognition but may change results slightly between runs.
+Peak memory was 7.1 to 7.4 GB for the complete `render` and 1.85 GB for `align` alone. Rendering scales with processor cores; use `--jobs` to limit it. `--fast` shortens separation and recognition but may change results slightly between runs.
