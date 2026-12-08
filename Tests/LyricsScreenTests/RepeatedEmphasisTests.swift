@@ -94,6 +94,27 @@ struct RepeatedEmphasisTests {
         let decoded = try JSONDecoder().decode(WordMotion.self, from: JSONSerialization.data(withJSONObject: data))
         #expect(decoded.emphasisRepeatRatio == nil)
     }
+    @Test func addedEmphasisIsLimitedToOneWordPerLine() {
+        // Both words of the second line qualify only by propagation; the longer one is kept, the later one on a tie.
+        let first: [(String, Int64)] = [("we", 3), ("float", 13), ("down", 13)]
+        #expect(decide([first, [("we", 3), ("float", 8), ("down", 9)]]) == [[1, 2], [2]])
+        #expect(decide([first, [("we", 3), ("float", 9), ("down", 8)]]) == [[1, 2], [1]])
+        #expect(decide([first, [("we", 3), ("float", 8), ("down", 8)]]) == [[1, 2], [2]])
+        // Words that are held long enough by themselves are never limited.
+        #expect(decide([first, [("we", 3), ("float", 12), ("down", 12)]]) == [[1, 2], [1, 2]])
+    }
+    @Test func addedEmphasisIsLimitedPerLineNotPerParagraph() {
+        let reference = Self.line([("we", 3), ("float", 13)], motion: m)
+        let text = "we float\nwe float"
+        func event(_ start: Int, _ length: Int, _ begin: Int64, _ end: Int64) -> AppearanceEvent {
+            AppearanceEvent(
+                start: start, length: length, begin: ParagraphTime(begin, 10), end: ParagraphTime(end, 10),
+                verticalEvent: nil)
+        }
+        let events = [event(0, 2, 10, 13), event(3, 5, 14, 23), event(9, 2, 40, 43), event(12, 5, 44, 53)]
+        let two = ParagraphInput.suppliedTimed(text: text, japanese: false, events: events, motion: m)
+        #expect(m.repeatedEmphasis(in: [reference, two]) == [[1], [1, 3]])
+    }
     @Test func japaneseSpansParticipateLikeWords() {
         let lines: [[(String, Int64)]] = [[("青", 3), ("い", 13)], [("青", 3), ("い", 9)]]
         #expect(decide(lines, japanese: true) == [[1], [1]])

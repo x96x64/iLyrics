@@ -177,7 +177,9 @@ public struct WordMotion: Codable, Equatable, Sendable {
     /// grouped by phrase: the word and up to two preceding spans of its line, compared case-folded and by letters
     /// only. A group qualifies when an occurrence reaches `emphasisDuration`; then every occurrence that reaches it,
     /// or is at least `emphasisRepeatRatio` times as long as the longest one (no propagation when the ratio is nil
-    /// or 0), is returned together with its tail. Only word spans the plain rule may emphasize take part
+    /// or 0), is returned together with its tail. An occurrence that does not reach `emphasisDuration` by itself
+    /// is an addition (by propagation or by its tail); only the addition with the longest effective duration is kept
+    /// per line of the paragraph, the later word on a tie (a synthetic project decision). Only word spans the plain rule may emphasize take part
     /// (`emphasisMaxLetters`, `emphasisFinalOnly`); a line-level span never does.
     public func repeatedEmphasis(in inputs: [ParagraphInput]) -> [Set<Int>] {
         var result = [Set<Int>](repeating: [], count: inputs.count)
@@ -186,7 +188,8 @@ public struct WordMotion: Codable, Equatable, Sendable {
         func letters(_ s: String) -> Int { s.reduce(0) { $0 + ($1.isLetter ? 1 : 0) } }
         struct Occurrence {
             let paragraph, index: Int
-            let duration: Double
+            let duration, own: Double
+            let line: Int
             let tail: [Int]
         }
         var groups: [String: [Occurrence]] = [:]
@@ -247,19 +250,35 @@ public struct WordMotion: Codable, Equatable, Sendable {
                     tail = []
                 }
                 let reach = tail.isEmpty ? end : last
+                let line = text.substring(to: e.start).filter { $0 == "\n" }.count
                 groups[key, default: []].append(
-                    Occurrence(paragraph: p, index: index, duration: seconds(reach) - seconds(begin), tail: tail))
+                    Occurrence(
+                        paragraph: p, index: index, duration: seconds(reach) - seconds(begin),
+                        own: seconds(end) - seconds(begin), line: line, tail: tail))
             }
         }
+        // A word that is held long enough keeps its emphasis, with its tail. Emphasis that propagation or a held tail
+        // adds is limited to one occurrence per line.
+        var added: [[Int]: Occurrence] = [:]
         for occurrences in groups.values {
             guard occurrences.contains(where: { $0.duration + 1e-9 >= emphasisDuration }),
                 let longest = occurrences.map(\.duration).max()
             else { continue }
             for o in occurrences
             where o.duration + 1e-9 >= emphasisDuration || (ratio > 0 && o.duration + 1e-9 >= ratio * longest) {
-                result[o.paragraph].insert(o.index)
-                result[o.paragraph].formUnion(o.tail)
+                if o.own + 1e-9 >= emphasisDuration {
+                    result[o.paragraph].insert(o.index)
+                    result[o.paragraph].formUnion(o.tail)
+                } else {
+                    let slot = [o.paragraph, o.line]
+                    if let best = added[slot], (best.duration, best.index) >= (o.duration, o.index) { continue }
+                    added[slot] = o
+                }
             }
+        }
+        for o in added.values {
+            result[o.paragraph].insert(o.index)
+            result[o.paragraph].formUnion(o.tail)
         }
         return result
     }
