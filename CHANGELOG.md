@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- The security policy names 1.6.x as the supported version, and its scope mentions embedded audio metadata and artwork and the temporary files that `ilyrics` writes.
+- The security policy names 1.7.x as the supported version, and its scope mentions embedded audio metadata and artwork and the temporary files that `ilyrics` writes.
 
 ### Fixed
 
