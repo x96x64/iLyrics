@@ -1,6 +1,6 @@
 <tt xmlns="http://www.w3.org/ns/ttml" xml:space="preserve">
   <body><div>
-    <p begin="0.5s" end="2.5s"><span begin="0s" end="1s">Come </span><span begin="1s" end="2s">together</span></p>
-    <p begin="3s" end="5.5s"><span begin="0s" end="1.5s">Right </span><span begin="1.5s" end="2.5s">now</span></p>
+    <p begin="0.5s" end="2.5s"><span begin="0s" end="0.5s">Let </span><span begin="0.5s" end="1s">it </span><span begin="1s" end="2s">be</span></p>
+    <p begin="3s" end="5.5s"><span begin="0s" end="1.5s">Mother </span><span begin="1.5s" end="2.5s">Mary</span></p>
   </div></body>
 </tt>

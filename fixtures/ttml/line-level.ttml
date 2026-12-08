@@ -1,6 +1,6 @@
 <tt xmlns="http://www.w3.org/ns/ttml" xml:space="preserve">
   <body begin="0.1s" dur="3s"><div begin="0.025s">
-    <p begin="0s" dur="1.875s">Come &amp; go.<br/>Right now.</p>
+    <p begin="0s" dur="1.875s">Come &amp; go.<br/>Let it be.</p>
     <p begin="1.875s" end="2.375s"/>
     <p begin="2.375s" dur="0.5s">かすみか雲か。</p>
   </div></body>
