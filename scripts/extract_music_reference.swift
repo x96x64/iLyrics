@@ -141,6 +141,78 @@ func offsetEstimates(from samples: [LabelSample]) -> [OffsetEstimate] {
     return out
 }
 
+/// OCR languages that re-read the text of each extracted line for a lyric language code, or an empty list when the
+/// detection OCR (Japanese, then English) already reads that language; nil for an unsupported code. The detection OCR
+/// returns a box for every character but misreads Latin diacritics (a capital O with circumflex as "0", "ß" as "B"),
+/// while these languages read them correctly but return one box per word, so they supply the text only.
+func labelLanguages(for code: String) -> [String]? {
+    let regions = ["en": "en-US", "es": "es-ES", "fr": "fr-FR", "de": "de-DE", "it": "it-IT", "pt": "pt-BR"]
+    if code == "ja" { return [] }
+    guard let primary = regions[code] else { return nil }
+    return primary == "en-US" ? ["en-US"] : [primary, "en-US"]
+}
+
+/// Folds case and diacritics, for comparing characters read by different OCR languages.
+func folded(_ s: String) -> String {
+    s.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+}
+
+/// For every character of `target`, the indices of the `source` characters whose boxes it takes, from a minimum edit
+/// alignment in which characters equal after folding cost nothing. A source character left unaligned (for example one
+/// "i" of "ii" read for "ü") joins the box of an adjacent target character, preferring one that was misread, else the
+/// one before it; a target character left unaligned shares the box of its neighbor. Returns nil when the texts are less than half similar after folding.
+func transferMap(source: [String], target: [String]) -> [[Int]]? {
+    guard !source.isEmpty, !target.isEmpty else { return nil }
+    let a = source.map(folded)
+    let b = target.map(folded)
+    let n = a.count
+    let m = b.count
+    var cost = [[Int]](repeating: [Int](repeating: 0, count: m + 1), count: n + 1)
+    for i in 0...n { cost[i][0] = i }
+    for j in 0...m { cost[0][j] = j }
+    for i in stride(from: 1, through: n, by: 1) {
+        for j in stride(from: 1, through: m, by: 1) {
+            let substitution = cost[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1)
+            cost[i][j] = min(cost[i - 1][j] + 1, cost[i][j - 1] + 1, substitution)
+        }
+    }
+    guard 2 * cost[n][m] <= max(n, m) else { return nil }
+    var map = [[Int]](repeating: [], count: m)
+    var misread = Set<Int>()
+    // Unaligned source characters with the number of target characters aligned before them.
+    var unaligned: [(source: Int, before: Int)] = []
+    var i = n
+    var j = m
+    while i > 0 || j > 0 {
+        if i > 0, j > 0, cost[i][j] == cost[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1) {
+            map[j - 1].insert(i - 1, at: 0)
+            if a[i - 1] != b[j - 1] { misread.insert(j - 1) }
+            i -= 1
+            j -= 1
+        } else if i > 0, cost[i][j] == cost[i - 1][j] + 1 {
+            unaligned.append((i - 1, j))
+            i -= 1
+        } else {
+            j -= 1
+        }
+    }
+    for (source, before) in unaligned {
+        let next = before < m ? before : nil
+        let previous = before > 0 ? before - 1 : nil
+        let k = next.map { misread.contains($0) } == true ? next! : (previous ?? next!)
+        map[k].append(source)
+        map[k].sort()
+    }
+    for k in map.indices where map[k].isEmpty {
+        if let left = map[..<k].last(where: { !$0.isEmpty }) {
+            map[k] = [left.last!]
+        } else if let right = map[(k + 1)...].first(where: { !$0.isEmpty }) {
+            map[k] = [right.first!]
+        }
+    }
+    return map
+}
+
 /// Maps whitespace-separated words of `text` to ranges of the non-whitespace character list.
 func wordRanges(text: String) -> [Range<Int>] {
     var out: [Range<Int>] = []
@@ -197,6 +269,15 @@ func selfTest() -> Bool {
     let ranges = wordRanges(text: "Got to be a joker, he")
     check(ranges.count == 6 && ranges[4] == 8..<14, "word ranges \(ranges)")
     check(wordRanges(text: "  ").isEmpty, "blank")
+    check(labelLanguages(for: "de") == ["de-DE", "en-US"] && labelLanguages(for: "ja") == [], "languages")
+    check(labelLanguages(for: "en") == ["en-US"] && labelLanguages(for: "xx") == nil, "unknown language")
+    let chars: (String) -> [String] = { $0.filter { !$0.isWhitespace }.map { String($0) } }
+    check(transferMap(source: chars("groBer"), target: chars("großer")) == [[0], [1], [2], [3], [4], [5]], "ß")
+    check(transferMap(source: chars("0 ma"), target: chars("Ô ma")) == [[0], [1], [2]], "O circumflex")
+    let umlaut = transferMap(source: chars("Diisen"), target: chars("Düsen"))
+    check(umlaut == [[0], [1, 2], [3], [4], [5]], "ii read for ü \(String(describing: umlaut))")
+    check(transferMap(source: chars("fur"), target: chars("für")) == [[0], [1], [2]], "u read for ü")
+    check(transferMap(source: chars("Krieger"), target: chars("Feuerwerk")) == nil, "unrelated rows")
     check(similarity("abcd", "abcd") == 1 && similarity("abcd", "wxyz") == 0, "similarity")
     print(failures == 0 ? "self-test passed" : "self-test failed: \(failures)")
     return failures == 0
@@ -406,6 +487,29 @@ func makeRow(_ obs: VNRecognizedTextObservation, crop: Rect) -> Row? {
     return Row(text: s, confidence: Double(cand.confidence), box: rowBox, chars: chars)
 }
 
+/// The row read in the lyric language that covers `row`, with its text and the character boxes of `row` mapped onto
+/// its characters, and for every new character the indices of the old characters whose boxes it took. Nil when no
+/// candidate overlaps the row or the texts are too different.
+func relabel(_ row: Row, from candidates: [Row]) -> (row: Row, map: [[Int]])? {
+    func overlap(_ c: Row) -> Double { min(row.box.y1, c.box.y1) - max(row.box.y0, c.box.y0) }
+    guard
+        let match = candidates.filter({
+            overlap($0) > 0.5 * min(row.box.height, $0.box.height) && abs($0.box.x0 - row.box.x0) < 60
+        }).max(by: { overlap($0) < overlap($1) })
+    else { return nil }
+    let target = match.text.filter { !$0.isWhitespace }.map { String($0) }
+    guard let map = transferMap(source: row.chars.map { $0.ch }, target: target) else { return nil }
+    let chars = zip(target, map).map { ch, sources -> CharBox in
+        let boxes = sources.map { row.chars[$0].box }
+        let box = Rect(
+            x0: boxes.map { $0.x0 }.min()!, y0: boxes.map { $0.y0 }.min()!, x1: boxes.map { $0.x1 }.max()!,
+            y1: boxes.map { $0.y1 }.max()!)
+        let estimated = sources.count != 1 || sources.contains { row.chars[$0].estimated }
+        return CharBox(ch: ch, box: box, estimated: estimated)
+    }
+    return (Row(text: match.text, confidence: row.confidence, box: row.box, chars: chars), map)
+}
+
 func isCJK(_ c: Character) -> Bool {
     c.unicodeScalars.contains { s in
         (0x3040...0x30FF).contains(s.value) || (0x3400...0x9FFF).contains(s.value)
@@ -477,6 +581,9 @@ struct ActiveLine {
     var chars: [CharBox] { rows.flatMap { $0.chars } }
 }
 
+/// Detection OCR languages; `labelLanguages(for:)` re-reads the text of Latin languages.
+let recognitionLanguages = ["ja-JP", "en-US"]
+
 let lyricsTop = 500.0
 let lyricsBottom = 2450.0
 
@@ -488,7 +595,7 @@ func detectActiveLine(_ pb: CVPixelBuffer, time: Double, controlsVisible: Bool, 
     let crop = Rect(x0: 0, y0: lyricsTop, x1: width, y1: bottom)
     guard let cg = cropImage(pb, crop) else { return (nil, []) }
     var rows: [Row] = []
-    for obs in recognize(cg, languages: ["ja-JP", "en-US"]) {
+    for obs in recognize(cg, languages: recognitionLanguages) {
         guard let row = makeRow(obs, crop: crop) else { continue }
         guard row.text.contains(where: { $0.isLetter }), !row.chars.isEmpty, row.confidence >= 0.3 else { continue }
         // Player badge shown below the progress bar when the controls reappear.
@@ -814,10 +921,21 @@ func main() async throws {
     let startTime = Double(option("--start") ?? "0") ?? 0
     let endTime = Double(option("--end") ?? "1e9") ?? 1e9
     let probe = option("--probe").flatMap { Double($0) }
+    let language = option("--language")
+    var relabelLanguages: [String] = []
+    if let language {
+        guard let languages = labelLanguages(for: language) else {
+            print("unsupported --language \(language): use en, es, fr, de, it, pt or ja")
+            exit(2)
+        }
+        relabelLanguages = languages
+    }
     let debug = args.contains("--debug")
     args.removeAll { $0 == "--debug" }
     guard args.count == 2 else {
-        print("usage: extract_music_reference.swift VIDEO OUTDIR [--ocr-step N] [--start S] [--end S] [--debug]")
+        print(
+            "usage: extract_music_reference.swift VIDEO OUTDIR [--language CODE] [--ocr-step N] [--start S]"
+                + " [--end S] [--debug]")
         print("       extract_music_reference.swift --self-test")
         exit(2)
     }
@@ -915,7 +1033,8 @@ func main() async throws {
 
     // Pass 2: per-frame brightness of each character box.
     print("pass 2: per-frame brightness ...")
-    let reps = segments.map { $0.representative }
+    var reps = segments.map { $0.representative }
+    var labelRows = [Int: [Row]]()
     var traceTimes = [[Double]](repeating: [], count: segments.count)
     var traces = segments.indices.map { i in [[Double]](repeating: [], count: reps[i].chars.count) }
     var backgroundTraces = segments.indices.map { i in
@@ -923,6 +1042,13 @@ func main() async throws {
     }
     let windows = segments.map { ($0.startTime, $0.endTime + sampleSpacing * 0.9) }
     try await forEachFrame(url: videoURL, startTime: startTime, endTime: endTime) { _, t, pb in
+        // Re-read the text of every representative frame in the lyric language.
+        if !relabelLanguages.isEmpty, let i = reps.firstIndex(where: { abs($0.time - t) < 1e-6 }) {
+            let crop = Rect(x0: 0, y0: lyricsTop, x1: Double(CVPixelBufferGetWidth(pb)), y1: lyricsBottom)
+            if let cg = cropImage(pb, crop) {
+                labelRows[i] = recognize(cg, languages: relabelLanguages).compactMap { makeRow($0, crop: crop) }
+            }
+        }
         for (i, w) in windows.enumerated() where t >= w.0 && t <= w.1 {
             withPixels(pb) { px in
                 for (c, cb) in reps[i].chars.enumerated() {
@@ -935,6 +1061,43 @@ func main() async throws {
             traceTimes[i].append(t)
         }
         return true
+    }
+
+    // Text read in the lyric language replaces the detection text; the trace of a character merged from several boxes
+    // is their mean.
+    var relabelMisses = 0
+    for (i, candidates) in labelRows {
+        func apply(_ rows: [Row], _ series: [[Double]]) -> ([Row], [[Double]])? {
+            var newRows: [Row] = []
+            var newSeries: [[Double]] = []
+            var offset = 0
+            for row in rows {
+                guard let r = relabel(row, from: candidates) else { return nil }
+                newRows.append(r.row)
+                for sources in r.map {
+                    let picked = sources.map { series[offset + $0] }
+                    let count = picked.map { $0.count }.min() ?? 0
+                    newSeries.append(
+                        (0..<count).map { f in picked.map { $0[f] }.reduce(0, +) / Double(picked.count) })
+                }
+                offset += row.chars.count
+            }
+            return (newRows, newSeries)
+        }
+        guard let lead = apply(reps[i].rows, traces[i]) else {
+            relabelMisses += 1
+            continue
+        }
+        reps[i].rows = lead.0
+        traces[i] = lead.1
+        if !reps[i].background.isEmpty, let bg = apply(reps[i].background, backgroundTraces[i]) {
+            reps[i].background = bg.0
+            backgroundTraces[i] = bg.1
+        }
+    }
+    if !relabelLanguages.isEmpty {
+        let relabeled = segments.count - relabelMisses
+        print("  text re-read in \(relabelLanguages[0]) for \(relabeled) of \(segments.count) lines")
     }
 
     // Drop trailing frames in which the line has already started to scroll away: the first character, lit long
