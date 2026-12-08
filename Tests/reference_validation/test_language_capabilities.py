@@ -54,7 +54,7 @@ class LanguageCapabilityTests(unittest.TestCase):
         self.assertEqual(script('ש'), 'Hebrew')
         self.assertIsNone(script(' '))
         self.assertIsNone(script('7'))
-        self.assertEqual(scripts('Come 空は'), {'Latin', 'Han', 'Hiragana'})
+        self.assertEqual(scripts('Mother 空は'), {'Latin', 'Han', 'Hiragana'})
 
     def test_graphemes_keep_marks_with_their_base(self):
         self.assertEqual(graphemes('éa'), ['é', 'a'])

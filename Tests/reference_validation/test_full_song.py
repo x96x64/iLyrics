@@ -133,7 +133,7 @@ class FullSongTests(unittest.TestCase):
 
 
 class VocalRules(unittest.TestCase):
-    def rows(self,proposals,text='Come together',support=-1.0,similarity=0.8):
+    def rows(self,proposals,text='Whisper words',support=-1.0,similarity=0.8):
         from alignment.full_song import text_targets
         from alignment.core import source
         rows=text_targets(source(text.encode()))[0]
@@ -173,7 +173,7 @@ class VocalRules(unittest.TestCase):
         loud=[-5.0]*200
         rows=self.rows([[0,1000000]]);apply_vocal_rules(rows,loud,0.0)
         self.assertEqual(rows[0]['estimate'][1],1000000+MAXIMUM_OFFSET_EXTENSION_US)
-        two=self.rows([[0,1000000],[1100000,2000000]],text='Come together\nRight now');apply_vocal_rules(two,loud,0.0)
+        two=self.rows([[0,1000000],[1100000,2000000]],text='Whisper words\nLet it be');apply_vocal_rules(two,loud,0.0)
         self.assertEqual(two[0]['estimate'][1],1100000)
 
     def test_inactive_estimates_are_withheld(self):
@@ -183,7 +183,7 @@ class VocalRules(unittest.TestCase):
 
     def test_slow_lines_are_flagged_but_kept(self):
         from alignment.full_song import apply_vocal_rules
-        rows=self.rows([[0,500000],[600000,1100000],[1200000,4000000]],text='Come together\nRight now\nCome together')
+        rows=self.rows([[0,500000],[600000,1100000],[1200000,4000000]],text='Whisper words\nLet it be\nWhisper words')
         apply_vocal_rules(rows,[0.0]*400,0.0)
         self.assertIn('uncertain_boundary',rows[2]['flags']);self.assertIsNotNone(rows[2]['estimate'])
         self.assertNotIn('uncertain_boundary',rows[0]['flags'])

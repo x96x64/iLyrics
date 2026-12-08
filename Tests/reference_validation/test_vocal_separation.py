@@ -69,7 +69,7 @@ class VocalSeparation(unittest.TestCase):
         import subprocess
         root=Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory() as d:
-            d=Path(d);(d/'lyrics.txt').write_text('Come together\n');(d/'audio.wav').write_bytes(b'RIFF')
+            d=Path(d);(d/'lyrics.txt').write_text('Mother Mary\n');(d/'audio.wav').write_bytes(b'RIFF')
             (d/'model').mkdir()
             r=subprocess.run([sys.executable,str(root/'scripts/align_full_song.py'),'align','--audio',str(d/'audio.wav'),'--lyrics',str(d/'lyrics.txt'),
                               '--model',str(d/'model'),'--output',str(d/'out.json'),'--separator',str(d/vs.MODEL_FILE)],capture_output=True,text=True)

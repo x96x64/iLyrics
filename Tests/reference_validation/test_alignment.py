@@ -12,7 +12,7 @@ from alignment.core import AlignmentError, canonical, make_result, micros, revie
 from alignment.worker import ctc_path
 
 
-def fixture(text='Come together.\nRight now.\n\nやよいの空は。'):
+def fixture(text='Mother Mary.\nSpeaking words.\n\nやよいの空は。'):
     src = source(text.encode())
     units = [{'text': x, 'begin_us': 125_000 + i * 2_000_000, 'end_us': 1_125_000 + i * 2_000_000}
              for i, x in enumerate(text.replace('\n\n', '\n').split('\n'))]

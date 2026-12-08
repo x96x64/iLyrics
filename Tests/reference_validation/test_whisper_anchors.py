@@ -14,7 +14,7 @@ from alignment.worker import Unavailable
 
 
 class WhisperAnchors(unittest.TestCase):
-    def raw(self,a=1230,b=1450,text=' Come'):
+    def raw(self,a=1230,b=1450,text=' Mother'):
         return dict(result=dict(language='en'),params=dict(translate=False),transcription=[dict(text=text,offsets=dict(**{'from':a,'to':b}))])
     def test_exact_source_relative_grid(self):
         w=windows(16000*70)[1];items,rejected=convert(self.raw(),w,70000000)
