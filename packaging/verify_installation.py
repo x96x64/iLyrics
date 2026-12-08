@@ -40,7 +40,7 @@ def verify(packages):
     with wave.open(str(root / 'tone.wav'), 'wb') as f:
         f.setparams((1, 2, rate, 0, 'NONE', 'not compressed'))
         f.writeframes(tone * 2)
-    (root / 'lyrics.lrc').write_text('[00:00.100]Come together\n[00:01.000]Right now\n')
+    (root / 'lyrics.lrc').write_text('[00:00.100]Let it be\n[00:01.000]Mother Mary\n')
     video_verifier = root / 'verify-video'
     run(['swiftc', '-parse-as-library', Path(__file__).with_name('verify_video.swift'), '-o', video_verifier])
     baseline = None
