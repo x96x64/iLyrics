@@ -3,7 +3,7 @@
 iLyrics is a command-line tool that turns a recording and its plain lyrics into a lyrics video reproducing the Lyrics screen of the Music app on iPhone, with the lyrics synchronized to the recording automatically. It is meant for people who have an unprotected recording and its lyrics in a supported language.
 
 [![CI](https://github.com/x96x64/iLyrics/actions/workflows/ci.yml/badge.svg)](https://github.com/x96x64/iLyrics/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/ilyrics)](https://pypi.org/project/ilyrics/)
+[![PyPI](https://badge.fury.io/py/ilyrics.svg)](https://pypi.org/project/ilyrics/)
 [![License](https://img.shields.io/github/license/x96x64/iLyrics)](https://github.com/x96x64/iLyrics/blob/main/LICENSE)
 
 <p align="center">
