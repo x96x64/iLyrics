@@ -130,19 +130,26 @@ placement from 87.5% to 93.0% with 1.2% wrong placement.
 Japanese alignment with `--language ja` uses a ReazonSpeech wav2vec 2.0 model and accepts every forced alignment. A
 speech-trained XLSR fine-tune recognized too little singing. The result was judged usable by the maintainer after
 reviewing rendered videos on one album; no quantitative criterion was defined or met. Spanish, French, German, Italian
-and Portuguese are aligned by the English model after folding accented letters; their timing has had only the first
-check below.
+and Portuguese are aligned by the English model after folding accented letters; their timing has had only the check
+below.
 
-A first check of this experimental path used one recording per language (`es-sample-1`, `fr-sample-1`,
-`de-sample-1`, `it-sample-1`, `pt-sample-1`), with reference lines extracted from native Music on iOS 27. Each
-figure is a bias-corrected absolute error, in milliseconds, with the median first and the 90th percentile in
-parentheses, for line onset and then word onset. Spanish matched 53 of 53 lines, 138 / 142 (2571 / 4568); French
-44 of 46, 82 / 120 (6881 / 5646); German 16 of 27, 110 / 51 (374 / 175); Italian 51 of 51, 54 / 57 (207 / 174);
-Portuguese 43 of 43 from a live recording, 80 / 63 (1125 / 421). These are measured on one recording each. The
-Spanish, French and German results are extraction-limited: the Spanish extraction had 15 non-monotonic lines and
-the recording ended early in a crossfade, the French OCR misread a capital O with circumflex in two lines, and the
-German lyrics spelled numerals out, which broke text matching for 11 lines, while extraction captured only 27 lines.
-No conclusion about accuracy in these languages follows from five recordings.
+A check of this experimental path used one recording per language (`es-sample-1`, `fr-sample-1`, `de-sample-1`,
+`it-sample-1`, `pt-sample-1`), with reference lines extracted from native Music on iOS 27 by the extractor with
+`--language`. Each figure is a bias-corrected absolute error, in milliseconds, with the median first and the 90th
+percentile in parentheses, for line onset and then word onset. Spanish matched 50 of 50 lines, 113 / 111 (605 / 377);
+French 42 of 42, 57 / 74 (1214 / 412); German 24 of 24, 72 / 66 (431 / 394); Italian 51 of 51, 54 / 57 (207 / 173);
+Portuguese 43 of 43 from a live recording, 80 / 64 (1125 / 419). These are measured on one recording each. A first
+pass had given Spanish 138 / 142 (2571 / 4568), French 82 / 120 (6881 / 5646) and German 110 / 51 (374 / 175) on
+only 10 German lines. The difference came from the reference: the detection OCR misread Latin diacritics, so
+the lyrics derived from it lost them; extraction emitted duplicates of the line before (Spanish 2, French 4, German 3),
+which then entered the aligned lyrics; and German lyrics that spelled numerals out did not match reference digits. The
+German extraction had not missed lines: the gaps were instrumental passages with no active line, and the song has 24
+lines. The alignment lyrics are still derived from the extraction, with German numerals spelled out by hand. Spanish
+remains partly extraction-limited: four lines keep onsets out of reading order after re-estimation, and the recording
+crossfaded into the next track 27 s before the end, so its last lines were shown during the transition and the
+remainder is unmeasured. The German track in Music lasts about 233 s and the purchased file 228.6 s, so the two may
+be different masters (inferred from the remaining-time label). No conclusion about accuracy in these languages
+follows from five recordings.
 
 The credit labels of the `--ui-language` option were read from frames of native Music on iOS 27 on one iPhone 16
 with the interface language set in turn: French "Écriture :", German "Text von:", Italian "Scritto da:" and
@@ -197,5 +204,6 @@ motion of the gap slot, and the cause of the per-song pulse period. Latin and Ja
 compared with the native screen for the wider video layout, and Japanese wrapping is unvalidated.
 
 Alignment quality is unevaluated for anything but the English corpora and one Japanese album; Spanish, French, German,
-Italian and Portuguese have had only one extraction-limited check on one recording each. No automatic detector verifies
+Italian and Portuguese have been checked on one recording each, with Spanish still partly extraction-limited and a
+possible version mismatch for German. No automatic detector verifies
 lyric correspondence. Locked criteria have never been fully met, so every alignment must be reviewed before publication.
