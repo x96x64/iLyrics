@@ -115,8 +115,8 @@ private struct Segment {
 
 public struct Timeline {
     public static let markerTimes = [Time(0), Time(1), Time(5, 4), Time(3)]
-    public static let text = "Silver morning carries\nquiet light across the sea."
-    public static let japanese = "朝の光が海を渡る。\n静かな波を見つめる。"
+    public static let text = "Come together right now\nover me, over me"
+    public static let japanese = "さくらさくら、やよいの空は。\n見わたすかぎり。"
     public let events: [Event]
     private let segments: [Segment]
     public init(

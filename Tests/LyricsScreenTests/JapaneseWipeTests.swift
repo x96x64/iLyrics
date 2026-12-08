@@ -14,12 +14,12 @@ struct JapaneseWipeTests {
     }
     @Test func timedJapaneseUsesTheMovingEdgeWipeInsteadOfASoftFade() throws {
         let input = ParagraphInput.suppliedTimed(
-            text: "小さな紙", japanese: true, events: events(2), motion: .measured)
+            text: "見わたす", japanese: true, events: events(2), motion: .measured)
         #expect(input.appearance == nil && input.motion != nil && input.paragraphStyle == .japaneseTimed)
         try input.validate()
         // Without motion the earlier soft appearance remains.
         #expect(
-            ParagraphInput.suppliedTimed(text: "小さな紙", japanese: true, events: events(2)).appearance != nil)
+            ParagraphInput.suppliedTimed(text: "見わたす", japanese: true, events: events(2)).appearance != nil)
         let layout = try ParagraphLayout(input)
         // Half-way through the first span the first glyphs are partly drawn: the rendered image differs from
         // both the unfilled and the completed states, and the evaluation is a pure function of time.
@@ -34,13 +34,13 @@ struct JapaneseWipeTests {
             AppearanceEvent(start: 0, length: 2, begin: ParagraphTime(0), end: ParagraphTime(2), verticalEvent: nil),
             AppearanceEvent(start: 2, length: 2, begin: ParagraphTime(2), end: ParagraphTime(3), verticalEvent: nil),
         ]
-        let input = ParagraphInput.suppliedTimed(text: "小さな紙", japanese: true, events: two, motion: .measured)
+        let input = ParagraphInput.suppliedTimed(text: "見わたす", japanese: true, events: two, motion: .measured)
         let s = input.evaluate(Time(2))
         #expect(s.spans[0].scale == WordMotion.measured.emphasisScale && s.spans[1].scale == 1)
     }
     @Test func lineOnlyTimingWipesAndASingleJapaneseSpanIsNotEmphasized() throws {
         let single = ParagraphInput.suppliedTimed(
-            text: "小さな紙", japanese: true,
+            text: "見わたす", japanese: true,
             events: [
                 AppearanceEvent(start: 0, length: 4, begin: ParagraphTime(0), end: ParagraphTime(4), verticalEvent: nil)
             ], motion: .measured)

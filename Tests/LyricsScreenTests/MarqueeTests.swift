@@ -72,7 +72,7 @@ struct MarqueeTests {
     }
     @Test func rendererScrollsOnlyOverflowingTitles() throws {
         let long = try Self.screen(title: "Original Fixture Title With Many Long Words")
-        let short = try Self.screen(title: "Paper Skies")
+        let short = try Self.screen(title: "Example Song")
         let moving = try ScreenRenderer(long, diagnosticMarkers: false, marquee: .measured)
         // At rest, title ink starts at the measured origin; the gap before More stays empty.
         let rest = try moving.native(long.evaluate(Time(0)))

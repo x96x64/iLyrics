@@ -227,12 +227,13 @@ import Vision
             let scene =
                 try gap
                 ? LyricsScreen(
-                    composition: .gapDemonstration(), title: "Paper Skies", artist: "Field Notes", duration: Time(14),
+                    composition: .gapDemonstration(), title: "Example Song", artist: "Example Artist",
+                    duration: Time(14),
                     volume: 0.62,
                     events: [.init(Time(0), order: 0, controls: .init())], background: background)
                 : progression
                     ? LyricsScreen(
-                        composition: .progressionDemonstration(), title: "Paper Skies", artist: "Field Notes",
+                        composition: .progressionDemonstration(), title: "Example Song", artist: "Example Artist",
                         duration: Time(8), volume: 0.62,
                         events: [.init(Time(0), order: 0, controls: .init())], background: background)
                     : .synthetic(background: background)

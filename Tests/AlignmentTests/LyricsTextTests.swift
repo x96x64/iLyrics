@@ -6,13 +6,13 @@ import Foundation
 struct LyricsTextTests {
     @Test func dropsLabelsAndAttachesBackgroundVocals() throws {
         let raw =
-            "\u{FEFF}[Verse 1]\r\nPaper  skies (high above)\n(far away)\n...\n\n[Chorus]\nOpen (wide) rooms, (ah) now\n"
+            "\u{FEFF}[Verse 1]\r\nCome  together (right now)\n(over me)\n...\n\n[Chorus]\nRight (wide) now, (ah) over me\n"
         let n = NormalizedLyrics(raw)
-        #expect(n.text == "Paper skies\n\nOpen rooms, now\n")
-        #expect(n.background == [0: "high above far away", 1: "wide ah"])
+        #expect(n.text == "Come together\n\nRight now, over me\n")
+        #expect(n.background == [0: "right now over me", 1: "wide ah"])
         #expect(n.dropped.count == 3)
         let source = try LyricSource(Data(n.text.utf8))
-        #expect(source.lines.map(\.text) == ["Paper skies", "Open rooms, now"])
+        #expect(source.lines.map(\.text) == ["Come together", "Right now, over me"])
     }
     @Test func splitsLongParagraphsKeepingLineOrder() throws {
         let raw = (1...9).map { "Line number \($0) (echo \($0))" }.joined(separator: "\n")
@@ -41,9 +41,9 @@ struct LyricsTextTests {
         #expect(try textTargets(LyricSource(Data(n.text.utf8))).tokens.filter { $0 == "'" }.count == 2)
     }
     @Test func writtenByLinesBecomeCredits() throws {
-        let n = NormalizedLyrics("Paper skies\nOpen rooms\n\nWritten by: Jane  Roe, John Doe\nWRITTEN BY:Ann Lee")
-        #expect(n.text == "Paper skies\nOpen rooms\n" && n.credits == "Jane Roe, John Doe, Ann Lee")
-        #expect(NormalizedLyrics("Paper skies").credits == nil)
+        let n = NormalizedLyrics("Come together\nOver me\n\nWritten by: Jane  Roe, John Doe\nWRITTEN BY:Ann Lee")
+        #expect(n.text == "Come together\nOver me\n" && n.credits == "Jane Roe, John Doe, Ann Lee")
+        #expect(NormalizedLyrics("Come together").credits == nil)
     }
     @Test func leadingMarkerSelectsTheSecondVoice() throws {
         let n = NormalizedLyrics("I'll be there\n> I'll be there too (too)\n  >Always")
@@ -66,8 +66,8 @@ struct LyricsTextTests {
         #expect(try LyricSource(Data(n.text.utf8)).lines.count == 2)
     }
     @Test func lineOfNumbersIsKept() throws {
-        let n = NormalizedLyrics("1, 2, 3, 4\nPaper boats\n1999\n...")
-        #expect(n.text == "1, 2, 3, 4\nPaper boats\n1999\n" && n.dropped.count == 1)
+        let n = NormalizedLyrics("1, 2, 3, 4\nCome together\n1999\n...")
+        #expect(n.text == "1, 2, 3, 4\nCome together\n1999\n" && n.dropped.count == 1)
         let source = try LyricSource(Data(n.text.utf8))
         #expect(source.lines.first?.alignmentText.filter(\.isLetter) == "onetwothreefour")
     }

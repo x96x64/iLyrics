@@ -309,7 +309,7 @@ public struct LyricsComposition: Sendable {
                     end: Time(1)),
                 .init(input: .synthetic(softened: true), position: 325, begin: Time(1), end: Time(3)),
                 .init(
-                    input: .latin(text: "Keep each shaped line\nsteady as pages move."), position: 650, begin: Time(3),
+                    input: .latin(text: "Come together right now\nHe say, I know you"), position: 650, begin: Time(3),
                     end: Time(6)),
             ],
             events: [
@@ -327,7 +327,7 @@ public struct LyricsComposition: Sendable {
                     input: .latin(text: "A careful draft—\nwith room to revise."), position: 0, begin: Time(0),
                     end: Time(3)),
                 .init(
-                    input: .latin(text: "Keep each shaped line\nsteady as pages move."),
+                    input: .latin(text: "Come together right now\nHe say, I know you"),
                     position: gapPosition + GapIndicator.slotHeight, begin: Time(11), end: Time(14)),
             ],
             events: [
@@ -346,7 +346,7 @@ public struct LyricsComposition: Sendable {
                     end: Time(1)),
                 .init(input: .synthetic(softened: true), position: 325, begin: Time(1), end: Time(6)),
                 .init(
-                    input: .latin(text: "Keep each shaped line\nsteady as pages move."), position: 650, begin: Time(6),
+                    input: .latin(text: "Come together right now\nHe say, I know you"), position: 650, begin: Time(6),
                     end: Time(8)),
             ],
             events: [

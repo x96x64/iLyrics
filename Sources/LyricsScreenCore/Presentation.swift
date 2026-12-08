@@ -465,7 +465,7 @@ public struct ParagraphInput: Codable, Sendable {
     }
     /// Original synthetic text and timings, independent of commercial references.
     public static func synthetic(canvasWidth: Int = 1179, softened: Bool = false) -> ParagraphInput {
-        let text = "小さな紙に丸を描く\n青い点を二つ置く"
+        let text = "さくらさくら\nやよいの空は"
         var index = 0
         var order = 0
         var events: [AppearanceEvent] = []

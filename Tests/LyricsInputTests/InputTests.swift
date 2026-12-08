@@ -10,9 +10,9 @@ struct InputTests {
     func parse(_ value: String) throws -> LocalLyrics { try LRCParser.parse(Data(value.utf8)) }
     @Test func exactPrecisionOffsetUnicodeAndStructure() throws {
         let text = "AV office: e\u{301}, café."
-        let input = try parse("\u{FEFF}[offset:+125]\r\n[00:01.2][00:02.345]\(text)\r\n|青い点を二つ置く\r\n[00:04]\r\n")
+        let input = try parse("\u{FEFF}[offset:+125]\r\n[00:01.2][00:02.345]\(text)\r\n|さくらさくら\r\n[00:04]\r\n")
         #expect(input.entries.map(\.time) == [Time(1325, 1000), Time(2470, 1000), Time(4125, 1000)])
-        #expect(input.entries[0].text.utf8.elementsEqual((text + "\n青い点を二つ置く").utf8))
+        #expect(input.entries[0].text.utf8.elementsEqual((text + "\nさくらさくら").utf8))
         #expect(input.entries[0].suppliedBreaks)
         #expect(input.focus(at: Time(1324, 1000)) == nil)
         #expect(input.focus(at: Time(1325, 1000)) == 0)
@@ -60,12 +60,12 @@ struct InputTests {
     }
     @Test func longExplicitLinesWrapBeyondFourLines() throws {
         // Three explicit lines long enough to wrap into more than four rendered lines. Synthetic text.
-        let long = "Every quiet window holds a lamp"
+        let long = "Come together right now over me"
         let r = try ParagraphLayout(.supplied(text: [long, long, long].joined(separator: "\n"), japanese: false))
         #expect(r.lines.count > 4 && r.lines.count <= 8)
     }
     @Test func staticJapaneseAndSuppliedShaping() throws {
-        let jp = ParagraphInput.supplied(text: "青い点を置く\n次のページへ", japanese: true)
+        let jp = ParagraphInput.supplied(text: "さくらさくら\n見わたすかぎり", japanese: true)
         let r = try ParagraphLayout(jp)
         #expect(r.lines.count == 2 && r.lines[0].breakKind == "supplied-explicit")
         #expect(jp.events.isEmpty && jp.parameters.amplitude == 0 && jp.appearance == nil)

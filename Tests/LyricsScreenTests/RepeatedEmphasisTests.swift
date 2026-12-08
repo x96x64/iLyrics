@@ -97,7 +97,7 @@ struct RepeatedEmphasisTests {
     @Test func japaneseSpansParticipateLikeWords() {
         let lines: [[(String, Int64)]] = [[("青", 3), ("い", 13)], [("青", 3), ("い", 9)]]
         #expect(decide(lines, japanese: true) == [[1], [1]])
-        #expect(decide([[("青い", 13)], [("青い", 9)]], japanese: true) == [[], []])
+        #expect(decide([[("さくら", 13)], [("さくら", 9)]], japanese: true) == [[], []])
     }
     @Test func propagatedSnapshotsAreDeterministicInAnyOrder() {
         let lines: [[(String, Int64)]] = [[("we", 3), ("float", 13)], [("we", 3), ("float", 9)]]

@@ -247,7 +247,8 @@ public struct LyricsScreen: Sendable {
     }
     public static func synthetic(background: ArtworkBackground? = nil) throws -> LyricsScreen {
         try .init(
-            composition: .synthetic(), title: "Paper Skies", artist: "Field Notes", duration: Time(180), volume: 0.62,
+            composition: .synthetic(), title: "Example Song", artist: "Example Artist", duration: Time(180),
+            volume: 0.62,
             events: [
                 .init(Time(0), order: 0, controls: .init(translation: true)),
                 .init(Time(2), order: 1, controls: .init(translation: true, sing: .compact)),

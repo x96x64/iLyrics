@@ -187,7 +187,7 @@ extension InputTests {
         let audio = LocalAudio(
             samples: Array(repeating: 0, count: 10 * 48_000), sourceRate: 48_000, sourceChannels: 1, sourceFormat: 0)
         let scene = try LocalScene(
-            lyrics: try LyricsParser.parse(Data("[00:01.00]Paper boats drift\n[00:05.00]Away".utf8), format: .lrc),
+            lyrics: try LyricsParser.parse(Data("[00:01.00]Come together right\n[00:05.00]Away".utf8), format: .lrc),
             audio: audio, title: "Synthetic", artist: "Synthetic")
         let composition = scene.renderer.screen.composition
         let progress = { (t: Time) in composition.evaluate(t).paragraphs[0].appearance.spans.first?.progress ?? -1 }

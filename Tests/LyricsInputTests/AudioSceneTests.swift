@@ -44,7 +44,7 @@ struct AudioSceneTests {
         #expect(audio.samples.contains { $0 > 5000 } && audio.sample(144_000) == 0)
         let input = try LRCParser.parse(
             Data(
-                "[offset:125]\n[00:00.125]AV office: e\u{301}.\n|Room to revise.\n[00:01]\n[00:01.5]青い点を置く\n[00:02]A final hold."
+                "[offset:125]\n[00:00.125]AV office: e\u{301}.\n|Over me, over me.\n[00:01]\n[00:01.5]さくらさくら\n[00:02]Right now."
                     .utf8))
         let scene = try LocalScene(lyrics: input, audio: audio)
         let fresh = try LocalScene(lyrics: input, audio: audio)
@@ -114,7 +114,7 @@ struct AudioSceneTests {
         let url = try wav(rate: 48_000, channels: 1)
         defer { try? FileManager.default.removeItem(at: url) }
         let audio = try await LocalAudio.decode(url)
-        let input = try LRCParser.parse(Data("[00:00.200]Paper skies\n[00:01.000]Open rooms".utf8))
+        let input = try LRCParser.parse(Data("[00:00.200]Come together\n[00:01.000]Over me".utf8))
         let plain = try LocalScene(lyrics: input, audio: audio)
         let credited = try LocalScene(lyrics: input, audio: audio, credits: "Jane Roe")
         #expect(credited.renderer.credits == "Written By: Jane Roe" && plain.renderer.credits == nil)

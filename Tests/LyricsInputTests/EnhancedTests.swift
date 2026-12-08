@@ -10,10 +10,10 @@ struct EnhancedTests {
     func parse(_ text: String) throws -> LocalLyrics { try EnhancedLRCParser.parse(Data(text.utf8)) }
     @Test func precisionTextOffsetsAndContinuations() throws {
         let text =
-            "[offset:125]\n[00:00.500]<00:00.601>AV office: <00:01.203>e\u{301}, café.<00:01.899>\n|<00:02.003>青い点、<00:02.777>二つ。<00:03.001>\n[00:03.500]\n[00:04]Final"
+            "[offset:125]\n[00:00.500]<00:00.601>AV office: <00:01.203>e\u{301}, café.<00:01.899>\n|<00:02.003>さくら、<00:02.777>さくら。<00:03.001>\n[00:03.500]\n[00:04]Final"
         let input = try parse(text)
         let e = input.entries[0]
-        #expect(e.text.utf8.elementsEqual("AV office: e\u{301}, café.\n青い点、二つ。".utf8))
+        #expect(e.text.utf8.elementsEqual("AV office: e\u{301}, café.\nさくら、さくら。".utf8))
         #expect(e.time == Time(5, 8) && e.segments.count == 4)
         #expect(e.segments[0].begin == Time(726, 1000) && e.segments.last!.end == Time(3126, 1000))
         #expect(e.segments[2].start == "AV office: e\u{301}, café.\n".utf16.count)
@@ -162,8 +162,8 @@ struct EnhancedTests {
         defer { try? FileManager.default.removeItem(at: url) }
         let audio = try await LocalAudio.decode(url)
         let enhanced = try parse(
-            "[00:00.125]<00:00.200>青い点<00:00.900>\n|<00:01.001>二つ置く<00:02.200>\n[00:02.500]<00:02.600>Final<00:02.900>")
-        let plain = try LRCParser.parse(Data("[00:00.125]青い点\n|二つ置く\n[00:02.500]Final".utf8))
+            "[00:00.125]<00:00.200>さくら<00:00.900>\n|<00:01.001>さくら<00:02.200>\n[00:02.500]<00:02.600>Final<00:02.900>")
+        let plain = try LRCParser.parse(Data("[00:00.125]さくら\n|さくら\n[00:02.500]Final".utf8))
         let on = try LocalScene(lyrics: enhanced, audio: audio)
         let off = try LocalScene(lyrics: enhanced, audio: audio, highlighting: .disabled)
         // Line-level lyrics fill steadily; with highlighting disabled they keep the static rendering.

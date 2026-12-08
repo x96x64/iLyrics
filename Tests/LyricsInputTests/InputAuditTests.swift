@@ -40,10 +40,10 @@ struct InputAuditTests {
 
     @Test func deterministicMutationsStayWithinParserLimits() throws {
         let cases: [(String, (Data) throws -> LocalLyrics)] = [
-            ("[00:00.100]Paper boats\n[00:01.000]Drift away", LRCParser.parse),
-            ("[00:00.100]<00:00.100>Paper <00:00.500>boats<00:00.900>", EnhancedLRCParser.parse),
+            ("[00:00.100]Come together\n[00:01.000]Over me", LRCParser.parse),
+            ("[00:00.100]<00:00.100>Come <00:00.500>boats<00:00.900>", EnhancedLRCParser.parse),
             (
-                "<tt xmlns=\"http://www.w3.org/ns/ttml\"><body><div><p begin=\"0s\" end=\"1s\">Paper boats</p></div></body></tt>",
+                "<tt xmlns=\"http://www.w3.org/ns/ttml\"><body><div><p begin=\"0s\" end=\"1s\">Come together</p></div></body></tt>",
                 TTMLParser.parse
             ),
         ]

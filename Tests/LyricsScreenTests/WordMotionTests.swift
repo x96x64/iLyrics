@@ -16,12 +16,12 @@ struct WordMotionTests {
     static func input(_ motion: WordMotion?) -> ParagraphInput {
         // Original fixture: a short word followed by a sustained word.
         .suppliedTimed(
-            text: "Bright skyline", japanese: false,
+            text: "Right now", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 7, begin: ParagraphTime(1), end: ParagraphTime(13, 10), verticalEvent: nil),
+                    start: 0, length: 6, begin: ParagraphTime(1), end: ParagraphTime(13, 10), verticalEvent: nil),
                 AppearanceEvent(
-                    start: 7, length: 7, begin: ParagraphTime(14, 10), end: ParagraphTime(34, 10), verticalEvent: nil),
+                    start: 6, length: 3, begin: ParagraphTime(14, 10), end: ParagraphTime(34, 10), verticalEvent: nil),
             ], motion: motion)
     }
     @Test func liftAndEmphasisAreContinuousAndBounded() {
@@ -71,15 +71,15 @@ struct WordMotionTests {
         instant.smoothing = 0
         func input(_ motion: WordMotion) -> ParagraphInput {
             .suppliedTimed(
-                text: "Go on home", japanese: false,
+                text: "I know you", japanese: false,
                 events: [
                     AppearanceEvent(
-                        start: 0, length: 3, begin: ParagraphTime(1), end: ParagraphTime(12, 10), verticalEvent: nil),
+                        start: 0, length: 2, begin: ParagraphTime(1), end: ParagraphTime(12, 10), verticalEvent: nil),
                     AppearanceEvent(
-                        start: 3, length: 3, begin: ParagraphTime(12, 10), end: ParagraphTime(122, 100),
+                        start: 2, length: 5, begin: ParagraphTime(12, 10), end: ParagraphTime(122, 100),
                         verticalEvent: nil),
                     AppearanceEvent(
-                        start: 6, length: 4, begin: ParagraphTime(13, 10), end: ParagraphTime(2), verticalEvent: nil),
+                        start: 7, length: 3, begin: ParagraphTime(13, 10), end: ParagraphTime(2), verticalEvent: nil),
                 ], motion: motion)
         }
         let smooth = try ParagraphLayout(input(m))
@@ -102,12 +102,12 @@ struct WordMotionTests {
     func twoWords(gap: Time, motion: WordMotion? = nil) -> ParagraphInput {
         let nextBegin = Time(2) + gap
         return .suppliedTimed(
-            text: "Bright skyline", japanese: false,
+            text: "Come together", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 7, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil),
+                    start: 0, length: 5, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil),
                 AppearanceEvent(
-                    start: 7, length: 7, begin: ParagraphTime(nextBegin.numerator, nextBegin.denominator),
+                    start: 5, length: 8, begin: ParagraphTime(nextBegin.numerator, nextBegin.denominator),
                     end: ParagraphTime(nextBegin.numerator + nextBegin.denominator, nextBegin.denominator),
                     verticalEvent: nil),
             ], motion: motion ?? m)
@@ -133,7 +133,7 @@ struct WordMotionTests {
     }
     @Test func sustainedWordsAreEmphasizedAtAnyPosition() throws {
         // Two 2-second short words: the mid-line one is emphasized as well as the final one.
-        let input = Self.pair("Bright", "skyline", first: Time(2), second: Time(2), motion: m)
+        let input = Self.pair("Come", "now", first: Time(2), second: Time(2), motion: m)
         try input.validate()
         let s = input.evaluate(Time(3))
         #expect(s.spans[0].scale == m.emphasisScale && s.spans[0].glow == m.emphasisGlow)
@@ -141,15 +141,15 @@ struct WordMotionTests {
         #expect(input.evaluate(Time(6)).spans[1].scale == m.emphasisScale)
         var finalOnly = m
         finalOnly.emphasisFinalOnly = true
-        let kept = Self.pair("Bright", "skyline", first: Time(2), second: Time(2), motion: finalOnly)
+        let kept = Self.pair("Come", "now", first: Time(2), second: Time(2), motion: finalOnly)
         #expect(kept.evaluate(Time(3)).spans[0].scale == 1 && kept.evaluate(Time(6)).spans[1].scale == m.emphasisScale)
     }
     @Test func emphasisThresholdIsHalfOpenAtTheDuration() {
         #expect(m.emphasisDuration == 1.2)
         #expect(m.emphasis(begin: 0, end: 1.19, at: 1.19) == 0)
         #expect(m.emphasis(begin: 0, end: 1.2, at: 1.2) == 1)
-        let at = Self.pair("Bright", "sky", first: Time(6, 5), second: Time(1), motion: m)
-        let below = Self.pair("Bright", "sky", first: Time(119, 100), second: Time(1), motion: m)
+        let at = Self.pair("Come", "now", first: Time(6, 5), second: Time(1), motion: m)
+        let below = Self.pair("Come", "now", first: Time(119, 100), second: Time(1), motion: m)
         #expect(at.evaluate(Time(11, 5)).spans[0].scale == m.emphasisScale)
         #expect(below.evaluate(Time(219, 100)).spans[0].scale == 1)
     }
@@ -180,14 +180,14 @@ struct WordMotionTests {
     @Test func lineLevelSpanIsNeverEmphasized() {
         // A whole line as one span holds several words and is not a sustained word.
         let line = ParagraphInput.suppliedTimed(
-            text: "Go now", japanese: false,
+            text: "Right now", japanese: false,
             events: [
-                AppearanceEvent(start: 0, length: 6, begin: ParagraphTime(1), end: ParagraphTime(5), verticalEvent: nil)
+                AppearanceEvent(start: 0, length: 9, begin: ParagraphTime(1), end: ParagraphTime(5), verticalEvent: nil)
             ], motion: m)
         #expect(line.evaluate(Time(5)).spans[0].scale == 1)
     }
     @Test func emphasisIsDeterministicAcrossEvaluationOrder() {
-        let input = Self.pair("Bright", "skyline", first: Time(2), second: Time(2), motion: m)
+        let input = Self.pair("Come", "now", first: Time(2), second: Time(2), motion: m)
         let times = [Time(3), Time(5), Time(7, 2), Time(3)]
         let forward = times.map { input.evaluate($0) }
         let backward = times.reversed().map { input.evaluate($0) }.reversed()
@@ -242,15 +242,15 @@ struct WordMotionTests {
     }
     @Test func japaneseAndLineLevelSpansUseTheSamePause() throws {
         let line = ParagraphInput.suppliedTimed(
-            text: "Bright skyline", japanese: false,
+            text: "Come together", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 14, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil)
+                    start: 0, length: 13, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil)
             ], motion: still)
         let layout = try ParagraphLayout(line)
         #expect(try layout.raw(Time(21, 10)) == layout.raw(Time(5)))
         let japanese = ParagraphInput.suppliedTimed(
-            text: "今日は", japanese: true,
+            text: "さくら", japanese: true,
             events: [
                 AppearanceEvent(
                     start: 0, length: 2, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil),
@@ -262,10 +262,10 @@ struct WordMotionTests {
     }
     @Test func lineLevelSpansAreNeverEmphasized() {
         let line = ParagraphInput.suppliedTimed(
-            text: "Bright skyline", japanese: false,
+            text: "Come together", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 14, begin: ParagraphTime(1), end: ParagraphTime(4), verticalEvent: nil)
+                    start: 0, length: 13, begin: ParagraphTime(1), end: ParagraphTime(4), verticalEvent: nil)
             ], motion: m)
         #expect(line.evaluate(Time(4)).spans[0].scale == 1 && line.evaluate(Time(4)).spans[0].glow == 0)
     }

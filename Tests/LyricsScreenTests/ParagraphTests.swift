@@ -87,7 +87,7 @@ struct ParagraphTests {
     }
     @Test func invalidBreaksRangesAndTimes() throws {
         #expect(throws: ScreenError.self) { try ParagraphTime(1, 0).validated() }
-        #expect(throws: ScreenError.self) { try ParagraphLayout(ParagraphInput(text: "一行だけ", events: [])) }
+        #expect(throws: ScreenError.self) { try ParagraphLayout(ParagraphInput(text: "さくら", events: [])) }
         #expect(throws: ScreenError.self) { try ParagraphLayout(ParagraphInput(text: "未設定\n範囲", events: [])) }
         let invalid = AppearanceEvent(
             start: 0, length: 1, begin: ParagraphTime(1), end: ParagraphTime(1), verticalEvent: nil)
