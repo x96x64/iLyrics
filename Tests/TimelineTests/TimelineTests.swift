@@ -103,7 +103,7 @@ struct TimelineTests {
             #expect((a.metrics.count) >= (2))
         }
         let latin = try TextLayout(text: Timeline.text, scale: 2)
-        #expect((latin.wordRects.count) == (8))
+        #expect((latin.wordRects.count) == (10))
         #expect((latin.metrics.count) == (2))
     }
     @Test func testRawRasterOrderAndCacheRecreation() throws {
