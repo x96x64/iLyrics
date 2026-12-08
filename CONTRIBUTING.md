@@ -85,7 +85,7 @@ README, of this guide, of `SECURITY.md` and of the pages in `docs/` has at least
 which is about 300 characters of prose. Keep records minimal and consolidated: `docs/measurements.md`
 states durable conclusions only and is revised in place, superseded records and data are deleted and remain in Git
 history, and examples use short public-domain quotations that name their author and work, the lyrics of
-"Come Together" that the maintainer authorized once, or public-domain lyrics, never other song lyrics or titles.
+"Let It Be" that the maintainer authorized once, or public-domain lyrics, never other song lyrics or titles.
 
 ## Releases
 

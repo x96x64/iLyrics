@@ -23,7 +23,7 @@ ilyrics --help | -V, --version
 - `doctor` reports the installed version, the executable's location, how it was installed (`pipx`, `pip`, or a source build) with its update command, and each requirement.
 - `doctor` reports the macOS version, available compute units, SF Symbols availability, the model cache, and the toolchain, and states the recovery step for each problem.
 
-Control icons are always SF Symbols, resolved at runtime; there is no icon option. If a symbol cannot be resolved, rendering stops with an error and `doctor` reports the cause. The original icon set remains internal for tests and public media, except for the README animation of "Come Together (2019 Mix)" authorized as a one-time exception by the [amendment of December 7, 2026](sf-symbols-rights-assessment.md#amendment-of-december-7-2026-come-together-documentation-images).
+Control icons are always SF Symbols, resolved at runtime; there is no icon option. If a symbol cannot be resolved, rendering stops with an error and `doctor` reports the cause. The original icon set remains internal for tests and public media, except for the README animation of "Let It Be (2021 Mix)" authorized as a one-time exception by the [amendment of December 9, 2026](sf-symbols-rights-assessment.md#amendment-of-december-9-2026-let-it-be-documentation-animation-and-lyrics).
 
 ### Help Routing
 
