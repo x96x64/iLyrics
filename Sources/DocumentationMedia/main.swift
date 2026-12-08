@@ -7,9 +7,10 @@ import LyricsInputMac
 import LyricsScreenCore
 import TimelineCore
 
-// Renders the README demonstration image from fixtures/demo: "The Star" by Jane Taylor (1806), in the public domain,
-// with synthetic evenly spaced word timing and silent audio. Controls and the placeholder artwork use SF Symbols,
-// resolved at runtime on the rendering Mac, as decided in docs/sf-symbols-rights-assessment.md.
+// Renders the README demonstration image from fixtures/demo: the opening of "Let It Be" by The Beatles, whose lyrics
+// the maintainer authorized, with synthetic evenly spaced word timing and silent audio. Controls and the placeholder
+// artwork use SF Symbols, resolved at runtime on the rendering Mac, as decided in
+// docs/sf-symbols-rights-assessment.md.
 // Usage: DocumentationMedia LYRICS.txt OUTPUT.png
 
 func stamp(_ t: Double) -> String { String(format: "%.3fs", t) }
@@ -59,7 +60,7 @@ do {
     presentation.collapsesGaps = true
     let scene = try LocalScene(
         lyrics: lyrics, audio: audio, artwork: PlaceholderArtwork.image(), presentation: presentation,
-        title: "Twinkle, Twinkle, Little Star", artist: "Jane Taylor", placeholderArtwork: true)
+        title: "Let It Be", artist: "The Beatles", placeholderArtwork: true)
     // Controls visible during the first line, word fill of the second line, and the instrumental gap, all before
     // the title marquee's delay so that the title rests at its initial position.
     let times = [Time(23, 10), Time(47, 10), Time(76, 10)]

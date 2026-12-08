@@ -20,12 +20,12 @@ struct TTMLTests {
         #expect(try TTMLParser.time("0.1m") == Time(6))
         #expect(try TTMLParser.time("0.01h") == Time(36))
         let input = try parse(
-            "<p begin=\"0.025s\" dur=\"2s\"><span begin=\"0.001234s\" end=\"0.201234s\">Come </span><br/><span begin=\"1s\" dur=\"0.5s\">together.</span></p>",
+            "<p begin=\"0.025s\" dur=\"2s\"><span begin=\"0.001234s\" end=\"0.201234s\">Mother </span><br/><span begin=\"1s\" dur=\"0.5s\">Mary.</span></p>",
             outer: "begin=\"0.1s\" end=\"3s\"")
         let e = input.entries[0]
         #expect(e.time == Time(1, 8) && e.intervalEnd == Time(17, 8))
         #expect(e.segments[0].begin == Time(126234, 1_000_000))
-        #expect(e.segments[1].start == 6 && e.text == "Come \ntogether." && e.suppliedBreaks)
+        #expect(e.segments[1].start == 8 && e.text == "Mother \nMary." && e.suppliedBreaks)
         let offset = try input.applyingProjectOffset(125).entries[0]
         #expect(offset.time == Time(1, 4) && offset.intervalEnd == Time(9, 4))
         #expect(offset.segments[0].begin == Time(251234, 1_000_000))
@@ -38,14 +38,14 @@ struct TTMLTests {
     }
     @Test func xmlSafetyNamespacesAndLimits() throws {
         let doc =
-            "<tt xmlns=\"http://www.w3.org/ns/ttml\" xml:space=\"preserve\"><body><div><p begin=\"0s\" end=\"1s\">Come</p></div></body></tt>"
+            "<tt xmlns=\"http://www.w3.org/ns/ttml\" xml:space=\"preserve\"><body><div><p begin=\"0s\" end=\"1s\">Mother</p></div></body></tt>"
         for bad in [
             Data([0xff]), Data(repeating: 65, count: 65537),
             Data("<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>\(doc)".utf8),
             Data(("<!DOCTYPE tt SYSTEM \"file:///unavailable\">" + doc).utf8),
             Data(("<!DOCTYPE tt [<!ENTITY e 'expanded'>]>" + doc).utf8),
             Data(("<?resource href=\"https://invalid.example/\"?>" + doc).utf8),
-            Data(doc.replacingOccurrences(of: "Come", with: "&missing;").utf8),
+            Data(doc.replacingOccurrences(of: "Mother", with: "&missing;").utf8),
             Data(doc.replacingOccurrences(of: "http://www.w3.org/ns/ttml", with: "urn:unsupported").utf8),
             Data(doc.replacingOccurrences(of: "</tt>", with: "").utf8), Data((doc + doc).utf8),
             Data(doc.replacingOccurrences(of: "xml:space=\"preserve\"", with: "").utf8),
@@ -190,7 +190,7 @@ struct TTMLTests {
         #expect(
             early.renderer.screen.evaluate(Time(1)).lyrics.focus == states[2].lyrics.focus
                 && early.renderer.lyrics.paragraphs[0].lines == a.renderer.lyrics.paragraphs[0].lines)
-        let gap = try parse("<p begin=\"0s\" end=\"1s\">Come</p><p begin=\"2s\" end=\"3s\">Together</p>")
+        let gap = try parse("<p begin=\"0s\" end=\"1s\">Mother</p><p begin=\"2s\" end=\"3s\">Mary</p>")
         let scene = try LocalScene(lyrics: gap, audio: audio)
         #expect(scene.renderer.screen.evaluate(Time(1)).lyrics.focus == -1)
         #expect(scene.renderer.screen.evaluate(Time(2)).lyrics.focus == 1)
@@ -248,28 +248,28 @@ struct TTMLTests {
                     + body + "</div></body></tt>").utf8)
         }
         let first =
-            "<p begin=\"0s\" end=\"1s\"><span begin=\"0s\" end=\"0.5s\">Come </span><span begin=\"0.5s\" end=\"1s\">together</span>"
-        let second = "<p begin=\"2s\" end=\"3s\">Together</p>"
+            "<p begin=\"0s\" end=\"1s\"><span begin=\"0s\" end=\"0.5s\">Mother </span><span begin=\"0.5s\" end=\"1s\">Mary</span>"
+        let second = "<p begin=\"2s\" end=\"3s\">Let it be</p>"
         let withBackground = try TTMLParser.parse(
-            document(first + "<span ttm:role=\"x-bg\">right now</span></p>" + second))
+            document(first + "<span ttm:role=\"x-bg\">comes to me</span></p>" + second))
         let without = try TTMLParser.parse(document(first + "</p>" + second))
         #expect(
-            withBackground.entries[0].text == "Come together"
+            withBackground.entries[0].text == "Mother Mary"
                 && withBackground.entries[0].background
-                    == BackgroundVocal(text: "right now", begin: Time(0), end: Time(1))
+                    == BackgroundVocal(text: "comes to me", begin: Time(0), end: Time(1))
         )
         #expect(withBackground.entries[1].background == nil)
         // Project offsets keep and shift background vocals with their line.
         #expect(
             try withBackground.applyingProjectOffset(250).entries[0].background
-                == BackgroundVocal(text: "right now", begin: Time(1, 4), end: Time(5, 4)))
+                == BackgroundVocal(text: "comes to me", begin: Time(1, 4), end: Time(5, 4)))
         #expect(throws: InputError.self) {
             try TTMLParser.parse(document("<p begin=\"0s\" end=\"1s\">A<span ttm:role=\"x-other\">b</span></p>"))
         }
         let backed = try LocalScene(lyrics: withBackground, audio: audio)
         let plain = try LocalScene(lyrics: without, audio: audio)
         #expect(
-            backed.renderer.secondary[0]?.text == "right now" && backed.renderer.secondary[1] == nil
+            backed.renderer.secondary[0]?.text == "comes to me" && backed.renderer.secondary[1] == nil
                 && plain.renderer.secondary.isEmpty)
         #expect(
             backed.renderer.screen.composition.paragraphs[1].position
@@ -336,11 +336,11 @@ struct TTMLTests {
 
     @Test func agentV2MarksTheSecondVoiceAndRightAligns() throws {
         let xml =
-            "<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\" xml:space=\"preserve\"><body><div><p begin=\"0.5s\" end=\"1s\">Come together</p><p begin=\"1s\" end=\"2s\" ttm:agent=\"v2\">Over me</p></div></body></tt>"
+            "<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\" xml:space=\"preserve\"><body><div><p begin=\"0.5s\" end=\"1s\">Mother Mary</p><p begin=\"1s\" end=\"2s\" ttm:agent=\"v2\">Let it be</p></div></body></tt>"
         let lyrics = try TTMLParser.parse(Data(xml.utf8))
         #expect(lyrics.entries.map(\.secondVoice) == [false, true])
-        let left = try ParagraphLayout(ParagraphInput.supplied(text: "Over me", japanese: false))
-        var input = ParagraphInput.supplied(text: "Over me", japanese: false)
+        let left = try ParagraphLayout(ParagraphInput.supplied(text: "Let it be", japanese: false))
+        var input = ParagraphInput.supplied(text: "Let it be", japanese: false)
         input.rightAligned = true
         let right = try ParagraphLayout(input)
         func inkRange(_ image: CGImage) -> (Int, Int) {

@@ -12,7 +12,7 @@ struct NeighbourAcceptanceTests {
     }
     @Test func acceptsFramedLinesOnlyWithVersion3() {
         let rows = [
-            row(0, "come together now", [0, 2_000_000], support: -1, similarity: 0.9),
+            row(0, "mother mary comes to me", [0, 2_000_000], support: -1, similarity: 0.9),
             row(1, "lanterns drifting", [2_000_000, 4_000_000], support: -5, similarity: 0.3),
             row(2, "out to the sea", [4_000_000, 6_000_000], support: -1, similarity: 0.8),
             row(3, "hold the light now", [6_000_000, 30_000_000], support: -5, similarity: 0.3),

@@ -16,12 +16,12 @@ struct WordMotionTests {
     static func input(_ motion: WordMotion?) -> ParagraphInput {
         // Original fixture: a short word followed by a sustained word.
         .suppliedTimed(
-            text: "Right now", japanese: false,
+            text: "Mother Mary", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 6, begin: ParagraphTime(1), end: ParagraphTime(13, 10), verticalEvent: nil),
+                    start: 0, length: 7, begin: ParagraphTime(1), end: ParagraphTime(13, 10), verticalEvent: nil),
                 AppearanceEvent(
-                    start: 6, length: 3, begin: ParagraphTime(14, 10), end: ParagraphTime(34, 10), verticalEvent: nil),
+                    start: 7, length: 4, begin: ParagraphTime(14, 10), end: ParagraphTime(34, 10), verticalEvent: nil),
             ], motion: motion)
     }
     @Test func plainLiftIsCriticallyDampedFromTheOnset() {
@@ -53,10 +53,10 @@ struct WordMotionTests {
         let s = i.evaluate(Time(34, 10))
         #expect(s.spans[0].glyphs.isEmpty && s.spans[0].scale == 1 && s.spans[0].glow == 0)
         #expect(abs(s.spans[0].displacement + m.lift) < 0.01)
-        #expect(s.spans[1].glyphs.count == 3 && s.spans[1].glyphs.allSatisfy(\.isLetter))
+        #expect(s.spans[1].glyphs.count == 4 && s.spans[1].glyphs.allSatisfy(\.isLetter))
         #expect(s.spans[1].scale > 1 && s.spans[1].glow > 0 && s.spans[1].glow <= m.emphasisGlow)
-        let time = m.waveTime(begin: 1.4, end: 3.4, index: 2, count: 3)
-        #expect(abs(s.spans[1].glyphs[2].lift - m.waveLift(since: 3.4 - time)) < 1e-12)
+        let time = m.waveTime(begin: 1.4, end: 3.4, index: 3, count: 4)
+        #expect(abs(s.spans[1].glyphs[3].lift - m.waveLift(since: 3.4 - time)) < 1e-12)
         #expect(abs(s.spans[1].displacement + m.liftOffset(begin: 1.4, at: 3.4)) < 1e-9)
         #expect(Self.input(nil).evaluate(Time(34, 10)).spans[1].scale == 1)
         #expect(throws: ScreenError.self) {
@@ -115,12 +115,12 @@ struct WordMotionTests {
     func twoWords(gap: Time, motion: WordMotion? = nil) -> ParagraphInput {
         let nextBegin = Time(2) + gap
         return .suppliedTimed(
-            text: "Come together", japanese: false,
+            text: "Mother Mary", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 5, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil),
+                    start: 0, length: 7, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil),
                 AppearanceEvent(
-                    start: 5, length: 8, begin: ParagraphTime(nextBegin.numerator, nextBegin.denominator),
+                    start: 7, length: 4, begin: ParagraphTime(nextBegin.numerator, nextBegin.denominator),
                     end: ParagraphTime(nextBegin.numerator + nextBegin.denominator, nextBegin.denominator),
                     verticalEvent: nil),
             ], motion: motion ?? m)
@@ -189,9 +189,10 @@ struct WordMotionTests {
     @Test func lineLevelSpanIsNeverEmphasized() {
         // A whole line as one span holds several words and is not a sustained word.
         let line = ParagraphInput.suppliedTimed(
-            text: "Right now", japanese: false,
+            text: "Mother Mary", japanese: false,
             events: [
-                AppearanceEvent(start: 0, length: 9, begin: ParagraphTime(1), end: ParagraphTime(5), verticalEvent: nil)
+                AppearanceEvent(
+                    start: 0, length: 11, begin: ParagraphTime(1), end: ParagraphTime(5), verticalEvent: nil)
             ], motion: m)
         #expect(line.evaluate(Time(5)).spans[0].scale == 1)
     }
@@ -251,10 +252,10 @@ struct WordMotionTests {
     }
     @Test func japaneseAndLineLevelSpansUseTheSamePause() throws {
         let line = ParagraphInput.suppliedTimed(
-            text: "Come together", japanese: false,
+            text: "Mother Mary", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 13, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil)
+                    start: 0, length: 11, begin: ParagraphTime(1), end: ParagraphTime(2), verticalEvent: nil)
             ], motion: still)
         let layout = try ParagraphLayout(line)
         #expect(try layout.raw(Time(21, 10)) == layout.raw(Time(5)))
@@ -271,10 +272,10 @@ struct WordMotionTests {
     }
     @Test func lineLevelSpansAreNeverEmphasized() {
         let line = ParagraphInput.suppliedTimed(
-            text: "Come together", japanese: false,
+            text: "Mother Mary", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 13, begin: ParagraphTime(1), end: ParagraphTime(4), verticalEvent: nil)
+                    start: 0, length: 11, begin: ParagraphTime(1), end: ParagraphTime(4), verticalEvent: nil)
             ], motion: m)
         #expect(line.evaluate(Time(4)).spans[0].glyphs.isEmpty && line.evaluate(Time(4)).spans[0].glow == 0)
     }

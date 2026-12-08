@@ -10,7 +10,7 @@ extension CommandSafetyTests {
         let f = try CommandFixture()
         defer { f.remove() }
         _ = try f.wav()
-        _ = try f.write("Come together\n", to: "words.txt")
+        _ = try f.write("Let it be\n", to: "words.txt")
         let environment = ["ILYRICS_MODELS": f.path("cache"), "ILYRICS_TEMPLATES": f.path("missing-templates")]
         let before = try FileManager.default.contentsOfDirectory(atPath: f.dir.path).sorted()
         for name in ["result.ttml", "result.TTML", "result.TtMl", "result.xml", "result.lrc", "result"] {
@@ -65,7 +65,7 @@ extension CommandSafetyTests {
         defer { f.remove() }
         _ = try f.wav()
         _ = try f.lrc()
-        _ = try f.write("Come together\n", to: "words.txt")
+        _ = try f.write("Let it be\n", to: "words.txt")
         _ = try f.write("Keep these bytes.", to: "kept.xml")
         try FileManager.default.createDirectory(atPath: f.path("folder.xml"), withIntermediateDirectories: false)
         let environment = ["ILYRICS_MODELS": f.path("cache"), "ILYRICS_TEMPLATES": f.path("missing-templates")]
@@ -97,6 +97,6 @@ extension CommandSafetyTests {
             #expect(try FileManager.default.contentsOfDirectory(atPath: f.dir.path).sorted() == before)
         }
         #expect(try String(contentsOfFile: f.path("kept.xml"), encoding: .utf8) == "Keep these bytes.")
-        #expect(try String(contentsOfFile: f.path("words.txt"), encoding: .utf8) == "Come together\n")
+        #expect(try String(contentsOfFile: f.path("words.txt"), encoding: .utf8) == "Let it be\n")
     }
 }

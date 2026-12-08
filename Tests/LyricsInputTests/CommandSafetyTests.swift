@@ -39,7 +39,7 @@ struct CommandFixture {
     }
     /// Timed lyrics within one second, so that `render` skips alignment.
     func lrc(_ name: String = "words.lrc") throws -> String {
-        try write("[00:00.10]Come together\n[00:00.60]Over me\n", to: name)
+        try write("[00:00.10]Let it be\n[00:00.60]Mother Mary\n", to: name)
     }
 
     @discardableResult
@@ -102,7 +102,7 @@ extension CommandSafetyTests {
         defer { f.remove() }
         let audio = try f.wav()
         let lyrics = try f.lrc()
-        let plain = try f.write("Come together\n", to: "plain.txt")
+        let plain = try f.write("Let it be\n", to: "plain.txt")
         let folder = f.path("folder.mp4")
         try FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: false)
         try Data("keep".utf8).write(to: URL(fileURLWithPath: folder + "/inside.txt"))
@@ -126,7 +126,7 @@ extension CommandSafetyTests {
         }
         #expect(try String(contentsOfFile: folder + "/inside.txt", encoding: .utf8) == "keep")
         #expect(try String(contentsOfFile: kept, encoding: .utf8) == "keep")
-        #expect(try String(contentsOfFile: plain, encoding: .utf8) == "Come together\n")
+        #expect(try String(contentsOfFile: plain, encoding: .utf8) == "Let it be\n")
         for name in ["v.mp4", "w.mp4", "y.mp4"] { #expect(!FileManager.default.fileExists(atPath: f.path(name))) }
     }
 }
@@ -200,7 +200,7 @@ extension CommandSafetyTests {
         _ = try f.wav()
         _ = try f.lrc()
         let long = Array(repeating: "window", count: 60).joined(separator: " ")
-        _ = try f.write("Come together\n\n" + long + "\n", to: "long.txt")
+        _ = try f.write("Let it be\n\n" + long + "\n", to: "long.txt")
         _ = try f.write("[00:00.10]" + long + "\n", to: "long.lrc")
         let cases: [([String], String)] = [
             (["render", "nope.wav", "words.lrc", "-o", "a.mp4"], "Error: nope.wav does not exist"),
@@ -232,7 +232,7 @@ extension CommandSafetyTests {
         var wav = try Data(contentsOf: URL(fileURLWithPath: f.path("silent.wav")))
         wav.replaceSubrange(44..<wav.count, with: silent)
         try wav.write(to: URL(fileURLWithPath: f.path("silent.wav")))
-        _ = try f.write("Come together\n", to: "words.txt")
+        _ = try f.write("Let it be\n", to: "words.txt")
         let cache = ["ILYRICS_MODELS": f.path("cache")]
         let short = try f.run(["align", "short.wav", "words.txt", "-o", "a.ttml"], environment: cache)
         #expect(short.status == 1 && short.stderr.contains("short.wav is shorter than one second"), "\(short.stderr)")

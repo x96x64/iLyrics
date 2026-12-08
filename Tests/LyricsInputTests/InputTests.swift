@@ -60,7 +60,7 @@ struct InputTests {
     }
     @Test func longExplicitLinesWrapBeyondFourLines() throws {
         // Three explicit lines long enough to wrap into more than four rendered lines. Synthetic text.
-        let long = "Come together right now over me"
+        let long = "Mother Mary comes to me let it be"
         let r = try ParagraphLayout(.supplied(text: [long, long, long].joined(separator: "\n"), japanese: false))
         #expect(r.lines.count > 4 && r.lines.count <= 8)
     }

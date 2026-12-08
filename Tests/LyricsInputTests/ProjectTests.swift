@@ -124,7 +124,7 @@ struct ProjectTests {
             decoded.info.width == 48 && decoded.info.height == 32 && decoded.image.colorSpace?.name == CGColorSpace.sRGB
         )
         let lrc =
-            "[offset:125]\n[00:00.250]AV office: e\u{301}.\n|Over me, over me.\n[00:01]\n[00:01.5]さくらさくら\n|見わたすかぎり\n[00:02]Right now."
+            "[offset:125]\n[00:00.250]AV office: e\u{301}.\n|Let it be, let it be.\n[00:01]\n[00:01.5]さくらさくら\n|見わたすかぎり\n[00:02]Mother Mary."
         try Data(lrc.utf8).write(to: dir.appendingPathComponent("lines.lrc"))
         let url = dir.appendingPathComponent("project.json")
         try Data(
