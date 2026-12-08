@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The README now lists the duet layout among the features and states the known alignment limits without evaluation details, which stay in the measurements. The performance figures in the documentation come from release 1.8.0, and the lyrics examples use public or authorized lyrics.
+
 ### Fixed
 
 - A phrase sung repeatedly is now emphasized consistently. Occurrences of the same word with the same up to two preceding words in the line are emphasized together once one of them is held 1.2 s, as long as they are at least half as long as the longest one; aligned durations vary between repetitions, whereas native timing is annotated. A held word also carries a short connected tail: the spans after it to the end of the line, within 0.15 s of each other, of at most 7 letters and 0.6 s, count toward its duration and are emphasized with it. The 0.5 ratio and the 0.6 s tail bound are synthetic project decisions.
