@@ -64,8 +64,14 @@ matched ink width within 6 px.
 
 Native focus moves about 0.90 s before the estimated onset of a line, and lower lines follow with a distance-dependent
 delay (measured on one capture after clock correction). Word fill has a soft edge, a small lift for every sung word and
-extra scale, lift and glow for sustained words (measured); iLyrics limits sustained emphasis to the last word of a line
-that lasts at least 1.5 s and fills lines with unreliable word timing steadily instead (project decisions, synthetic).
+extra scale, lift and glow for sustained words (measured). On six native captures, one per Latin language and about
+1,300 words, frame analysis of ink width and glow showed emphasis on short words of at most 7 letters held about 1.2 s
+or longer, in final and mid-line positions alike (about 27 of 37 such words). No word under about 1.1 s was emphasized,
+and strength did not grow with duration. Words of 8 or more letters held 1.5 to 2.3 s showed 0 clear cases among more
+than 40 (measured). Native lyrics are timed per syllable, so the rule is presumably a long single syllable; iLyrics times
+words, so it applies 1.2 s and a 7-letter cap, counting letters only, as a proxy (inferred; bins of 3 to 5 words at the
+edge). Emphasis scales in place without reflow, and a line-level span is never emphasized. iLyrics fills lines with
+unreliable word timing steadily instead (project decision, synthetic).
 Word fill lagged native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and
 repeats with a period of 13.45 s for a 942 px scroll (measured on one overflowing title).
 
