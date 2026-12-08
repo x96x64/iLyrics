@@ -6,8 +6,10 @@
 BASELINE is an `ilyrics align` report (.json) or a TTML file (.ttml). EXTRACT_DIR is an output directory of
 `scripts/extract_music_reference.swift` and holds chars.json (per-character timing), lines.csv, words.csv and
 sync.json. Lines are matched in order by their text with whitespace and punctuation removed, so Japanese text is
-compared character by character and is never split on spaces. Words are mapped onto reference characters by their
-position in the non-space character stream.
+compared character by character and is never split on spaces. A number written in digits on one side matches the
+same number spelled out in letters on the other, because lyrics for alignment spell numerals out while Music may show
+digits; nothing else is relaxed. Words are mapped onto reference characters by their position among the letters and
+digits of the line.
 
 Signed errors are `alignment - reference` in milliseconds, for line start, line end and word start. Each series is
 reported raw and with its constant bias (the median signed error) removed. Both inputs are copyrighted, so keep
@@ -19,6 +21,7 @@ import json
 import re
 import statistics
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -30,9 +33,68 @@ THRESHOLDS_MS = (300, 500)
 WORST_COUNT = 6
 
 
+def key_units(chars):
+    """Indices (into `chars`) of the characters that enter the matching key, and the key itself.
+
+    A unit is a letter or digit in NFC; whitespace, punctuation and underscores are left out. Each unit adds exactly
+    one character to the key, so key positions and unit indices coincide.
+    """
+    indices, key = [], []
+    for i, ch in enumerate(chars):
+        ch = unicodedata.normalize('NFC', ch)
+        if re.fullmatch(r'[^\W_]+', ch):
+            lower = ch.lower()
+            indices.append(i)
+            key.append(lower if len(lower) == 1 else ch[0])
+    return indices, ''.join(key)
+
+
 def match_key(text):
-    """Normalized matching key: lowercase with whitespace, punctuation and underscores removed."""
-    return re.sub(r'[\W_]+', '', text).lower()
+    """Normalized matching key: lowercase letters and digits only, in NFC."""
+    return key_units(list(unicodedata.normalize('NFC', text)))[1]
+
+
+def numeral_map(digits_key, words_key):
+    """Map positions of `words_key` onto `digits_key` when they differ only in numbers written as digits in the first
+    and as letters in the second, or None. Each digit run must face at least one letter, and every letter of a
+    spelled-out number maps to the first digit of its run."""
+    if not re.search(r'\d', digits_key) or re.search(r'\d', words_key):
+        return None
+    parts = re.split(r'(\d+)', digits_key)
+    pattern = ''.join('([^\\W\\d_]+)' if k % 2 else re.escape(part) for k, part in enumerate(parts))
+    match = re.fullmatch(pattern, words_key)
+    if not match:
+        return None
+    mapping, d, w = [], 0, 0
+    for k, part in enumerate(parts):
+        if k % 2:
+            group = match.group(k // 2 + 1)
+            mapping += [d] * len(group)
+            w += len(group)
+        else:
+            mapping += list(range(d, d + len(part)))
+            w += len(part)
+        d += len(part)
+    return mapping
+
+
+def key_mapping(report_key, reference_key):
+    """For each position of the report key, the matching position of the reference key, or None when the keys do
+    not match. Equal keys map one to one; otherwise numerals written differently on the two sides are reconciled."""
+    if report_key == reference_key:
+        return list(range(len(report_key)))
+    forward = numeral_map(reference_key, report_key)
+    if forward is not None:
+        return forward
+    backward = numeral_map(report_key, reference_key)
+    if backward is None:
+        return None
+    # Report digits face reference letters: a digit maps to the first letter of the spelled-out number.
+    mapping = [None] * len(report_key)
+    for ref_pos, rep_pos in enumerate(backward):
+        if mapping[rep_pos] is None:
+            mapping[rep_pos] = ref_pos
+    return mapping
 
 
 def summarize(values):
@@ -72,7 +134,7 @@ def match_lines(report_lines, reference_lines):
     for line in report_lines:
         key = match_key(line['text'])
         k = j
-        while k < len(reference_lines) and reference_keys[k] != key:
+        while k < len(reference_lines) and key_mapping(key, reference_keys[k]) is None:
             k += 1
         if k < len(reference_lines):
             pairs.append((k, line, reference_lines[k]))
@@ -93,11 +155,13 @@ def compute_errors(report_lines, reference_lines):
         starts.append(e_start)
         ends.append((b - ref['end']) * 1000)
         worst.append((abs(e_start), index + 1, round(e_start)))
-        stream = [c for c in ref['chars'] if not c['char'].isspace()]
+        ref_units, ref_key = key_units([c['char'] for c in ref['chars']])
+        mapping = key_mapping(match_key(line['text']), ref_key) or []
         for w in line.get('words') or line.get('proposal_words') or []:
-            pos = sum(1 for ch in utf16_prefix(line['text'], w['start_utf16']) if not ch.isspace())
-            if pos < len(stream) and w.get('interval_us'):
-                words.append((w['interval_us'][0] / US - stream[pos]['onset']) * 1000)
+            pos = len(match_key(utf16_prefix(line['text'], w['start_utf16'])))
+            if pos < len(mapping) and mapping[pos] is not None and w.get('interval_us'):
+                onset = ref['chars'][ref_units[mapping[pos]]]['onset']
+                words.append((w['interval_us'][0] / US - onset) * 1000)
     return {
         'matched': len(pairs),
         'unmatched_report_lines': len(report_lines) - len(pairs),

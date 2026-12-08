@@ -22,7 +22,7 @@ In `lyrics.txt` and `lines.csv` the background text follows the lead text in par
 
 ## Evaluating an Alignment
 
-`python3 -I scripts/evaluate_music_reference.py BASELINE EXTRACT_DIR [--json]` takes an `ilyrics align` report or a TTML file and an extractor output directory. Lines are matched in order by text with whitespace and punctuation removed, so Japanese is compared by character. It reports signed errors (alignment minus reference) for line start, line end and word start, each raw and with the constant bias removed, as the median and 90th percentile of the absolute error and the shares above 300 ms and 500 ms. These shares are heuristic thresholds, and the reference timing is a measurement of one recording whose latency is not fully known.
+`python3 -I scripts/evaluate_music_reference.py BASELINE EXTRACT_DIR [--json]` takes an `ilyrics align` report or a TTML file and an extractor output directory. Lines are matched in order by text with whitespace and punctuation removed, so Japanese is compared by character. A number written in digits on one side also matches letters on the other side at the same place, because lyrics for alignment spell numerals out while Music may show digits; all other text must match exactly, and a word inside a spelled-out number is timed from the first digit. It reports signed errors (alignment minus reference) for line start, line end and word start, each raw and with the constant bias removed, as the median and 90th percentile of the absolute error and the shares above 300 ms and 500 ms. These shares are heuristic thresholds, and the reference timing is a measurement of one recording whose latency is not fully known.
 
 ## Choosing the Recording Offset
 

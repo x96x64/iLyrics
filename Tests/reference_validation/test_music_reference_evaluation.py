@@ -105,6 +105,29 @@ class MatchingTests(unittest.TestCase):
         words = ev.compute_errors(lines, refs)['word_start']
         self.assertEqual([round(w) for w in words], [300, 300, 300, 300])
 
+    def test_spelled_out_numerals_match_reference_digits(self):
+        refs = [ref_line('Von 99 Ballons', 1.0)]
+        lines = [report_line('Von neunundneunzig Ballons', 1.1, 4.0, words=[(0, 1.1), (4, 1.9), (19, 2.5)])]
+        self.assertEqual(ev.build_result(lines, refs)['matched'], 1)
+        # Reference onsets of V, the first 9 and B are 1.0, 1.8 and 2.4: every word starts 100 ms late.
+        self.assertEqual([round(w) for w in ev.compute_errors(lines, refs)['word_start']], [100, 100, 100])
+
+    def test_reference_numerals_spelled_out_match_report_digits(self):
+        refs = [ref_line('dos mil veinte', 1.0)]
+        lines = [report_line('2020', 1.0, 2.0, words=[(0, 1.3)])]
+        self.assertEqual(ev.build_result(lines, refs)['matched'], 1)
+        self.assertEqual([round(w) for w in ev.compute_errors(lines, refs)['word_start']], [300])
+
+    def test_numeral_matching_does_not_relax_other_text(self):
+        for report_text in ('Von Ballons', 'Von zwei Ballone', 'Von 98 Ballons', 'Vom neunzig Ballons'):
+            with self.subTest(report_text=report_text):
+                self.assertIsNone(ev.key_mapping(ev.match_key(report_text), ev.match_key('Von 99 Ballons')))
+        self.assertIsNone(ev.key_mapping(ev.match_key('neun Ballons'), ev.match_key('Ballons')))
+
+    def test_keys_are_nfc_normalized(self):
+        self.assertEqual(ev.match_key('Cafe\u0301, ole!'), ev.match_key('Café ole'))
+        self.assertNotEqual(ev.match_key('Café'), ev.match_key('Cafe'))
+
     def test_utf16_offsets_with_astral_characters(self):
         self.assertEqual(ev.utf16_prefix('a\U0001f600b', 3), 'a\U0001f600')
         self.assertEqual(ev.utf16_prefix('ab', 1), 'a')
