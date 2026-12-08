@@ -112,19 +112,86 @@ struct WordMotionTests {
                     verticalEvent: nil),
             ], motion: motion ?? m)
     }
-    @Test func onlyLineFinalSustainedWordsAreEmphasized() throws {
-        // Two 2-second words with a 1-second gap: only the final one is emphasized.
-        let input = ParagraphInput.suppliedTimed(
-            text: "Bright skyline", japanese: false,
+    /// Two words of the given texts, the first lasting `first` seconds from 1 s and the second `second` seconds.
+    static func pair(_ a: String, _ b: String, first: Time, second: Time, motion: WordMotion) -> ParagraphInput {
+        let split = (a as NSString).length + 1
+        let firstEnd = Time(1) + first
+        let secondBegin = firstEnd + Time(1)
+        return .suppliedTimed(
+            text: "\(a) \(b)", japanese: false,
             events: [
                 AppearanceEvent(
-                    start: 0, length: 7, begin: ParagraphTime(1), end: ParagraphTime(3), verticalEvent: nil),
+                    start: 0, length: split, begin: ParagraphTime(1),
+                    end: ParagraphTime(firstEnd.numerator, firstEnd.denominator), verticalEvent: nil),
                 AppearanceEvent(
-                    start: 7, length: 7, begin: ParagraphTime(4), end: ParagraphTime(6), verticalEvent: nil),
-            ], motion: m)
+                    start: split, length: (b as NSString).length,
+                    begin: ParagraphTime(secondBegin.numerator, secondBegin.denominator),
+                    end: ParagraphTime(
+                        (secondBegin + second).numerator, (secondBegin + second).denominator),
+                    verticalEvent: nil),
+            ], motion: motion)
+    }
+    @Test func sustainedWordsAreEmphasizedAtAnyPosition() throws {
+        // Two 2-second short words: the mid-line one is emphasized as well as the final one.
+        let input = Self.pair("Bright", "skyline", first: Time(2), second: Time(2), motion: m)
+        try input.validate()
         let s = input.evaluate(Time(3))
-        #expect(s.spans[0].scale == 1 && s.spans[0].glow == 0)
+        #expect(s.spans[0].scale == m.emphasisScale && s.spans[0].glow == m.emphasisGlow)
+        #expect(s.spans[1].scale == 1 && s.spans[1].glow == 0)
         #expect(input.evaluate(Time(6)).spans[1].scale == m.emphasisScale)
+        var finalOnly = m
+        finalOnly.emphasisFinalOnly = true
+        let kept = Self.pair("Bright", "skyline", first: Time(2), second: Time(2), motion: finalOnly)
+        #expect(kept.evaluate(Time(3)).spans[0].scale == 1 && kept.evaluate(Time(6)).spans[1].scale == m.emphasisScale)
+    }
+    @Test func emphasisThresholdIsHalfOpenAtTheDuration() {
+        #expect(m.emphasisDuration == 1.2)
+        #expect(m.emphasis(begin: 0, end: 1.19, at: 1.19) == 0)
+        #expect(m.emphasis(begin: 0, end: 1.2, at: 1.2) == 1)
+        let at = Self.pair("Bright", "sky", first: Time(6, 5), second: Time(1), motion: m)
+        let below = Self.pair("Bright", "sky", first: Time(119, 100), second: Time(1), motion: m)
+        #expect(at.evaluate(Time(11, 5)).spans[0].scale == m.emphasisScale)
+        #expect(below.evaluate(Time(219, 100)).spans[0].scale == 1)
+    }
+    @Test func letterCapCountsLettersOnly() {
+        #expect(m.emphasisMaxLetters == 7)
+        func scale(_ word: String) -> Double {
+            Self.pair(word, "x", first: Time(2), second: Time(1), motion: m).evaluate(Time(3)).spans[0].scale
+        }
+        #expect(scale("seventh") == m.emphasisScale)
+        #expect(scale("eighthly") == 1)
+        #expect(
+            scale("\"sevens,\"") == m.emphasisScale && scale("don't-go-away!") == 1
+                && scale("it's...") == m.emphasisScale)
+        var uncapped = m
+        uncapped.emphasisMaxLetters = nil
+        var zero = m
+        zero.emphasisMaxLetters = 0
+        for motion in [uncapped, zero] {
+            let input = Self.pair("eighthly", "x", first: Time(2), second: Time(1), motion: motion)
+            #expect(input.evaluate(Time(3)).spans[0].scale == m.emphasisScale)
+        }
+        #expect(throws: ScreenError.self) {
+            try WordMotion(
+                edge: 30, lift: 0, liftTime: 0.1, emphasisDuration: 1, emphasisScale: 1, emphasisLift: 0,
+                emphasisGlow: 0, glowRadius: 0, release: 0.1, emphasisMaxLetters: -1)
+        }
+    }
+    @Test func lineLevelSpanIsNeverEmphasized() {
+        // A whole line as one span holds several words and is not a sustained word.
+        let line = ParagraphInput.suppliedTimed(
+            text: "Go now", japanese: false,
+            events: [
+                AppearanceEvent(start: 0, length: 6, begin: ParagraphTime(1), end: ParagraphTime(5), verticalEvent: nil)
+            ], motion: m)
+        #expect(line.evaluate(Time(5)).spans[0].scale == 1)
+    }
+    @Test func emphasisIsDeterministicAcrossEvaluationOrder() {
+        let input = Self.pair("Bright", "skyline", first: Time(2), second: Time(2), motion: m)
+        let times = [Time(3), Time(5), Time(7, 2), Time(3)]
+        let forward = times.map { input.evaluate($0) }
+        let backward = times.reversed().map { input.evaluate($0) }.reversed()
+        #expect(forward == Array(backward))
     }
     @Test func defaultMinimumPauseIsNamedAndMeasuredMotionUsesIt() {
         #expect(WordMotion.defaultMinimumPause == 0.15 && m.minimumPause == 0.15)

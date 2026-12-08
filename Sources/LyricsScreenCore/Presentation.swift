@@ -88,8 +88,12 @@ public struct WordMotion: Codable, Equatable, Sendable {
     /// Width in seconds of a centered moving average applied to the paragraph's fill front, so that
     /// very short words fill over at least this long instead of at once; 0 keeps per-word linear fill.
     public var smoothing: Double = 0
-    /// Emphasize only the last word of a paragraph; the native screen does not emphasize words mid-line.
+    /// Emphasize only the last word of a paragraph; false emphasizes qualifying words at any position.
     public var emphasisFinalOnly = false
+    /// Longest span, in letters (Unicode letters only; punctuation, apostrophes and digits are not counted), that
+    /// receives emphasis; nil or 0 sets no cap. A proxy for the native rule, which presumably emphasizes a long single
+    /// syllable: iLyrics has word spans, not syllables.
+    public var emphasisMaxLetters: Int?
     /// Shortest gap, in seconds, between a word's end and the next word's begin at which the fill pauses. A shorter
     /// gap is bridged, so that the fill continues until the next word begins and does not stutter; a gap of at least
     /// this length holds the front at the word's end until the next word begins. 0 never bridges.
@@ -97,7 +101,7 @@ public struct WordMotion: Codable, Equatable, Sendable {
     public init(
         edge: Double, lift: Double, liftTime: Double, emphasisDuration: Double, emphasisScale: Double,
         emphasisLift: Double, emphasisGlow: Double, glowRadius: Double, release: Double, smoothing: Double = 0,
-        emphasisFinalOnly: Bool = false, minimumPause: Double = 0
+        emphasisFinalOnly: Bool = false, emphasisMaxLetters: Int? = nil, minimumPause: Double = 0
     ) throws {
         guard
             [edge, lift, liftTime, emphasisDuration, emphasisScale, emphasisLift, emphasisGlow, glowRadius, release]
@@ -106,10 +110,11 @@ public struct WordMotion: Codable, Equatable, Sendable {
             (1...1.3).contains(emphasisScale), (0...40).contains(emphasisLift), (0...1).contains(emphasisGlow),
             (0...60).contains(glowRadius), (0.01...3).contains(release), smoothing.isFinite,
             (0...1).contains(smoothing),
-            minimumPause.isFinite, (0...10).contains(minimumPause)
+            minimumPause.isFinite, (0...10).contains(minimumPause), emphasisMaxLetters.map { $0 >= 0 } ?? true
         else { throw ScreenError.invalid("Word motion") }
         self.smoothing = smoothing
         self.emphasisFinalOnly = emphasisFinalOnly
+        self.emphasisMaxLetters = emphasisMaxLetters
         self.minimumPause = minimumPause
         self.edge = edge
         self.lift = lift
@@ -121,11 +126,18 @@ public struct WordMotion: Codable, Equatable, Sendable {
         self.glowRadius = glowRadius
         self.release = release
     }
-    /// Fitted to V17 (iPhone 16, reported iOS 27.0.1): 1,783 fill events for lift, one sustained word for emphasis.
+    /// Lift fitted to V17 (iPhone 16, reported iOS 27.0.1): 1,783 fill events. The emphasis duration of 1.2 s and the
+    /// 7-letter cap are fitted on six native Latin-language captures (one recording per language), with bins of 3 to 5
+    /// words at the edge; the cap is an inferred proxy for a long single syllable.
     public static let measured = try! WordMotion(
-        edge: 30, lift: 3.5, liftTime: 0.17, emphasisDuration: 1.5, emphasisScale: 1.05,
-        emphasisLift: 8.5, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: true,
-        minimumPause: Self.defaultMinimumPause)
+        edge: 30, lift: 3.5, liftTime: 0.17, emphasisDuration: 1.2, emphasisScale: 1.05,
+        emphasisLift: 8.5, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: false,
+        emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause)
+    /// Whether a span's text is short enough for emphasis under `emphasisMaxLetters`.
+    public func allowsEmphasis(forLetters text: String) -> Bool {
+        guard let cap = emphasisMaxLetters, cap > 0 else { return true }
+        return text.reduce(0) { $0 + ($1.isLetter ? 1 : 0) } <= cap
+    }
     /// Default `minimumPause`: 0.15 s. This is a synthetic tuning value, not a measured property of native Music.
     public static let defaultMinimumPause = 0.15
     /// Emphasis strength in [0, 1]: rises over the word's interval and decays after it.
@@ -273,14 +285,14 @@ public struct ParagraphInput: Codable, Sendable {
                 let b = Time(end.numerator, end.denominator).seconds
                 let t = time.seconds
                 // Only a single word is emphasized; a span covering several words is a line-level fallback.
-                let words = (text as NSString).substring(with: NSRange(location: e.start, length: e.length)).split(
-                    whereSeparator: \.isWhitespace
-                ).count
+                let spanText = (text as NSString).substring(with: NSRange(location: e.start, length: e.length))
+                let words = spanText.split(whereSeparator: \.isWhitespace).count
                 // Japanese has no word separators: a span is emphasized only when the line has several spans, because a
                 // single span is a line-level fallback (LRC).
                 let single = paragraphStyle == .japaneseTimed ? events.count > 1 : words == 1
                 let k =
                     !single || (motion.emphasisFinalOnly && index != events.count - 1)
+                        || !motion.allowsEmphasis(forLetters: spanText)
                     ? 0 : motion.emphasis(begin: a, end: b, at: t)
                 displacement -= motion.liftOffset(begin: a, at: t) + motion.emphasisLift * k
                 scale = 1 + (motion.emphasisScale - 1) * k

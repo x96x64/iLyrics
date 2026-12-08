@@ -29,6 +29,15 @@ struct JapaneseWipeTests {
         #expect(start != middle && middle != done)
         #expect(try layout.raw(Time(1, 2)) == middle)
     }
+    @Test func shortJapaneseSpansAreEmphasizedByDurationWhenTheLineHasSeveral() {
+        let two = [
+            AppearanceEvent(start: 0, length: 2, begin: ParagraphTime(0), end: ParagraphTime(2), verticalEvent: nil),
+            AppearanceEvent(start: 2, length: 2, begin: ParagraphTime(2), end: ParagraphTime(3), verticalEvent: nil),
+        ]
+        let input = ParagraphInput.suppliedTimed(text: "小さな紙", japanese: true, events: two, motion: .measured)
+        let s = input.evaluate(Time(2))
+        #expect(s.spans[0].scale == WordMotion.measured.emphasisScale && s.spans[1].scale == 1)
+    }
     @Test func lineOnlyTimingWipesAndASingleJapaneseSpanIsNotEmphasized() throws {
         let single = ParagraphInput.suppliedTimed(
             text: "小さな紙", japanese: true,
