@@ -421,6 +421,38 @@ public enum VocalRules {
         row.wordEstimates = words
     }
 
+    /// Longest extension, in microseconds, of a line's final word past its line offset by `extendLineFinals`: 1 s. The
+    /// line offset itself follows activity only up to `maximumOffsetExtension` past the forced end; this bound lets a
+    /// held final word continue through untranscribed vocalization. A synthetic limit, not a measured property.
+    public static let maximumFinalExtension = 1_000_000
+
+    /// Line-final extension. Singers often continue a held last word with vocalization that is not in the lyrics, so
+    /// that the whole continuous vocalization belongs to the word. The last word of a line, and the line offset with
+    /// it, extends while the separated vocals stay above the word-end threshold (`wordEndActivityDB` below the
+    /// reference, the signal that ends interior words), by at most `maximumFinalExtension`. The end stays one frame
+    /// before the onset of the next line that has an estimate (so lines never overlap) and at or before `audioEnd`.
+    /// It only extends, never shortens. Frame f covers [f * 20 ms, (f + 1) * 20 ms).
+    public static func extendLineFinals(
+        _ rows: inout [LineAlignment], level: [Double], reference: Double, audioEnd: Int
+    ) {
+        guard !level.isEmpty else { return }
+        let threshold = reference - wordEndActivityDB
+        for k in rows.indices {
+            guard let line = rows[k].estimate, var words = rows[k].wordEstimates, !words.isEmpty else { continue }
+            let next = rows[(k + 1)...].first(where: { $0.estimate != nil })?.estimate?[0].advanced(
+                by: -frameMicroseconds)
+            let limit = min(next ?? audioEnd, audioEnd, line[1] + maximumFinalExtension)
+            guard line[1] < limit else { continue }
+            var frame = (line[1] + frameMicroseconds - 1) / frameMicroseconds
+            while frame < level.count && frame * frameMicroseconds < limit && level[frame] > threshold { frame += 1 }
+            let end = min(limit, frame * frameMicroseconds)
+            guard end > line[1] else { continue }
+            words[words.count - 1].interval[1] = end
+            rows[k].wordEstimates = words
+            rows[k].estimate = [line[0], end]
+        }
+    }
+
     /// Clamp forced word spans into the refined line interval (Python `word_estimates`).
     public static func wordEstimates(_ words: [WordSpan]?, onset: Int, offset: Int) -> [WordSpan]? {
         guard let words, !words.isEmpty else { return nil }

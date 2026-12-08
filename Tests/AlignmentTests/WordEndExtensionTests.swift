@@ -74,4 +74,31 @@ struct WordEndExtensionTests {
         VocalRules.extendWordEnds(&r, level: level(activeUntil: 600_000), reference: 0)
         #expect(ends(r) == [600_000, 1_000_000])
     }
+    @Test func lineFinalWordContinuesThroughUnwrittenVocalization() {
+        var rows = [row([[0, 400_000], [1_000_000, 1_200_000]]), row([[3_000_000, 3_400_000]])]
+        VocalRules.extendLineFinals(&rows, level: level(activeUntil: 1_700_000), reference: 0, audioEnd: 9_000_000)
+        #expect(ends(rows[0]) == [400_000, 1_700_000] && rows[0].estimate == [0, 1_700_000])
+        // The next line is untouched, and silence leaves a line unchanged.
+        #expect(rows[1].estimate == [3_000_000, 3_400_000])
+        var quiet = [row([[0, 400_000], [1_000_000, 1_200_000]])]
+        VocalRules.extendLineFinals(&quiet, level: level(activeUntil: 0), reference: 0, audioEnd: 9_000_000)
+        #expect(ends(quiet[0]) == [400_000, 1_200_000])
+    }
+    @Test func lineFinalExtensionStaysBeforeTheNextLineAndTheAudioEnd() {
+        var rows = [row([[0, 400_000]]), row([[1_000_000, 1_400_000]])]
+        VocalRules.extendLineFinals(&rows, level: level(activeUntil: 9_000_000), reference: 0, audioEnd: 9_000_000)
+        #expect(rows[0].estimate == [0, 980_000] && ends(rows[0]) == [980_000])
+        var last = [row([[0, 400_000]])]
+        VocalRules.extendLineFinals(&last, level: level(activeUntil: 9_000_000), reference: 0, audioEnd: 700_000)
+        #expect(last[0].estimate == [0, 700_000])
+    }
+    @Test func lineFinalExtensionIsCappedAndNeverShortens() {
+        var rows = [row([[0, 400_000]])]
+        VocalRules.extendLineFinals(
+            &rows, level: level(activeUntil: 90_000_000, frames: 5000), reference: 0, audioEnd: 90_000_000)
+        #expect(rows[0].estimate == [0, 400_000 + VocalRules.maximumFinalExtension])
+        var held = [row([[0, 400_000]], line: [0, 1_000_000])]
+        VocalRules.extendLineFinals(&held, level: level(activeUntil: 600_000), reference: 0, audioEnd: 9_000_000)
+        #expect(held[0].estimate == [0, 1_000_000] && ends(held[0]) == [400_000])
+    }
 }

@@ -172,6 +172,9 @@ public func alignLyricsWithEvidence(
             &rows[i], level: activity.level, reference: activity.reference,
             bridgesWithoutActivity: profile.gapRules == .japaneseUnits)
     }
+    // A held last word continues through vocalization that the lyrics do not write.
+    VocalRules.extendLineFinals(
+        &rows, level: activity.level, reference: activity.reference, audioEnd: durationMicroseconds)
     return (
         rows,
         AlignmentEvidence(
