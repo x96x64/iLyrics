@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-09
+
 ### Changed
 
 - Sustained words now emphasize as a per-letter wave, as measured on native iOS 27 captures. Each letter rises, scales and glows in turn from the first to the last, with the timing, lift and scale fitted per word; Japanese and other scripts use the same wave per character by analogy (inferred), and the glow release is synthetic. Every emphasized word reaches the full glow by its end: for a word shorter than 1.45 s, the 0.45 s delay and the 1 s rise of the glow are compressed in proportion (synthetic). Every sung word now uses the measured plain lift of 6.03 px (2.01 pt) with a 0.25 s time constant, which persists after the word, and punctuation and symbols take only that lift. Emphasis added by repetition or by a connected tail is limited to one word per line (a synthetic project decision), while words that qualify directly are unrestricted.
@@ -220,7 +222,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The `render`, `align`, `models`, and `doctor` commands: synchronization of plain lyrics with HTDemucs and wav2vec 2.0 through Core ML, and a 1080 × 1920, 60-frame-per-second Lyrics video.
 - Plain, TTML, LRC, and Enhanced-LRC lyrics, stereo audio, high-resolution Apple Lossless input, and placeholder artwork.
 
-[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.8.1...HEAD
+[1.8.1]: https://github.com/x96x64/iLyrics/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/x96x64/iLyrics/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/x96x64/iLyrics/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/x96x64/iLyrics/compare/v1.5.0...v1.6.0
