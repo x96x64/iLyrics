@@ -140,11 +140,13 @@ public struct WordMotion: Codable, Equatable, Sendable {
     /// 1440-wide video layout only widens the canvas and keeps this scale. The earlier lift of 3.5 px with a time
     /// constant of 0.17 s was fitted to 1,783 fill events of V17 (iPhone 16, reported iOS 27.0.1); the later direct
     /// measurement of 20 words (held-out RMSE 0.22 px) replaces it. The emphasis amplitudes and wave constants are fitted
-    /// to 15 to 17 emphasized words of native captures (1180 x 2556 px at 60 fps). The emphasis duration of 1.2 s and
-    /// the 7-letter cap are fitted on six native Latin-language captures, with bins of 3 to 5 words at the edge; the cap
-    /// is an inferred proxy for a long single syllable. The glow peak and radius are earlier calibrations.
+    /// to 15 to 17 emphasized words of native captures (1180 x 2556 px at 60 fps). The 7-letter cap is fitted on six
+    /// native Latin-language captures, with bins of 3 to 5 words at the edge, and is an inferred proxy for a long single
+    /// syllable. Those captures put the emphasis duration at about 1.2 s; the maintainer set 1.3 s after reviewing
+    /// renders of aligned words (synthetic, between the fitted 1.2 s and the earlier 1.5 s). The glow peak and radius are
+    /// earlier calibrations.
     public static let measured = try! WordMotion(
-        edge: 30, lift: 6.03, liftTime: 0.25, emphasisDuration: 1.2, emphasisScale: 1.081,
+        edge: 30, lift: 6.03, liftTime: 0.25, emphasisDuration: 1.3, emphasisScale: 1.081,
         emphasisLift: 3.96, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: false,
         emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause, emphasisRepeatRatio: 0.2)
     /// Delay, in seconds, of the plain lift after the word's onset (measured).

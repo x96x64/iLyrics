@@ -95,7 +95,7 @@ struct RepeatedEmphasisTests {
         #expect(decoded.emphasisRepeatRatio == nil)
     }
     @Test func oneWordPerLineEvenWhenTwoWordsExceedTheThreshold() {
-        // Both words last at least 1.2 s; the longer one wins, and the later one on a tie.
+        // Both words last at least 1.3 s; the longer one wins, and the later one on a tie.
         #expect(decide([[("we", 3), ("float", 14), ("down", 13)]]) == [[1]])
         #expect(decide([[("we", 3), ("float", 13), ("down", 13)]]) == [[2]])
     }
@@ -157,7 +157,7 @@ struct RepeatedEmphasisTests {
         let sets = decide(lines)
         var inputs = lines.map { Self.line($0, motion: m) }
         for i in inputs.indices { inputs[i].repeatedEmphasis = sets[i] }
-        // The second line's word runs 1.4 to 2.3 s; it is emphasized at its end although shorter than 1.2 s.
+        // The second line's word runs 1.4 to 2.3 s; it is emphasized at its end although shorter than 1.3 s.
         let end = Time(23, 10)
         #expect(!inputs[1].evaluate(end).spans[1].glyphs.isEmpty)
         #expect(inputs[1].evaluate(end).spans[0].glyphs.isEmpty)
@@ -168,11 +168,11 @@ struct RepeatedEmphasisTests {
         #expect(inputs[1].adapted(to: .native).repeatedEmphasis == sets[1])
     }
     @Test func heldWordCarriesItsConnectedLineFinalTail() {
-        // The held word and its tail last 0.8 + 0.1 + 0.5 s; the word alone is shorter than 1.2 s. Only the held word
+        // The held word and its tail last 0.8 + 0.1 + 0.5 s; the word alone is shorter than 1.3 s. Only the held word
         // is emphasized.
         #expect(decide([[("sun", 8), ("oh", 5)]]) == [[0]])
-        #expect(decide([[("sun", 5), ("oh", 6)]]) == [[0]])
-        #expect(decide([[("sun", 5), ("oh", 5)]]) == [[]])
+        #expect(decide([[("sun", 6), ("oh", 6)]]) == [[0]])
+        #expect(decide([[("sun", 5), ("oh", 6)]]) == [[]])
     }
     @Test func connectedLineFinalFillerNeverDisplacesTheHeldWord() {
         // A line-final filler that the alignment stretched through unwritten vocalization lasts 1.3 s, so it is no
@@ -186,8 +186,8 @@ struct RepeatedEmphasisTests {
     @Test func fillerAfterARealPauseStillWinsWhenLonger() {
         // The same lines with a pause of 0.2 s between words: the long filler starts after a real pause, so it wins.
         let lines: [[(String, Int64)]] = [
-            [("let", 3), ("it", 1), ("be", 12), ("yeah", 4)], [("let", 3), ("it", 1), ("be", 12), ("yeah", 4)],
-            [("let", 3), ("it", 1), ("be", 12), ("yeah", 15)],
+            [("let", 3), ("it", 1), ("be", 13), ("yeah", 4)], [("let", 3), ("it", 1), ("be", 13), ("yeah", 4)],
+            [("let", 3), ("it", 1), ("be", 13), ("yeah", 15)],
         ]
         #expect(decide(lines, gap: 2) == [[2], [2], [3]])
     }

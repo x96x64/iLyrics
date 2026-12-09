@@ -68,39 +68,40 @@ extra scale, lift and glow for sustained words (measured). On six native capture
 1,300 words, frame analysis of ink width and glow showed emphasis on short words of at most 7 letters held about 1.2 s
 or longer, in final and mid-line positions alike (about 27 of 37 such words). No word under about 1.1 s was emphasized,
 and strength did not grow with duration. Words of 8 or more letters held 1.5 to 2.3 s showed 0 clear cases among more
-than 40 (measured). Native lyrics are timed per syllable, so the rule is presumably a long single syllable; iLyrics times
-words, so it applies 1.2 s and a 7-letter cap, counting letters only, as a proxy (inferred; bins of 3 to 5 words at the
-edge). Emphasis scales in place without reflow, and a line-level span is never emphasized. Native timing is annotated,
-whereas aligned durations vary between repetitions of one sung phrase, so iLyrics emphasizes repeated occurrences of a
-phrase consistently: occurrences of the same word with the same up to two preceding words of the line form a group, and
-once one occurrence qualifies, every occurrence at least 0.2 times as long as the longest one becomes a candidate
-(project decision; the ratio of 0.2 is synthetic, and aligned repeats of one lyric varied from 0.34 to 1.30 s in one
-real recording). A held word also carries a short connected tail: spans that follow it to the end of the line without
-a gap of 0.15 s or more, with at most 7 letters and at most 0.6 s in total, count toward its duration when the group
-qualifies, but a tail word is never emphasized (project decision, synthetic). iLyrics fills lines with unreliable
-word timing steadily instead (project decision, synthetic).
-Word motion was refitted on native captures, where capture pixels equal layout pixels and one is 1/3 pt. Every sung word
-rises by L(t) = A(1 - (1 + x)e^-x) with x = (t - t0)/tau, A = 6.03 px (2.01 pt), tau = 0.25 s and t0 = onset + 0.007 s,
-and it stays raised after the word ends (measured). The earlier lift of 3.5 px with a time constant of 0.17 s was fitted
-to 1,783 fill events of V17 (iPhone 16, reported iOS 27.0.1); a direct measurement of 20 words (held-out RMSE 0.22 px)
-replaces it. A sustained word does not move as one body. Each letter k of n rises as a wave: its time is T_k = onset +
-0.083 s + 0.208 d + k(0.451 d/n + 0.021 s) for a word of duration d, its lift is A CD((u - u0)/0.206) + 3.96 g((u -
-u0)/0.482) with u = t - T_k and u0 = -0.057 s, and its scale is 1 + 0.081 g((u + 0.103)/0.611), where CD is the
-critically damped curve above and g(x) = x e^(1-x) is a unit bump (measured, fitted per word). The fitted lift peaks at
-8.83 px 0.71 s after T_k and settles at 6.03 px; single words peaked near 9.2 px, a difference left unexplained. The
-scale is applied uniformly about the ink centre of the letter, although native may stretch vertically only (unmeasured).
-The glow is a smooth ramp that starts 0.45 s after onset and rises over 1 s, gated by the fill of the letter
-(qualitative). For a word shorter than 1.45 s, the delay and the rise shrink in proportion, so the glow reaches its peak
-by the end of the word, as native glows on every emphasized word (observed; the proportional compression is synthetic).
-Its 0.3 s release after the word ends is synthetic. Punctuation and symbols take the plain lift only (measured on Latin
-text). Japanese and other scripts use the same wave per character, by analogy (inferred, not measured). At most one word
-per line is emphasized. Lines with the same normalized words decide alike: the word index whose candidates have the
-largest summed duration over all such lines (the later one on a tie) is emphasized where it is a candidate, and
-otherwise the longest candidate is, unless a candidate held for 1.2 s or more is longer than the preferred one and
-starts after a pause of 0.15 s or more, so that neither a short filler nor a line-final filler sung connected to the
-held word, however far the alignment stretched it, displaces the repeated word (project decision, synthetic). Word
-fill lagged native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and repeats
-with a period of 13.45 s for a 942 px scroll (measured on one overflowing title).
+than 40 (measured). Native lyrics are timed per syllable, so the rule is presumably a long single syllable; iLyrics
+times words, so it applies a 7-letter cap, counting letters only, as a proxy (inferred; bins of 3 to 5 words at the
+edge), and a duration of 1.3 s, which the maintainer chose after reviewing renders of aligned words as a middle ground
+between the fitted 1.2 s and the earlier 1.5 s (synthetic). Emphasis scales in place without reflow, and a line-level
+span is never emphasized. Native timing is annotated, whereas aligned durations vary between repetitions of one sung
+phrase, so iLyrics emphasizes repeated occurrences of a phrase consistently: occurrences of the same word with the same
+up to two preceding words of the line form a group, and once one occurrence qualifies, every occurrence at least 0.2
+times as long as the longest one becomes a candidate (project decision; the ratio of 0.2 is synthetic, and aligned
+repeats of one lyric varied from 0.34 to 1.30 s in one real recording). A held word also carries a short connected tail:
+spans that follow it to the end of the line without a gap of 0.15 s or more, with at most 7 letters and at most 0.65 s
+(half the emphasis duration) in total, count toward its duration when the group qualifies, but a tail word is never
+emphasized (project decision, synthetic). iLyrics fills lines with unreliable word timing steadily instead (project
+decision, synthetic). Word motion was refitted on native captures, where capture pixels equal layout pixels and one is
+1/3 pt. Every sung word rises by L(t) = A(1 - (1 + x)e^-x) with x = (t - t0)/tau, A = 6.03 px (2.01 pt), tau = 0.25 s
+and t0 = onset + 0.007 s, and it stays raised after the word ends (measured). The earlier lift of 3.5 px with a time
+constant of 0.17 s was fitted to 1,783 fill events of V17 (iPhone 16, reported iOS 27.0.1); a direct measurement of 20
+words (held-out RMSE 0.22 px) replaces it. A sustained word does not move as one body. Each letter k of n rises as a
+wave: its time is T_k = onset + 0.083 s + 0.208 d + k(0.451 d/n + 0.021 s) for a word of duration d, its lift is A CD((u
+- u0)/0.206) + 3.96 g((u - u0)/0.482) with u = t - T_k and u0 = -0.057 s, and its scale is 1 + 0.081 g((u +
+0.103)/0.611), where CD is the critically damped curve above and g(x) = x e^(1-x) is a unit bump (measured, fitted per
+word). The fitted lift peaks at 8.83 px 0.71 s after T_k and settles at 6.03 px; single words peaked near 9.2 px, a
+difference left unexplained. The scale is applied uniformly about the ink centre of the letter, although native may
+stretch vertically only (unmeasured). The glow is a smooth ramp that starts 0.45 s after onset and rises over 1 s, gated
+by the fill of the letter (qualitative). For a word shorter than 1.45 s, the delay and the rise shrink in proportion, so
+the glow reaches its peak by the end of the word, as native glows on every emphasized word (observed; the proportional
+compression is synthetic). Its 0.3 s release after the word ends is synthetic. Punctuation and symbols take the plain
+lift only (measured on Latin text). Japanese and other scripts use the same wave per character, by analogy (inferred,
+not measured). At most one word per line is emphasized. Lines with the same normalized words decide alike: the word
+index whose candidates have the largest summed duration over all such lines (the later one on a tie) is emphasized where
+it is a candidate, and otherwise the longest candidate is, unless a candidate held for 1.3 s or more is longer than the
+preferred one and starts after a pause of 0.15 s or more, so that neither a short filler nor a line-final filler sung
+connected to the held word, however far the alignment stretched it, displaces the repeated word (project decision,
+synthetic). Word fill lagged native by 0.22 s before correction. The title marquee starts about 8.2 s after playback
+begins and repeats with a period of 13.45 s for a 942 px scroll (measured on one overflowing title).
 
 The three-dot gap indicator fills left to right and completes 2.22 s before the gap ends, with a sinusoidal group
 pulse of +/-11% whose period was 4.0 to 5.1 s and varied by song for an unidentified reason (measured on iOS 27.0.1,

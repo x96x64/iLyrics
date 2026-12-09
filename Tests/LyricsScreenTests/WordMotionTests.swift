@@ -158,12 +158,12 @@ struct WordMotionTests {
         #expect(kept.evaluate(Time(3)).spans[0].glyphs.isEmpty && !kept.evaluate(Time(6)).spans[1].glyphs.isEmpty)
     }
     @Test func emphasisThresholdIsHalfOpenAtTheDuration() {
-        #expect(m.emphasisDuration == 1.2)
-        #expect(!m.qualifies(begin: 0, end: 1.19) && m.qualifies(begin: 0, end: 1.2))
-        let at = Self.pair("Come", "now", first: Time(6, 5), second: Time(1), motion: m)
-        let below = Self.pair("Come", "now", first: Time(119, 100), second: Time(1), motion: m)
-        #expect(!at.evaluate(Time(11, 5)).spans[0].glyphs.isEmpty)
-        #expect(below.evaluate(Time(219, 100)).spans[0].glyphs.isEmpty)
+        #expect(m.emphasisDuration == 1.3)
+        #expect(!m.qualifies(begin: 0, end: 1.29) && m.qualifies(begin: 0, end: 1.3))
+        let at = Self.pair("Come", "now", first: Time(1301, 1000), second: Time(1), motion: m)
+        let below = Self.pair("Come", "now", first: Time(1299, 1000), second: Time(1), motion: m)
+        #expect(!at.evaluate(Time(2301, 1000)).spans[0].glyphs.isEmpty)
+        #expect(below.evaluate(Time(2299, 1000)).spans[0].glyphs.isEmpty)
     }
     @Test func letterCapCountsLettersOnly() {
         #expect(m.emphasisMaxLetters == 7)
