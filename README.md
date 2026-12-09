@@ -64,7 +64,9 @@ swift build -c release
 .build/release/ilyrics --version
 ```
 
-All three ways provide the same command, `ilyrics`. Update with `pipx upgrade ilyrics` or `pip install --upgrade ilyrics`; `ilyrics doctor` shows the installed version and the update command. Remove the models first, because they are stored outside the package, then uninstall:
+All three ways provide the same command, `ilyrics`. Update with `pipx upgrade ilyrics` or `pip install --upgrade ilyrics`; `ilyrics doctor` shows the installed version and the update command.
+
+To uninstall, remove the models first, because they are stored outside the package, and then uninstall the package:
 
 ```bash
 ilyrics models remove
