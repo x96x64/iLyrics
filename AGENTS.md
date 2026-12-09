@@ -64,7 +64,7 @@ The `Attribution` workflow runs `scripts/check_commit_identities.sh` on every pu
 
 ## Releases
 
-A release title is exactly `vX.Y.Z`. Its body is the `CHANGELOG.md` section verbatim, followed by `**Full Changelog**: <compare URL>`, and `scripts/release_notes.py` generates it. Tags are annotated, and their tagger is `Claude <noreply@anthropic.com>` (`GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com git tag -a vX.Y.Z -m "vX.Y.Z"`). Never edit a released section or its notes afterward. PyPI is the only distribution channel; `docs/releasing.md` describes the procedure and the one-time setup.
+A release title is exactly `vX.Y.Z`. Its body is the `CHANGELOG.md` section verbatim, followed by `**Full Changelog**: <compare URL>`, and `scripts/release_notes.py` generates it. Tags are annotated, and their tagger is `Claude <noreply@anthropic.com>` (`GIT_COMMITTER_NAME=Claude GIT_COMMITTER_EMAIL=noreply@anthropic.com git tag -a vX.Y.Z -m "vX.Y.Z"`). Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release notes are never edited again, except for whitespace and line-break changes that leave every word unchanged; put corrections into the notes of a later version. PyPI is the only distribution channel; `docs/releasing.md` describes the procedure and the one-time setup.
 
 ## Documentation
 

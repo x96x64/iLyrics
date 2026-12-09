@@ -74,8 +74,9 @@ are not allowed to share. Report vulnerabilities as described in [SECURITY.md](S
   source.
 - Record every user-visible change in its category (Added, Changed, Deprecated, Removed, Fixed, Security) in concise,
   general language, and for a breaking change say what to do to migrate.
-- Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release notes are never edited
-  again. Put a correction into the notes of a later version.
+- Once a version is released (tagged), its `CHANGELOG.md` section and its GitHub release notes are never edited again,
+  except for whitespace and line-break changes that leave every word unchanged. Put a correction into the notes of a
+  later version.
 
 ## Documentation
 
