@@ -93,3 +93,8 @@ Maintainers release as described in [docs/releasing.md](docs/releasing.md). In s
 `Sources/ilyrics/main.swift`, move the Unreleased entries of the changelog under the new version, commit with
 `chore(release): X.Y.Z`, tag `vX.Y.Z` and push the tag. The release workflow tests, builds the wheel, publishes it to
 PyPI, which is the only distribution channel, and creates the GitHub Release.
+
+## License
+
+Contributions are accepted under the [Apache License, Version 2.0](https://github.com/x96x64/iLyrics/blob/main/LICENSE) that covers the
+project. By opening a pull request, you agree that your contribution is licensed under it.
