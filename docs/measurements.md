@@ -239,6 +239,10 @@ from the lyrics drift several seconds, and short shouted calls are 0.6 to 1.9 s 
 an estimated, unapplied -0.35 s offset). In repeated sections the global CTC path is likelihood-optimal and still
 several seconds wrong; re-placing low-confidence runs with a duration prior cut line starts more than 1000 ms off from
 26.2% to 18.7% on three recordings (development heuristic). Attempts to tune placement costs worsened the corpus overall.
+In "Let It Be (2021 Mix)", the maintainer observed a line-final "yeah" after a held "be" starting too early, while the
+same word in the middle of a line was timed correctly. A band-ratio analysis of the mix placed the vowel onset of
+"yeah" within 0.1 s of the aligned start in two of three such lines and about 0.5 s later in the third, with low
+confidence because the accompaniment is dense. The cause is not established, and this is a known limitation.
 
 Several approaches were measured and rejected. Text-conditioned passage search, multilingual Whisper anchors (correct
 region availability below 90% on every recording), segment-level anchors, separated-vocal Whisper anchors, independent
