@@ -69,6 +69,24 @@ struct SmoothnessTests {
         #expect(samples.allSatisfy { $0.0 > 0 && $0.1 > 0 })
         #expect(Set(samples.map(\.0)).count == 1 && Set(samples.map(\.1)).count == 1)
     }
+    @Test func elapsedLabelAntialiasingIsNotClippedAtItsLeftEdge() throws {
+        // The label is placed by its ink edge on the component edge x = 96, so clipping to the component
+        // rectangle cut the antialiased left side of the "0" with a hard edge (full ink at x = 96).
+        let base = try LyricsScreen.synthetic()
+        let screen = try LyricsScreen(
+            composition: base.composition, title: base.title, artist: base.artist, duration: Time(180), volume: 0.5,
+            events: [.init(Time(0), order: 0, controls: .init())])
+        let r = try ScreenRenderer(screen, diagnosticMarkers: false)
+        let image = try r.native(screen.evaluate(Time(0)))
+        let bytes = [UInt8](image.dataProvider!.data! as Data)
+        let w = image.width
+        let background = Int(bytes[(1728 * w + 94) * 4])
+        // Ink spills past the component edge into the column before it, fading rather than ending abruptly.
+        let spill = (1735..<1760).map { Int(bytes[($0 * w + 95) * 4]) }.max()!
+        #expect(spill > background + 20)
+        let inset = Int(screen.canvas.inset)
+        #expect(IPhoneModel.named("18-pro")!.canvas.inset == screen.canvas.inset && inset == 0)
+    }
     @Test func secondaryLineDrawsOnlyUnderTheFocusedParagraph() throws {
         let screen = try LyricsScreen.synthetic()
         let plain = try ScreenRenderer(screen, diagnosticMarkers: false)

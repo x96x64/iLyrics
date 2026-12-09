@@ -629,7 +629,10 @@ public final class ScreenRenderer {
             let r = rect(part.bounds)
             let label = part.part == .title ? title : part.part == .artist ? artist : nil
             let scrolling = scrollingParts.contains(part.part)
-            if part.clips && !scrolling { c.clip(to: r) }
+            // Time labels are placed by their ink edge on the component edge, so a clip there would cut the
+            // antialiased left side of the first glyph; their fixed-width text needs no clip.
+            let isTimeLabel = part.part == .elapsed || part.part == .remaining
+            if part.clips && !scrolling && !isTimeLabel { c.clip(to: r) }
             c.setFillColor(CGColor(gray: 1, alpha: 0.9))
             c.setStrokeColor(CGColor(gray: 1, alpha: 0.85))
             c.setLineWidth(5)
