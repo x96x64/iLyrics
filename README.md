@@ -164,7 +164,7 @@ You are likewise responsible for holding the rights to the recordings, lyrics, a
 
 ## Development and Contributing
 
-Issues and pull requests are welcome, and [CONTRIBUTING.md](https://github.com/x96x64/iLyrics/blob/main/CONTRIBUTING.md) describes the setup, the tests, the commit conventions and the release procedure. [AGENTS.md](https://github.com/x96x64/iLyrics/blob/main/AGENTS.md) records the engineering constraints, including determinism, evidence classification and the rules for private reference material. Please follow the [Code of Conduct](https://github.com/x96x64/iLyrics/blob/main/CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome, and [CONTRIBUTING.md](https://github.com/x96x64/iLyrics/blob/main/CONTRIBUTING.md) describes the setup, the tests, the commit conventions and the release procedure. [AGENTS.md](https://github.com/x96x64/iLyrics/blob/main/AGENTS.md) records the conventions that AI coding agents and people follow when changing the code, including determinism, evidence classification and the rules for private reference material. Please follow the [Code of Conduct](https://github.com/x96x64/iLyrics/blob/main/CODE_OF_CONDUCT.md).
 
 ```bash
 swift build
