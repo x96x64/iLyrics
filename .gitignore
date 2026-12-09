@@ -1,9 +1,16 @@
+# Build output
 .build/
 .swiftpm/
 artifacts/
+__pycache__/
+
+# Operating system
 .DS_Store
+
+# Editors
 *.xcuserstate
+
+# Secrets and local data
 .env
 .env.*
 /reference-private/
-__pycache__/
