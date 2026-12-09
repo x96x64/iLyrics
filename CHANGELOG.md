@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- At most one word per line is now emphasized, whatever the source of its emphasis. Lines with the same words emphasize the word at the same position, the one whose candidates have the largest summed duration over all such lines, so a repeated lyric no longer gains or loses emphasis between repetitions. An occurrence of a repeated phrase now becomes a candidate when it lasts at least 0.2 times as long as the longest occurrence, down from 0.5. A short connected word after a held word, such as a filler, still lets the held word qualify but is no longer emphasized itself; it replaces the held word only when it is held 1.2 s by itself and longer than the held word. These rules are synthetic project decisions.
+
 ## [1.8.1] - 2026-12-09
 
 ### Changed
