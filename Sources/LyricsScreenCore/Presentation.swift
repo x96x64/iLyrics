@@ -146,7 +146,7 @@ public struct WordMotion: Codable, Equatable, Sendable {
     public static let measured = try! WordMotion(
         edge: 30, lift: 6.03, liftTime: 0.25, emphasisDuration: 1.2, emphasisScale: 1.081,
         emphasisLift: 3.96, emphasisGlow: 0.5, glowRadius: 18, release: 0.3, smoothing: 0.12, emphasisFinalOnly: false,
-        emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause, emphasisRepeatRatio: 0.5)
+        emphasisMaxLetters: 7, minimumPause: Self.defaultMinimumPause, emphasisRepeatRatio: 0.2)
     /// Delay, in seconds, of the plain lift after the word's onset (measured).
     public static let liftDelay = 0.007
     /// The wave starts `0.083 + 0.208 * duration` seconds after the word's onset and steps `0.451 * duration / n +
@@ -168,20 +168,31 @@ public struct WordMotion: Codable, Equatable, Sendable {
         return text.reduce(0) { $0 + ($1.isLetter ? 1 : 0) } <= cap
     }
     /// Longest tail, in seconds, that extends a word: half of `emphasisDuration`. A tail is a short vocalization that
-    /// continues the held word; a longer run of connected spans is ordinary singing, and counting it would emphasize
-    /// every connected word before a sustained final word. This is a synthetic project decision, not a measurement.
+    /// continues the held word; a longer run of connected spans is ordinary singing, and counting it would let every
+    /// connected word before a sustained final word extend the held one. This is a synthetic project decision, not a
+    /// measurement.
     public var maximumTailDuration: Double { emphasisDuration / 2 }
     /// Per paragraph, the indices of events whose emphasis the whole lyrics decide, so that evaluation of one
-    /// paragraph needs no neighbor and random access stays deterministic. A word span has a tail: the spans that
-    /// follow it up to the end of its line, when every gap from the word to the line end is shorter than
-    /// `minimumPause` (sung connected) and the tail holds at most `emphasisMaxLetters` letters and lasts at most `maximumTailDuration`; otherwise the tail is
-    /// empty. A word's effective duration runs from its beginning to the end of its tail. Word occurrences are
-    /// grouped by phrase: the word and up to two preceding spans of its line, compared case-folded and by letters
-    /// only. A group qualifies when an occurrence reaches `emphasisDuration`; then every occurrence that reaches it,
-    /// or is at least `emphasisRepeatRatio` times as long as the longest one (no propagation when the ratio is nil
-    /// or 0), is returned together with its tail. An occurrence that does not reach `emphasisDuration` by itself
-    /// is an addition (by propagation or by its tail); only the addition with the longest effective duration is kept
-    /// per line of the paragraph, the later word on a tie (a synthetic project decision). Only word spans the plain rule may emphasize take part
+    /// paragraph needs no neighbor and random access stays deterministic. Every rule below is a synthetic project
+    /// decision, not a measurement of native Music.
+    ///
+    /// A word span has a tail: the spans that follow it up to the end of its line, when every gap from the word to the
+    /// line end is shorter than `minimumPause` (sung connected) and the tail holds at most `emphasisMaxLetters` letters
+    /// and lasts at most `maximumTailDuration`; otherwise the tail is empty. A tail only extends the word's effective
+    /// duration (its beginning to the end of its tail); a tail word is never emphasized because of it. Word
+    /// occurrences are grouped by phrase: the word and up to two preceding spans of its line, compared case-folded and
+    /// by letters only. A group qualifies when an occurrence's effective duration reaches `emphasisDuration`. Then
+    /// every occurrence whose own duration is at least `emphasisRepeatRatio` times the longest own duration of the
+    /// group is a candidate (with the ratio nil or 0 there is no propagation, and the candidates are the occurrences
+    /// whose effective duration reaches `emphasisDuration`).
+    ///
+    /// At most one candidate per line of a paragraph is emphasized. Lines with the same pattern (their spans
+    /// normalized as above and joined) decide alike: over all lines of a pattern, the own durations of candidates are
+    /// summed per word index, and the index with the largest sum (the later one on a tie) is preferred. A line
+    /// emphasizes its preferred index when that is a candidate there, and otherwise its candidate with the longest own
+    /// duration (the later one on a tie). A candidate whose own duration alone reaches `emphasisDuration` and is
+    /// strictly longer than the preferred candidate's wins over it, so a genuinely long filler can still be chosen,
+    /// but a short filler never displaces the repeated word. Only word spans the plain rule may emphasize take part
     /// (`emphasisMaxLetters`, `emphasisFinalOnly`); a line-level span never does.
     public func repeatedEmphasis(in inputs: [ParagraphInput]) -> [Set<Int>] {
         var result = [Set<Int>](repeating: [], count: inputs.count)
@@ -192,9 +203,16 @@ public struct WordMotion: Codable, Equatable, Sendable {
             let paragraph, index: Int
             let duration, own: Double
             let line: Int
-            let tail: [Int]
+        }
+        struct LineKey: Hashable {
+            let paragraph, line: Int
+        }
+        struct Candidate {
+            let index, ordinal: Int
+            let own: Double
         }
         var groups: [String: [Occurrence]] = [:]
+        var patterns: [LineKey: (pattern: String, first: Int)] = [:]
         for (p, input) in inputs.enumerated() where input.motion != nil && input.paragraphStyle?.timed == true {
             let text = input.text as NSString
             let events = input.events
@@ -253,34 +271,54 @@ public struct WordMotion: Codable, Equatable, Sendable {
                 }
                 let reach = tail.isEmpty ? end : last
                 let line = text.substring(to: e.start).filter { $0 == "\n" }.count
+                let lineKey = LineKey(paragraph: p, line: line)
+                if patterns[lineKey] == nil {
+                    let members = events.indices.filter {
+                        events[$0].start >= lineStart && events[$0].start < lineEnd
+                    }
+                    patterns[lineKey] = (
+                        members.map { normalized(spanText(events[$0]) ?? "") }.joined(separator: "\u{1f}"),
+                        members.first ?? index
+                    )
+                }
                 groups[key, default: []].append(
                     Occurrence(
                         paragraph: p, index: index, duration: seconds(reach) - seconds(begin),
-                        own: seconds(end) - seconds(begin), line: line, tail: tail))
+                        own: ((seconds(end) - seconds(begin)) * 1e6).rounded() / 1e6, line: line))
             }
         }
-        // A word that is held long enough keeps its emphasis, with its tail. Emphasis that propagation or a held tail
-        // adds is limited to one occurrence per line.
-        var added: [[Int]: Occurrence] = [:]
+        var candidates: [LineKey: [Candidate]] = [:]
         for occurrences in groups.values {
             guard occurrences.contains(where: { $0.duration + 1e-9 >= emphasisDuration }),
-                let longest = occurrences.map(\.duration).max()
+                let longest = occurrences.map(\.own).max()
             else { continue }
-            for o in occurrences
-            where o.duration + 1e-9 >= emphasisDuration || (ratio > 0 && o.duration + 1e-9 >= ratio * longest) {
-                if o.own + 1e-9 >= emphasisDuration {
-                    result[o.paragraph].insert(o.index)
-                    result[o.paragraph].formUnion(o.tail)
-                } else {
-                    let slot = [o.paragraph, o.line]
-                    if let best = added[slot], (best.duration, best.index) >= (o.duration, o.index) { continue }
-                    added[slot] = o
-                }
+            for o in occurrences {
+                let isCandidate =
+                    ratio > 0 ? o.own + 1e-9 >= ratio * longest : o.duration + 1e-9 >= emphasisDuration
+                guard isCandidate else { continue }
+                let key = LineKey(paragraph: o.paragraph, line: o.line)
+                candidates[key, default: []].append(
+                    Candidate(index: o.index, ordinal: o.index - (patterns[key]?.first ?? o.index), own: o.own))
             }
         }
-        for o in added.values {
-            result[o.paragraph].insert(o.index)
-            result[o.paragraph].formUnion(o.tail)
+        // The preferred word index of each line pattern, summed over the candidates of all its lines.
+        var sums: [String: [Int: Double]] = [:]
+        for (key, list) in candidates {
+            guard let pattern = patterns[key]?.pattern else { continue }
+            for c in list { sums[pattern, default: [:]][c.ordinal, default: 0] += c.own }
+        }
+        for (key, list) in candidates {
+            guard let pattern = patterns[key]?.pattern,
+                let preferred = sums[pattern]?.max(by: { ($0.value, $0.key) < ($1.value, $1.key) })?.key,
+                let best = list.max(by: { ($0.own, $0.index) < ($1.own, $1.index) })
+            else { continue }
+            var chosen = best
+            if let held = list.first(where: { $0.ordinal == preferred }),
+                !(best.own + 1e-9 >= emphasisDuration && best.own > held.own + 1e-9)
+            {
+                chosen = held
+            }
+            result[key.paragraph].insert(chosen.index)
         }
         return result
     }
@@ -369,6 +407,11 @@ public struct ParagraphInput: Codable, Sendable {
     /// Indices of events whose emphasis the whole lyrics decide (`WordMotion.repeatedEmphasis`): repeated phrases and
     /// held tails. Computed once from the whole lyrics, excluded from external input and serialization.
     package var repeatedEmphasis: Set<Int> = []
+    /// Whether `repeatedEmphasis` is the authoritative decision of the whole lyrics: then only its indices are
+    /// emphasized, and a long word outside the set is not. When false (an input built without a whole-lyrics
+    /// decision), a word held for `emphasisDuration` is emphasized and `repeatedEmphasis` only adds words. A synthetic
+    /// project decision; excluded from external input and serialization.
+    package var emphasisDecided: Bool = false
     private enum CodingKeys: String, CodingKey {
         case text, paragraphStyle, canvasWidth, canvasHeight, breakEvidence, parameters, appearance, events, motion,
             rightAligned
@@ -453,7 +496,8 @@ public struct ParagraphInput: Codable, Sendable {
     }
     /// Whether event `index` is emphasized: a single word (a span of several words is a line-level fallback; Japanese
     /// has no separators, so a span counts only when the line has several spans) that `WordMotion` allows and that is
-    /// long enough or decided by `repeatedEmphasis`, and that holds at least one letter.
+    /// long enough or decided by `repeatedEmphasis` (only decided when `emphasisDecided`), and that holds at least one
+    /// letter.
     package func emphasizes(_ index: Int) -> Bool {
         guard let motion, events.indices.contains(index), let begin = events[index].begin, let end = events[index].end
         else { return false }
@@ -466,9 +510,11 @@ public struct ParagraphInput: Codable, Sendable {
             motion.allowsEmphasis(forLetters: spanText),
             spanText.contains(where: \.isLetter)
         else { return false }
+        let propagated = repeatedEmphasis.contains(index)
+        if emphasisDecided && !propagated { return false }
         return motion.qualifies(
             begin: Time(begin.numerator, begin.denominator).seconds, end: Time(end.numerator, end.denominator).seconds,
-            propagated: repeatedEmphasis.contains(index))
+            propagated: propagated)
     }
     public func evaluate(_ time: Time) -> ParagraphSnapshot {
         let p = parameters
@@ -516,6 +562,7 @@ public struct ParagraphInput: Codable, Sendable {
         result.rightAligned = rightAligned
         result.fillDeadline = fillDeadline
         result.repeatedEmphasis = repeatedEmphasis
+        result.emphasisDecided = emphasisDecided
         return result
     }
     /// Fitted static reconstruction, conditional on observed line structure.

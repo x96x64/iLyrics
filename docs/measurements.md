@@ -73,11 +73,12 @@ words, so it applies 1.2 s and a 7-letter cap, counting letters only, as a proxy
 edge). Emphasis scales in place without reflow, and a line-level span is never emphasized. Native timing is annotated,
 whereas aligned durations vary between repetitions of one sung phrase, so iLyrics emphasizes repeated occurrences of a
 phrase consistently: occurrences of the same word with the same up to two preceding words of the line form a group, and
-once one occurrence qualifies, every occurrence at least half as long as the longest one is emphasized too (project
-decision; the ratio of 0.5 is synthetic). A held word also carries a short connected tail: spans that follow it to the
-end of the line without a gap of 0.15 s or more, with at most 7 letters and at most 0.6 s in total, count toward its
-duration and are emphasized with it (project decision, synthetic). iLyrics fills lines with unreliable word timing
-steadily instead (project decision, synthetic).
+once one occurrence qualifies, every occurrence at least 0.2 times as long as the longest one becomes a candidate
+(project decision; the ratio of 0.2 is synthetic, and aligned repeats of one lyric varied from 0.34 to 1.30 s in one
+real recording). A held word also carries a short connected tail: spans that follow it to the end of the line without
+a gap of 0.15 s or more, with at most 7 letters and at most 0.6 s in total, count toward its duration when the group
+qualifies, but a tail word is never emphasized (project decision, synthetic). iLyrics fills lines with unreliable
+word timing steadily instead (project decision, synthetic).
 Word motion was refitted on native captures, where capture pixels equal layout pixels and one is 1/3 pt. Every sung word
 rises by L(t) = A(1 - (1 + x)e^-x) with x = (t - t0)/tau, A = 6.03 px (2.01 pt), tau = 0.25 s and t0 = onset + 0.007 s,
 and it stays raised after the word ends (measured). The earlier lift of 3.5 px with a time constant of 0.17 s was fitted
@@ -92,9 +93,11 @@ The glow is a smooth ramp that starts 0.45 s after onset and rises over 1 s, gat
 (qualitative). For a word shorter than 1.45 s, the delay and the rise shrink in proportion, so the glow reaches its peak
 by the end of the word, as native glows on every emphasized word (observed; the proportional compression is synthetic).
 Its 0.3 s release after the word ends is synthetic. Punctuation and symbols take the plain lift only (measured on Latin
-text). Japanese and other scripts use the same wave per character, by analogy (inferred, not measured). A word that
-qualifies directly is always emphasized, but emphasis added by repetition or by a tail is limited to one word per line,
-the one with the longest effective duration and the later one on a tie (project decision, synthetic). Word fill lagged
+text). Japanese and other scripts use the same wave per character, by analogy (inferred, not measured). At most one word
+per line is emphasized. Lines with the same normalized words decide alike: the word index whose candidates have the
+largest summed duration over all such lines (the later one on a tie) is emphasized where it is a candidate, and
+otherwise the longest candidate is, unless a candidate held for 1.2 s or more is longer than the preferred one, so that
+a short filler never displaces the repeated word (project decision, synthetic). Word fill lagged
 native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and repeats with a period
 of 13.45 s for a 942 px scroll (measured on one overflowing title).
 

@@ -250,9 +250,9 @@ public final class LocalScene {
         if let motion = presentation.wordMotion {
             let repeated = motion.repeatedEmphasis(in: paragraphs.map(\.input))
             paragraphs = zip(paragraphs, repeated).map { paragraph, indices in
-                guard !indices.isEmpty else { return paragraph }
                 var input = paragraph.input
                 input.repeatedEmphasis = indices
+                input.emphasisDecided = true
                 return .init(input: input, position: paragraph.position, begin: paragraph.begin, end: paragraph.end)
             }
         }

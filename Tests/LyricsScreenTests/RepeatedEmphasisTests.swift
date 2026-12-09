@@ -36,10 +36,10 @@ struct RepeatedEmphasisTests {
         ]
         #expect(decide(lines) == [[1], [1], [1]])
     }
-    @Test func occurrenceBelowHalfOfTheLongestIsNotEmphasized() {
-        let lines: [[(String, Int64)]] = [[("we", 3), ("float", 13)], [("we", 3), ("float", 6)]]
-        #expect(decide(lines) == [[1], []])
-        #expect(decide([[("we", 3), ("float", 13)], [("we", 3), ("float", 7)]]) == [[1], [1]])
+    @Test func occurrenceBelowTheRatioOfTheLongestIsNotEmphasized() {
+        // The default ratio of 0.2 puts the limit at 0.26 s for a longest occurrence of 1.3 s.
+        #expect(decide([[("we", 3), ("float", 13)], [("we", 3), ("float", 2)]]) == [[1], []])
+        #expect(decide([[("we", 3), ("float", 13)], [("we", 3), ("float", 3)]]) == [[1], [1]])
     }
     @Test func differentPrecedingWordsFormDifferentGroups() {
         let lines: [[(String, Int64)]] = [[("we", 3), ("float", 13)], [("you", 3), ("float", 9)]]
@@ -86,7 +86,7 @@ struct RepeatedEmphasisTests {
                 edge: 30, lift: 0, liftTime: 0.1, emphasisDuration: 1, emphasisScale: 1, emphasisLift: 0,
                 emphasisGlow: 0, glowRadius: 0, release: 0.1, emphasisRepeatRatio: 1.5)
         }
-        #expect(m.emphasisRepeatRatio == 0.5)
+        #expect(m.emphasisRepeatRatio == 0.2)
     }
     @Test func oldEncodingWithoutRatioStillDecodes() throws {
         var data = try JSONSerialization.jsonObject(with: JSONEncoder().encode(m)) as! [String: Any]
@@ -94,14 +94,46 @@ struct RepeatedEmphasisTests {
         let decoded = try JSONDecoder().decode(WordMotion.self, from: JSONSerialization.data(withJSONObject: data))
         #expect(decoded.emphasisRepeatRatio == nil)
     }
-    @Test func addedEmphasisIsLimitedToOneWordPerLine() {
-        // Both words of the second line qualify only by propagation; the longer one is kept, the later one on a tie.
-        let first: [(String, Int64)] = [("we", 3), ("float", 13), ("down", 13)]
-        #expect(decide([first, [("we", 3), ("float", 8), ("down", 9)]]) == [[1, 2], [2]])
-        #expect(decide([first, [("we", 3), ("float", 9), ("down", 8)]]) == [[1, 2], [1]])
-        #expect(decide([first, [("we", 3), ("float", 8), ("down", 8)]]) == [[1, 2], [2]])
-        // Words that are held long enough by themselves are never limited.
-        #expect(decide([first, [("we", 3), ("float", 12), ("down", 12)]]) == [[1, 2], [1, 2]])
+    @Test func oneWordPerLineEvenWhenTwoWordsExceedTheThreshold() {
+        // Both words last at least 1.2 s; the longer one wins, and the later one on a tie.
+        #expect(decide([[("we", 3), ("float", 14), ("down", 13)]]) == [[1]])
+        #expect(decide([[("we", 3), ("float", 13), ("down", 13)]]) == [[2]])
+    }
+    @Test func identicalLinesDecideAlikeWhenDurationsFlip() {
+        // Both words of every line are candidates; the pattern's sums tie, so the later index is preferred, also in the
+        // first line where "go" is the longer word.
+        let lines: [[(String, Int64)]] = [
+            [("go", 9), ("home", 8)], [("go", 8), ("home", 9)], [("go", 13), ("home", 13)],
+        ]
+        #expect(decide(lines) == [[1], [1], [1]])
+    }
+    @Test func shortFillerNeverDisplacesTheHeldWord() {
+        // "let it be, yeah": the held "be" is a propagated candidate in the second line, and "yeah" lasts 0.9 s.
+        let lines: [[(String, Int64)]] = [
+            [("let", 3), ("it", 3), ("be,", 13), ("yeah", 9)], [("let", 3), ("it", 3), ("be,", 5), ("yeah", 9)],
+        ]
+        #expect(decide(lines) == [[2], [2]])
+    }
+    @Test func longFillerLongerThanTheHeldWordIsChosen() {
+        let lines: [[(String, Int64)]] = [
+            [("let", 3), ("it", 3), ("be,", 13), ("yeah", 4)], [("let", 3), ("it", 3), ("be,", 8), ("yeah", 14)],
+        ]
+        #expect(decide(lines) == [[2], [3]])
+    }
+    @Test func tailWordIsNeverEmphasized() {
+        // A candidate that is not the longest word of the line is still the only emphasized one.
+        let lines: [[(String, Int64)]] = [[("we", 3), ("float", 8), ("oh", 5)], [("we", 3), ("float", 8), ("oh", 5)]]
+        #expect(decide(lines) == [[1], [1]])
+    }
+    @Test func decidedFlagMakesTheSetAuthoritative() {
+        var input = Self.line([("we", 3), ("float", 20)], motion: m)
+        let end = Time(3)
+        #expect(!input.evaluate(end).spans[1].glyphs.isEmpty)
+        input.emphasisDecided = true
+        #expect(input.evaluate(end).spans[1].glyphs.isEmpty)
+        input.repeatedEmphasis = [0]
+        #expect(!input.evaluate(end).spans[0].glyphs.isEmpty)
+        #expect(input.adapted(to: .native).emphasisDecided)
     }
     @Test func addedEmphasisIsLimitedPerLineNotPerParagraph() {
         let reference = Self.line([("we", 3), ("float", 13)], motion: m)
@@ -136,9 +168,10 @@ struct RepeatedEmphasisTests {
         #expect(inputs[1].adapted(to: .native).repeatedEmphasis == sets[1])
     }
     @Test func heldWordCarriesItsConnectedLineFinalTail() {
-        // The held word and its tail last 0.8 + 0.1 + 0.5 s; the word alone is shorter than 1.2 s.
-        #expect(decide([[("sun", 8), ("oh", 5)]]) == [[0, 1]])
-        #expect(decide([[("sun", 5), ("oh", 6)]]) == [[0, 1]])
+        // The held word and its tail last 0.8 + 0.1 + 0.5 s; the word alone is shorter than 1.2 s. Only the held word
+        // is emphasized.
+        #expect(decide([[("sun", 8), ("oh", 5)]]) == [[0]])
+        #expect(decide([[("sun", 5), ("oh", 6)]]) == [[0]])
         #expect(decide([[("sun", 5), ("oh", 5)]]) == [[]])
     }
     @Test func longConnectedRunIsNotATail() {
@@ -148,12 +181,12 @@ struct RepeatedEmphasisTests {
     }
     @Test func tailWithAPauseDoesNotCount() {
         #expect(decide([[("sun", 8), ("oh", 5)]], gap: 2) == [[]])
-        #expect(decide([[("sun", 8), ("oh", 5)]], gap: 1) == [[0, 1]])
+        #expect(decide([[("sun", 8), ("oh", 5)]], gap: 1) == [[0]])
     }
     @Test func tailNotReachingTheLineEndDoesNotCount() {
         // A pause before the last span breaks the tail even when the first gap is short.
         let input = Self.line([("sun", 8), ("oh", 3), ("yes", 2)], motion: m)
-        #expect(m.repeatedEmphasis(in: [input]) == [[0, 1, 2]])
+        #expect(m.repeatedEmphasis(in: [input]) == [[0]])
         let broken = ParagraphInput.suppliedTimed(
             text: "sun oh yes", japanese: false,
             events: [
@@ -178,12 +211,12 @@ struct RepeatedEmphasisTests {
     }
     @Test func tailOverTheLetterCapDoesNotCount() {
         #expect(decide([[("sun", 8), ("ohhhhhhh", 5)]]) == [[]])
-        #expect(decide([[("sun", 8), ("ohhhhhh", 5)]]) == [[0, 1]])
+        #expect(decide([[("sun", 8), ("ohhhhhh", 5)]]) == [[0]])
     }
-    @Test func combinedDurationPassesTheRatioTest() {
-        // "float" alone lasts 0.4 s, under half of 1.3 s, but with its tail it lasts 0.4 + 0.1 + 0.5 s.
-        let lines: [[(String, Int64)]] = [[("we", 3), ("float", 13)], [("we", 3), ("float", 4), ("oh", 5)]]
-        #expect(decide(lines) == [[1], [1, 2]])
-        #expect(decide([[("we", 3), ("float", 13)], [("we", 3), ("float", 4)]]) == [[1], []])
+    @Test func tailDoesNotCountTowardTheRatioTest() {
+        // The ratio compares own durations: "float" alone lasts 0.2 s, under 0.2 times 1.3 s, although with its tail
+        // it lasts 0.2 + 0.1 + 0.5 s.
+        let lines: [[(String, Int64)]] = [[("we", 3), ("float", 13)], [("we", 3), ("float", 2), ("oh", 5)]]
+        #expect(decide(lines) == [[1], []])
     }
 }
