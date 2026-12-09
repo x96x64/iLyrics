@@ -9,8 +9,8 @@ public struct ArtworkLayerState: Equatable, Sendable {
 /// Deterministic artwork-derived background, evaluated from explicit output time.
 ///
 /// The model is an iLyrics reconstruction fitted to phase-independent statistics of
-/// physical recordings: rotating, orbiting enlarged artwork layers, a large Gaussian
-/// blur, and a color transfer with vertical darkening. It is not Apple's implementation,
+/// physical recordings: rotating, orbiting enlarged layers of a coarse color grid of the artwork,
+/// a large Gaussian blur, and a color transfer with vertical darkening. It is not Apple's implementation,
 /// and its phase is not matched to any native recording.
 public struct ArtworkBackground: Equatable, Sendable {
     /// Layer side relative to canvas height.
@@ -104,11 +104,12 @@ public struct ArtworkBackground: Equatable, Sendable {
     /// Spread adaptation fitted on development captures A to D (docs/measurements.md).
     public static let fitted = try! ArtworkBackground(
         scale: 1.385, orbit: 0.0865, orbitRate: 0.1233, rotationRate: -0.0259,
-        blur: 100.0, saturation: 4.898, gain: 0.3971, gradient: 0.4239, lift: 0.2212, chromaHalf: 7.83,
+        blur: 140.0, saturation: 4.898, gain: 0.3971, gradient: 0.4239, lift: 0.2212, chromaHalf: 7.83,
         spreadReference: 0.285, spreadExponent: 0.683)
 
-    /// Fixed layer phases and directions. Two counter-moving layers avoid a single rigid rotation.
-    public static let phases: [(phase: Double, direction: Double)] = [(0, 1), (2.1, -1)]
+    /// Fixed layer phases and directions. Counter-moving layers avoid a single rigid rotation; the third layer
+    /// overlaps the other two at a different phase so that colors mix more (maintainer-directed, synthetic).
+    public static let phases: [(phase: Double, direction: Double)] = [(0, 1), (2.1, -1), (4.2, 1)]
     public static let angleOffsetFactor = 1.7
 
     public func layers(at time: Time, width: Double, height: Double) -> [ArtworkLayerState] {

@@ -130,7 +130,18 @@ background captures.
 The native Lyrics background is a heavily blurred, moving color field derived from the artwork and darker toward the
 bottom. iLyrics reconstructs it from two enlarged, rotating, orbiting artwork layers, a large Gaussian blur, a
 saturation and gain transfer, a lift term and vertical darkening, all evaluated from explicit time. Drawing the artwork
-itself reproduced the captures better than a color field, so a color field is used only for placeholder artwork. The
+itself reproduced the captures better than a color field (measured, fitted).
+
+On December 9, 2026 the maintainer directed a more abstract background, because shapes of the cover remained
+recognizable. This replaces the fitted choice of drawing the artwork itself, and it is a synthetic, maintainer-directed
+change that was not calibrated against captures. The layers now draw the artwork reduced to a 6 by 6 grid of
+area-averaged colors and enlarged smoothly, three layers are mixed with equal weight instead of two, and the Gaussian
+blur sigma is 140 px instead of the fitted 100 px. Scale, orbit, rotation, saturation, gain, lift, gradient and the
+adaptation to chroma and spread are unchanged, and the fitted appearance statistics above no longer describe the
+result. On the Let It Be (2021 Mix) cover, the mean absolute luminance gradient of a 147 by 319 frame fell from 0.37 to
+between 0.10 and 0.11 levels per pixel (about 3.5 times lower; it includes a dither floor) at 0, 7 and 20 s, and the
+luminance standard deviation fell from between 13.5 and 13.9 levels to between 9.3 and 11.2 levels; mean luminance
+stayed within one level. Placeholder artwork still uses its color blobs. The
 paused background keeps moving; orbit and rotation refitted with matched durations reproduce the paused statistics
 with held-out RMS z of 0.76, 2.16 and 1.45 (measured, fitted). Appearance parameters were fitted on development
 captures and adapted to the artwork's spread; they did not generalize cleanly to a second capture set.

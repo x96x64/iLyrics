@@ -9,10 +9,14 @@ import TimelineCore
 public final class ArtworkBackdrop {
     /// The model is low-frequency after blur, so evaluation at one-eighth scale loses no visible detail.
     static let reduction = 8
+    /// Cells per side of the colour grid drawn by the layers. Maintainer-directed and synthetic: chosen so that no
+    /// structure of the cover survives, not fitted to captures.
+    static let gridSide = 6
     let model: ArtworkBackground
     let artwork: CGImage
-    /// The image the layers draw: the artwork, or for placeholder artwork a field of soft colour blobs sampled from it,
-    /// which carries its colours but none of its shapes.
+    /// The image the layers draw: a coarse colour grid of the artwork (`gridSide` cells per side, smoothly enlarged), or
+    /// for placeholder artwork a field of soft colour blobs sampled from it. Either carries the artwork's colours but
+    /// none of its shapes.
     let field: CGImage
     let width, height: Int
     /// Saturation after adaptation to the artwork's mean chroma, sampled at 192×192 as in the fitting model.
@@ -20,9 +24,8 @@ public final class ArtworkBackdrop {
     /// Spread adaptation factor and the artwork's mean colour it scales about, in encoded sRGB units.
     let spread: Double, meanColour: [Double]
 
-    /// With `abstract`, the layers draw a colour field derived from the artwork instead of the artwork itself. The
-    /// calibration against the reference captures preferred the artwork itself (docs/measurements.md),
-    /// so the field is used only for iLyrics's own placeholder artwork, whose symbol would otherwise show through.
+    /// With `abstract`, the layers draw blobs of the artwork's k-means colours instead of its coarse colour grid; this
+    /// is used for iLyrics's own placeholder artwork, whose symbol would otherwise show through.
     public init(
         _ model: ArtworkBackground, artwork: CGImage, canvasWidth: Int, canvasHeight: Int, abstract: Bool = false
     ) {
@@ -62,7 +65,28 @@ public final class ArtworkBackdrop {
         meanColour = (0..<3).map { ch in
             stride(from: ch, to: rgb.count, by: 3).reduce(0.0) { $0 + Double(rgb[$1]) } / Double(side * side) / 255
         }
-        field = abstract ? Self.colorField(artwork) : artwork
+        field = abstract ? Self.colorField(artwork) : Self.colorGrid(artwork)
+    }
+
+    /// The artwork reduced to `gridSide`×`gridSide` area-averaged cells and enlarged smoothly, so only broad colour
+    /// fields remain. The reduction goes through 32×32 first so that every source pixel contributes.
+    public static func colorGrid(_ artwork: CGImage, side: Int = 128) -> CGImage {
+        let space = CGColorSpace(name: CGColorSpace.sRGB)!
+        func resample(_ image: CGImage, to n: Int) -> CGImage {
+            let c = CGContext(
+                data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4, space: space,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            c.interpolationQuality = .high
+            c.draw(image, in: CGRect(x: 0, y: 0, width: n, height: n))
+            return c.makeImage()!
+        }
+        let cells = resample(resample(artwork, to: 32), to: gridSide)
+        let c = CGContext(
+            data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: space,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        c.interpolationQuality = .high
+        c.draw(cells, in: CGRect(x: 0, y: 0, width: side, height: side))
+        return c.makeImage()!
     }
 
     /// Colour clusters of the artwork (k-means at 32×32, deterministic), drawn as radial blobs on a field filled with
