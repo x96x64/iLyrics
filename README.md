@@ -188,4 +188,4 @@ iLyrics was developed with [Claude](https://claude.ai) by Anthropic. It builds o
 
 ## License
 
-iLyrics is licensed under the [Apache License, Version 2.0](https://github.com/x96x64/iLyrics/blob/main/LICENSE). The alignment models are downloaded from their publishers under their own licenses and are not covered by this license. Contributions are accepted under the same Apache License, Version 2.0, as described in [CONTRIBUTING.md](https://github.com/x96x64/iLyrics/blob/main/CONTRIBUTING.md).
+iLyrics is licensed under the [Apache License, Version 2.0](https://github.com/x96x64/iLyrics/blob/main/LICENSE). The alignment models are downloaded from their publishers under their own licenses and are not covered by this license. Contributions are accepted under the same Apache License, Version 2.0, as described in [CONTRIBUTING.md](https://github.com/x96x64/iLyrics/blob/main/CONTRIBUTING.md). The [NOTICE](https://github.com/x96x64/iLyrics/blob/main/NOTICE) file names the copyright holder, and the wheel includes it next to the license text.

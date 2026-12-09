@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- A `NOTICE` file names the copyright holder ("Copyright 2026 iLyrics contributors"), and the wheel includes it next to the license text.
+
 ## [1.8.2] - 2026-12-09
 
 ### Changed
