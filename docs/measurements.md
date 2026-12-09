@@ -96,10 +96,11 @@ Its 0.3 s release after the word ends is synthetic. Punctuation and symbols take
 text). Japanese and other scripts use the same wave per character, by analogy (inferred, not measured). At most one word
 per line is emphasized. Lines with the same normalized words decide alike: the word index whose candidates have the
 largest summed duration over all such lines (the later one on a tie) is emphasized where it is a candidate, and
-otherwise the longest candidate is, unless a candidate held for 1.2 s or more is longer than the preferred one, so that
-a short filler never displaces the repeated word (project decision, synthetic). Word fill lagged
-native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and repeats with a period
-of 13.45 s for a 942 px scroll (measured on one overflowing title).
+otherwise the longest candidate is, unless a candidate held for 1.2 s or more is longer than the preferred one and
+starts after a pause of 0.15 s or more, so that neither a short filler nor a line-final filler sung connected to the
+held word, however far the alignment stretched it, displaces the repeated word (project decision, synthetic). Word
+fill lagged native by 0.22 s before correction. The title marquee starts about 8.2 s after playback begins and repeats
+with a period of 13.45 s for a 942 px scroll (measured on one overflowing title).
 
 The three-dot gap indicator fills left to right and completes 2.22 s before the gap ends, with a sinusoidal group
 pulse of +/-11% whose period was 4.0 to 5.1 s and varied by song for an unidentified reason (measured on iOS 27.0.1,

@@ -192,13 +192,16 @@ public struct WordMotion: Codable, Equatable, Sendable {
     /// emphasizes its preferred index when that is a candidate there, and otherwise its candidate with the longest own
     /// duration (the later one on a tie). A candidate whose own duration alone reaches `emphasisDuration` and is
     /// strictly longer than the preferred candidate's wins over it, so a genuinely long filler can still be chosen,
-    /// but a short filler never displaces the repeated word. Only word spans the plain rule may emphasize take part
+    /// but a short filler never displaces the repeated word. The exception requires a real pause: when every gap from
+    /// the preferred candidate to the longer one is shorter than `minimumPause` (sung connected), the longer one never
+    /// displaces it, however far a line-final extension has stretched it. Only word spans the plain rule may emphasize take part
     /// (`emphasisMaxLetters`, `emphasisFinalOnly`); a line-level span never does.
     public func repeatedEmphasis(in inputs: [ParagraphInput]) -> [Set<Int>] {
         var result = [Set<Int>](repeating: [], count: inputs.count)
         let ratio = emphasisRepeatRatio ?? 0
         func normalized(_ s: String) -> String { String(s.lowercased().filter(\.isLetter)) }
         func letters(_ s: String) -> Int { s.reduce(0) { $0 + ($1.isLetter ? 1 : 0) } }
+        func seconds(_ t: ParagraphTime) -> Double { Time(t.numerator, t.denominator).seconds }
         struct Occurrence {
             let paragraph, index: Int
             let duration, own: Double
@@ -224,7 +227,6 @@ public struct WordMotion: Codable, Equatable, Sendable {
             func isWord(_ span: String) -> Bool {
                 japanese ? events.count > 1 : span.split(whereSeparator: \.isWhitespace).count == 1
             }
-            func seconds(_ t: ParagraphTime) -> Double { Time(t.numerator, t.denominator).seconds }
             for (index, e) in events.enumerated() {
                 guard let begin = e.begin, let end = e.end, let span = spanText(e) else { continue }
                 guard isWord(span), !(emphasisFinalOnly && index != events.count - 1),
@@ -313,10 +315,20 @@ public struct WordMotion: Codable, Equatable, Sendable {
                 let best = list.max(by: { ($0.own, $0.index) < ($1.own, $1.index) })
             else { continue }
             var chosen = best
-            if let held = list.first(where: { $0.ordinal == preferred }),
-                !(best.own + 1e-9 >= emphasisDuration && best.own > held.own + 1e-9)
-            {
-                chosen = held
+            if let held = list.first(where: { $0.ordinal == preferred }) {
+                let events = inputs[key.paragraph].events
+                // Whether every gap between the two spans is shorter than `minimumPause`.
+                var joined = true
+                for i in min(held.index, best.index)..<max(held.index, best.index) {
+                    guard let end = events[i].end, let begin = events[i + 1].begin,
+                        seconds(begin) - seconds(end) < minimumPause
+                    else {
+                        joined = false
+                        break
+                    }
+                }
+                let displaces = best.own + 1e-9 >= emphasisDuration && best.own > held.own + 1e-9 && !joined
+                if !displaces { chosen = held }
             }
             result[key.paragraph].insert(chosen.index)
         }

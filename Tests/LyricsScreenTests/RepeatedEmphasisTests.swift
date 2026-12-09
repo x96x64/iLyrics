@@ -114,11 +114,11 @@ struct RepeatedEmphasisTests {
         ]
         #expect(decide(lines) == [[2], [2]])
     }
-    @Test func longFillerLongerThanTheHeldWordIsChosen() {
+    @Test func longFillerAfterAPauseLongerThanTheHeldWordIsChosen() {
         let lines: [[(String, Int64)]] = [
             [("let", 3), ("it", 3), ("be,", 13), ("yeah", 4)], [("let", 3), ("it", 3), ("be,", 8), ("yeah", 14)],
         ]
-        #expect(decide(lines) == [[2], [3]])
+        #expect(decide(lines, gap: 2) == [[2], [3]])
     }
     @Test func tailWordIsNeverEmphasized() {
         // A candidate that is not the longest word of the line is still the only emphasized one.
@@ -173,6 +173,23 @@ struct RepeatedEmphasisTests {
         #expect(decide([[("sun", 8), ("oh", 5)]]) == [[0]])
         #expect(decide([[("sun", 5), ("oh", 6)]]) == [[0]])
         #expect(decide([[("sun", 5), ("oh", 5)]]) == [[]])
+    }
+    @Test func connectedLineFinalFillerNeverDisplacesTheHeldWord() {
+        // A line-final filler that the alignment stretched through unwritten vocalization lasts 1.3 s, so it is no
+        // tail and forms a candidate of its own, but it is sung connected to the held word and cannot displace it.
+        let lines: [[(String, Int64)]] = [
+            [("let", 3), ("it", 1), ("be", 9), ("yeah", 4)], [("let", 3), ("it", 1), ("be", 9), ("yeah", 4)],
+            [("let", 3), ("it", 1), ("be", 9), ("yeah", 13)],
+        ]
+        #expect(decide(lines) == [[2], [2], [2]])
+    }
+    @Test func fillerAfterARealPauseStillWinsWhenLonger() {
+        // The same lines with a pause of 0.2 s between words: the long filler starts after a real pause, so it wins.
+        let lines: [[(String, Int64)]] = [
+            [("let", 3), ("it", 1), ("be", 12), ("yeah", 4)], [("let", 3), ("it", 1), ("be", 12), ("yeah", 4)],
+            [("let", 3), ("it", 1), ("be", 12), ("yeah", 15)],
+        ]
+        #expect(decide(lines, gap: 2) == [[2], [2], [3]])
     }
     @Test func longConnectedRunIsNotATail() {
         // A connected word before a sustained final word is ordinary singing, not a held word with a tail.
