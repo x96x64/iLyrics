@@ -125,7 +125,7 @@ The complete option table and the environment variables are in the [command refe
 
 ## Troubleshooting
 
-`ilyrics doctor` shows the installed version and checks each requirement, with the recovery step for any problem; run it first. If a message or behavior differs from this README, update to the latest release first.
+`ilyrics doctor` shows the installed version and checks each requirement, with the recovery step for any problem; run it first. If a message or behavior differs from this README, update to the latest release first. The table below lists the messages that come up most often, each with the step that resolves it. For a problem that is not listed, open a bug report with the output of `ilyrics doctor`, as described in Development and Contributing.
 
 | Message | Remedy |
 | --- | --- |
