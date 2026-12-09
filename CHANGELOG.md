@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The artwork background is more abstract: its layers draw the artwork reduced to a 6 by 6 grid of averaged colors, three layers are mixed instead of two, and the blur is stronger, so no recognizable shape of the cover remains. Mean brightness and rendering cost are unchanged. The values are synthetic, chosen at the maintainer's direction, and not calibrated against iOS 27 captures.
+
 ### Fixed
 
+- The elapsed-time label under the progress bar is no longer cut at its left edge; its antialiasing was clipped to the label's rectangle.
+- A filler sung connected to a held word at the end of a line, such as "yeah" after "be", no longer takes the emphasis from the repeated word, however long the alignment makes it. A longer filler still wins when it starts after a pause of at least 0.15 s.
 - At most one word per line is now emphasized, whatever the source of its emphasis. Lines with the same words emphasize the word at the same position, the one whose candidates have the largest summed duration over all such lines, so a repeated lyric no longer gains or loses emphasis between repetitions. An occurrence of a repeated phrase now becomes a candidate when it lasts at least 0.2 times as long as the longest occurrence, down from 0.5. A short connected word after a held word, such as a filler, still lets the held word qualify but is no longer emphasized itself; it replaces the held word only when it is held 1.2 s by itself and longer than the held word. These rules are synthetic project decisions.
 
 ## [1.8.1] - 2026-12-09
