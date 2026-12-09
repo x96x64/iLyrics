@@ -50,8 +50,10 @@ def main(stage, version, out):
             item.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(item, content)
             rows.append((arc, *record(content)))
+        root = Path(__file__).resolve().parents[1]
         for arc, text in [(f'{info}/METADATA', metadata), (f'{info}/WHEEL', wheel),
-                          (f'{info}/LICENSE', (Path(__file__).resolve().parents[1] / 'LICENSE').read_text())]:
+                          (f'{info}/LICENSE', (root / 'LICENSE').read_text()),
+                          (f'{info}/NOTICE', (root / 'NOTICE').read_text())]:
             content = text.encode()
             z.writestr(zipfile.ZipInfo(arc, date_time=(2026, 1, 1, 0, 0, 0)), content)
             rows.append((arc, *record(content)))

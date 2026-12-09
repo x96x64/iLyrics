@@ -30,6 +30,7 @@ def verify(packages):
     with zipfile.ZipFile(wheel) as z:
         names = z.namelist()
         assert any(n.endswith('.dist-info/LICENSE') for n in names)
+        assert any(n.endswith('.dist-info/NOTICE') for n in names)
         metadata = z.read(f'ilyrics-{version}.dist-info/METADATA').decode()
         assert f'Version: {version}\n' in metadata
     run([sys.executable, '-m', 'venv', root / 'pip'])
