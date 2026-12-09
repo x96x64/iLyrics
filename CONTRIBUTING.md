@@ -96,5 +96,5 @@ PyPI, which is the only distribution channel, and creates the GitHub Release.
 
 ## License
 
-Contributions are accepted under the [Apache License, Version 2.0](https://github.com/x96x64/iLyrics/blob/main/LICENSE) that covers the
-project. By opening a pull request, you agree that your contribution is licensed under it.
+Contributions are accepted under the [Apache License, Version 2.0](https://github.com/x96x64/iLyrics/blob/main/LICENSE)
+that covers the project. By opening a pull request, you agree that your contribution is licensed under it.
