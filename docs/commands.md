@@ -2,7 +2,7 @@
 
 ## Status
 
-Current reference for iLyrics 1.8.1. The command is installed from PyPI, the only distribution channel (see the README), or built from source. `render`, `align`, `models`, and `doctor` are implemented, and the weightless model templates are distributed under `share/ilyrics/templates`. The command design was approved on October 11, 2026. The interface follows established tools such as ripgrep, fd, bat, GitHub CLI, Git, FFmpeg, and yt-dlp: one executable, verb subcommands, positional inputs, `-o` for the output, progress on standard error, and quiet machine-readable results on request.
+Current reference for iLyrics 1.8.2. The command is installed from PyPI, the only distribution channel (see the README), or built from source. `render`, `align`, `models`, and `doctor` are implemented, and the weightless model templates are distributed under `share/ilyrics/templates`. The command design was approved on October 11, 2026. The interface follows established tools such as ripgrep, fd, bat, GitHub CLI, Git, FFmpeg, and yt-dlp: one executable, verb subcommands, positional inputs, `-o` for the output, progress on standard error, and quiet machine-readable results on request.
 
 The October 11 design initially recorded template distribution as pending; completion was documented on October 13. See [Inputs, Models and Distribution](measurements.md#inputs-models-and-distribution) and the [roadmap's Stage 1 completion record](roadmap-to-stable.md#stage-1-experimental-source-release) for that history.
 

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-09
+
 ### Changed
 
 - Sustained words are now emphasized from 1.3 s instead of 1.2 s, a value the maintainer chose between the fitted 1.2 s and the earlier 1.5 s after reviewing renders of aligned words; it is synthetic. The connected tail that may extend a held word is limited to half of it, 0.65 s.
@@ -234,7 +236,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The `render`, `align`, `models`, and `doctor` commands: synchronization of plain lyrics with HTDemucs and wav2vec 2.0 through Core ML, and a 1080 × 1920, 60-frame-per-second Lyrics video.
 - Plain, TTML, LRC, and Enhanced-LRC lyrics, stereo audio, high-resolution Apple Lossless input, and placeholder artwork.
 
-[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/x96x64/iLyrics/compare/v1.8.2...HEAD
+[1.8.2]: https://github.com/x96x64/iLyrics/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/x96x64/iLyrics/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/x96x64/iLyrics/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/x96x64/iLyrics/compare/v1.6.0...v1.7.0

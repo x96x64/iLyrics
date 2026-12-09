@@ -4,7 +4,7 @@ import VideoExport
 
 /// The user-facing iLyrics command (docs/commands.md).
 enum CLI {
-    static let version = "1.8.1"
+    static let version = "1.8.2"
     static let usage = """
         Usage:
           ilyrics render AUDIO LYRICS -o VIDEO.mp4 [options]
