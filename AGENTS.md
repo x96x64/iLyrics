@@ -31,7 +31,7 @@ python3 scripts/release_notes.py X.Y.Z
 - Use Core Text, ordinary Apple raster facilities or Core Image first. Add Metal only for a demonstrated requirement or a measured bottleneck.
 - Resolve SF Symbols and system fonts only at runtime through public APIs, as recorded in `docs/sf-symbols-rights-assessment.md`. Do not add proprietary Apple Music assets, extracted icons, private frameworks, redistributed font files, commercial media or credentials. The README animation of "Let It Be (2021 Mix)" and the use of the lyrics of "Let It Be" in documentation, source code, tests and fixtures are the only exceptions, granted once by the maintainer and recorded in the amendment of December 9, 2026 in `docs/sf-symbols-rights-assessment.md`; public-domain lyrics may also be used.
 
-## Change discipline
+## Change Discipline
 
 - Prefer the most conventional, widely used solution for this stack; avoid novel patterns.
 - Keep the diff minimal: change only what the task requires; no drive-by refactors, renames, reformatting or rewrapping.
