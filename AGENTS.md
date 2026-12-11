@@ -31,6 +31,14 @@ python3 scripts/release_notes.py X.Y.Z
 - Use Core Text, ordinary Apple raster facilities or Core Image first. Add Metal only for a demonstrated requirement or a measured bottleneck.
 - Resolve SF Symbols and system fonts only at runtime through public APIs, as recorded in `docs/sf-symbols-rights-assessment.md`. Do not add proprietary Apple Music assets, extracted icons, private frameworks, redistributed font files, commercial media or credentials. The README animation of "Let It Be (2021 Mix)" and the use of the lyrics of "Let It Be" in documentation, source code, tests and fixtures are the only exceptions, granted once by the maintainer and recorded in the amendment of December 9, 2026 in `docs/sf-symbols-rights-assessment.md`; public-domain lyrics may also be used.
 
+## Change discipline
+
+- Prefer the most conventional, widely used solution for this stack; avoid novel patterns.
+- Keep the diff minimal: change only what the task requires; no drive-by refactors, renames, reformatting or rewrapping.
+- Match the surrounding code: naming, structure, error handling, comments and idioms of the nearest existing code win over personal preference.
+- When choices conflict, pick the option a maintainer of this repo would most likely pick, and state the trade-off briefly.
+- In Claude Code, review non-trivial changes with `/simplify` before committing.
+
 ## Rendering and Evidence
 
 - The production renderer evaluates explicit rational timestamps into immutable presentation snapshots, so any timestamp can be rendered deterministically. Wall-clock time, previous-frame state, live SwiftUI state and Core Animation presentation state never own the canonical timeline. Define simultaneous event ordering and half-open intervals.
